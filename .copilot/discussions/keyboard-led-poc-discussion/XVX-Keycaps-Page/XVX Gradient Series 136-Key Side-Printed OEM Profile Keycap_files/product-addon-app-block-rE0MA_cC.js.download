@@ -1,0 +1,1 @@
+import{an as r,j as e,O as t}from"./stylex-BB4MDmW0.js";import{A as p}from"./AppBlock-BHADvj1p.js";const a=o=>e(p,{liquidProps:o,offerType:t.PRODUCT_ADDON});r(a,"essential-upsell-product-addon-app-block",["productPageProduct","productPageCollectionIds","cartItems","firstShopProductId","shopMoneyFormat","marketHandle","marketId","presentmentCurrency","customerTags"]);

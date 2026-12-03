@@ -1,0 +1,1384 @@
+
+  <svg width='867.3374999999999px'
+       height='254.91px'
+       viewBox='0 0 867.3374999999999 254.91'
+       xmlns='http://www.w3.org/2000/svg'
+       xmlns:xlink="http://www.w3.org/1999/xlink">
+
+    <style type='text/css'>
+    .keycap .border { stroke: black; stroke-width: 2; }
+    .keycap .inner.border { stroke: rgba(0,0,0,.1); }
+    </style>
+    <defs>
+      <linearGradient id="DCS">
+        <stop offset="0%" stop-color="black" stop-opacity="0"/>
+        <stop offset="40%" stop-color="black" stop-opacity="0.1"/>
+        <stop offset="60%" stop-color="black" stop-opacity="0.1"/>
+        <stop offset="100%" stop-color="black" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="SPACE" x1="0%" x2="0%" y1="0%" y2="100%">
+        <stop offset="0%" stop-color="black" stop-opacity="0.1"/>
+        <stop offset="20%" stop-color="black" stop-opacity="0.0"/>
+        <stop offset="40%" stop-color="black" stop-opacity="0.0"/>
+        <stop offset="100%" stop-color="black" stop-opacity="0.1"/>
+      </linearGradient>
+      <radialGradient id="DSA">
+        <stop offset="0%" stop-color="black" stop-opacity="0.1"/>
+        <stop offset="10%" stop-color="black" stop-opacity="0.1"/>
+        <stop offset="100%" stop-color="black" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="SA" xlink:href="#DSA" />
+    </defs>
+
+    <g transform='translate(10,10)'>
+      <rect width="847.3374999999999" height="234.91"
+            stroke="#ddd" stroke-width="1" fill="#b8d6d0" rx="6"/>
+      <g transform='translate(5,5)'>
+        
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="15.2425" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="15.2425" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="21.2425" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="21.2425" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="72.21249999999999" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="72.21249999999999" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="78.21249999999999" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="78.21249999999999" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="129.18249999999998" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="129.18249999999998" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="135.18249999999998" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="135.18249999999998" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="186.1525" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="186.1525" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="192.1525" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="192.1525" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="243.12249999999997" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="243.12249999999997" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="249.12249999999997" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="249.12249999999997" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="300.0925" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="300.0925" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="306.0925" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="306.0925" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="357.06249999999994" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="357.06249999999994" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="363.06249999999994" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="363.06249999999994" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="414.0324999999999" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="414.0324999999999" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="420.0324999999999" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="420.0324999999999" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="471.00249999999994" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="471.00249999999994" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="477.00249999999994" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="477.00249999999994" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="527.9725" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="527.9725" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="533.9725" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="533.9725" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="613.4274999999999" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="613.4274999999999" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="619.4274999999999" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="619.4274999999999" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="670.3974999999999" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="670.3974999999999" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="676.3974999999999" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="676.3974999999999" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="727.3675" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="727.3675" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="733.3675" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="733.3675" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="784.3374999999999" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="784.3374999999999" y="1"
+          width="52" height="52"
+          rx="5" fill="#9DC2BB"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="790.3374999999999" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="790.3374999999999" y="4"
+            width="40" height="40"
+            rx="5" fill="#c8eee7"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="43.7275" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="43.7275" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="49.7275" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="49.7275" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="100.69749999999999" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="100.69749999999999" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="106.69749999999999" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="106.69749999999999" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="157.66750000000002" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="157.66750000000002" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="163.66750000000002" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="163.66750000000002" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="214.63750000000002" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="214.63750000000002" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="220.63750000000002" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="220.63750000000002" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="271.6075" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="271.6075" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="277.6075" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="277.6075" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="328.5775" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="328.5775" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="334.5775" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="334.5775" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="385.5475" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="385.5475" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="391.5475" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="391.5475" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="442.5175" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="442.5175" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="448.5175" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="448.5175" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="499.48749999999995" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="499.48749999999995" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="505.48749999999995" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="505.48749999999995" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="613.4274999999999" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="613.4274999999999" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="619.4274999999999" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="619.4274999999999" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="670.3974999999999" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="670.3974999999999" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="676.3974999999999" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="676.3974999999999" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="727.3675" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="727.3675" y="57.97"
+          width="52" height="52"
+          rx="5" fill="#538D7E"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="733.3675" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="733.3675" y="60.97"
+            width="40" height="40"
+            rx="5" fill="#70ab9b"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="784.3374999999999" y="57.97"
+          width="52" height="106"
+          rx="5" fill="#538D7E" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="784.3374999999999" y="57.97"
+          width="52" height="106"
+          rx="5" fill="#538D7E"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="790.3374999999999" y="60.97"
+            width="40" height="94"
+            rx="5" fill="#70ab9b" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="790.3374999999999" y="60.97"
+            width="40" height="94"
+            rx="5" fill="#70ab9b"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="15.2425" y="114.94"
+          width="66.05479454200001" height="52"
+          rx="5" fill="#2D5F51" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="15.2425" y="114.94"
+          width="66.05479454200001" height="52"
+          rx="5" fill="#2D5F51"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="21.2425" y="117.94"
+            width="54.05479454200001" height="40"
+            rx="5" fill="#407263" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="21.2425" y="117.94"
+            width="54.05479454200001" height="40"
+            rx="5" fill="#407263"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="86.455" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="86.455" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="92.455" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="92.455" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="143.425" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="143.425" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="149.425" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="149.425" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="200.395" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="200.395" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="206.395" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="206.395" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="257.365" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="257.365" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="263.365" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="263.365" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="314.33500000000004" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="314.33500000000004" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="320.33500000000004" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="320.33500000000004" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="371.305" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="371.305" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="377.305" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="377.305" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="428.275" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="428.275" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="434.275" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="434.275" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="485.24499999999995" y="114.94"
+          width="94.164383572" height="52"
+          rx="5" fill="#2D5F51" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="485.24499999999995" y="114.94"
+          width="94.164383572" height="52"
+          rx="5" fill="#2D5F51"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="491.24499999999995" y="117.94"
+            width="82.164383572" height="40"
+            rx="5" fill="#407263" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="491.24499999999995" y="117.94"
+            width="82.164383572" height="40"
+            rx="5" fill="#407263"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="613.4274999999999" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="613.4274999999999" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="619.4274999999999" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="619.4274999999999" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="670.3974999999999" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="670.3974999999999" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="676.3974999999999" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="676.3974999999999" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="727.3675" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="727.3675" y="114.94"
+          width="52" height="52"
+          rx="5" fill="#2D5F51"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="733.3675" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="733.3675" y="117.94"
+            width="40" height="40"
+            rx="5" fill="#407263"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="49.4245" y="171.91"
+          width="347.15068494999997" height="52"
+          rx="5" fill="#1B3B32" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="49.4245" y="171.91"
+          width="347.15068494999997" height="52"
+          rx="5" fill="#1B3B32"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="55.4245" y="174.91"
+            width="335.15068494999997" height="40"
+            rx="5" fill="#25453c" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="55.4245" y="174.91"
+            width="335.15068494999997" height="40"
+            rx="5" fill="#25453c"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="405.487" y="171.91"
+          width="122.27397265600001" height="52"
+          rx="5" fill="#1B3B32" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="405.487" y="171.91"
+          width="122.27397265600001" height="52"
+          rx="5" fill="#1B3B32"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="411.487" y="174.91"
+            width="110.27397265600001" height="40"
+            rx="5" fill="#25453c" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="411.487" y="174.91"
+            width="110.27397265600001" height="40"
+            rx="5" fill="#25453c"/>
+      
+      
+
+     
+   
+  </g>
+
+  <g class='  keycap'
+  >
+
+  
+    <!-- Outer Border -->
+    <rect x="670.3975" y="171.91"
+          width="106" height="52"
+          rx="5" fill="#1B3B32" class="outer border"/>
+    
+    <!-- Outer Fill -->
+    <rect x="670.3975" y="171.91"
+          width="106" height="52"
+          rx="5" fill="#1B3B32"/>
+    
+
+    
+      <!-- Inner Border -->
+      <rect x="676.3975" y="174.91"
+            width="94" height="40"
+            rx="5" fill="#25453c" class="inner border"/>
+      
+      <!-- Inner Fill -->
+      <rect x="676.3975" y="174.91"
+            width="94" height="40"
+            rx="5" fill="#25453c"/>
+      
+      
+
+     
+   
+  </g>
+
+      </g>
+    </g>
+  </svg>

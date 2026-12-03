@@ -1,0 +1,282 @@
+[
+  {
+    "id": "1feab947-d2e6-4fdc-b6c7-197425d27054",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Enigma-NG decision authority",
+    "path": ".squad\\memory\\policy-inbox\\izzy-via-copilot-enigma-ng-decision-authority-1feab947.md",
+    "status": "active",
+    "createdAt": "2026-11-04T22:10:33.438Z",
+    "updatedAt": "2026-11-04T22:10:33.438Z"
+  },
+  {
+    "id": "1aae9db5-a301-4c40-8fbf-67a519b34efb",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Enigma-NG standing directives are highest priority",
+    "path": ".squad\\memory\\policy-inbox\\izzy-via-copilot-enigma-ng-standing-directives-are-highest-priority-1aae9db5.md",
+    "status": "active",
+    "createdAt": "2026-11-04T22:47:45.832Z",
+    "updatedAt": "2026-11-04T22:47:45.832Z"
+  },
+  {
+    "id": "9b0fc185-f4cf-456e-8b0b-2d58990e523c",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "No permanent deletion",
+    "path": ".squad\\memory\\policy-inbox\\sam-no-permanent-deletion-9b0fc185.md",
+    "status": "active",
+    "createdAt": "2026-11-04T23:21:43.843Z",
+    "updatedAt": "2026-11-05T10:07:35.794Z"
+  },
+  {
+    "id": "47f0c027-97bf-48d1-85d6-4dcc3d8f22dd",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Primary component BOM protection",
+    "path": ".squad\\memory\\policy-inbox\\sam-primary-component-bom-protection-47f0c027.md",
+    "status": "active",
+    "createdAt": "2026-11-04T23:21:43.851Z",
+    "updatedAt": "2026-11-04T23:21:43.851Z"
+  },
+  {
+    "id": "78b6b58c-a2a2-4fff-902f-b1634172624c",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Implementation approval required",
+    "path": ".squad\\memory\\policy-inbox\\sam-implementation-approval-required-78b6b58c.md",
+    "status": "active",
+    "createdAt": "2026-11-04T23:21:43.883Z",
+    "updatedAt": "2026-11-04T23:21:43.883Z"
+  },
+  {
+    "id": "83f75294-dfce-4e98-9196-a0ff52c0aabd",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Design log append only",
+    "path": ".squad\\memory\\policy-inbox\\sam-design-log-append-only-83f75294.md",
+    "status": "active",
+    "createdAt": "2026-11-04T23:21:43.888Z",
+    "updatedAt": "2026-11-04T23:21:43.888Z"
+  },
+  {
+    "id": "81b34a8a-68e1-4c01-a00c-496b36577a82",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Subagent prompt preamble",
+    "path": ".squad\\memory\\policy-inbox\\sam-subagent-prompt-preamble-81b34a8a.md",
+    "status": "active",
+    "createdAt": "2026-11-04T23:21:43.916Z",
+    "updatedAt": "2026-11-04T23:21:43.916Z"
+  },
+  {
+    "id": "f40437f3-cde8-407b-aefa-b4c97f7d3555",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "KiCAD import completeness",
+    "path": ".squad\\memory\\policy-inbox\\sam-kicad-import-completeness-f40437f3.md",
+    "status": "active",
+    "createdAt": "2026-11-04T23:21:43.916Z",
+    "updatedAt": "2026-11-04T23:21:43.916Z"
+  },
+  {
+    "id": "46536ec9-b0df-4b29-b4e0-6328bfcaa710",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Design document rules",
+    "path": ".squad\\memory\\policy-inbox\\sam-design-document-rules-46536ec9.md",
+    "status": "active",
+    "createdAt": "2026-11-04T23:21:43.960Z",
+    "updatedAt": "2026-11-04T23:21:43.960Z"
+  },
+  {
+    "id": "9d1d2aa0-c9e2-4911-9a7d-5b950826b40e",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Repo state rules",
+    "path": ".squad\\memory\\policy-inbox\\sam-repo-state-rules-9d1d2aa0.md",
+    "status": "active",
+    "createdAt": "2026-11-04T23:21:43.970Z",
+    "updatedAt": "2026-11-04T23:21:43.970Z"
+  },
+  {
+    "id": "cf6ddf21-db25-436a-8716-9a476292360e",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Review subagents read only",
+    "path": ".squad\\memory\\policy-inbox\\sam-review-subagents-read-only-cf6ddf21.md",
+    "status": "active",
+    "createdAt": "2026-11-04T23:21:43.995Z",
+    "updatedAt": "2026-11-04T23:21:43.995Z"
+  },
+  {
+    "id": "866ce097-b1c8-45c8-8aeb-a077795de1ed",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Git off limits",
+    "path": ".squad\\memory\\policy-inbox\\sam-git-off-limits-866ce097.md",
+    "status": "active",
+    "createdAt": "2026-11-04T23:21:43.995Z",
+    "updatedAt": "2026-11-05T10:07:35.794Z"
+  },
+  {
+    "id": "df9aff3e-a50e-4e18-a97c-f1f5459f310b",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Character allowlist",
+    "path": ".squad\\memory\\policy-inbox\\sam-character-allowlist-df9aff3e.md",
+    "status": "active",
+    "createdAt": "2026-11-04T23:21:44.021Z",
+    "updatedAt": "2026-11-04T23:21:44.021Z"
+  },
+  {
+    "id": "1fb65cdc-a6ea-4bdd-8c75-6a38972bb860",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Local component lookup",
+    "path": ".squad\\memory\\policy-inbox\\sam-local-component-lookup-1fb65cdc.md",
+    "status": "active",
+    "createdAt": "2026-11-04T23:21:44.040Z",
+    "updatedAt": "2026-11-04T23:21:44.040Z"
+  },
+  {
+    "id": "dd34f7b7-3b79-4d4f-ae4e-7296f784846e",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Session todo seeding",
+    "path": ".squad\\memory\\policy-inbox\\sam-session-todo-seeding-dd34f7b7.md",
+    "status": "active",
+    "createdAt": "2026-11-04T23:21:47.703Z",
+    "updatedAt": "2026-11-04T23:21:47.703Z"
+  },
+  {
+    "id": "bcd73285-65cf-400f-989b-cf543ada68a3",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Repo Copilot directives loaded",
+    "path": ".squad\\memory\\policy-inbox\\jamie-repo-copilot-directives-loaded-bcd73285.md",
+    "status": "active",
+    "createdAt": "2026-11-04T23:39:04.683Z",
+    "updatedAt": "2026-11-05T10:07:35.794Z"
+  },
+  {
+    "id": "58f585c6-d8f4-4cf1-97ab-156064e21741",
+    "class": "DECISION",
+    "loadGuidance": "ALWAYS",
+    "title": "Plugboard patch-jack loom is separate from PCB interconnects",
+    "path": ".squad\\decisions\\inbox\\squad-plugboard-patch-jack-loom-is-separate-from-pcb-interconnects-58f585c6.md",
+    "status": "active",
+    "createdAt": "2026-11-05T12:39:20.074Z",
+    "updatedAt": "2026-11-05T12:39:20.074Z"
+  },
+  {
+    "id": "4b385262-ff5b-47b0-8bde-a549ce2eaed9",
+    "class": "DECISION",
+    "loadGuidance": "ALWAYS",
+    "title": "MAX 10 follows PoC decisions and completed Cypher merge",
+    "path": ".squad\\decisions\\inbox\\squad-max-10-follows-poc-decisions-and-completed-cypher-merge-4b385262.md",
+    "status": "active",
+    "createdAt": "2026-11-05T12:39:57.602Z",
+    "updatedAt": "2026-11-05T12:39:57.602Z"
+  },
+  {
+    "id": "d5366be6-4ddf-47e0-954f-4bb668db3418",
+    "class": "DECISION",
+    "loadGuidance": "ALWAYS",
+    "title": "Approved USM interfaces are settled, not awaiting unification",
+    "path": ".squad\\decisions\\inbox\\squad-approved-usm-interfaces-are-settled-not-awaiting-unification-d5366be6.md",
+    "status": "active",
+    "createdAt": "2026-11-05T14:00:06.105Z",
+    "updatedAt": "2026-11-05T14:00:06.105Z"
+  },
+  {
+    "id": "769982fc-4dba-4543-9528-a653b36cdda0",
+    "class": "DECISION",
+    "loadGuidance": "ALWAYS",
+    "title": "User directive - 2026-11-30 - answer questions about non-required topics substantively",
+    "path": ".squad\\decisions\\inbox\\izzy-via-copilot-user-directive-2026-11-30-answer-questions-about-non-required-to-769982fc.md",
+    "status": "active",
+    "createdAt": "2026-11-30T12:51:07.697Z",
+    "updatedAt": "2026-11-30T12:51:07.697Z"
+  },
+  {
+    "id": "8e87da48-153a-4336-93d2-30a8ed06697f",
+    "class": "DECISION",
+    "loadGuidance": "ALWAYS",
+    "title": "User directive - 2026-11-30 PoC advice style",
+    "path": ".squad\\decisions\\inbox\\izzy-via-copilot-user-directive-2026-11-30-poc-advice-style-8e87da48.md",
+    "status": "active",
+    "createdAt": "2026-11-30T19:11:50.143Z",
+    "updatedAt": "2026-11-30T19:11:50.143Z"
+  },
+  {
+    "id": "25039df5-f1fb-405d-aac9-ecda12fd5124",
+    "class": "DECISION",
+    "loadGuidance": "ALWAYS",
+    "title": "User directive - discussions folder edit scope",
+    "path": ".squad\\decisions\\inbox\\izzy-via-copilot-user-directive-discussions-folder-edit-scope-25039df5.md",
+    "status": "active",
+    "createdAt": "2026-12-01T07:06:53.299Z",
+    "updatedAt": "2026-12-01T07:06:53.299Z"
+  },
+  {
+    "id": "d148a48f-aa0a-4ea8-8a73-09002611918a",
+    "class": "DECISION",
+    "loadGuidance": "ALWAYS",
+    "title": "Initial keyboard scope and future stabilizer variants",
+    "path": ".squad\\decisions\\inbox\\squad-coordinator-initial-keyboard-scope-and-future-stabilizer-variants-d148a48f.md",
+    "status": "active",
+    "createdAt": "2026-12-02T13:48:00.879Z",
+    "updatedAt": "2026-12-02T13:48:00.879Z"
+  },
+  {
+    "id": "340d3f96-2db1-4402-982d-ea320fe23329",
+    "class": "DECISION",
+    "loadGuidance": "ALWAYS",
+    "title": "Keyboard minimum inter-key clearance",
+    "path": ".squad\\decisions\\inbox\\squad-coordinator-keyboard-minimum-inter-key-clearance-340d3f96.md",
+    "status": "active",
+    "createdAt": "2026-12-02T14:58:33.145Z",
+    "updatedAt": "2026-12-02T14:58:33.145Z"
+  },
+  {
+    "id": "5af02e9c-4322-4f0d-90c7-93216c6d3e84",
+    "class": "DECISION",
+    "loadGuidance": "ALWAYS",
+    "title": "Wide Enter uses two active outer switches",
+    "path": ".squad\\decisions\\inbox\\squad-coordinator-wide-enter-uses-two-active-outer-switches-5af02e9c.md",
+    "status": "active",
+    "createdAt": "2026-12-02T15:12:47.356Z",
+    "updatedAt": "2026-12-02T15:12:47.356Z"
+  },
+  {
+    "id": "2db21134-1b21-4366-b13c-da82a7b85061",
+    "class": "DECISION",
+    "loadGuidance": "ALWAYS",
+    "title": "Keyboard nominal 1U body reference is 18.25 mm square",
+    "path": ".squad\\decisions\\inbox\\squad-coordinator-keyboard-nominal-1u-body-reference-is-18-25-mm-square-2db21134.md",
+    "status": "active",
+    "createdAt": "2026-12-02T15:22:51.959Z",
+    "updatedAt": "2026-12-02T15:22:51.959Z"
+  },
+  {
+    "id": "d4cf1f38-160c-4c7b-b947-d62ad435acb0",
+    "class": "DECISION",
+    "loadGuidance": "ALWAYS",
+    "title": "Owner-accepted keyboard layout template",
+    "path": ".squad\\decisions\\inbox\\squad-coordinator-owner-accepted-keyboard-layout-template-d4cf1f38.md",
+    "status": "active",
+    "createdAt": "2026-12-02T16:45:41.365Z",
+    "updatedAt": "2026-12-02T16:45:41.365Z"
+  },
+  {
+    "id": "a9af7b60-c1b7-43f9-87e0-f8d0aa7d175b",
+    "class": "DECISION",
+    "loadGuidance": "ALWAYS",
+    "title": "User directive - LIBRARY_NOTES.md must always be current",
+    "path": ".squad\\decisions\\inbox\\izzy-thepinkmile-via-copilot-user-directive-library-notes-md-must-always-be-current-a9af7b60.md",
+    "status": "active",
+    "createdAt": "2026-12-02T22:36:40.365Z",
+    "updatedAt": "2026-12-02T22:36:40.365Z"
+  }
+]

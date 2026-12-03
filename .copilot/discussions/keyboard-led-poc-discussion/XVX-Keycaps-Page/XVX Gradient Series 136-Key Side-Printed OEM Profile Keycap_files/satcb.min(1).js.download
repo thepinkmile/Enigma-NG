@@ -1,0 +1,1 @@
+var satcb_env_cdn_core="https://satcb.azureedge.net",head=document.getElementsByTagName("head")[0],script=document.createElement("script");script.type="text/javascript";script.src=satcb_env_cdn_core+"/Scripts/satcb.min.js?shop="+Shopify.shop;script.id="satcb_tae_loader";head.appendChild(script);

@@ -1,0 +1,109 @@
+{
+  "schema": "squad-agent-provenance/v1",
+  "schema_version": 1,
+  "revision": 3,
+  "generated_at": "2026-11-04T21:15:32.453Z",
+  "agents": {
+    "systems-integration-engineer": {
+      "display_name": "Alex",
+      "persistent_name": "Alex",
+      "role": "Systems Integration Engineer / Technical Lead",
+      "universe": "English first names",
+      "created_at": "2026-11-04T21:15:32.453Z",
+      "updated_at": "2026-11-04T21:15:32.453Z",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "junior-electronics-engineer": {
+      "display_name": "Sam",
+      "persistent_name": "Sam",
+      "role": "Junior Electronics Engineer",
+      "universe": "English first names",
+      "created_at": "2026-11-04T21:15:32.453Z",
+      "updated_at": "2026-11-04T21:15:32.453Z",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "senior-electronics-engineer": {
+      "display_name": "Morgan",
+      "persistent_name": "Morgan",
+      "role": "Senior Electronics Engineer",
+      "universe": "English first names",
+      "created_at": "2026-11-04T21:15:32.453Z",
+      "updated_at": "2026-11-04T21:15:32.453Z",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "mechanical-engineer": {
+      "display_name": "Riley",
+      "persistent_name": "Riley",
+      "role": "Mechanical Engineer",
+      "universe": "English first names",
+      "created_at": "2026-11-04T21:15:32.453Z",
+      "updated_at": "2026-11-04T21:15:32.453Z",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "hardware-tester": {
+      "display_name": "Casey",
+      "persistent_name": "Casey",
+      "role": "Hardware Tester",
+      "universe": "English first names",
+      "created_at": "2026-11-04T21:15:32.453Z",
+      "updated_at": "2026-11-04T21:15:32.453Z",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "junior-software-engineer": {
+      "display_name": "Jamie",
+      "persistent_name": "Jamie",
+      "role": "Junior Software Engineer",
+      "universe": "English first names",
+      "created_at": "2026-11-04T21:15:32.453Z",
+      "updated_at": "2026-11-04T21:15:32.453Z",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "senior-software-engineer": {
+      "display_name": "Jordan",
+      "persistent_name": "Jordan",
+      "role": "Senior Software Engineer",
+      "universe": "English first names",
+      "created_at": "2026-11-04T21:15:32.453Z",
+      "updated_at": "2026-11-04T21:15:32.453Z",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "firmware-engineer": {
+      "display_name": "Taylor",
+      "persistent_name": "Taylor",
+      "role": "Firmware Engineer",
+      "universe": "English first names",
+      "created_at": "2026-11-04T21:15:32.453Z",
+      "updated_at": "2026-11-04T21:15:32.453Z",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "security-officer": {
+      "display_name": "Quinn",
+      "persistent_name": "Quinn",
+      "role": "Security Officer",
+      "universe": "English first names",
+      "created_at": "2026-11-04T21:15:32.453Z",
+      "updated_at": "2026-11-04T21:15:32.453Z",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "software-tester": {
+      "display_name": "Avery",
+      "persistent_name": "Avery",
+      "role": "Software Tester",
+      "universe": "English first names",
+      "created_at": "2026-11-04T21:15:32.453Z",
+      "updated_at": "2026-11-04T21:15:32.453Z",
+      "legacy_named": false,
+      "status": "active"
+    }
+  },
+  "transaction_id": "d23ec38f-6884-4d25-9f6d-c916af06c088"
+}
