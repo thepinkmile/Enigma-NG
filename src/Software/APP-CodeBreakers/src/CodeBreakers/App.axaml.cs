@@ -1,0 +1,47 @@
+﻿using System;
+
+using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Markup.Xaml;
+
+using Microsoft.Extensions.DependencyInjection;
+
+using CodeBreakers.ViewModels;
+using CodeBreakers.Views;
+
+namespace CodeBreakers;
+public partial class App : Application
+{
+    private IServiceProvider _serviceProvider = null!;
+
+    public override void Initialize()
+    {
+        AvaloniaXamlLoader.Load(this);
+    }
+
+    public override void OnFrameworkInitializationCompleted()
+    {
+        // Register all the services needed for the application to run
+        var services = new ServiceCollection();
+        services.AddServices();
+
+        // Creates a ServiceProvider containing services from the provided IServiceCollection
+        _serviceProvider = services.BuildServiceProvider();
+
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        {
+            desktop.MainWindow = _serviceProvider.GetRequiredService<MainWindow>();
+        }
+        else if (ApplicationLifetime is IActivityApplicationLifetime activityPlatform)
+        {
+            activityPlatform.MainViewFactory = () => _serviceProvider.GetRequiredService<MainView>();
+        }
+        else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
+        {
+            singleViewPlatform.MainView = _serviceProvider.GetRequiredService<MainView>();
+        }
+
+        base.OnFrameworkInitializationCompleted();
+    }
+
+}
