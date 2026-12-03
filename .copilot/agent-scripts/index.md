@@ -2,6 +2,19 @@
 
 Scripts in this folder are used by Copilot agents to automate KiCAD library management and documentation generation for the Enigma-NG project.
 
+## Private Library Prerequisite
+
+Before using these scripts to import, repair, convert or audit the project library, restore
+the private library at `src\Electronics\Library`. It is not included in a public clone: request
+access from the repository owner, who provides it privately on a per-request basis subject
+to third-party licensing restrictions.
+
+Follow [KiCad Setup and Private Library](../../README.md#kicad-setup-and-private-library)
+for the directory structure and `ENIGMAN_FOOTPRINT_DIR` configuration. The variable configures
+KiCad's project library references; it does not change the scripts' repository-relative
+library location. Preserve the existing ignore rule and do not force-add library contents.
+Scripts unrelated to the library, such as datasheet conversion, do not require this asset.
+
 ---
 
 ## convert_mod_to_pretty.py

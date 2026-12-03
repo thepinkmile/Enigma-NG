@@ -27,6 +27,51 @@ This end-goal will involve the definition of a new RFC for the "Enigma-Packet-Pr
 * **OnShape:** To create and manage the mechanical designs and assemblies.
 * **Yocto:** To create the custom Linux OS with built-in drivers and GUI Application.
 
+## KiCad Setup and Private Library
+
+The custom KiCad library is a **private asset**, excluded from the public repository because
+of third-party licensing restrictions. A fresh clone does not include it. Request access
+from the repository owner; provision is handled privately on a per-request basis, subject
+to the applicable third-party licences.
+
+Restore the owner-provided library into `src\Electronics\Library` in your local checkout,
+preserving its directory structure:
+
+```text
+src\Electronics\Library\
+  SamacSys_Parts.kicad_sym
+  SamacSys_Parts.lib
+  SamacSys_Parts.dcm
+  SamacSys_Parts.mod
+  SamacSys_Parts.pretty\
+  SamacSys_Parts.3dshapes\
+  3D_Models\
+  LIBRARY_NOTES.md
+```
+
+Configure the library path on each machine:
+
+1. In KiCad, open **Preferences > Configure Paths...**.
+2. Add the variable **`ENIGMAN_FOOTPRINT_DIR`**, preserving that exact spelling.
+3. Set its value to the **absolute path of your local `src\Electronics\Library` directory**.
+   On Windows, copy that folder's full path from File Explorer's address bar. This is the
+   directory containing `SamacSys_Parts.lib` and `SamacSys_Parts.mod`, not the repository root,
+   a `.pretty` directory or an individual file.
+4. Confirm the settings and reopen the project/editors.
+5. In **Manage Symbol Libraries** and **Manage Footprint Libraries**, check the
+   project-specific `EnigmaNG` entries resolve without missing-library errors.
+
+The Power Module project's `sym-lib-table` and `fp-lib-table` already reference
+`${ENIGMAN_FOOTPRINT_DIR}/SamacSys_Parts.lib` and
+`${ENIGMAN_FOOTPRINT_DIR}/SamacSys_Parts.mod`, respectively. Keep these variable-based
+references unchanged: each machine supplies its own base path without modifying the project.
+
+The repository's library import, repair and inventory scripts in `.copilot\agent-scripts`
+expect the restored library at `src\Electronics\Library`; changing the KiCad variable does
+not redirect those scripts.
+The directory is intentionally ignored by Git. Do not force-add its contents or remove the
+ignore rule to use the projects or scripts.
+
 ## Core Component Overview
 
 * **Controller Board:** Raspberry Pi Compute Module 5 (CM5) carrier board hosting the fixed
