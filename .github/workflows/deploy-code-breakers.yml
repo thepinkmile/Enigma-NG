@@ -36,6 +36,6 @@ jobs:
         working-directory: src/Software/APP-CodeBreakers/src
         run: |
           dotnet publish CodeBreakers.Desktop/CodeBreakers.Desktop.csproj -c Release --self-contained -r win-x64 -o .\publish
-          dotnet vpk pack --packId ThePinkMile.Enigmatic --packVersion ${{ inputs.version }} --packDir .\publish --mainExe CodeBreakers.Desktop.exe
+          dotnet vpk pack --packId ThePinkMile.Enigmatic --packVersion ${{ inputs.version }} --packDir .\publish --mainExe CodeBreakers.Desktop.exe --channel win --runtime x64
           dotnet vpk publish -o .\publish --waitForLive --api-key ${{ secrets.VPK_API_KEY }} --channel win
 
