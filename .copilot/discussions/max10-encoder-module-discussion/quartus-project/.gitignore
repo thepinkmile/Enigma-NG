@@ -1,0 +1,14 @@
+# Quartus Prime generated output (regenerated on compile; contains local absolute paths and host data)
+db/
+incremental_db/
+qdb/
+output_files/
+simulation/
+greybox_tmp/
+tmp-clearbox/
+
+# Quartus per-user workspace layout
+*.qws
+
+# Quartus backup files
+*.bak
