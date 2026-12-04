@@ -1692,3 +1692,179 @@ I saw that datasheet index addition and accepted it. That file is there, and may
 - Owner accepts the datasheet-inventory addition associated with the addressable RGB LED discussion.
   The SK6812MINI-E PDF/index entry is left untouched, neither converted nor removed; possible later
   removal is not an instruction to act now.
+
+## Entry 41 (2026-12-03) - TEMPEST-readiness answers T-1 to T-9
+
+### Owner input (verbatim)
+
+```text
+1: For now I don't think TEMPEST should be a requirement, but we should still do everything we can to ensure the module does as much as possible to be TEMPEST-Ready so it can be used in a device that does require TEMPEST. As such we should aim for the best level possible and document this to evidence in devices that use the module.
+2: Given we are designing this board from scratch, what would be the best option. Note: saying it cannot be changed later is only true AFTER manufacturing the board. While we are designing it and doing schematics and PCB layout we can change anything we like. However, for this type of a module I think 6-layers would give us the best chance of satisfying as many TEMPEST requirements as possible.
+3: The current module design stipulates the components be on the underside (with the BtB Samtec Connectors). This is also driven by the JLCPCB single-sided Assembly requirement. However, given this is a small and integral part of the system, I would be happy using PCBWay double-sided assembly for manufacturing these module and as such I think we can minimise the stacking height with only smaller passives on the bottom and have the larger FPGA on the top and design points to enable attaching a shield fence/can for extra protection.
+4: Can you predict the future of a generic module? I know I can't therefore if it is required we should add those resistors to ALL User I/O and Clock pins. It will be the firmware on them that will dictate which pins are input and output. However, I would prefer not having this on the module but as a carrier board requirement specific for those pins that require them based on their intended usage.
+5: This is a module so the mounting holes should be bonded to GND I think as these are not expected to be external facing components and therefore share the GND of the carrier board.
+6: That is not the responsibility of the module. That is the responsibility of the carrier and usage of the module. As long as we have some User IO pins on each edge connector then it is down to the firmware to map the relevant pins accordingly.
+7: I am wondering if we should include one on-module oscillator anyway connected to one of the clock inputs? Maybe even 2 different ones and only expose the remaining clock traces externally. However, would we then want a USER IO for each to be able to switch between on-module and external clock inputs for maximum flexibility?
+8: I think we could add a status LED if it was limited to the nominal 3V3 rail available only. I would also always fit it and if usage requires it can be removed.
+9: Not sure what you mean by this. Please explain.
+```
+
+### Squad notes (not decisions)
+
+- These are the owner's answers to Quinn's informational T-1 to T-9 briefing requested in Entry 18.
+- Morgan's interpretation, engineering advice, conflicts and remaining owner-held questions are in
+  [TEMPEST-readiness R2](../max10-encoder-module-discussion/tempest-readiness-r2.md).
+- This entry authorizes no schematic capture, PCB layout, ordering, production specification,
+  BOM or DEC changes. Earlier entries remain unchanged.
+
+## Entry 42 (2026-12-03) - TEMPEST R2 follow-up and generic module direction
+
+### Owner input (verbatim)
+
+```text
+My response then for T-9: I don't think this is something we need to determine at this stage as it is more about the device as a whole. But we should note that as far as I am aware you have RED and BLACK the wrong way around. RED is usually considered sensitive data (i.e. encrypted) and Black is non-sensitive (i.e. unencrypted).
+1: Please suggest a few commonly useful frequencies and I will select from them. I expect a 1MHz and maybe a 10MHz as those can be used easily to create PLL for other clocks internally.
+2: Not sure what existing precedence you are citing, but We should go with what ever the best option is. Bear in mind we may wish to ensure some of the User IO traces are impedence matched for proper differential pair signal integrity uses. I don't believe that is a requirement for this project, but just so we have a module that could be used in other projects/scenarios.
+
+Regarding my previous typo, please correct that as my experience is things like that will trip us up in the future. it should be "User IO".
+T-3: We should denote that to use this module any carrier board will require an exclusion zone under the module to ensure nothing is fitted there due to small clearance.
+T-5: We may want to revisit the GRS as I believe with the new updated design we should specify all modules that require a carrier board are NOT chassis connected and therefore will bond to GND. Only module (e.g. USM) that are external components with bond to Chassis-GND as they are external and that is where the return path should be.
+T-7: As i requested in question 1, do no't assume this module is ONLY used in this project. Therefore my current use is not a good guide for the ocillator(s). Technically this is a stand-alone module that just gives me a common connection and pinout for any potential current and future programmable ICs. Today it is MAX10, tomorrow it could be anything. Basically we are making a standard SoM type of module for our initial use here but could be reused in any other projects.
+T-8: Not sure a "power present" LED is useful. I was expecting an actual "I am up and running" sort of status LED. If it is just power to the board then it is pretty useless as I can test that with a probe on some test-points instead.
+```
+
+### Squad notes (not decisions)
+
+- At the owner's explicit request, Entry 41 answer 6 has only "Uer IO" corrected to "User IO".
+  Every other character of the earlier record is preserved.
+- The message above is otherwise verbatim, including its other typos and RED/BLACK wording.
+  Morgan's evidence-based response is in
+  [TEMPEST-readiness R3](../max10-encoder-module-discussion/tempest-readiness-r3.md).
+- This entry authorizes discussion records only, not schematic capture, PCB layout, ordering,
+  production specification, BOM, GRS or DEC changes.
+
+## Entry 43 (2026-12-03) - Dual clock sources and user-selectable status LED
+
+### Owner input (verbatim)
+
+```text
+For the Frequency then, maybe we look at a 10MHz and a 100MHz? Thos could be very useful for generating many closk needed by all the applications I might have so far.
+Can we make the Status LED a user option? So it uses a User IO pin by default, but maybe a dip switch to change it to external pin usable instead?
+```
+
+### Squad notes (not decisions)
+
+- The owner proposes 10 MHz and 100 MHz sources and selectable LED loading of one User IO pin.
+  Engineering options, consequences and recommendations are in
+  [TEMPEST-readiness R4](../max10-encoder-module-discussion/tempest-readiness-r4.md).
+- This entry authorizes discussion records only, not schematic capture, PCB layout, ordering,
+  production specification, BOM, GRS or DEC changes.
+
+## Entry 44 (2026-12-04) - Single clock, carrier controls and User IO accounting
+
+### Owner input (verbatim)
+
+```text
+I think maybe we should just stick with the single 10MHz clock and leave the others exposed on module pins. I also wonder if we can use one of the extra GND pins as an external clock enable pin for the 10MHz clock. that way it is disabbled by default unless user activates it. I expect that will want a weak pull-up on the module so the consumer just needs to pull that pin to GND to enable it. This then gets rid of any switches.
+For the Status LED, can we attach it to one of the User IO pins on the top connector and maybe use one of the extra GND pins as a way for the carrier board to activate it by terminating the other side of the LED? Possibly usefull to have one of those 2-way 2 colour LEDs for that.
+I thought you said there were 92 User IO pins? why is the LED isolated say 90 pins and then a comment about being 2 pins less if using DEV_CLRn? DEV_OE should always be tied locally on the module, DEV_CLRn is our reset pin which we do need. With the way I suggest to attach the LED I think we then don't loose any User IO pins as the carrier is in control of enabling it in various ways.
+I have Quartus installed locally, so tell me how to confirm PLL details for the MAX10 IC and I will do that now.
+We probably can look at the signal integrity details, but mechanical fit i think is irrelevant for now as this is just a PoC and doesn't need to mechanically fit into anything. Or have I missunderstood that?
+```
+
+### Squad notes (not decisions)
+
+- The owner proposes one carrier-enabled 10 MHz source, carrier-terminated two-colour LED
+  loading, local DEV_OE handling and retained DEV_CLRn reset. Pin accounting, SI and the
+  narrower mechanical scope are addressed in
+  [TEMPEST-readiness R5](../max10-encoder-module-discussion/tempest-readiness-r5.md).
+- Quartus evidence is pending owner execution; no result is assumed here.
+- This entry authorizes discussion records only, not schematic capture, PCB layout, ordering,
+  production specification, BOM, GRS, DEC or library changes.
+
+## Entry 45 (2026-12-04) - Active-high clock enable without extra switching devices
+
+### Owner input (verbatim)
+
+```text
+If the oscillator requires a positive enable then we just switch to being a pull-down to GND and the carrier does the needed 3V3 contact bond to activate it. NO FET needed.
+```
+
+### Squad notes (not decisions)
+
+- This supersedes Entry 44's proposed clock-enable polarity: R5 uses active-high oscillator
+  OE, a module pull-down and a carrier bond to 3V3_ENIG, without a FET, inverter or supply gating.
+- This entry authorizes discussion records only; all other scope restrictions remain unchanged.
+
+## Entry 46 (2026-12-04) - User IO terminology, simplest enable and carrier-mounted shield
+
+### Owner input (verbatim)
+
+```text
+I think we might be getting confused here (at least I am). When I talk about User IO pins, I am talking about the MAX10 IC, when I say exposed pins I mean our module connector pins.
+For the oscillator, why would they come with a pull that makes them active by default? That seems a stupid thing to do. At the end of the day, what ever is esiest to implement and doesn't cost a bomb is what we should go for.
+As for mechanical, I agree the only sizing requirements would be for components on the bottom. However, I don't understand the can idea. If we need to shield this we would do that via a shield border around the mounting stand-offs to completely encase the module and therefore would not impact on the available underside spacing.
+```
+
+### Squad notes (not decisions)
+
+- R5 now distinguishes MAX10 User IO pads from module exposed pins, recommends the single
+  pull-down enable baseline, and uses a carrier-mounted shield around the module and stand-offs.
+- A fitted shield lid needs a defined light path if the LED is to be visible with the lid on.
+- These are discussion updates only; no design, BOM, DEC, standards, library, capture, layout
+  or procurement changes are authorized.
+
+## Entry 47 (2026-12-04) - Default-on oscillator, clock-local control and closed GND shell
+
+### Owner input (verbatim)
+
+```text
+Maybe then what we want to do is use a default oscillator and assume it will be on by default, but allow the carrier to disable it via the exposed pin? Also, if this clock input is close to the J1-29 freed by DEV_OE then lets assign it to the clock. If there is a better pin that we should use the DEV_OE one for the status LED.
+I know what you meant by "can", what I was saying is that actually it would be a fence around the mounting stand-offs and NOT a "can". As this would complete a GND shield around the edge of the module and the module would complete the shell on the top layer only using a "can". Full shield of GND to meet requirements without wasing space under the module itself. The exclusion zone for the module should include this fully fenced courtyard.
+```
+
+### Squad notes (not decisions)
+
+- Entry 47 supersedes Entries 45-46 on the clock default and clarifies the shell:
+  module-top can, carrier-mounted fence around the stand-offs and carrier GND floor.
+- R5 assesses connector placement; only discussion proposals are authorized to change.
+
+## Entry 48 (2026-12-04) - Proposal-revision terminology
+
+### Owner input (verbatim)
+
+```text
+Stop calling them former GND pins. There are NO modules in existence yet. so there is no former anything
+```
+
+### Squad notes (not decisions)
+
+- M5 and R5 are successive proposals. Use R5-proposed function names and explicit
+  proposal-revision comparisons; do not imply that module hardware exists.
+
+## Entry 49 (2026-12-04) - Published pinout, real issues only
+
+### Owner input (verbatim)
+
+```text
+What I am saying is you keep warning me about anyone who has connected former GND pins. This CANNOT be possible as we have not even design the fucking thing yet. DO NOT keep giving me spurious issues where there are NONE.
+```
+
+### Squad notes (not decisions)
+
+- Carriers follow the published module pinout; omit compatibility scenarios for nonexistent hardware.
+- Define the clock-disable function once, plainly, and raise only real proposed-module issues.
+
+## Entry 50 (2026-12-04) - In-progress allocations until owner-declared production readiness
+
+### Owner input (verbatim)
+
+```text
+Thank you. Until I have a `v1.0` or later tag on this repo (or a respective design spec file) then consider this as in-progress and NO issues should arrise due to chaning pin allocations as nothing is set in stone until I deem we are ready for final production.
+```
+
+### Squad notes (not decisions)
+
+- Until the owner declares production readiness through v1.0 or later on the repository or
+  respective design spec, allocations remain in progress. Allocation changes are not issues,
+  risks or evidence gaps.
