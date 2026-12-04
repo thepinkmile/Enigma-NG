@@ -13,6 +13,7 @@
   <ItemGroup>
     <PackageReference Include="Avalonia.Desktop" />
     <PackageReference Include="Egodystonic.TinyFFR.Avalonia" />
+    <PackageReference Include="Velopack" />
   </ItemGroup>
 
   <ItemGroup>
