@@ -1,0 +1,39 @@
+name: Deploy Code Breakers
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release'
+        required: true
+
+env:
+  solution: src/Software/APP-CodeBreakers/src/CodeBreakers.slnx
+
+jobs:
+ build:
+    name: Build App
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            10.x
+
+      - name: Test
+        timeout-minutes: 10
+        run: dotnet test ${{ env.solution }} --configuration Release
+      
+      - name: Restore Tools
+        run: dotnet tool restore
+
+      - name: Push Velopack Installer (Windows)
+        run: |
+          dotnet publish src/Software/APP-CodeBreakers/src/CodeBreakers.Desktop/CodeBreakers.Desktop.csproj -c Release --self-contained -r win-x64 -o .\publish
+          dotnet vpk pack --packId ThePinkMile.Enigmatic --packVersion ${{ inputs.version }} --packDir .\publish --mainExe CodeBreakers.Desktop.exe
+          dotnet vpk publish -o .\publish --waitForLive --api-key ${{ secrets.VPK_API_KEY }} --channel win
+
