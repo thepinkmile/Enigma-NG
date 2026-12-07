@@ -142,7 +142,7 @@ A differential pair using pad 26 is unavailable while the oscillator drives it. 
 
 **[QR]** Carrier holds reset while selecting ownership; wait XO startup/valid reference with PLL **areset asserted**,
 release areset, wait lock, then synchronously release consumers. DSM:723-724's 1 ms PLL lock/relock maximum is not XO startup;
-areset minimum is 10 ns (DSM:727). DEV_CLRn is not assumed to reset the analog PLL: verify its areset/reset-controller path.
+areset minimum is 10 ns (DSM:727). **[OR OIL Entry 51]** DEV_CLRn is the internal reset and resets everything: the HDL drives PLL areset from it.
 The FPGA **cannot read CLK_EN without another User IO**, not allocated. Carrier timing must enforce sequencing; autonomous
 reference qualification needs a verified independent timebase/detector, not a timer clocked by the missing source.
 Before disabling, assert consumer/PLL resets with control still operational. No hot-switching/runt-pulse guarantee.
@@ -165,8 +165,8 @@ do not assume high-Vf blue/white suitability. At 2.2 kohm and Vf 2.0 V, nominal 
 maximum `(3.465-1.6)/2178 = 0.86 mA`; minimum `(3.135-0.2-2.3)/2222 = 0.29 mA` with rail return.
 Allowing 0.2 V drop at each GPIO gives about 0.20 mA; qualify the return driver to that budget.
 Worst normal resistor power is about 1.6 mW; a shorted LED limits branch current to about 1.6 mA.
-**[RR DSM:693-706]** Validate LVCMOS drive setting, 2 mA source/sink DC conditions, bank/aggregate currents,
-brightness and startup; +/-25 mA is not a design target.
+**[RR DSM:693-706]** Bank/aggregate current is closed: the 0.86 mA maximum is below the 2 mA at which 3.3 V LVCMOS levels
+are guaranteed (DSM:700) with a drive setting that meets them. Check brightness and startup; +/-25 mA is not a design target.
 
 ### 3.1 Complete operating truth table
 
@@ -288,11 +288,11 @@ Top-can clearance is separate. Removing the switch/100 MHz source simplifies the
 for **pads 26/27 into PLL_1**, 10 MHz in, simultaneous 100/50/48/12/12 MHz out; R5's pad 26/J2-39 choice is confirmed.
 Pad 88 uses the global network in this fit, not the on-module oscillator route. Remaining: **25 MHz arithmetic only**,
 PIN_88 warning 15055 confirmed; PIN_26/27 PLL warnings **not reported**. [One PLL, PLL_1, is confirmed](pll-quartus-evidence.md).
-Verify DEV enable/release and PLL areset separately;
-a successful clock compilation does not settle them.
+**[OR OIL Entry 51]** DEV_OE is held enabled; DEV_CLRn is the internal reset and resets everything, with the HDL
+driving PLL areset from it.
 
-**[QR] Other gates:** local XO/LED data: OE bias/timing/Hi-Z, Vf/brightness/ESD/power-off loading; DEV guidance
-(M5 Section 14; DSM:897); bank/current limits; stack/PDN, SI, interface clearance, shield seams/thermal/light path and
+**[QR] Other gates:** local XO/LED data: OE bias/timing/Hi-Z, Vf/brightness/ESD/power-off loading; bank/current limits
+closed (0.86 mA <= 2 mA, DSM:700); stack/PDN, SI, interface clearance, shield seams/thermal/light path and
 emission measurements. Switch sourcing/library gaps are retired. No MPN, supplier number, new RefDes or order introduced.
 
 **[QR] Later owner-guided merge only:** new amending DEC for historical choices (never edit an existing DEC);

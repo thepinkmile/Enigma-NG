@@ -2,7 +2,7 @@
 
 **Status:** Module Round 5 discussion proposal **ready for owner review**; coordinator consistency checks complete.
 Coordinated with PoC Round 8. No capture, layout or manufacture approved.
-**Last Updated:** 2026-12-02
+**Last Updated:** 2026-12-07
 
 **Tracking todo:** none assigned yet. Related pending todos: `cpld-production-replacement` and
 `encoder-module-pin-agnostic-redesign-review` (linking them is a coordinator decision).
@@ -20,7 +20,8 @@ modules work, this becomes the design going forward (owner-input-log Entry 17 it
 | :--- | :--- |
 | `README.md` | Status, scope, links and decision log (this file) |
 | [module-pinout-proposal-r5.md](module-pinout-proposal-r5.md) | **Current:** Entries 23-29 applied; unchanged 200-contact/144-pin maps, one guided carrier J1, confirmed JTAG parts, mutually exclusive VCCA bypass |
-| [open-questions-r5.md](open-questions-r5.md) | **Current:** non-GP QTS source codes, engineering/vendor checks and deferred production work; closed resistor sourcing not reopened |
+| [open-questions-r5.md](open-questions-r5.md) | **Current:** O5-1 answered (Entry 40 codes); O5-2/O5-3 owner part search for the oscillator and LED; engineering work and deferred production work; closed resistor sourcing not reopened |
+| [part-requirements-r5.md](part-requirements-r5.md) | **Current:** sourcing requirements (not a BOM) for the 10 MHz oscillator and the two-lead bicolour LED, with KiCad 10 library matches and search terms; I/O bank current closed |
 | [module-pinout-r5.drawio](module-pinout-r5.drawio) | Current four-page source; approved R4 module geometry preserved |
 | [module-pinout-r5-p1.png](module-pinout-r5-p1.png) | Page 1 module overview, FPGA-up / pin-1 dot top-left |
 | [module-pinout-r5-p2.png](module-pinout-r5-p2.png) | Page 2 J1/J2 contact maps |
@@ -70,13 +71,14 @@ modules work, this becomes the design going forward (owner-input-log Entry 17 it
 - 025 positions per row x two rows = 50 numbered contacts; G1-G4 ground-blade pads are separate.
   Four connectors = 200 contacts: 88 GND + 16 power + 4 JTAG + 92 user I/O. DEV allocation leaves 90.
 - One guided connector is the next-proposal default, not proven four-way fit. Keep common CAD datum,
-  accumulated tolerances, parallel mating and no screw-forcing; Morgan/Samtec verifies exact mixed-option mating.
+  accumulated tolerances, parallel mating and no screw-forcing. The owner confirms the non-GP QTS mates the GP QSS
+  and is checking it with ordered samples (Entry 51).
 - All contact maps, FPGA pin dispositions, role-agnostic ID/clock/power/pulls and geometry remain.
 - TDO 22 ohm and TCK 68 ohm parts and supplier codes are confirmed. Both are fixed 0402 parts;
   no old-board rework argument applies. VCCA ferrite fitted, parallel bypass DNF, mutually exclusive;
   retain access for intentional manual changes.
-- Nominal 5.00 mm stack; FPGA up and QSS on module L4. Provisional 4.4 mm carrier clearance
-  still needs real package/assembly tolerance qualification.
+- Nominal 5.00 mm stack; FPGA up and QSS on module L4. Provisional 4.4 mm carrier clearance;
+  stacking/clearance confirmation is owner-held with the ordered samples (Entry 51).
 - Parallel contacts and the PoC R-B raw/conditioned selectors add no GPIO.
 - TEMPEST T-1 through T-9 remains informational/deferred, not automatically the next implementation task.
 
@@ -86,9 +88,9 @@ modules work, this becomes the design going forward (owner-input-log Entry 17 it
 | :--- | :--- |
 | 22 ohm `ERJ-2RKF22R0X` | Confirmed: DigiKey `P22.0LCT-ND`, Mouser `667-ERJ-2RKF22R0X`, JLCPCB `C413049` |
 | 68 ohm `ERJ-2RKF68R0X` | Confirmed: DigiKey `P68.0LCT-ND`, Mouser `667-ERJ-2RKF68R0X`, JLCPCB `C413060` |
-| Non-GP `QTS-025-01-L-D-A-K-TR` | Supplier codes still required (O5-1 / SRC-05), six on the two-module PoC |
+| Non-GP `QTS-025-01-L-D-A-K-TR` | Answered (Entry 40, O5-1 / SRC-05): DigiKey `SAM14279CT-ND`, Mouser `200-QTS02501LDAKTR`, JLCPCB `C7330986`; six on the two-module PoC |
 | GP QTS and all GP QSS | Existing exact BOM parts retained; no packing-code change |
-| Mounting hardware | Unchosen nominal 5.00 mm / M3 set, SRC-10; engineering closes tolerances |
+| Mounting hardware | Unchosen nominal 5.00 mm / M3 set, SRC-10; owner sample check sets stack tolerances (Entry 51) |
 
 This is a sourcing-status register, not a BOM. Owner confirmations are accepted, not independently
 validated supplier listings. The complete requirements table is in the
@@ -104,7 +106,9 @@ Production R50 and ERJ wording corrections are deferred there with C23 and RFC 4
 ## Next Steps
 
 1. Owner reviews the coordinated R5/R8 discussion package; this is not hardware qualification.
-2. Obtain genuinely missing source/physical data without reopening closed confirmations.
-3. Morgan closes module vendor/package/tolerance evidence and carrier electrical checks before capture.
-4. Capture/layout needs separate owner authorization. No production document, BOM, DEC or Git state
-   is changed by this revision.
+2. Owner locates the 10 MHz oscillator and two-lead bicolour LED against
+   [part-requirements-r5.md](part-requirements-r5.md) (O5-2, O5-3); closed confirmations are not reopened.
+3. Squad completes capture-time library work (E144 symbol; import of the owner-downloaded files on the owner's
+   go-ahead) and carrier electrical checks. Samtec sample mating and fab stack-up/impedance are owner-held (Entry 51).
+4. Capture/layout needs separate owner authorization. Fold-in to design files happens only after the PoC is designed,
+   built and tested. No production document, BOM, DEC or Git state is changed by this revision.

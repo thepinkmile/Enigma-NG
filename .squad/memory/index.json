@@ -278,5 +278,15 @@
     "status": "active",
     "createdAt": "2026-12-02T22:36:40.365Z",
     "updatedAt": "2026-12-02T22:36:40.365Z"
+  },
+  {
+    "id": "d7c15f28-1923-49fb-8508-4ac996f45bc8",
+    "class": "DECISION",
+    "loadGuidance": "ALWAYS",
+    "title": "User directive - 2026-12-07 library git history ban",
+    "path": ".squad\\decisions\\inbox\\izzy-via-copilot-user-directive-2026-12-07-library-git-history-ban-d7c15f28.md",
+    "status": "active",
+    "createdAt": "2026-12-07T09:12:17.130Z",
+    "updatedAt": "2026-12-07T09:12:17.130Z"
   }
 ]

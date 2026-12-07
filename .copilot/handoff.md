@@ -7,6 +7,22 @@ keep near the design docs but is **not** itself a source of design truth.
 
 ## ⏭️ Next Session — Start Here
 
+**2026-12-07 - paused at checkpoint 205.** Follow `.copilot\SESSION_START.md`, then use
+`.copilot\checkpoints\205-kicad-capture-holds-then-led.md` for the two pin-mapping discrepancies.
+
+1. Resolve **`3034TR` and `7499111121A`** in the private KiCad 10 library using the symbols,
+   footprints and 3D models the owner has downloaded for both. The downloads are **not yet
+   inspected or imported**. Verify the physical pin mapping in both formats before closing
+   either hold. If the library is missing, ask for the owner's private backup; do not use Git.
+2. Then review the **two-lead bicolour status LED** against `part-requirements-r5.md` section 2
+   when the owner supplies a candidate. The owner is sourcing it; no search is needed now.
+
+Samtec `-K` denotes the polyimide pick-and-place dot, not a functional difference. No connector
+change or owner decision is pending on that point. Only handoff documents were updated for
+this pause; production fold-in still waits for the designed, manufactured and tested PoC.
+
+### Prior session update (2026-12-03, checkpoint 204)
+
 **2026-12-03 morning update: ERM8 reconciliation complete after checkpoint 204; PoC R9
 and module R5 await owner review.** Read
 `.copilot\checkpoints\204-kicad-library-import-repair-notes-audit.md` for the overnight snapshot,

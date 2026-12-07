@@ -1868,3 +1868,61 @@ Thank you. Until I have a `v1.0` or later tag on this repo (or a respective desi
 - Until the owner declares production readiness through v1.0 or later on the repository or
   respective design spec, allocations remain in progress. Allocation changes are not issues,
   risks or evidence gaps.
+
+## Entry 51 (2026-12-07) - Settled items, PoC-first fold-in, part requirements
+
+### Owner input (verbatim)
+
+```text
+1: `QTS-025-01-L-D-A-K-TR` supplier numbers I am pretty sure I provided already: DigiKey = SAM14279CT-ND, Mouser = 200-QTS02501LDAKTR, JLCPCB = C7330986
+2: The merge will not occur until after the PoC has been completed. So not sure why you have suggested this. Please stop trying to rush this through. I need the PoC board designed, manufactured and tested before we can fold the design in as I need to choose the various options for the final design don't I?
+3: For the parts I have not selected I will need the full requirements so I can locate the relevant components. Just telling me we need to find them doesn't help me do that.
+
+`Settings for the configuration pins: JTAGEN, CONFIG_SEL, nSTATUS, CONF_DONE, DEV_OE and DEV_CLRn, plus whether DEV_CLRn resets the PLL.`: I was pretty sure I had already defined these? DEV_CLRn is our interal reset signal and YES it will reset everything. DEV_OE should be always held in the Enable state.
+
+`VCCA filter value, and I/O bank current limits for the LED.`: I believe we said NO FILTER for VCCA? Or is this something else we are being pedantic about? Not sure what we mean by I/O bank current limits, please explain so I can fill in the gaps.
+
+`Exact E144 package and land-pattern data (outline, exposed pad, reflow).`: How can you not know the details required here? We have the KiCAD symbol for it as far as I am aware, and we don't really care about the specifics of the reflow as that will be done by the PCB Assembly we get done by PCBWay or JLCPCB for the relevant boards.
+
+`Confirm with Samtec that the QTS (no guide post) mates with the QSS (with guide post), and work out the stacking tolerances.`: this is NOT a squad thing. I have ordered some samples so I can confirm the details we need. But yes the "no guide posts" WILL mate with the QSS with guide posts. The only difference on the connector is that it has the ears for the guide posts to use. It is exactly the same mating connector otherwise.
+
+`Confirm the 6-layer 1 oz stack-up with PCBWay (quote and impedance).`: I will not do this until we have done the schematic capture and just before we start to look at the PCB layout as I will use their immpedance calculator with the relevant PCB stackup they have that we will use.
+
+I have downloaded (again!) the footprint and 3d model for the MAX10 10M04SCE144I7G component. There is no symbol available for it, so we should probably create our own based on all the details we have about the component from the datasheet. I don't think we have any issues with the E144 package and land-pattern at all. I am sure I have provided this before and this just needs to be processed fully. Not sure why the squad seems to refuse to fuylly complete all work when I have already defined these things. Am I not making myself clear? Or is there a valid reason why this is apparently left outstanding?
+
+`QTS-025-01-L-D-A-K-TR` footprint, symbol and 3d model are downloaded in the keyboard-led-poc-discussion folder. Why has this not been imported? I have also downloaded `QSS-025-01-L-D-A-GP-K-TR` and `QSS-025-01-L-D-A-K-TR` files too.
+
+I believe the only outstanding components are the oscillator and the new 2-way dual colour LED. Please give me full details so I can locate parts, datasheets and KiCAD library components now.
+```
+
+### Squad notes (not decisions)
+
+Follow-up (verbatim):
+
+```text
+Don't forget we are using KiCAD 10. No longer the KiCAD 9 version (although the library we have created should contain both old and new style formats).
+```
+
+- The QTS supplier codes were already given in Entry 40; asking for them again was a squad error.
+  Module O5-1 is closed with those codes.
+- No fold-in to design files before the PoC is designed, built and tested; the PoC results choose
+  the final options.
+- The two unselected module parts (10 MHz oscillator, two-lead bicolour LED) now have full sourcing
+  requirements, KiCad 10 library matches and search terms in
+  [part-requirements-r5.md](../max10-encoder-module-discussion/part-requirements-r5.md).
+- DEV_CLRn is the internal reset and resets everything, including the PLL: the HDL drives PLL areset
+  from that reset. DEV_OE is held enabled.
+- VCCA keeps the Entry 22 arrangement: ferrite fitted first, 0 ohm swap to test without (OIL:854).
+  No further value check.
+- I/O bank current is explained and closed in part-requirements-r5.md Section 3: the LED's 0.86 mA
+  maximum is below the 2 mA at which the 3.3 V LVCMOS output levels are guaranteed. Nothing to fill in.
+- E144: the owner-downloaded footprint (pad 145 = exposed pad) and STEP are in
+  `../max-10-fpga-details/10M04SCE144I7G.zip`. Only a symbol must be created, from the local
+  datasheet pin table.
+- Samtec mating is owner-verified with ordered samples: non-GP QTS mates GP QSS; only the guide-post
+  ears differ. Stacking tolerances are part of that owner sample check.
+- Fab stack-up/impedance is owner-run with PCBWay's calculator after schematic capture, before layout.
+  Reflow belongs to the assembler (PCBWay/JLCPCB).
+- Library import was held only by the squad's own Entry 40 note (OIL:1686-1689), awaiting the owner's
+  go-ahead, not by any technical issue.
+- The project uses KiCad 10; the project library should hold both old- and new-style formats.

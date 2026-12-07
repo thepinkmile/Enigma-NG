@@ -6,7 +6,16 @@
 
 ---
 
-## Current Status (2026-12-03 - ERM8 reconciliation complete after checkpoint 204; PoC R9 and module R5 await owner review)
+## Current Status (2026-12-07 - checkpoint 205; paused)
+
+First resolve the private KiCad 10 library pin mappings for **`3034TR` and `7499111121A`**.
+The owner has downloaded both vendor symbol/footprint/3D packages; neither was processed for
+this checkpoint. Then review the owner's two-lead bicolour status LED candidate when supplied.
+Samtec `-K` is the polyimide pick-and-place dot and is not a functional issue or an open task.
+See `.copilot\checkpoints\205-kicad-capture-holds-then-led.md` for the exact checks.
+Production fold-in waits until the PoC is designed, manufactured and tested.
+
+### Prior status (2026-12-03 - ERM8 reconciliation complete after checkpoint 204; PoC R9 and module R5 await owner review)
 
 The owner explicitly authorized applying accumulated Entries 30-36 to the current discussion
 revision before the TEMPEST discussion. Morgan delivered PoC R9/CL9 and updated the PoC README.
@@ -725,6 +734,9 @@ All 91 Pass-10 findings are resolved. REF-P10-05 closed: 2BHR-30-VUA uses KiCAD 
 
 ### Immediate (resume here)
 
+Use checkpoint **205**: resolve `3034TR` and `7499111121A` first, then review the
+owner-sourced module status LED. Leave the following broader workstreams queued:
+
 1. **Design Discussion Merge** (`design-discussion-merge` — in_progress)
    - `merge-create-cypher-output` — **done** (checkpoints 186-187).
    - `merge-create-plugboard` — **done** (checkpoint 188), board renamed to Cypher-Plugboard.
@@ -739,13 +751,8 @@ All 91 Pass-10 findings are resolved. REF-P10-05 closed: 2BHR-30-VUA uses KiCAD 
    - Full sequence tracked in `.copilot/todos/design-discussion-merge.md`
 2. **Pending pinout work** (`merge-cypher-board-j3j6-pinouts`) — **done** (checkpoint 189, all of
    J3/J4/J5/J6 fully 50-pin allocated).
-3. **Resume checkpoint 204 and the current morning follow-up above:** the ERM8 library
-   reconciliation is complete. Active item is `cypher-input-led-independent-rgb-pwm-review`
-   (keyboard/LED PoC): PoC R9 and module R5 await owner review; the remaining sourcing choice
-   is confirmation of T521 for SRC-01. TEMPEST discussion can begin without waiting for the
-   separate library consistency work or later physical/electrical qualification. MAX 10
-   production replacement (`cpld-production-replacement`) still follows PoC/LED decisions AND
-   completion of the current Cypher merge. `jdb-ft232h-3v3-vregin` is **done**.
+3. Keep `cpld-production-replacement` deferred until PoC design, manufacture and testing,
+   owner selection of the final options, and completion of the current Cypher merge.
 
 ### Deferred / Blocked
 
@@ -834,12 +841,9 @@ All 91 Pass-10 findings are resolved. REF-P10-05 closed: 2BHR-30-VUA uses KiCAD 
 
 ## Next Session Start Point
 
-Follow `.copilot/SESSION_START.md` in full - canonical bootstrap order, including Step 2 (Load
-Squad State). Then read checkpoint 200 in full, this file's current status, and
-`.copilot\discussions\keyboard-led-poc-discussion\README.md`. **Do not reopen the approved
-USM/HID maps.** Resume the keyboard/LED PoC once the user responds to the round 1
-recommendations; options and basic design only, no capture/layout before approval. MAX 10
-production replacement is after PoC/LED decisions and the completed Cypher merge. No commit is
+Follow `.copilot\SESSION_START.md`, then resume from checkpoint **205** and the current handoff.
+Resolve the two KiCad library holds using the downloaded vendor files; **then** check the LED
+candidate if supplied. No connector change, capture/layout, production merge or commit is
 authorised by the pause request.
 
 ### Earlier archive and PoC notes (historical)
