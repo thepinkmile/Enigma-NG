@@ -39,3 +39,37 @@ jobs:
           dotnet vpk pack --packId ThePinkMile.Enigmatic --packVersion ${{ inputs.version }} --packDir ./.publish --mainExe CodeBreakers.Desktop.exe --channel win --runtime win-x64 --outputDir ./.releases
           dotnet vpk publish --outputDir ./.releases --waitForLive --api-key ${{ secrets.VPK_API_KEY }} --channel win
 
+ build-macos:
+    name: Build macOS App
+    runs-on: macos-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: src/Software/APP-CodeBreakers/src
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            10.x
+
+      - name: Test
+        timeout-minutes: 10
+        run: dotnet test CodeBreakers.Enigma.Tests/CodeBreakers.Enigma.Tests.csproj --configuration Release
+
+      - name: Restore Tools
+        run: dotnet tool restore
+
+      - name: Push Velopack Installer (macOS)
+        env:
+          VERSION: ${{ inputs.version }}
+          VPK_API_KEY: ${{ secrets.VPK_API_KEY }}
+        run: |
+          dotnet publish CodeBreakers.Desktop/CodeBreakers.Desktop.csproj -c Release --self-contained -r osx-arm64 -o ./.publish
+          dotnet vpk pack --packId ThePinkMile.Enigmatic --packVersion "$VERSION" --packDir ./.publish --mainExe CodeBreakers.Desktop --channel osx --runtime osx-arm64 --outputDir ./.releases
+          dotnet vpk publish --outputDir ./.releases --waitForLive --api-key "$VPK_API_KEY" --channel osx
