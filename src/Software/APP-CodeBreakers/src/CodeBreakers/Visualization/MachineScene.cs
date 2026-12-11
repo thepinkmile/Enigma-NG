@@ -489,7 +489,7 @@ internal sealed class MachineScene : IDisposable
                 (s.Start - PlugPosition(exit.Output, _explosion)).Length < 0.001f &&
                 (s.End - RearPlugPosition(exit.Output, _explosion)).Length < 0.001f))
                 throw new InvalidOperationException("The plugboard return must leave through its rear terminal.");
-            foreach (var hop in _stroke!.Hops.Where(h => h.Stage.StartsWith("Plug", StringComparison.OrdinalIgnoreCase) && h.Input != h.Output))
+            foreach (var hop in _stroke!.Hops.Where(h => h.Stage == SignalStage.Plugboard && h.Input != h.Output))
             {
                 var cable = Enumerable.Range(0, _plugboardPairs.Count)
                     .Single(i => _plugboardPairs[i].First == hop.Input || _plugboardPairs[i].Second == hop.Input);

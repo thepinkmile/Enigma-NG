@@ -75,7 +75,7 @@ public class EnigmaMachine
         // Through plugboard
         var source = position;
         position = _plugboard.Remap(position);
-        hops?.Add(new("Plugboard in", source, position));
+        hops?.Add(new(SignalStage.Plugboard, source, position));
 
         // Forward through rotors (right to left)
         for (int i = Rotors.Count - 1; i >= 0; i--)
@@ -85,7 +85,7 @@ public class EnigmaMachine
             if (hops != null)
             {
                 var offset = Rotors[i].Position - Rotors[i].RingSetting;
-                hops.Add(new($"Rotor {i + 1}", source, position, i,
+                hops.Add(new(SignalStage.Rotor, source, position, i,
                     Mod(source + offset), Mod(position + offset)));
             }
         }
@@ -93,7 +93,7 @@ public class EnigmaMachine
         // Through reflector
         source = position;
         position = _reflector.Reflect(position);
-        hops?.Add(new("Reflector", source, position));
+        hops?.Add(new(SignalStage.Reflector, source, position));
 
         // Backward through rotors (left to right)
         for (int i = 0; i < Rotors.Count; i++)
@@ -103,7 +103,7 @@ public class EnigmaMachine
             if (hops != null)
             {
                 var offset = Rotors[i].Position - Rotors[i].RingSetting;
-                hops.Add(new($"Rotor {i + 1} return", source, position, i,
+                hops.Add(new(SignalStage.Rotor, source, position, i,
                     Mod(source + offset), Mod(position + offset), true));
             }
         }
@@ -111,7 +111,7 @@ public class EnigmaMachine
         // Through plugboard again
         source = position;
         position = _plugboard.Remap(position);
-        hops?.Add(new("Plugboard out", source, position, Returning: true));
+        hops?.Add(new(SignalStage.Plugboard, source, position, Returning: true));
 
         // Convert back to letter
         return CharacterSet[position];
