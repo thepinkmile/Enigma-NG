@@ -7,9 +7,6 @@ on:
         description: 'Version to release'
         required: true
 
-env:
-  solution: src/Software/APP-CodeBreakers/src/CodeBreakers.slnx
-
 jobs:
  build:
     name: Build App
@@ -22,11 +19,12 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
-            10.x
+            11.x
 
       - name: Test
         timeout-minutes: 10
-        run: dotnet test ${{ env.solution }} --configuration Release
+        working-directory: src/Software/APP-CodeBreakers/src
+        run: dotnet test --project .\CodeBreakers.Enigma.Tests\CodeBreakers.Enigma.Tests.csproj --configuration Release
       
       - name: Restore Tools
         working-directory: src/Software/APP-CodeBreakers/src
@@ -56,11 +54,11 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
-            10.x
+            11.x
 
       - name: Test
         timeout-minutes: 10
-        run: dotnet test CodeBreakers.Enigma.Tests/CodeBreakers.Enigma.Tests.csproj --configuration Release
+        run: dotnet test --project CodeBreakers.Enigma.Tests/CodeBreakers.Enigma.Tests.csproj --configuration Release
 
       - name: Restore Tools
         run: dotnet tool restore

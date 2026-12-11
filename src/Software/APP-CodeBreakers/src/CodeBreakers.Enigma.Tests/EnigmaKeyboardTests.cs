@@ -8,7 +8,7 @@ public sealed class EnigmaKeyboardTests
     public void HistoricalRowsContainEachLetterExactlyOnce()
     {
         Assert.Equal(new[] { "QWERTZUIO", "ASDFGHJK", "PYXCVBNML" }, EnigmaKeyboard.Rows);
-        Assert.Equal("ABCDEFGHIJKLMNOPQRSTUVWXYZ", new string(string.Concat(EnigmaKeyboard.Rows).Order().ToArray()));
+        Assert.Equal("ABCDEFGHIJKLMNOPQRSTUVWXYZ", new string([.. string.Concat(EnigmaKeyboard.Rows).Order()]));
         for (var letter = 0; letter < 26; letter++)
         {
             var (row, column) = EnigmaKeyboard.Layout(letter);
@@ -43,7 +43,7 @@ public sealed class EnigmaKeyboardTests
                 foreach (var point in points)
                 {
                     Assert.Equal(2, point.Length);
-                    Assert.All(point, digit => Assert.InRange(digit, '0', '4'));
+                    Assert.All(point, static digit => Assert.InRange(digit, '0', '4'));
                 }
             }
     }

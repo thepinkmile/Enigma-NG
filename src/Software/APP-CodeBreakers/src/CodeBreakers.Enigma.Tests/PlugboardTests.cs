@@ -29,7 +29,7 @@ public class PlugboardTests
     public void Constructor_WithSourcePositions_ThrowsArgumentException()
     {
         // Act & Assert
-        var exception = Assert.Throws<ArgumentException>(() => new Plugboard((0, 1), (0, 2)));
+        var exception = Assert.Throws<ArgumentException>(static () => new Plugboard((0, 1), (0, 2)));
         Assert.Contains("Position already connected", exception.Message);
     }
 

@@ -222,7 +222,7 @@ From `Software\APP-CodeBreakers\src`:
 
 ```powershell
 dotnet build CodeBreakers.Desktop -c Release
-dotnet test CodeBreakers.Enigma.Tests -c Release
+dotnet test --project CodeBreakers.Enigma.Tests -c Release
 dotnet run --project CodeBreakers.Desktop -c Release -- --smoke-test
 python ..\tools\generate_models.py
 ```
@@ -230,6 +230,18 @@ python ..\tools\generate_models.py
 The last command is optional regeneration and validation of the checked-in
 meshes. It needs Python 3.10+ on `PATH` (standard library only); Python is not
 needed to build or run the application.
+
+The cipher test project uses xUnit.net v3 (`xunit.v3.mtp-v2`) with Microsoft
+Testing Platform v2. The solution's `global.json` selects MTP for `dotnet test`;
+run commands from the directory above and use `--project` to select the test
+project. Coverage is provided by `coverlet.MTP`:
+
+```powershell
+dotnet test --project CodeBreakers.Enigma.Tests -c Release --coverlet --coverlet-output-format cobertura
+```
+
+The test project is also a standalone MTP executable and can be run with
+`dotnet run --project CodeBreakers.Enigma.Tests -c Release`.
 
 The existing cipher test project also covers the new trace API and settings adapter without referencing a renderer,
 so they require neither a display nor a GPU. They cover known vectors,

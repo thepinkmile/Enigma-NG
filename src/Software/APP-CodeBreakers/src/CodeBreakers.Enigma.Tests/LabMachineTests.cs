@@ -2,7 +2,7 @@ using Xunit;
 
 namespace CodeBreakers.Enigma.Tests;
 
-using EnigmaMachine = CodeBreakers.Visualization.LabMachine;
+using EnigmaMachine = Visualization.LabMachine;
 
 public sealed class LabMachineTests
 {
@@ -24,7 +24,7 @@ public sealed class LabMachineTests
         var machine = new EnigmaMachine();
         machine.Configure(start, rings, plugs);
         var encrypted = Encode(machine, input);
-        Assert.All(input.Zip(encrypted), p => Assert.NotEqual(p.First, p.Second));
+        Assert.All(input.Zip(encrypted), static p => Assert.NotEqual(p.First, p.Second));
         machine.Configure(start, rings, plugs);
         Assert.Equal(input, Encode(machine, encrypted));
     }
@@ -84,7 +84,7 @@ public sealed class LabMachineTests
             Assert.Equal(stroke.Output - 'A', stroke.Hops[^1].Output);
             for (var i = 1; i < stroke.Hops.Count; i++)
                 Assert.Equal(stroke.Hops[i - 1].Output, stroke.Hops[i].Input);
-            foreach (var hop in stroke.Hops.Where(h => h.Rotor >= 0))
+            foreach (var hop in stroke.Hops.Where(static h => h.Rotor >= 0))
             {
                 var wiring = EnigmaMachine.Wirings[hop.Rotor];
                 Assert.Equal(hop.Returning ? hop.LocalInput : hop.LocalOutput,
@@ -131,5 +131,5 @@ public sealed class LabMachineTests
     }
 
     private static string Encode(EnigmaMachine machine, string input) =>
-        new(input.Select(c => machine.Press(c).Output).ToArray());
+        new([.. input.Select(c => machine.Press(c).Output)]);
 }
