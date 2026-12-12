@@ -1,0 +1,10 @@
+# AI Primitives Hub security scanner: whole-file exclusions.
+# Squad-managed prompt files, installed and overwritten by `squad upgrade`.
+# Reviewed false positives (2026-12-12):
+# - INJ-002 flags every {placeholder} template slot and JSON example.
+# - CFG-001 fires because Windows reports mode 666 for every writable file.
+# - MCP-002 / INJ-001 match explanatory prose ("pre-commit hook", "developer mode").
+# The repository's own custom agents in .github/agents/ remain scanned.
+.github/agents/squad.agent.md
+.github/skills/**
+.squad/**

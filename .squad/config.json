@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "modelProfile": "hydrafusion-max",
+  "defaultModel": "fusion",
   "agentModelOverrides": {
     "junior-electronics-engineer": "gpt-5.6-luna",
     "junior-software-engineer": "gpt-5.6-luna",

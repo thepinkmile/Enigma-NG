@@ -7,14 +7,18 @@ domain: squad-internals
 source: "Extracted from squad.agent.md as part of the slimming effort (bradygaster/squad#1308). Behaviour unchanged — coordinator loads this satellite skill after Routing, before spawn."
 ---
 
-> **Load this skill when:** you have routed work to an agent and need to pick the response mode (Direct / Lightweight / Standard / Full). The 1-line stub in `squad.agent.md` is for awareness; this skill is the full decision table + templates.
+# Coordinator Response Mode
+
+> **Load this skill when:** you have routed work to an agent and need to pick the response mode
+> (Direct / Lightweight / Standard / Full). The 1-line stub in `squad.agent.md` is for awareness;
+> this skill is the full decision table + templates.
 
 ## Response Mode Selection
 
 After routing determines WHO handles work, select the response MODE based on task complexity. **Bias toward upgrading** — when uncertain, go one tier higher rather than risk under-serving.
 
 | Mode | When | How | Target |
-|------|------|-----|--------|
+| --- | --- | --- | --- |
 | **Direct** | Status checks, factual questions the coordinator already knows, simple answers from context | Coordinator answers directly — NO agent spawn | ~2-3s |
 | **Lightweight** | Single-file edits, small fixes, follow-ups, simple scoped read-only queries | Spawn ONE agent with minimal prompt (see Lightweight Spawn Template below). Use `agent_type: "explore"` for read-only queries | ~8-12s |
 | **Standard** | Normal tasks, single-agent work requiring full context | Spawn one agent with full ceremony — charter inline, history read, decisions read. This is the current default | ~25-35s |
@@ -64,9 +68,13 @@ Multi-agent, parallel fan-out:
 
 ## Lightweight Spawn Template
 
-Skip charter, history, and decisions reads — just the task:
+Skip charter, history, and decisions reads — just the task. Online, pass the resolved model
+as shown; when it resolves to Copilot Fusion (`fusion`), omit the `model` property so the agent
+inherits the session's Fusion model. When `SQUAD_OFFLINE=true` or `COPILOT_OFFLINE=true`, omit
+the `model` property entirely and include `OFFLINE MODE: omit the model parameter on any nested
+spawn.` in the prompt so nested agents inherit the local session model.
 
-```
+```yaml
 agent_type: "general-purpose"
 model: "{resolved_model}"
 mode: "background"
