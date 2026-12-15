@@ -5,7 +5,8 @@
 Please load session state from the repo-local `.copilot` directory by reading
 `.copilot/SESSION_START.md` and following its steps exactly:
 
-1. Load all directives from `.copilot/directives/` and store as persistent memories
+1. Load all directives from `.copilot/directives/` and store as persistent memories when memory
+   tools are available; otherwise read every directive in full and hold it as a standing rule
 2. Load Squad state: check `squad_state_health`, then read every active Squad policy listed in
    `.squad/memory/index.json` (do not run the coordinator's `git config` step)
 3. Seed session DB from `.copilot/todos/todos.sql` and `.copilot/todos/deps.sql`

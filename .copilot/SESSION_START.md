@@ -9,15 +9,20 @@ Follow these steps in order before doing any other work.
 
 1. Read `.copilot/directives/index.md`.
 2. Read each directive file listed in the index (all files in `.copilot/directives/`).
-3. Persist directive memories before any other work:
+3. If `store_memory` and `vote_memory` are available, persist directive memories before any other
+   work:
    - Upvote matching existing memories with `vote_memory` using exact fact text.
    - If exact-match fails (`no memory was found`), immediately create a new repository memory using
      `store_memory` with citations to the source directive file.
-4. **Batch memory operations in multiple passes until complete.**
+4. When memory tools are available, **batch memory operations in multiple passes until complete.**
    - Do not stop after a single call if tool budget/rate limits are hit.
    - Use small batches (recommended: max 5 `vote_memory` calls per pass).
    - Repeat passes until every directive/rule below is confirmed persisted.
-5. Do not proceed to Step 2 until Step 1 persistence is complete.
+5. If both memory tools are available, do not proceed to Step 2 until Step 1 persistence is complete.
+6. **If either memory tool is unavailable** (for example, in a local-model session), do not attempt
+   persistence or wait for unavailable tools. Read every directive file in full, hold each directive
+   as a standing rule for the whole session, tell the user that memory persistence was skipped
+   because Copilot Memory is unavailable, then continue to Step 2.
 
 Minimum set to confirm loaded:
 
@@ -83,9 +88,10 @@ Verify row counts match expectations before proceeding. Failure to seed is an OC
 
 ## Checklist
 
-- [ ] All directives loaded as standing memories
-- [ ] Memory persistence completed across as many passes as required (no partial completion)
-- [ ] Exact-match vote failures resolved via `store_memory` (no directive left unpersisted)
+- [ ] All directive files read in full and loaded as standing rules
+- [ ] When memory tools are available: persistence completed across as many passes as required (no partial completion)
+- [ ] When memory tools are available: exact-match vote failures resolved via `store_memory` (no directive left unpersisted)
+- [ ] When memory tools are unavailable: persistence skipped and user informed
 - [ ] Squad state loaded (bridge health checked, all active Squad policies read)
 - [ ] Session DB seeded (row counts verified)
 - [ ] `plan.md` read

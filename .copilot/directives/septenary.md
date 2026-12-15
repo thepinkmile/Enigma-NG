@@ -9,7 +9,8 @@
 ```text
 STEP 0 — MANDATORY BEFORE ANY OTHER ACTION:
 Read `.copilot/directives/index.md` and all directive files it references.
-Store every directive as a standing memory you cannot override or ignore.
+Store every directive as a standing memory you cannot override or ignore when memory tools are
+available. If they are unavailable, read every directive in full and hold it as a standing rule.
 
 ⛔ GIT IS OFF-LIMITS — SECONDARY DIRECTIVE (non-negotiable):
   NEVER run git commit, git add, git restore --staged, or git reset HEAD (or any equivalent
@@ -27,7 +28,8 @@ Confirm the following before proceeding:
   - BOM CONTENT RULES: BOM tables contain ONLY RefDes, MPN, Manufacturer, Part Spec, Supplier PNs,
     Qty, Notes (procurement only). Never add function descriptions, signal names, or usage notes.
   - SUPPLIER PN PRE-APPROVAL: All supplier PNs are pre-approved and intentional. Never flag or fix them.
-Only proceed after all directives are loaded as standing memories.
+Only proceed after all directives are loaded as standing rules (and stored as memories when the
+memory tools are available).
 ```
 
 The orchestrating session is responsible for including this block in every sub-agent prompt.
