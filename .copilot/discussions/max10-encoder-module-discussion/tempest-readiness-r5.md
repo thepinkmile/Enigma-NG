@@ -147,7 +147,11 @@ The FPGA **cannot read CLK_EN without another User IO**, not allocated. Carrier 
 reference qualification needs a verified independent timebase/detector, not a timer clocked by the missing source.
 Before disabling, assert consumer/PLL resets with control still operational. No hot-switching/runt-pulse guarantee.
 
-## 3. Carrier-activated two-lead, two-colour status LED
+## 3. Status LED → passive test point pads (Decision R9-LED, 2026-12-16)
+
+The LED branch is removed from the module and replaced with two passive NPTH test point pads at the former LED net origin (J1-30) and former LED_RTN (J1-29). No active loading, no mode-dependent behavior, no 2.2 kohm series resistor, no anti-parallel LED on the module. The pads are for probe-point contact only. TEMPEST T-8 no longer applies — see below.
+
+User IO pad 130 / J1-30 is freed as a general-purpose user I/O. The carrier is free to add any LED, driver, or resistor on this net as required. Production boards that do not need probing can leave the NPTH pads DNP.
 
 **[OR OIL:1769-1770] [QR]** Keep the User IO-to-exposed-pin main net continuous. Use **J1-30 / IO_B8_130 / pad 130**,
 tee -> **2.2 kohm, 1% near the tee** -> two-lead anti-parallel LED -> **LED_RTN J1-29**, not locally tied to either rail.
@@ -281,7 +285,7 @@ Top-can clearance is separate. Removing the switch/100 MHz source simplifies the
 | T-2 / T-3 | Six-layer 1 oz S/G/S/S/G/S; carrier floor/fence, module-top can, whole-courtyard exclusion zone | Stack/channel/seam evidence pending; equipment fit dropped |
 | T-4 / T-5 / T-6 | Carrier conditioning/domain ownership; mounting holes and carrier shield GND, not chassis; no blanket User IO resistors | GND rule retained; shield boundary updated |
 | T-7 | One 10 MHz source, default on; active-high OE with **one 10 kohm pull-up**, CLK_EN J2-36; shared User IO pad 26/J2-39 | 0.33 mA external bias current at low OE; no FET/inverter; [PLL/input gap closed for pads 26/27](pll-quartus-evidence.md); XO/SI evidence pending |
-| T-8 | J1-30 low-speed shared LED tee, 2.2 kohm, anti-parallel LED, LED_RTN J1-29 | Mode-dependent loading; fixed heartbeat, no extra FPGA enable pad |
+| T-8 | **CLOSED** — LED removed, replaced with passive NPTH test point pads (Decision R9-LED). No active loading on J1-30; no mode-dependent behavior. User IO pad 130 / J1-30 freed as general-purpose I/O. | TEMPEST concern eliminated by LED removal |
 | DEV / budget | DEV_OE local high through 10 kohm; J1-34 reset; 95 User IO reach exposed pins, six stay local; 200 exposed pins total | Other 88 + shared two + reset one + JTAG four User IO; no double counting |
 
 **Owner Quartus evidence [OR] [QR]:** [Recorded PLL check](pll-quartus-evidence.md) closes the tested PLL/input-route gap

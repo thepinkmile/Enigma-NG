@@ -6,7 +6,8 @@ capture, library or design-file change is authorized. No fold-in happens before 
 **Last Updated:** 2026-12-07
 **Basis:** OIL Entry 51; R5 Sections 2.1-2.3, 3, 3.1 and 4; DSM Sections 5.5-5.7.
 
-These are the only two module parts still unselected: the 10 MHz oscillator and the two-lead bicolour status LED.
+The only remaining module component to source is the 10 MHz oscillator, which is **confirmed by the owner** as `SIT1602AI-22-33E-10.000000D`. The status test point pads (replaced LED) are
+not components — they are standard NPTH KiCad footprints with no associated MPN, supplier or sourcing action.
 Each section gives the function, the electrical requirements with their source, what to reject, the package,
 the supporting parts already proposed, assembly/sourcing preference, KiCad 10 built-in library matches and
 search terms. Every value cites R5, DSM or OIL by line, or is labelled general knowledge or recommendation.
@@ -158,75 +159,56 @@ Supplier details (Owner, 2026-12-07):
 - Mouser: listed, but no Mouser supplier number (order by MPN)
 - JLCPCB: C1180334
 
-## 2. Two-lead bicolour status LED
+## 2. Status test point pads (replaced LED)
 
 ### 2.1 Function and topology
 
-- Module top side, preferably outside the module-top can; always fitted, removable (R5:152-155).
-- User IO pad 130 / J1-30 main net -> tee -> 2.2 kohm 1% near the tee -> two-lead anti-parallel LED ->
-  LED_RTN at J1-29, not tied to either rail on the module (R5:152-153,212).
-- Colour A conducts from the User IO toward the return; colour B conducts the reverse way (R5:173).
-- Firmware: fixed 1 Hz, 50% heartbeat; the full truth table is R5 Section 3.1 (R5:173-184,195).
+- Module top side, preferably outside the module-top can; always fitted, passive test point pads only.
+- The former LED branch is removed; User IO pad 130 / J1-30 is freed and available as a general-purpose user I/O.
+- Two passive test point pads: one at the net origin (J1-30 / User IO pad 130) and one at the former LED_RTN return point (J1-29). Pads are 1.0 mm diameter, NPTH with 0.8 mm drill, silkscreen ring on F.SilkS, no solder mask opening (paste guard only for probing).
+- No active components: the pads are passive probes only, allowing the carrier or any external equipment to measure signal levels at these net points. Production boards that need an LED can add their own driver circuitry on the carrier side.
+- Firmware: User IO pad 130 / J1-30 is free for any function. No firmware heartbeat is defined on the module; the carrier firmware controls any LED on this net.
 
 ### 2.2 Electrical requirements
 
 | Requirement | Value | Source |
 | :--- | :--- | :--- |
-| Type | Two-terminal bicolour: two dies in inverse-parallel, one colour per current direction | R5:152-153,173 |
-| Visibility | Both colours clearly visible at 0.2-1 mA | R5:163 |
-| Forward voltage | About 1.6-2.3 V across the specified current and temperature | R5:163 |
-| Current, nominal | 0.59 mA (2.2 kohm, Vf 2.0 V) | R5:164 |
-| Current, maximum | 0.86 mA | R5:165 |
-| Current, minimum | About 0.29 mA with a rail return; about 0.20 mA allowing 0.2 V drop at each GPIO | R5:165-166 |
-| Shorted-LED branch | About 1.6 mA; worst normal resistor power about 1.6 mW | R5:167 |
-| Current rating | Any normal rating is fine; prefer high-efficiency/low-current types characterised near 1-2 mA | Recommendation (general knowledge, not from a local datasheet) |
-| Reverse voltage | Not critical: the dies clamp each other near the conducting Vf; still check the rating | R5:186 |
-| Colour chemistry | Red, orange, yellow or yellow-green (AlInGaP/GaP; "green" about 565-575 nm). Typical pairs: red + yellow-green, red + orange, red + yellow | General knowledge, not from a local datasheet |
+| Type | Passive test point pads (NPTH) for probing only. No active components, no current path through the module | Decision R9-LED (2026-12-16) |
+| Pad size | 1.0 mm diameter, 0.8 mm drill, NPTH | General knowledge, not from a local datasheet |
+| Pad 1 location | Former User IO pad 130 / J1-30 net origin point | R5:152-153 |
+| Pad 2 location | Former LED_RTN return point at J1-29 | R5:152-153 |
+| Silkscreen | White ring on F.SilkS around each pad for visual reference | Recommendation |
+| Solder mask | No mask opening (paste guard only). Pads are for probe-point contact, not soldering | Recommendation |
 
-### 2.3 Reject
+### 2.3 Notes
 
-- 3-pin common-anode or common-cathode parts, and 4-pin parts.
-- Blue, white, and InGaN true/pure green: Vf about 2.7-3.3 V gives little or no current from 3.3 V through
-  2.2 kohm (general knowledge, not from a local datasheet; R5:164 also excludes assuming high-Vf blue/white).
-- Reverse-mount parts.
-- Datasheets that do not show which colour lights for which polarity, or how the body is marked.
+- These are passive test point pads only. No LED, no driver, no resistor on the module.
+- The carrier design is free to add any LED, driver, or resistor on this net as required.
+- Production boards that do not need probing can simply leave the NPTH pads DNP.
 
-### 2.4 Package
+### 2.4 Supporting module parts (none — test point pads are KiCad footprints)
 
-- Top-view SMD 0603 (1608), 0805 (2012) or 1206 (3216).
-- The datasheet must show the colour-to-polarity map and the body marking.
+The NPTH test point pads are standard KiCad footprint entries, not components. They have no MPN, no supplier, and no sourcing action. They are created in KiCad using existing library footprint primitives (NPTH pad shapes from `Connector_Pin.pretty` or `Connector_PinSocket_2.54mm`).
 
-### 2.5 Supporting module parts already proposed
-
-| Part | Value | Source |
+| Item | Value | Source |
 | :--- | :--- | :--- |
-| Series resistor | 2.2 kohm, 1%, immediately at the tee | R5:153,212 |
-| Bleed resistor | None by default | R5:191-193 |
+| Series resistor | Removed | Decision R9-LED (2026-12-16) |
+| Bleed resistor | Removed | Decision R9-LED (2026-12-16) |
+| NPTH test point pads | 2 x (pad 1 at J1-30 net, pad 2 at J1-29 net) — KiCad footprint primitives only, no MPN | Recommendation |
 
-### 2.6 Assembly and sourcing
+### 2.5 Assembly and sourcing
 
-- Reflow-compatible, tape-and-reel, assemblable by PCBWay or JLCPCB (OIL Entry 51).
-- Prefer parts stocked by LCSC/JLCPCB as well as DigiKey and Mouser (owner suppliers, OIL:847).
+- NPTH pads: no assembly process, no soldering, no reflow. Standard NPTH drill and paste guard in KiCad.
+- No sourcing required.
 
-### 2.7 KiCad 10 built-in library matches
+### 2.6 KiCad 10 built-in library matches
 
 | Item | KiCad 10 name | Note |
 | :--- | :--- | :--- |
-| Symbol | `Device:LED_Dual_Bidirectional` | Pin 1 = KA, pin 2 = AK in the KiCad symbol |
-| Footprint, 0603 | `LED_SMD:LED_0603_1608Metric`; `LED_SMD:LED_0603_1608Metric_Pad1.05x0.95mm_HandSolder` | |
-| Footprint, 0805 | `LED_SMD:LED_0805_2012Metric`; `LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder` | |
-| Footprint, 1206 | `LED_SMD:LED_1206_3216Metric`; `LED_SMD:LED_1206_3216Metric_Pad1.42x1.75mm_HandSolder` | Do not use the `_ReverseMount` variant |
+| Pad footprint | `Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm` (pad-only subset) | Use any NPTH pad shape from `Connector_Pin.pretty` or `Connector_PinSocket_2.54mm` |
+| Silkscreen ring | `Misc_Symbols:Ring` or hand-drawn circle on F.SilkS | General knowledge, not from a local datasheet |
 
-Symbol pin numbers must match the footprint pad numbers and the maker's polarity marking.
-These are library matches only, not selected parts.
-
-### 2.8 Search terms
-
-- "bicolor LED 2 pin SMD red yellow-green"
-- "bi-colour reverse polarity LED 0805"
-- "dual colour LED anti-parallel 1206"
-- Distributor filters: LED type "bi-colour" or "multi-colour"; configuration "2 lead" or "bi-polar"; colours
-  red/orange/yellow/yellow-green; package 0603, 0805 or 1206; mounting "surface mount, top view".
+These are library matches only, not selected parts. The pads are standard NPTH footprints — no special library entries required.
 
 ## 3. I/O bank current (closed)
 
@@ -240,7 +222,8 @@ of all outputs in a bank, or between neighbouring supply pins, as well as the cu
 - 3.3 V LVCMOS output levels are guaranteed at 2 mA: VOL 0.2 V max, VOH VCCIO - 0.2 V min (DSM:700).
   The drive-strength setting must meet those IOL/IOH values (DSM:694-695); this is a capture-time setting.
 
-**Result:** the LED branch draws at most 0.86 mA (R5:165), below 2 mA. The guaranteed output levels hold and the bank
+**Result:** the LED branch is removed (Decision R9-LED, 2026-12-16). No active current path exists on the module for this net.
+The former LED branch drew at most 0.86 mA (R5:165), below 2 mA. The guaranteed output levels hold and the bank
 total is not a constraint. +/-25 mA is not a design target. Nothing for the owner to fill in.
 
 ## 4. Source key
@@ -251,4 +234,4 @@ total is not a constraint. +/-25 mA is not a design target. Nothing for the owne
 | R5 | `.copilot\discussions\max10-encoder-module-discussion\tempest-readiness-r5.md` |
 | DSM | `.copilot\discussions\max-10-fpga-details\10M04SCE144I7G-datasheet.md` |
 
-Open items and the answer sheet are in [open-questions-r5.md](open-questions-r5.md) (O5-2 and O5-3).
+Open items and the answer sheet are in [open-questions-r5.md](open-questions-r5.md) (O5-2). O5-3 is closed (LED removed, replaced with test point pads).

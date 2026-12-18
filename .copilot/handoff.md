@@ -7,8 +7,20 @@ keep near the design docs but is **not** itself a source of design truth.
 
 ## ⏭️ Next Session — Start Here
 
-**2026-12-07 - paused at checkpoint 205.** Follow `.copilot\SESSION_START.md`, then use
-`.copilot\checkpoints\205-kicad-capture-holds-then-led.md` for the two pin-mapping discrepancies.
+**2026-12-18 - checkpoint 206.** Follow `.copilot\SESSION_START.md`, then read
+`.copilot\checkpoints\206-session-reconciliation-and-library-load-failure.md` and resume in its
+order: (1) repair `SamacSys_Parts.kicad_sym` so it loads in KiCad 10 (BOM + line-1 splice;
+compare against `.bak`/backups on disk first, never git), (2) repair the `.lib`+`.dcm` load
+failure, (3) fix the `.mod` sync gaps (`7499111121A`/`SIT1602` `$INDEX` entries, stale
+`LAN-TRANSFORMER-WE-RJ45LAN`, `$EndMODULE` mismatch, `$EndLIBRARY`), (4) then the owner-approved
+full library verification pass with re-scoped, script-driven spawns (agents must NOT read whole
+library files — that crashed two sessions), (5) owner to review/commit the staged SESSION_START
+and max10 R5 discussion changes. `3034TR` remains a capture hold; the LED review is superseded
+by Decision R9-LED (test-point pads).
+
+### Prior handoff (2026-12-07 - checkpoint 205)
+
+Use `.copilot\checkpoints\205-kicad-capture-holds-then-led.md` for the two pin-mapping discrepancies.
 
 1. Resolve **`3034TR` and `7499111121A`** in the private KiCad 10 library using the symbols,
    footprints and 3D models the owner has downloaded for both. The downloads are **not yet

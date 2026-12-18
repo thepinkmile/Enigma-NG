@@ -6,7 +6,22 @@
 
 ---
 
-## Current Status (2026-12-07 - checkpoint 205; paused)
+## Current Status (2026-12-18 - checkpoint 206; library load failure open)
+
+**Resume here first.** Read
+`.copilot\checkpoints\206-session-reconciliation-and-library-load-failure.md`.
+
+The owner-approved KiCad 10 library fix-and-verify task was dispatched and the agent crashed
+(context exceeded) before producing a report. Read-only validation then confirmed:
+`SamacSys_Parts.kicad_sym` does NOT load in KiCad 10 (BOM + line-1 structural defect) and
+`.lib`+`.dcm` also fails to load; `.pretty` and `.mod` load but `.mod` has known sync gaps
+(`7499111121A`, `SIT1602` missing from `$INDEX`; stale `LAN-TRANSFORMER-WE-RJ45LAN` entry;
+`$EndMODULE` mismatch; missing `$EndLIBRARY`). No changes were applied. Repair first, then
+resume the full verification pass with script-driven, re-scoped spawns (no whole-file reads).
+Checkpoint 206 also records the reconciliation of the uncheckpointed 12-12 to 12-17 sessions
+and the staged-but-uncommitted SESSION_START / max10 R5 discussion changes awaiting owner review.
+
+### Prior status (2026-12-07 - checkpoint 205; paused)
 
 First resolve the private KiCad 10 library pin mappings for **`3034TR` and `7499111121A`**.
 The owner has downloaded both vendor symbol/footprint/3D packages; neither was processed for

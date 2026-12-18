@@ -2,7 +2,7 @@
 
 **Status:** Module Round 5 discussion proposal **ready for owner review**; coordinator consistency checks complete.
 Coordinated with PoC Round 8. No capture, layout or manufacture approved.
-**Last Updated:** 2026-12-07
+**Last Updated:** 2026-12-16
 
 **Tracking todo:** none assigned yet. Related pending todos: `cpld-production-replacement` and
 `encoder-module-pin-agnostic-redesign-review` (linking them is a coordinator decision).
@@ -20,8 +20,8 @@ modules work, this becomes the design going forward (owner-input-log Entry 17 it
 | :--- | :--- |
 | `README.md` | Status, scope, links and decision log (this file) |
 | [module-pinout-proposal-r5.md](module-pinout-proposal-r5.md) | **Current:** Entries 23-29 applied; unchanged 200-contact/144-pin maps, one guided carrier J1, confirmed JTAG parts, mutually exclusive VCCA bypass |
-| [open-questions-r5.md](open-questions-r5.md) | **Current:** O5-1 answered (Entry 40 codes); O5-2/O5-3 owner part search for the oscillator and LED; engineering work and deferred production work; closed resistor sourcing not reopened |
-| [part-requirements-r5.md](part-requirements-r5.md) | **Current:** sourcing requirements (not a BOM) for the 10 MHz oscillator and the two-lead bicolour LED, with KiCad 10 library matches and search terms; I/O bank current closed |
+| [open-questions-r5.md](open-questions-r5.md) | **Current:** O5-1 answered (Entry 40 codes); O5-2 **CONFIRMED by owner** (SIT1602AI-22-33E-10.000000D — PASS against requirements); O5-3 closed (LED removed, replaced with test point pads — not components, just KiCad footprints). No undefined parts remain. Engineering work and deferred production work; closed resistor sourcing not reopened |
+| [part-requirements-r5.md](part-requirements-r5.md) | **Current:** sourcing requirements (not a BOM) for the 10 MHz oscillator only (the single remaining component to source); status test point pads are KiCad footprints with no MPN; I/O bank current closed |
 | [module-pinout-r5.drawio](module-pinout-r5.drawio) | Current four-page source; approved R4 module geometry preserved |
 | [module-pinout-r5-p1.png](module-pinout-r5-p1.png) | Page 1 module overview, FPGA-up / pin-1 dot top-left |
 | [module-pinout-r5-p2.png](module-pinout-r5-p2.png) | Page 2 J1/J2 contact maps |
@@ -106,7 +106,7 @@ Production R50 and ERJ wording corrections are deferred there with C23 and RFC 4
 ## Next Steps
 
 1. Owner reviews the coordinated R5/R8 discussion package; this is not hardware qualification.
-2. Owner locates the 10 MHz oscillator and two-lead bicolour LED against
+2. Owner locates the 10 MHz oscillator against
    [part-requirements-r5.md](part-requirements-r5.md) (O5-2, O5-3); closed confirmations are not reopened.
 3. Squad completes capture-time library work (E144 symbol; import of the owner-downloaded files on the owner's
    go-ahead) and carrier electrical checks. Samtec sample mating and fab stack-up/impedance are owner-held (Entry 51).

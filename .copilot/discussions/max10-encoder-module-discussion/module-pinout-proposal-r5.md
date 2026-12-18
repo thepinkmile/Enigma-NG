@@ -2,7 +2,7 @@
 
 **Status:** Coordinator consistency checks complete; ready for owner review. No capture, layout or manufacture authorized.
 **Author:** Morgan, Senior Electronics Engineer
-**Last Updated:** 2026-12-02
+**Last Updated:** 2026-12-16
 **Authorization:** Owner Entry 29, 2026-12-02T11:17:49.438+00:00.
 **Device:** `10M04SCE144I7G`, MAX 10 SC, E144.
 
@@ -72,15 +72,15 @@ cross-references; it does not claim a new xlsx-source comparison or physical mat
 | --- | --- |
 | Connector family | Samtec Q Strip, 0.635 mm pitch (QSPEC:126), centre GND blade |
 | Connectors | 4 x 50 contacts (25 positions per row): J1 TOP, J2 SIDE-A, J3 SIDE-B, J4 BOTTOM |
-| Connector parts | Module: 4 x `QSS-025-01-L-D-A-GP-K` (BOM:164). Carrier J1 only: `QTS-025-01-L-D-A-GP-K-TR` (BOM:248). Carrier J2/J3/J4: `QTS-025-01-L-D-A-K-TR` (supplier confirmation pending). All retain -A; nominal stack 5.00 mm (Section 17) |
+| Connector parts | Module: 4 x `QSS-025-01-L-D-A-GP-K` (BOM:164). Carrier J1 only: `QTS-025-01-L-D-A-GP-K-TR` (BOM:248). Carrier J2/J3/J4: `QTS-025-01-L-D-A-K-TR` (supplier confirmation pending). All retain -A; nominal stack **5.00 mm ±0.05 mm** (measured 5.05 mm, Section 16) |
 | GND pattern | GND at positions 1, 4, 7, ..., 25 in both rows (18 per connector) plus the blade; at most 2 non-GND contacts between GND contacts in every row |
 | **User I/O exposed** | **92** (12 clock-capable), plus 4 JTAG contacts: 96 of the 101 FPGA signal pins. 90 stay general-purpose when the DEV_CLRn and DEV_OE functions are used (the PoC baseline, Section 21) |
 | Not exposed | JTAGEN (15) and CONFIG_SEL (126): fixed by resistors. nCONFIG (129), nSTATUS (136) and CONF_DONE (138): 10 kohm pull-ups and L1 test pads only (Entry 20) |
 | Power and GND contacts | 16 x 3V3_ENIG (on all four connectors) and 88 GND contacts; 0 RSVD |
 | J1 TOP | JTAG (each G-S-G), 6 x 3V3_ENIG, 17 user I/O including ID0-ID3 and SCL-/SDA-capable labels; no configuration contacts |
 | Clocks | J2 positions 20-24 (CLK0, CLK1, PLL_L_CLKOUT) and J3 positions 8-9 and 14-15 (DPCLK2/3, CLK2, CLK3), next to the package clock pins |
-| Module passives | JTAG pulls and termination (TDO 22 ohm series at the pin and 10 kohm pull-up; TCK 10 kohm pull-down and 68 ohm + 100 pF), configuration pull-ups, VCCA ferrite (fitted, mutually exclusive parallel 0 ohm bypass DNF), 29 x 100 nF, 6 x 10 uF, L1 test pads; nothing else |
-| Outline | About 55 x 55 mm, 4 x M3 corner holes; mounted FPGA side up with J1-J4 on L4 (Section 6.1); the carrier holds the standoffs |
+| Module passives | JTAG pulls and termination (TDO 22 ohm series at the pin and 10 kohm pull-up; TCK 10 kohm pull-down and 68 ohm + 100 pF), configuration pull-ups, VCCA ferrite (fitted, mutually exclusive parallel 0 ohm bypass DNF), local bypass capacitors (29 x 100 nF, 6 x 10 uF — count for verification in next revision). 10 MHz oscillator: `SIT1602AI-22-33E-10.000000D` confirmed by owner (Section 25) — no existing KiCad symbol, footprint or 3D model; will need to be created from datasheet (see note below). All components on L4 ("bottom"/inside) unless they exceed the 5 mm connector stacking gap. Test point pads on L1 ("top"/external face) for probe accessibility. |
+| Outline | About 55 x 55 mm, 4 x M3 corner holes. L4 ("bottom"/inside): J1-J4 connectors, all components (FPGA, passives, oscillator) that fit within the 5 mm mating gap (MAX10 E144 body ~1.6 mm, well within limit). L1 ("top"/external face): test point pads (probe accessible). Single-sided assembly by JLCPCB on L4. J1-J4 connectors on L4 (Section 6.1); the carrier holds the standoffs |
 | Checks | 144 of 144 pins accounted for; GND-pattern, JTAG, clock and numbered-pad mapping checks retained (Section 8). Mechanical mating/tolerance qualification remains open |
 
 ## 5. Connector Family, Blade and Gender
@@ -138,7 +138,7 @@ cross-references; it does not claim a new xlsx-source comparison or physical mat
 - **Alternative:** parts-side down (FPGA, passives and sockets all on L1, facing the carrier), with page 4 drawn mirrored.
 - **Assembly:** FPGA-up is two-sided (QSS on L4) and needs a via per connector signal; parts-side down is single-sided (GRS:95).
 - **FPGA:** FPGA-up has the E144 in open air with its marking visible; parts-side down puts it in the gap, facing the carrier.
-- **Probing:** FPGA-up keeps the L1 test pads and the FPGA leads reachable with the module fitted.
+- **Probing:** L1 (top/external face) keeps the test pads and the FPGA leads reachable with the module fitted.
 - **Stack:** 5.00 mm either way; carrier parts under the module 4.4 mm max (2.5 mm parts-side down); tallest module part
   8.50 mm above the carrier (module top 6.60 mm parts-side down) (Section 16).
 
@@ -566,7 +566,7 @@ capacitors/FPGA leads, no socket body underneath, no vias in rework pads. These 
 not manufacturer-mandated dimensions; check thermal and VCCA routing consequences at layout.
 Do not choose a larger replacement MPN solely to match an old footprint: no board exists.
 
-Retain the existing L1 test pads on both sides, `3V3_ENIG` and `VCCA_FILT`, with nearby GND.
+Retain the existing test pads on L1 (top/external face), `3V3_ENIG` and `VCCA_FILT`, with nearby GND.
 Keep the seven 100 nF pin bypass capacitors and the 10 uF reservoir after the filter.
 
 ### 10.3 Bypass and Bulk
@@ -605,7 +605,7 @@ passives-only, and oscillators stay on the carrier (Entry 16 item 19).
 
 | Addition | Decision | For | Against |
 | --- | --- | --- | --- |
-| L1 test pads: 3V3_ENIG, VCCA_FILT, 2 x GND, TCK, TMS, TDI, TDO, nCONFIG, nSTATUS, CONF_DONE, DEV_CLRn, DEV_OE, CRC_ERROR | **Apply** | L1 faces up when the module is fitted (FPGA-up, Section 6.1), so probes reach them with the module in place; no role implied. None needs L4. The nCONFIG, nSTATUS and CONF_DONE pads are now the only access to those pins (Entry 20). The 3V3_ENIG and VCCA_FILT pads sit either side of the VCCA ferrite (Section 10.2) | Board area only |
+| L1 test pads (top/external face): 3V3_ENIG, VCCA_FILT, 2 x GND, TCK, TMS, TDI, TDO, nCONFIG, nSTATUS, CONF_DONE, DEV_CLRn, DEV_OE, CRC_ERROR | **Apply** | L1 is the external face of the module when fitted (top side), so probes reach them without removing the module from the carrier. The nCONFIG, nSTATUS and CONF_DONE pads are the only access to those pins (Entry 20). The 3V3_ENIG and VCCA_FILT pads sit either side of the VCCA ferrite (Section 10.2) | Board area only |
 | Bulk capacitors at every connector | **Apply** (Section 10.3) | Supports power on every edge | None |
 | VCCA ferrite with a parallel 0 ohm bypass position | **Apply** (Section 10.2) | Datasheet requirement; testable on one board | None |
 | JTAG termination: TDO 22 ohm series and 10 kohm pull-up, TCK 68 ohm + 100 pF | **Apply** (Section 13) | Owner M-6 (OIL:778), M3-2 and M3-3 (OIL:850-851); XJTAG guidance (OIL:792-795) | Four 0402 positions |
@@ -614,7 +614,7 @@ passives-only, and oscillators stay on the carrier (Entry 16 item 19).
 | Oscillator | Reject | - | On the carrier (Entry 16 item 19) |
 | I2C pull-ups and ID straps | Carrier | - | Their values depend on the carrier's use (Entry 16; Item 46) |
 | Series resistors on every I/O (TR:83-87) | Deferred with TEMPEST | EMC and TEMPEST | About 92 extra parts; owner deferred TEMPEST (OIL:735) |
-| Status LED | Reject | - | Owner M-9 (a) and #21 |
+| Status indicator | Test point pads (two NPTH) | Two NPTH pads on L1 (top/external face) at LED net origin (J1-30) and former LED_RTN (J1-29). No active LED; User IO pad 130 / J1-30 is general-purpose user I/O. Carrier design free to add any indicator. | Decision R9-LED (2026-12-16) |
 | Shield can (TR:125-128) | Deferred with TEMPEST | Radiated emission | One more part and extra height above L1; with the FPGA up it needs no stack change (Section 16) |
 
 ## 13. JTAG Pulls and Termination (M-6, #21)
@@ -911,11 +911,13 @@ The owner noted that the height depends on both connector halves (OIL:727). Samt
 for each pair of lead styles: QSS -01 with QTS -01 gives **5.00 mm** nominal (QSPEC:388-392). The per-part -01 dimensions
 (QTS 4.267 mm, QTSD:131; QSS 3.632 mm, QSSD:114) overlap when mated, so they do not add up.
 
-- **Mated height: 5.00 mm (-01 with -01), the existing BOM parts (BOM:164, 248).** It is the lowest stack Samtec lists
+**Owner measurement (2026-12-16):** Both connectors mated, stable height measured at **5.05 mm** across the full length of the connectors. Internal pin contact height (plastic housing top to plastic housing base) measured at approximately **4.70 mm**.
+
+- **Mated height: 5.00 mm nominal (-01 with -01), the existing BOM parts (BOM:164, 248); measured 5.05 mm. Specified as 5.00 mm ±0.05 mm for SMD mounting.** It is the lowest stack Samtec lists
   (QSPEC:392-397), and the QTS guide post is "AVAILABLE ON STYLE -01 ONLY" (QTSD:179, 316), so it is also the only stack
   that keeps the guide posts (Section 17).
-- **FPGA-up (Section 6.1):** every module part is on L1, so the 5.00 mm gap between module L4 and the carrier top surface
-  holds only the four connector bodies.
+- **FPGA-up (Section 6.1):** L4 is the "bottom"/inside (facing the carrier). All components — including the MAX10 E144 FPGA (~1.6 mm body height, well within the 5 mm gap) — are specified for L4 unless they exceed the 5 mm mating gap. Test point pads are on L1 (top/external face) for probe accessibility. The 5.00 mm nominal gap (5.05 mm measured) between module L4 and the carrier top surface
+  holds the four connector bodies; passive components on L4 sit on the same side as the connectors.
 
 | Level above the carrier top surface | Height | Basis |
 | --- | --- | --- |
@@ -1026,9 +1028,8 @@ the module, and are seen as drawn. Every module QSS pad was compared with the ca
 | Smallest hole keep-out to courtyard gap | 0.43 mm | Model result |
 | FPGA leads to connector courtyard (J1/J2/J3/J4) | 7.0 / 7.0 / 7.0 / 4.0 mm | Model result (fan-out and bypass space) |
 
-- Module stack-up, 4 layers (GRS:81-96 for context): L1 FPGA, passives, signals and test pads; L2 GND; L3 3V3_ENIG; L4 QSS
-  sockets J1-J4, signals and GND pour. L4 faces the carrier when the module is fitted (FPGA up, Section 6.1), so every
-  connector signal needs a via from L1 to L4.
+- Module stack-up, 4 layers (GRS:81-96 for context): L1 test point pads only (top/external face, probe accessible); L2 GND; L3 3V3_ENIG; L4 QSS
+  sockets J1-J4, all components (FPGA ~1.6 mm body, passives, oscillator), signals and GND pour. L4 is the "bottom"/inside (facing the carrier). The MAX10 E144 body height (~1.6 mm) is well within the 5 mm mating gap, so the FPGA and all other components fit on L4 for single-sided assembly by JLCPCB. L4 faces the carrier when the module is fitted (FPGA up, Section 6.1).
 - 4 x M3 holes near the corners (GRS:265-276 for context); the carrier holds the standoffs (OIL:684).
 - **Keying (M-2 (a)):** J4 is moved 3 mm towards the centre, so the connector set fits in only one rotation even if the
   connector bodies have no polarization:
@@ -1170,6 +1171,7 @@ The forthcoming keyboard-tool file is a later production layout input, not a mod
 
 | Part / requirement | Status | Owner-confirmed supplier codes / next action |
 | --- | --- | --- |
+| `SIT1602AI-22-33E-10.000000D`, 10 MHz MEMS XO | Confirmed by owner, Entry 51; 3.2 x 2.5 x 0.75 mm, OE, 3.3 V, +/-25 ppm | DigiKey `1473-SIT1602AI-22-33E-10.000000-ND`; Mouser `listed by MPN`; JLCPCB `C1180334`. **No existing KiCad symbol, footprint or 3D model** — custom library entry required from datasheet. See engineering work note below. |
 | `ERJ-2RKF22R0X`, 22 ohm 1% 0402 TDO | Confirmed, Entry 24; fitted on module | DigiKey `P22.0LCT-ND`; Mouser `667-ERJ-2RKF22R0X`; JLCPCB `C413049` |
 | `ERJ-2RKF68R0X`, 68 ohm 1% 0402 TCK | Confirmed, Entry 26; fitted on module | DigiKey `P68.0LCT-ND`; Mouser `667-ERJ-2RKF68R0X`; JLCPCB `C413060` |
 | `QSS-025-01-L-D-A-GP-K`, four/module | Existing BOM:164; retained exactly | No new owner sourcing question |

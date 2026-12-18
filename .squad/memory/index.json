@@ -288,5 +288,15 @@
     "status": "active",
     "createdAt": "2026-12-07T09:12:17.130Z",
     "updatedAt": "2026-12-07T09:12:17.130Z"
+  },
+  {
+    "id": "2edc28a0-fb4d-4589-b18b-4e41dfc46703",
+    "class": "LOCAL",
+    "loadGuidance": "ON-DEMAND",
+    "title": "Enigma-NG directives - standing rules",
+    "path": ".squad\\memory\\local\\jordan-enigma-ng-directives-standing-rules-2edc28a0.md",
+    "status": "active",
+    "createdAt": "2026-12-18T12:52:06.361Z",
+    "updatedAt": "2026-12-18T12:52:06.361Z"
   }
 ]

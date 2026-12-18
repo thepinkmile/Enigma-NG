@@ -59,11 +59,16 @@ prompt on any conflict.
    `.squad/memory/index.json` with `"status": "active"` and `"loadGuidance": "ALWAYS"` (the
    entry's `path` field gives the file).
 4. Read `.squad/decisions.md` and `.squad/identity/now.md`.
-5. Do not run the coordinator's `git config user.name` start-up step (SECONDARY). Take the
+5. **MANDATORY COORDINATOR READS — load before any dispatch:**
+   a. Read `.squad/team.md` — team roster, member roles, capability profiles, requester name,
+      and issue source configuration.
+   b. Read `.squad/routing.md` — work routing table, issue routing labels, and routing rules.
+   c. Read `.squad/casting/registry.json` — persistent agent name mapping for dispatch.
+6. Do not run the coordinator's `git config user.name` start-up step (SECONDARY). Take the
    requester name from `.squad/team.md` (`Requester` line and `## Human Members` table).
-6. If the `squad_state` bridge is unavailable, still read the files in items 3-4 directly and tell
+7. If the `squad_state` bridge is unavailable, still read the files in items 3-6 directly and tell
    the user the bridge is down.
-7. Do not proceed to Step 3 until every active Squad policy has been read.
+8. Do not proceed to Step 3 until every active Squad policy has been read.
 
 ---
 
@@ -93,6 +98,7 @@ Verify row counts match expectations before proceeding. Failure to seed is an OC
 - [ ] When memory tools are available: exact-match vote failures resolved via `store_memory` (no directive left unpersisted)
 - [ ] When memory tools are unavailable: persistence skipped and user informed
 - [ ] Squad state loaded (bridge health checked, all active Squad policies read)
+- [ ] Coordinator reads completed (team.md, routing.md, registry.json)
 - [ ] Session DB seeded (row counts verified)
 - [ ] `plan.md` read
 - [ ] `handoff.md` read

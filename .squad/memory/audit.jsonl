@@ -48,3 +48,4 @@
 {"timestamp":"2026-12-07T09:12:17.141Z","action":"write","id":"d7c15f28-1923-49fb-8508-4ac996f45bc8","class":"DECISION","title":"User directive - 2026-12-07 library git history ban","path":".squad\\decisions\\inbox\\izzy-via-copilot-user-directive-2026-12-07-library-git-history-ban-d7c15f28.md","reason":"Content is allowed for governed local memory","actor":"Izzy (via Copilot)","provider":"local"}
 {"timestamp":"2026-12-07T09:35:48.126Z","action":"search","reason":"Search returned 16 result(s)"}
 {"timestamp":"2026-12-15T10:13:32.577Z","action":"search","reason":"Search returned 16 result(s)"}
+{"timestamp":"2026-12-18T12:52:06.363Z","action":"write","id":"2edc28a0-fb4d-4589-b18b-4e41dfc46703","class":"LOCAL","title":"Enigma-NG directives - standing rules","path":".squad\\memory\\local\\jordan-enigma-ng-directives-standing-rules-2edc28a0.md","reason":"Content is allowed for governed local memory","actor":"Jordan","provider":"local"}

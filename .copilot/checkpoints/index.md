@@ -210,3 +210,4 @@ Checkpoints are listed in chronological order. Checkpoint 1 is the oldest, highe
 | 203 | Encoder_Module R4 and PoC r7 accepted; owner Entries 23-24 noted | 203-encoder-module-r4-poc-r7-owner-entries-23-24.md |
 | 204 | KiCad library T521/QTS-K import, load repair and LIBRARY_NOTES audit | 204-kicad-library-import-repair-notes-audit.md |
 | 205 | Two KiCad capture holds: vendor files downloaded; LED review follows | 205-kicad-capture-holds-then-led.md |
+| 206 | Session reconciliation; library task dispatched, crashed, load failure found | 206-session-reconciliation-and-library-load-failure.md |
