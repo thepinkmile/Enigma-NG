@@ -7,6 +7,22 @@ keep near the design docs but is **not** itself a source of design truth.
 
 ## ⏭️ Next Session — Start Here
 
+**2026-12-19 - checkpoint 207.** The library fix-and-verify task is COMPLETE - do NOT re-run the
+checkpoint 206 repair order. Follow `.copilot\SESSION_START.md`, then read
+`.copilot\checkpoints\207-library-repair-verification-launcher-tuning.md` for the open items:
+(1) owner-triggered perf recording before the laptop reboot (this session's strata engine predates
+the capture scripts; record manually via `/metrics` counter deltas per
+`.copilot\agent-launchers\performance-log.md` - the team must not sample proactively), (2) backlog
+re-ordering review (owner suspects wrong order / missing blockers), (3) T521B106M016ATE100
+requirements joint review (closes PoC CL9 Q1), (4) full library verification pass (139-vs-158
+symbol accounting, `.mod`-vs-`.pretty` divergence list, `3D_Models` `.stp` quirk renames,
+agent-scripts index legacy lint), (5) owner decision on the 7499111121A legacy `.mod` `$MODULE`
+block rebuild (LED pads NPTH-vs-THT + mirrored coordinates), (6) review of the tuned launcher
+scripts and first real-session perf CSVs. All of today's file changes are uncommitted - git
+staging and commits are owner-only per SECONDARY.
+
+### Prior handoff (2026-12-18 - checkpoint 206)
+
 **2026-12-18 - checkpoint 206.** Follow `.copilot\SESSION_START.md`, then read
 `.copilot\checkpoints\206-session-reconciliation-and-library-load-failure.md` and resume in its
 order: (1) repair `SamacSys_Parts.kicad_sym` so it loads in KiCad 10 (BOM + line-1 splice;

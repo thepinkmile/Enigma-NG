@@ -298,5 +298,15 @@
     "status": "active",
     "createdAt": "2026-12-18T12:52:06.361Z",
     "updatedAt": "2026-12-18T12:52:06.361Z"
+  },
+  {
+    "id": "490df707-296d-4be6-b063-741b212c45fc",
+    "class": "DECISION",
+    "loadGuidance": "ALWAYS",
+    "title": "User directive - offline session model rule (Qwen4 local)",
+    "path": ".squad\\decisions\\inbox\\izzy-via-copilot-user-directive-offline-session-model-rule-qwen4-local-490df707.md",
+    "status": "active",
+    "createdAt": "2026-12-19T11:17:59.729Z",
+    "updatedAt": "2026-12-19T11:17:59.729Z"
   }
 ]

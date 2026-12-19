@@ -17,6 +17,75 @@ Scripts unrelated to the library, such as datasheet conversion, do not require t
 
 ---
 
+## bisect_kicad_sym.py
+
+**Purpose:** Bisects a `.kicad_sym` file to find symbol blocks that fail to load. Parses the file
+into top-level symbol blocks (string-aware paren matching), probes subsets with
+`kicad-cli sym export svg`, and reports the failing symbol(s). Read-only.
+
+**Usage:**
+
+```powershell
+python .copilot\agent-scripts\bisect_kicad_sym.py <sym-file> <kicad-cli> <workdir>
+```
+
+**Notes:**
+
+- Generic diagnostic for any `.kicad_sym` file; developed during the 2026-12-19 library repair
+- For whole-library repair prefer `repair_kicad_library.py --validate`, which does per-item
+  bisection internally; use this when triaging a hand-edited or freshly imported file in isolation
+- `test_sym_variants.py` (retired to `.recycle-bin/agent-scripts-retired-20261219/`) imported its
+  `parse_blocks()` helper; nothing currently indexed depends on it
+
+---
+
+## bisect_lib.py
+
+**Purpose:** Bisects a legacy `.lib` file to find `DEF` blocks that fail `kicad-cli sym upgrade`.
+Builds minimal libraries (header + subset of `DEF` blocks) in the output directory and reports
+which single blocks (or minimal prefix) fail. Read-only.
+
+**Usage:**
+
+```powershell
+python .copilot\agent-scripts\bisect_lib.py <lib> <kicad-cli> <outdir>
+```
+
+**Notes:**
+
+- Generic diagnostic for any EESchema-LIBRARY-format `.lib` file
+- Companion to `bisect_kicad_sym.py` for the legacy format
+
+---
+
+## bom_append_new_boards.py
+
+**Purpose:** Appends per-board BOM rows from each board's own `Design_Spec.md` `§Bill of Materials`
+table into `design/Electronics/Consolidated_BOM.md`, mapping each board's 12-column schema
+(RefDes | Specification | MPN | Manufacturer | DigiKey PN | Mouser PN | JLCPCB PN |
+Alt Supplier + PN | Notes | Footprint Available | Footprint Downloaded | Qty) onto the
+Consolidated BOM's wider per-board-Qty-column schema. Edit the `boards` list at the top of the
+script (board folder name → consolidated board code) before running.
+
+**Usage:**
+
+```powershell
+python .copilot\agent-scripts\bom_append_new_boards.py
+```
+
+**Notes:**
+
+- Reusable whenever a new board's BOM is ready to fold into the Consolidated BOM (saved as a
+  reusable script during the checkpoint-197 top-level docs merge sweep)
+- Appended rows are NOT deduplicated against existing shared-component rows — run a manual
+  reconciliation pass afterwards if components are shared across boards
+- System Qty for appended rows equals that board's own per-board Qty (assumes one board per
+  system); adjust manually for boards present multiple times per system or variant-specific boards
+- Only pulls the board's own BOM table — per-variant-only parts are not pulled and must be
+  merged separately; retiring-board column removal is a separate one-off transform
+
+---
+
 ## convert_mod_to_pretty.py
 
 **Purpose:** Converts a KiCAD legacy `.mod` footprint library into individual `.kicad_mod` files inside a `.pretty` directory, using KiCAD's `pcbnew` LEGACY plugin. Also provides backport mode to re-append `.kicad_mod` files back into a `.mod` file (Step 3 of the library upgrade workflow).
@@ -35,6 +104,26 @@ python convert_mod_to_pretty.py --backport <source.pretty/> <output.mod>
 - Requires KiCAD 10.0 Python at `C:\Program Files\KiCad\10.0\bin\python.exe`
 - `FootprintSave` on SEXP-loaded footprints hangs in both KiCAD 9.0 and 10.0 (known bug). Use pure text extraction for backports instead.
 - `backport_kicad_mod_to_legacy()` at line 94 is broken due to this hang; use `fp_backport_step3.py` or direct text manipulation as the workaround.
+
+---
+
+## extract_sym_pins.py
+
+**Purpose:** Extracts pin and property details for one named symbol from
+`src\Electronics\Library\SamacSys_Parts.kicad_sym` (string-aware balanced block extraction).
+Prints a compact summary only.
+
+**Usage:**
+
+```powershell
+python .copilot\agent-scripts\extract_sym_pins.py <SYMBOL_NAME>
+```
+
+**Notes:**
+
+- Without an argument it defaults to the 2026-12-19 debug symbol; always pass a symbol name
+- Read-only; complements `repair_kicad_library.py --compare-lib` when spot-checking a single
+  symbol's pins, types and properties
 
 ---
 
@@ -188,6 +277,26 @@ existing assets. Exit codes: `0` OK, `1` plan errors or `--check-notes` issues, 
 
 ---
 
+## inspect_kicad_sym_structure.py
+
+**Purpose:** Read-only structural inspection of `src\Electronics\Library\SamacSys_Parts.kicad_sym`
+(string-aware tokenizer, comment stripping). Prints a summary only: top-level symbol count,
+structural health (paren balance, nesting anomalies), no writes.
+
+**Usage:**
+
+```powershell
+python .copilot\agent-scripts\inspect_kicad_sym_structure.py
+```
+
+**Notes:**
+
+- Fast first-pass triage before running `repair_kicad_library.py` or
+  `import_kicad_part.py --check-notes`, which cover the same ground with more detail
+- Stdlib Python 3 only; read-only
+
+---
+
 ## test_import_kicad_part.py
 
 **Purpose:** Round-trip tests for the NEW → LEGACY converters in `import_kicad_part.py`. They use parts that already exist in both formats:
@@ -308,3 +417,49 @@ python .copilot\agent-scripts\reconcile_erm8_010.py --apply [--kicad-cli PATH]
   are identical.
 - Requires the extracted downloads in `temp\_snapeda_extracted\` and `temp\_cadenas_extracted\` for the first apply. Reuses
   `import_kicad_part.py` and `repair_kicad_library.py`.
+
+---
+
+## sym_sync_lib_to_kicad_sym.py
+
+**Purpose:** Syncs symbols present in `SamacSys_Parts.lib` (legacy format) but missing from
+`SamacSys_Parts.kicad_sym`: extracts the missing `DEF` blocks from the `.lib`, upgrades each to
+the modern format with `kicad-cli sym upgrade`, and inserts the resulting `(symbol ...)` blocks
+into the `.kicad_sym` before its final `)`. Sub-unit symbols (`_N_N` suffixes) are skipped.
+
+**Usage:**
+
+```powershell
+& "C:\Program Files\KiCad\10.0\bin\python.exe" .copilot\agent-scripts\sym_sync_lib_to_kicad_sym.py
+```
+
+**Notes:**
+
+- Older one-directional sync tool; for new imports prefer `import_kicad_part.py` (four-format
+  sync with the NONARY completeness gate), which supersedes this for normal workflows
+- The `KICAD_CLI` constant near the top of the script points at a KiCad 9.0 `kicad-cli` path;
+  update it (or the environment) if your KiCad install differs
+- Writes only to `src\Electronics\Library\SamacSys_Parts.kicad_sym`; run
+  `import_kicad_part.py --check-notes` afterwards to confirm `.kicad_sym` / `.lib` parity
+
+---
+
+## todos_inserts.py
+
+**Purpose:** Parses `.copilot/todos/todos.sql` and prints individual `INSERT OR IGNORE INTO todos`
+statements (id, title, status) to stdout for seeding the session SQL database (OCTONARY todo
+tracking workflow).
+
+**Usage:**
+
+```powershell
+python .copilot\agent-scripts\todos_inserts.py               # print INSERT statements
+python .copilot\agent-scripts\todos_inserts.py > inserts.sql # redirect to a file
+```
+
+**Notes:**
+
+- Uses repo-relative paths only — resolves the repo root from the script's own location, so it
+  runs from any working directory
+- Handles `todos.sql` only; `deps.sql` rows still need to be applied to the session DB separately
+- Titles with embedded single quotes are escaped

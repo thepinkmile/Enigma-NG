@@ -432,6 +432,9 @@ src/Electronics/Library/temp/
 # Wireframe render previews — committed to repo
 # design/Software/GUI_App/Wireframes/renders/
 
+# Temporary folder for in-progress backups and scripts
+temp/
+
 # Temporarily ignore MAX10 DVD extraction folder
 .copilot/discussions/max-10-fpga-details/MAXPROLOGIC_FPGA_PROJECT_2.7_DVD/
 # Squad: ignore runtime state (logs, inbox, sessions)

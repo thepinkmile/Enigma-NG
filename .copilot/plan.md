@@ -6,7 +6,25 @@
 
 ---
 
-## Current Status (2026-12-18 - checkpoint 206; library load failure open)
+## Current Status (2026-12-19 - checkpoint 207; library repaired, verified and current)
+
+**Resume here first.** Read
+`.copilot\checkpoints\207-library-repair-verification-launcher-tuning.md`.
+
+The owner-approved KiCad library fix-and-verify task is COMPLETE: all four formats load in KiCad 10
+(139 symbols / 158 `.lib`+`.dcm` / 135 footprints / 135 modules), the 3034TR footprint was repaired
+from vendor data (capture hold lifted), Wurth 150060RV75240 was imported, 7499111121A was brought to
+full NONARY compliance, and T521/QSS/QTS were verified against their vendor sources with the
+discussion-folder packages retired. `LIBRARY_NOTES.md` reflects true state and lints clean. The
+Squad decisions backlog (20 + 4 entries) was merged into `.squad\decisions.md`, the agent-scripts
+folder was audited and triaged (16 indexed scripts remain), and `.copilot\agent-launchers\` gained
+an index, a performance log with semi-automatic tokens/sec capture, and tuned launcher scripts
+awaiting owner review. Open items: owner-triggered perf recording before the laptop reboot,
+backlog re-ordering review, the T521 requirements joint review, the full symbol-accounting
+verification pass, the 7499111121A legacy `.mod` block rebuild decision, and launcher/perf-CSV
+review. All of today's changes are uncommitted - git is owner-only (SECONDARY).
+
+### Prior status (2026-12-18 - checkpoint 206; library load failure open)
 
 **Resume here first.** Read
 `.copilot\checkpoints\206-session-reconciliation-and-library-load-failure.md`.

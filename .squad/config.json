@@ -1,10 +1,4 @@
 {
   "version": 1,
-  "defaultModel": "fusion",
-  "agentModelOverrides": {
-    "junior-electronics-engineer": "gpt-5.6-luna",
-    "junior-software-engineer": "gpt-5.6-luna",
-    "senior-electronics-engineer": "gpt-6.1-sol",
-    "senior-software-engineer": "gpt-6.1-sol"
-  }
+  "defaultModel": "fusion"
 }
