@@ -117,3 +117,24 @@ Copy this block to the end of `## Entries` for each measured session and fill in
 ## Entries
 
 <!-- Append new session entries below this line, newest last. No fabricated numbers. -->
+
+### 2026-12-19  --  strata
+
+| Field | Value |
+| :--- | :--- |
+| Engine version | strata build 0.1.84 (per /metrics engine block) |
+| Launcher | start-qwen-strata.ps1 (original PRE-tuning version; defaults: --context 512k --kv q4_0 --vision cpu --access local --port 8080 --no-tui --yes) |
+| Model | qwen4-35b-a3b-ud-iq4_xs (strata ud-iq4_xs, Qwen4-35B-A3B MTP) |
+| Context | 524288 |
+| Offload | STRATA_PIN_BY_NEED=1; vram-reserve-mib=650; engine expert_cache_mib 1355 (834 of 10240 experts resident); vram_free_mib 735 at capture |
+| Threads | pool_workers 15 (STRATA_PIN_BY_NEED=1) |
+| KV cache | q4_0 (kv_resident 16384) |
+| Batch | prefill=4096 (script --set); engine prefill_cap 2048, prefill_stages 1 |
+| Spec decode | mtp drafting (spec 12, mtp_max 3, lookup 3); acceptance 239,411/308,469 = 77.6% |
+| Strata --set keys | vram-reserve-mib=650, kv-resident=16384, prefill=4096 |
+| Prefill (avg tok/s) | ~1,221 aggregate token-weighted (26.78M processed tokens / 21,926 s prompt time); per-request big-read range 1,040-1,180. Source: engine totals block, single snapshot 2026-12-19 21:25 UTC. 49.9% of all 53.47M prompt tokens were served from cache reuse (26.69M reused) |
+| Decode (avg tok/s) | 55.1 token-weighted session average (415,511 output tokens / 7,538.5 s decode); per-request range 36.7-108.7; engine tok_s_mean 52.8. Source: same snapshot |
+| Requests measured | 439 |
+| Hardware notes | RTX 5070 Laptop 8 GB (7.03/8.55 GB VRAM at capture), Core Ultra 9 275HX (24c/24t), RAM 51.1/68.1 GB; GPU 68 C at 33 W/115 W mid-turn; PCIe gen5 negotiated at x8 width (engine bottleneck flag: width 8 of max 16); plugged in |
+| Change under test | Baseline -- original pre-tuning strata configuration (reference point for the tuned launcher: --tune quick, safe-kill, param blocks) |
+| Free notes | Manual capture per owner approval (this engine predates the automated /metrics polling job). Method: single /metrics JSON snapshot; averages from the engine's cumulative totals block (exact aggregates, not gauge samples). Session span 10 h 38 m (engine uptime from ~10:47 UTC). Workload: library repair/verification day (coordinator + 4 sub-agents). Cache reuse saved ~26.7M token re-reads. PCIe x8 width flagged by the engine as a potential bottleneck -- worth investigating slot/link in future tuning. |
