@@ -138,3 +138,24 @@ Copy this block to the end of `## Entries` for each measured session and fill in
 | Hardware notes | RTX 5070 Laptop 8 GB (7.03/8.55 GB VRAM at capture), Core Ultra 9 275HX (24c/24t), RAM 51.1/68.1 GB; GPU 68 C at 33 W/115 W mid-turn; PCIe gen5 negotiated at x8 width (engine bottleneck flag: width 8 of max 16); plugged in |
 | Change under test | Baseline -- original pre-tuning strata configuration (reference point for the tuned launcher: --tune quick, safe-kill, param blocks) |
 | Free notes | Manual capture per owner approval (this engine predates the automated /metrics polling job). Method: single /metrics JSON snapshot; averages from the engine's cumulative totals block (exact aggregates, not gauge samples). Session span 10 h 38 m (engine uptime from ~10:47 UTC). Workload: library repair/verification day (coordinator + 4 sub-agents). Cache reuse saved ~26.7M token re-reads. PCIe x8 width flagged by the engine as a potential bottleneck -- worth investigating slot/link in future tuning. |
+
+### 2026-12-20  --  strata  (INITIAL / PARTIAL ANALYSIS -- session in progress, NOT a tuning decision)
+
+| Field | Value |
+| :--- | :--- |
+| Engine version | strata build 0.1.84 (per /metrics engine block) |
+| Launcher | start-qwen-strata.ps1 (tuned version; owner restarted the session with the new tuned script) |
+| Model | qwen4-35b-a3b-ud-iq4_xs (strata ud-iq4_xs, Qwen4-35B-A3B MTP) |
+| Context | 524288 |
+| Offload | engine block: expert_cache_mib 1343 (827 of 10240 expert slots resident); vram_free_mib 749 at capture |
+| Threads | pool_workers 15 |
+| KV cache | q4_0 (kv_resident 16384) |
+| Batch | engine prefill_cap 1024, prefill_stages 1 (baseline entry recorded prefill_cap 2048 -- engine-side difference worth noting at formal review) |
+| Spec decode | mtp drafting (spec 12, mtp_max 3, lookup 3); acceptance 95,093/124,028 = 76.7% |
+| Strata --set keys | not independently re-verified for this entry; the /metrics engine block above reflects the tuned launch config. Exact --set list to be confirmed at the formal entry. |
+| Prefill (avg tok/s) | ~642 token-weighted (4,025,069 non-reuse prompt tokens / 6,268.5 s prompt time). 85.4% of all 27.64M prompt tokens were served from conversation-cache reuse (23.61M reused). Source: single /metrics snapshot 2026-12-20 09:18 UTC, engine cumulative totals block -- same exact-aggregate method as the 2026-12-19 baseline entry. |
+| Decode (avg tok/s) | 29.9 token-weighted (163,986 output tokens / 5,489.6 s decode). Same snapshot. |
+| Requests measured | 198 (cumulative engine totals since 2026-12-19 21:39 UTC -- the tuned launcher's server start; spans the server's whole lifetime including overnight idle and earlier sessions, not just this interactive session) |
+| Hardware notes | RTX 5070 Laptop 8 GB (7.01/8.55 GB VRAM at capture), Core Ultra 9 275HX (24c/24t), RAM 64.6/68.1 GB; GPU 74 C at 66.5 W/85 W limit at capture; PCIe gen5 negotiated at x8 width (engine still flags width 8 of max 16 as bottleneck); plugged in |
+| Change under test | Tuned strata launcher vs the 2026-12-19 baseline (pre-tuning) entry |
+| Free notes | INITIAL/PARTIAL -- session still in progress; formal tuning determinations wait for complete-session stats (owner rule: no guess-work analysis). AUTOMATED CAPTURE UNAVAILABLE for this session: temp\agent-launcher-perf\strata-perf.csv is absent (the directory exists, created 2026-12-19 21:39 UTC, but contains no rows -- the 30 s /metrics polling job produced no persisted samples; investigate at formal review, no fix attempted here). Numbers above are therefore from a single manual /metrics snapshot, mid-session. Owner qualitative comment (verbatim): "this session does indeed feel very much quicker to respond that the previous one. startup was noticably quicker even with the tuning step". Baseline comparison (CAVEATED -- different workload mix, snapshot mid-session, server totals span ~11.6 h incl. idle): baseline decode 55.1 tok/s vs 29.9 here; baseline prefill ~1,221 tok/s vs ~642 here. The apparent drop is not interpretable from partial data -- short tool-call-heavy turns depress both averages relative to the baseline's long-form review workload -- and no conclusion should be drawn until a complete-session capture exists. |

@@ -224,15 +224,23 @@ try {
     }
     Write-Host "Connected model ID: $ExactModelId" -ForegroundColor Cyan
 
-    # NEW: semi-automatic perf capture (Izzy-approved). Polls the server's Prometheus /metrics
+    # Semi-automatic perf capture (Izzy-approved). Polls the server's /metrics endpoint
     # every 30 s in a background job and appends one CSV row per sample to
     # <repo>\temp\agent-launcher-perf\strata-perf.csv (git-ignored). Polling gauges were chosen
-    # over a single exit-time counter snapshot because the live_tok_s / live_prefill_tok_s_mean
+    # over a single exit-time counter snapshot because the live tok_s / prefill_tok_s_mean
     # gauges give continuous rate readings even when requests overlap; the token counters are
     # recorded too so exact session averages (counter delta / wall time) can still be computed
     # offline from the first and last rows. Best-effort only: the job swallows its own errors, and
     # the finally block stops it before any cleanup, so capture can never block strata shutdown.
     # The 1440-sample (12 h) cap prevents an orphaned infinite loop if the parent dies abruptly.
+    # FIX 2026-12-20: Strata build 0.1.84 serves /metrics as single-line JSON (Content-Type
+    # application/json), NOT Prometheus text. The original Prometheus-style regexes therefore
+    # never matched, the write branch never ran, and the CSV stayed empty for the whole session.
+    # The job now parses JSON first (live.tok_s / live.prefill_tok_s_mean / totals.prompt_tokens /
+    # totals.output_tokens) and falls back to the Prometheus regexes only if the response is not
+    # JSON, so a future engine that reverts to text format is still captured. Rows are appended
+    # with Add-Content (exactly one header, written once when the file is created; each row is
+    # flushed by the closing Add-Content call). The documented 8-column schema is unchanged.
     try {
         $RepoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
         $PerfDir  = Join-Path $RepoRoot 'temp\agent-launcher-perf'
@@ -241,30 +249,43 @@ try {
         $MetricsUrl = "http://127.0.0.1:$Port/metrics"
         $PerfJob = Start-Job -ScriptBlock {
             param($Url, $CsvPath, $Model, $Context)
+            $Header = 'UtcTimestamp,Engine,Model,ContextTokens,LiveDecodeTokS,LivePrefillTokS,PromptTokensTotal,GeneratedTokensTotal'
+            if (-not (Test-Path $CsvPath)) { Set-Content -Path $CsvPath -Value $Header }
             for ($i = 0; $i -lt 1440; $i++) {
                 try {
                     $Text = (Invoke-WebRequest -Uri $Url -UseBasicParsing -TimeoutSec 5).Content
-                    $Decode  = [regex]::Match($Text, '(?m)^live_tok_s\s+([-\d.eE]+)').Groups[1].Value
-                    $Prefill = [regex]::Match($Text, '(?m)^live_prefill_tok_s_mean\s+([-\d.eE]+)').Groups[1].Value
-                    $PromptT = [regex]::Match($Text, '(?m)^vllm:prompt_tokens_total\s+([-\d.eE]+)').Groups[1].Value
-                    $GenT    = [regex]::Match($Text, '(?m)^vllm:generation_tokens_total\s+([-\d.eE]+)').Groups[1].Value
-                    if ($Decode -or $GenT) {
-                        [pscustomobject]@{
-                            UtcTimestamp       = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm:ss')
-                            Engine             = 'strata'
-                            Model              = $Model
-                            ContextTokens      = $Context
-                            LiveDecodeTokS     = $Decode
-                            LivePrefillTokS    = $Prefill
-                            PromptTokensTotal  = $PromptT
-                            GeneratedTokensTotal = $GenT
-                        } | Export-Csv -Path $CsvPath -NoTypeInformation -Append
+                    $Decode = $Prefill = $PromptT = $GenT = ''
+                    $J = $null
+                    try { $J = $Text | ConvertFrom-Json } catch { $J = $null }
+                    if ($null -ne $J) {
+                        # Strata JSON metrics (build 0.1.84+): live gauges + cumulative totals
+                        if ($null -ne $J.live.tok_s)               { $Decode  = $J.live.tok_s }
+                        if ($null -ne $J.live.prefill_tok_s_mean) { $Prefill = $J.live.prefill_tok_s_mean }
+                        if ($null -ne $J.totals.prompt_tokens)    { $PromptT = $J.totals.prompt_tokens }
+                        if ($null -ne $J.totals.output_tokens)    { $GenT    = $J.totals.output_tokens }
+                    } else {
+                        # Fallback: Prometheus text format
+                        $Decode  = [regex]::Match($Text, '(?m)^live_tok_s\s+([-\d.eE]+)').Groups[1].Value
+                        $Prefill = [regex]::Match($Text, '(?m)^live_prefill_tok_s_mean\s+([-\d.eE]+)').Groups[1].Value
+                        $PromptT = [regex]::Match($Text, '(?m)^vllm:prompt_tokens_total\s+([-\d.eE]+)').Groups[1].Value
+                        $GenT    = [regex]::Match($Text, '(?m)^vllm:generation_tokens_total\s+([-\d.eE]+)').Groups[1].Value
+                    }
+                    if ($Decode -or $Prefill -or $PromptT -or $GenT) {
+                        $Line = '"{0}",strata,"{1}",{2},"{3}","{4}",{5},{6}' -f `
+                            (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm:ss'), $Model, $Context, `
+                            $Decode, $Prefill, $PromptT, $GenT
+                        Add-Content -Path $CsvPath -Value $Line
                     }
                 } catch { }   # server not up yet / transient scrape failure: just try again next tick
                 Start-Sleep -Seconds 30
             }
         } -ArgumentList $MetricsUrl, $PerfCsv, $ExactModelId, $StrataContext
-        Write-Host "Perf capture running -> $PerfCsv (30 s samples)" -ForegroundColor DarkGray
+        if ($PerfJob.State -eq 'Failed') {
+            Write-Warning "Perf capture job failed to start (launcher unaffected): $(($PerfJob | Receive-Job -ErrorAction SilentlyContinue) -join ' ')"
+            $PerfJob = $null
+        } else {
+            Write-Host "Perf capture running -> $PerfCsv (30 s samples)" -ForegroundColor DarkGray
+        }
     } catch {
         Write-Warning "Perf capture could not start (launcher unaffected): $_"
         $PerfJob = $null
