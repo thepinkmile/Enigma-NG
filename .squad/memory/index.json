@@ -162,132 +162,145 @@
   {
     "id": "58f585c6-d8f4-4cf1-97ab-156064e21741",
     "class": "DECISION",
-    "loadGuidance": "ALWAYS",
+    "loadGuidance": "ARCHIVE",
     "title": "Plugboard patch-jack loom is separate from PCB interconnects",
     "path": ".squad\\decisions\\inbox\\squad-plugboard-patch-jack-loom-is-separate-from-pcb-interconnects-58f585c6.md",
-    "status": "active",
+    "status": "deleted",
     "createdAt": "2026-11-05T12:39:20.074Z",
-    "updatedAt": "2026-11-05T12:39:20.074Z"
+    "updatedAt": "2026-12-19T23:06:13.489Z",
+    "deletedAt": "2026-12-19T23:06:13.489Z"
   },
   {
     "id": "4b385262-ff5b-47b0-8bde-a549ce2eaed9",
     "class": "DECISION",
-    "loadGuidance": "ALWAYS",
+    "loadGuidance": "ARCHIVE",
     "title": "MAX 10 follows PoC decisions and completed Cypher merge",
     "path": ".squad\\decisions\\inbox\\squad-max-10-follows-poc-decisions-and-completed-cypher-merge-4b385262.md",
-    "status": "active",
+    "status": "deleted",
     "createdAt": "2026-11-05T12:39:57.602Z",
-    "updatedAt": "2026-11-05T12:39:57.602Z"
+    "updatedAt": "2026-12-19T23:06:13.276Z",
+    "deletedAt": "2026-12-19T23:06:13.276Z"
   },
   {
     "id": "d5366be6-4ddf-47e0-954f-4bb668db3418",
     "class": "DECISION",
-    "loadGuidance": "ALWAYS",
+    "loadGuidance": "ARCHIVE",
     "title": "Approved USM interfaces are settled, not awaiting unification",
     "path": ".squad\\decisions\\inbox\\squad-approved-usm-interfaces-are-settled-not-awaiting-unification-d5366be6.md",
-    "status": "active",
+    "status": "deleted",
     "createdAt": "2026-11-05T14:00:06.105Z",
-    "updatedAt": "2026-11-05T14:00:06.105Z"
+    "updatedAt": "2026-12-19T23:06:13.437Z",
+    "deletedAt": "2026-12-19T23:06:13.437Z"
   },
   {
     "id": "769982fc-4dba-4543-9528-a653b36cdda0",
     "class": "DECISION",
-    "loadGuidance": "ALWAYS",
+    "loadGuidance": "ARCHIVE",
     "title": "User directive - 2026-11-30 - answer questions about non-required topics substantively",
     "path": ".squad\\decisions\\inbox\\izzy-via-copilot-user-directive-2026-11-30-answer-questions-about-non-required-to-769982fc.md",
-    "status": "active",
+    "status": "deleted",
     "createdAt": "2026-11-30T12:51:07.697Z",
-    "updatedAt": "2026-11-30T12:51:07.697Z"
+    "updatedAt": "2026-12-19T23:06:13.457Z",
+    "deletedAt": "2026-12-19T23:06:13.457Z"
   },
   {
     "id": "8e87da48-153a-4336-93d2-30a8ed06697f",
     "class": "DECISION",
-    "loadGuidance": "ALWAYS",
+    "loadGuidance": "ARCHIVE",
     "title": "User directive - 2026-11-30 PoC advice style",
     "path": ".squad\\decisions\\inbox\\izzy-via-copilot-user-directive-2026-11-30-poc-advice-style-8e87da48.md",
-    "status": "active",
+    "status": "deleted",
     "createdAt": "2026-11-30T19:11:50.143Z",
-    "updatedAt": "2026-11-30T19:11:50.143Z"
+    "updatedAt": "2026-12-19T23:06:19.320Z",
+    "deletedAt": "2026-12-19T23:06:19.320Z"
   },
   {
     "id": "25039df5-f1fb-405d-aac9-ecda12fd5124",
     "class": "DECISION",
-    "loadGuidance": "ALWAYS",
+    "loadGuidance": "ARCHIVE",
     "title": "User directive - discussions folder edit scope",
     "path": ".squad\\decisions\\inbox\\izzy-via-copilot-user-directive-discussions-folder-edit-scope-25039df5.md",
-    "status": "active",
+    "status": "deleted",
     "createdAt": "2026-12-01T07:06:53.299Z",
-    "updatedAt": "2026-12-01T07:06:53.299Z"
+    "updatedAt": "2026-12-19T23:06:13.409Z",
+    "deletedAt": "2026-12-19T23:06:13.409Z"
   },
   {
     "id": "d148a48f-aa0a-4ea8-8a73-09002611918a",
     "class": "DECISION",
-    "loadGuidance": "ALWAYS",
+    "loadGuidance": "ARCHIVE",
     "title": "Initial keyboard scope and future stabilizer variants",
     "path": ".squad\\decisions\\inbox\\squad-coordinator-initial-keyboard-scope-and-future-stabilizer-variants-d148a48f.md",
-    "status": "active",
+    "status": "deleted",
     "createdAt": "2026-12-02T13:48:00.879Z",
-    "updatedAt": "2026-12-02T13:48:00.879Z"
+    "updatedAt": "2026-12-19T23:06:13.480Z",
+    "deletedAt": "2026-12-19T23:06:13.480Z"
   },
   {
     "id": "340d3f96-2db1-4402-982d-ea320fe23329",
     "class": "DECISION",
-    "loadGuidance": "ALWAYS",
+    "loadGuidance": "ARCHIVE",
     "title": "Keyboard minimum inter-key clearance",
     "path": ".squad\\decisions\\inbox\\squad-coordinator-keyboard-minimum-inter-key-clearance-340d3f96.md",
-    "status": "active",
+    "status": "deleted",
     "createdAt": "2026-12-02T14:58:33.145Z",
-    "updatedAt": "2026-12-02T14:58:33.145Z"
+    "updatedAt": "2026-12-19T23:08:19.209Z",
+    "deletedAt": "2026-12-19T23:08:19.209Z"
   },
   {
     "id": "5af02e9c-4322-4f0d-90c7-93216c6d3e84",
     "class": "DECISION",
-    "loadGuidance": "ALWAYS",
+    "loadGuidance": "ARCHIVE",
     "title": "Wide Enter uses two active outer switches",
     "path": ".squad\\decisions\\inbox\\squad-coordinator-wide-enter-uses-two-active-outer-switches-5af02e9c.md",
-    "status": "active",
+    "status": "deleted",
     "createdAt": "2026-12-02T15:12:47.356Z",
-    "updatedAt": "2026-12-02T15:12:47.356Z"
+    "updatedAt": "2026-12-19T23:08:24.290Z",
+    "deletedAt": "2026-12-19T23:08:24.290Z"
   },
   {
     "id": "2db21134-1b21-4366-b13c-da82a7b85061",
     "class": "DECISION",
-    "loadGuidance": "ALWAYS",
+    "loadGuidance": "ARCHIVE",
     "title": "Keyboard nominal 1U body reference is 18.25 mm square",
     "path": ".squad\\decisions\\inbox\\squad-coordinator-keyboard-nominal-1u-body-reference-is-18-25-mm-square-2db21134.md",
-    "status": "active",
+    "status": "deleted",
     "createdAt": "2026-12-02T15:22:51.959Z",
-    "updatedAt": "2026-12-02T15:22:51.959Z"
+    "updatedAt": "2026-12-19T23:08:19.246Z",
+    "deletedAt": "2026-12-19T23:08:19.246Z"
   },
   {
     "id": "d4cf1f38-160c-4c7b-b947-d62ad435acb0",
     "class": "DECISION",
-    "loadGuidance": "ALWAYS",
+    "loadGuidance": "ARCHIVE",
     "title": "Owner-accepted keyboard layout template",
     "path": ".squad\\decisions\\inbox\\squad-coordinator-owner-accepted-keyboard-layout-template-d4cf1f38.md",
-    "status": "active",
+    "status": "deleted",
     "createdAt": "2026-12-02T16:45:41.365Z",
-    "updatedAt": "2026-12-02T16:45:41.365Z"
+    "updatedAt": "2026-12-19T23:08:19.321Z",
+    "deletedAt": "2026-12-19T23:08:19.321Z"
   },
   {
     "id": "a9af7b60-c1b7-43f9-87e0-f8d0aa7d175b",
     "class": "DECISION",
-    "loadGuidance": "ALWAYS",
+    "loadGuidance": "ARCHIVE",
     "title": "User directive - LIBRARY_NOTES.md must always be current",
     "path": ".squad\\decisions\\inbox\\izzy-thepinkmile-via-copilot-user-directive-library-notes-md-must-always-be-current-a9af7b60.md",
-    "status": "active",
+    "status": "deleted",
     "createdAt": "2026-12-02T22:36:40.365Z",
-    "updatedAt": "2026-12-02T22:36:40.365Z"
+    "updatedAt": "2026-12-19T23:08:19.263Z",
+    "deletedAt": "2026-12-19T23:08:19.263Z"
   },
   {
     "id": "d7c15f28-1923-49fb-8508-4ac996f45bc8",
     "class": "DECISION",
-    "loadGuidance": "ALWAYS",
+    "loadGuidance": "ARCHIVE",
     "title": "User directive - 2026-12-07 library git history ban",
     "path": ".squad\\decisions\\inbox\\izzy-via-copilot-user-directive-2026-12-07-library-git-history-ban-d7c15f28.md",
-    "status": "active",
+    "status": "deleted",
     "createdAt": "2026-12-07T09:12:17.130Z",
-    "updatedAt": "2026-12-07T09:12:17.130Z"
+    "updatedAt": "2026-12-19T23:08:19.292Z",
+    "deletedAt": "2026-12-19T23:08:19.292Z"
   },
   {
     "id": "2edc28a0-fb4d-4589-b18b-4e41dfc46703",
@@ -302,11 +315,12 @@
   {
     "id": "490df707-296d-4be6-b063-741b212c45fc",
     "class": "DECISION",
-    "loadGuidance": "ALWAYS",
+    "loadGuidance": "ARCHIVE",
     "title": "User directive - offline session model rule (Qwen4 local)",
     "path": ".squad\\decisions\\inbox\\izzy-via-copilot-user-directive-offline-session-model-rule-qwen4-local-490df707.md",
-    "status": "active",
+    "status": "deleted",
     "createdAt": "2026-12-19T11:17:59.729Z",
-    "updatedAt": "2026-12-19T11:17:59.729Z"
+    "updatedAt": "2026-12-19T23:08:19.229Z",
+    "deletedAt": "2026-12-19T23:08:19.229Z"
   }
 ]

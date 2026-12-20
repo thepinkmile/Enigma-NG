@@ -1,40 +1,25 @@
 ---
-updated_at: 2026-12-19T18:50:00+00:00
-focus_area: Checkpoint 207 written — awaiting Scribe pass-2 confirmation, then owner perf trigger + reboot
+updated_at: 2026-12-19T23:55:00+00:00
+focus_area: Checkpoint 208 complete — symbol gap restored, .mod rebuilds done; awaiting owner morning review (T521, backlog re-order, 3 questions)
 active_issues: []
 ---
 
 # What We're Focused On
 
-## End-of-session status (2026-12-19)
+## End-of-session status (2026-12-19, overnight session)
 
-All library work is COMPLETE and reported: repair (Jordan), verification + 3034TR repair +
-cleanup (Sam), 150060RV75240 import (Jordan), 7499111121A fix-all (Sam), agent-scripts triage
-(Jordan), launcher tuning + perf capture (Jamie). Checkpoint 207 is WRITTEN:
-`.copilot/checkpoints/207-library-repair-verification-launcher-tuning.md` + index.md row +
-plan.md current-status section + handoff.md next-session section (all four repo-state deliverables).
+Checkpoint 208 written and complete. Owner triaged the checkpoint-207 open items before bed; the
+overnight work executed: Scribe decisions pass-2 (14 stale inbox entries tombstoned), Jordan audit
+(19-symbol gap found, 7499111121A .mod confirmed as renamed old LAN-TRANSFORMER footprint, SIT1602
+padless .mod), then the owner-authorised writer phase (19 symbols restored from the owner's 12-07
+backup copy, both .mod blocks rebuilt, 3D_Models cleanup, vendor zips + strays retired, index lint
+fixed). Library validates 158/158/135/135, all exit 0.
 
-**In flight:** Scribe pass 2 — merging the 4 decisions recorded after the first merge (ERF8 not
-needed; 3034TR repair + Wurth import; 7499111121A fix-all; agent-scripts cleanup directive) into
-`.squad/decisions.md`. Confirm on its report, then the session state is fully consistent.
-
-**HOLD: perf recording** — Izzy triggers it himself before his laptop reboot (strata /metrics
-counter deltas per `.copilot/agent-launchers/performance-log.md`). Do NOT sample the live engine
-proactively.
-
-## Open items carried into next session (checkpoint 207 §10)
-
-1. Owner perf trigger before reboot (manual, this session)
-2. Backlog re-ordering review (owner suspects wrong order / missing blockers)
-3. T521B106M016ATE100 requirements joint review (closes PoC CL9 Q1)
-4. Full library verification pass (symbol accounting 139-vs-158, divergence list, 3D_Models .stp
-   quirks, agent-scripts index legacy lint)
-5. Owner decision: 7499111121A legacy .mod $MODULE block rebuild (LED pads + mirrored coords)
-6. Launcher script review + first real-session perf CSV review
-7. All changes uncommitted — git is owner-only (SECONDARY)
+**Awaiting owner (morning):** T521B106M016ATE100 joint requirements review; backlog re-ordering
+review (anomalies in checkpoint 208 §6); questions: SK6812MINI-E source zip gone, SIT1602 .mod
+graphics placeholders, cosmetic alignment-hole naming. No launcher tuning this session (owner:
+stats-vs-baseline first). Tonight's git-tracked changes await owner commit (SECONDARY).
 
 ## Model policy
 
-Offline session on local Qwen4 (strata). `.squad/config.json` agentModelOverrides removed
-(owner-approved): fusion online default; offline gate inherits session model. Omit model
-parameters on all spawns in offline mode.
+Offline session on local Qwen4. Omit model parameters on all spawns; fusion online otherwise.

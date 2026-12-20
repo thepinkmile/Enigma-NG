@@ -7,6 +7,22 @@ keep near the design docs but is **not** itself a source of design truth.
 
 ## ⏭️ Next Session — Start Here
 
+**2026-12-19 - checkpoint 208.** Follow `.copilot\SESSION_START.md`, then read
+`.copilot\checkpoints\208-library-symbol-restore-mod-rebuilds-cleanup.md`. The overnight
+owner-authorised work is DONE: 19 missing symbols restored (library now 158/158/135/135, all four
+formats validate clean), 7499111121A and SIT1602 `.mod` blocks rebuilt, `3D_Models` extensions
+cleaned, redundant vendor zips and strays retired, agent-scripts index lint fixed, Scribe decisions
+pass-2 complete. Do NOT redo any of it. Awaiting the owner: (1) T521B106M016ATE100 joint
+requirements review (closes the clarifications-r9 SRC-01 row), (2) backlog re-ordering review (ready
+set + anomalies in checkpoint 208 section 6), (3) three questions: SK6812MINI-E source zip is gone
+from the repo (re-supply or drop?), SIT1602 `.mod` graphics are 10x-scale placeholders (full
+graphics rebuild?), and the 16 cosmetic unnamed alignment-hole `.mod` blocks (defer?). No launcher
+tuning this session - owner wants real-session stats vs the committed baseline first. Tonight's
+git-tracked changes (4 discussion-file retirements, agent-scripts index.md, checkpoint set) await
+owner review/commit per SECONDARY.
+
+### Prior handoff (2026-12-19 - checkpoint 207)
+
 **2026-12-19 - checkpoint 207.** The library fix-and-verify task is COMPLETE - do NOT re-run the
 checkpoint 206 repair order. Follow `.copilot\SESSION_START.md`, then read
 `.copilot\checkpoints\207-library-repair-verification-launcher-tuning.md` for the open items:

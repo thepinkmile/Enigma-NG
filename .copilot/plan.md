@@ -6,9 +6,28 @@
 
 ---
 
-## Current Status (2026-12-19 - checkpoint 207; library repaired, verified and current)
+## Current Status (2026-12-19 - checkpoint 208; symbol gap restored, .mod rebuilds done, store clean)
 
 **Resume here first.** Read
+`.copilot\checkpoints\208-library-symbol-restore-mod-rebuilds-cleanup.md`.
+
+Overnight follow-up to checkpoint 207, owner-authorised: Scribe completed the decisions pass-2 inbox
+cleanup (14 stale entries verified-merged and tombstoned). Jordan's read-only audit proved the
+"full library verification pass" was NOT done and found a real 19-symbol gap in `.kicad_sym` (lost
+between 12-07 and 12-15, pre-dating the repair), confirmed the 7499111121A `.mod` block is the old
+renamed LAN-TRANSFORMER footprint (not vendor data), found SIT1602's padless `.mod` block, and swept
+the repo for third-party content. The writer phase then restored the 19 symbols (139 -> 158, skipping
+the superseded `7499111121A`), rebuilt the 7499111121A and SIT1602 `.mod` blocks from the verified
+`.pretty` footprints, renamed 35 `3D_Models` `.stp` files and retired 4 stale/duplicate models,
+retired the redundant ERM8/10M04 vendor zips and the two strays, and fixed the agent-scripts index
+lint. Final validation: 158/158/135/135 all exit 0; both markdown files lint clean. Owner-morning
+items: the T521 joint review, the backlog re-ordering review, and three questions (SK6812MINI-E
+source gone; SIT1602 `.mod` graphics placeholders; cosmetic alignment-hole naming). Tonight's
+git-tracked changes (4 discussion-file deletions + index.md + checkpoint set) await owner commit.
+
+### Prior status (2026-12-19 - checkpoint 207; library repaired, verified and current)
+
+Read
 `.copilot\checkpoints\207-library-repair-verification-launcher-tuning.md`.
 
 The owner-approved KiCad library fix-and-verify task is COMPLETE: all four formats load in KiCad 10

@@ -212,3 +212,4 @@ Checkpoints are listed in chronological order. Checkpoint 1 is the oldest, highe
 | 205 | Two KiCad capture holds: vendor files downloaded; LED review follows | 205-kicad-capture-holds-then-led.md |
 | 206 | Session reconciliation; library task dispatched, crashed, load failure found | 206-session-reconciliation-and-library-load-failure.md |
 | 207 | Library repaired, verified and current; decisions backlog merged; launcher tuning + perf capture | 207-library-repair-verification-launcher-tuning.md |
+| 208 | Library symbol restore, .mod rebuilds and store cleanup | 208-library-symbol-restore-mod-rebuilds-cleanup.md |
