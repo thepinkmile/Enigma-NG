@@ -75,10 +75,9 @@ INSERT OR IGNORE INTO todos (id, title, status) VALUES
 ('review-pass-9',                     'Design review pass 9',                        'done'),
 ('review-pass-10',                    'Design review pass 10',                       'done'),
 ('download-missing-3d-models',        'Download remaining 3D models for library parts', 'done'),
-('review-pass-11',                    'Design review pass 11',                       'pending'),
-('review-pass-12',                    'Design review pass 12',                       'pending'),
--- review-clean-passes-gate: MUST add new review-pass-x dep to deps.sql whenever a new pass is created
-('review-clean-passes-gate',          'Gate: two consecutive clean review passes achieved', 'pending'),
+-- review-pass-11/12 + review-clean-passes-gate consolidated 2026-12-20 (owner direction) into
+-- deep-design-review-process; detail files archived to .recycle-bin/merged-tasks-20261220/
+('deep-design-review-process',        'Deep design review process - recurring review-fix-review until two consecutive clean full runs', 'pending'),
 -- Documentation improvements
 ('ascii-to-mermaid-diagrams',         'Replace ASCII flow/block diagrams with Mermaid fenced blocks', 'done'),
 -- Mermaid Diagrams
@@ -167,13 +166,18 @@ INSERT OR IGNORE INTO todos (id, title, status) VALUES
 ('merge-final-review',               'Final full review of design merge and completion sign-off',        'pending'),
 ('todo-clean-up-requirement-details', 'Cleaning up FR/DR requirement detail across design files',         'pending'),
 ('merge-diagrams-review',            'Review and update draw.io diagrams for Cypher system merge',       'done'),
-('cypher-input-led-independent-rgb-pwm-review', 'Review LED colour controls for independent per-channel RGB PWM', 'in_progress'),
+('cypher-input-led-independent-rgb-pwm-review', 'Review LED colour controls for independent per-channel RGB PWM', 'blocked'),
 ('usm-cfg-refmap-removal-review', 'Revisit USM Bank 2/CFG_REFMAP removal before next full design review', 'done'),
 ('merge-actuate-request-routing', 'Define ACTUATE_REQUEST_IN_N/OUT_N routing through Rotor and Stack-Interposer boards', 'done'),
 ('design-docs-current-only-sweep', 'Sweep all design documents for historical/rationale wording (current-design-only rule)', 'pending'),
-('encoder-module-pin-agnostic-redesign-review', 'Reviewing Encoder Module design to make it role-agnostic with direct CPLD-pin-to-connector-pin mapping', 'pending'),
+('encoder-module-pin-agnostic-redesign-review', 'Reviewing Encoder Module design to make it role-agnostic with direct CPLD-pin-to-connector-pin mapping', 'in_progress'),
 ('usm-3-part-hid-module-mechanical-review', 'Reviewing mechanical design for the new Cypher-Input/Cypher-Output/USM 3-part HID module', 'pending'),
 ('usm-template2-template1-unification-review', 'Reviewing whether USM hub connector should reuse the HID left-pair pin map for future flexibility', 'done'),
 ('usm-redesign-implementation', 'Implement the agreed User Settings Module and HID connector redesign', 'done'),
 ('mini-stack-connector-flush-protrude-review', 'Reviewing mini-stack connector flush/protrude convention', 'done'),
-('usm-extension-discussion-diagrams-integration', 'Pulling usm-redesign and extension-mechanical-usage discussion diagrams into documentation', 'done');
+('usm-extension-discussion-diagrams-integration', 'Pulling usm-redesign and extension-mechanical-usage discussion diagrams into documentation', 'done'),
+-- Backlog tree re-ordering additions (2026-12-20, owner-directed)
+('poc-board-design',                        'PoC board design (keyboard/LED PoC board)',                        'in_progress'),
+('encoder-module-poc-board',                'Encoder module PoC board - design, manufacture, test',             'pending'),
+('rotor-block-assembly-discussion',         'Rotor block assembly discussion (encoder module per rotor, I2C config, bidirectional actuation)', 'pending'),
+('requirements-definition-review',          'Requirements-definition review across all designs (FR/DR correctness, completeness, consistency)', 'pending');

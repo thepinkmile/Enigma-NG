@@ -1,0 +1,443 @@
+<mxfile host="app.diagrams.net" modified="2026-12-20T18:40:00.000Z" agent="Jamie (Enigma-NG Squad)" version="24.0.0" type="device">
+  <diagram id="page1-frontier" name="1 - Active frontier (layered)">
+    <mxGraphModel dx="1400" dy="1100" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="w1-title" value="Enigma-NG backlog dependency tree - Page 1: Active frontier, layered (rev 4, 2026-12-20)" style="text;html=1;fontSize=16;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="10" width="940" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-lg1" value="In progress (IP)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="1000" y="42" width="115" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-lg2" value="Pending (P)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="42" width="115" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-lg3" value="Done (D)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="42" width="115" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-lg4" value="Blocked (B)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="42" width="115" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-lg5" value="queued future topic" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="42" width="115" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-lgnote" value="Arrow = unblocks, points DOWNWARD. Done deps omitted (open-task edges only). Top active row laid along the row per owner instruction; the LED-&gt;merge and encoder-poc links run within/against it. Review spine: IER-1 -&gt; consolidate -&gt; merge-final -&gt; post-merge sweep -&gt; deep-design-review-process -&gt; IER-2." style="text;html=1;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="72" width="620" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-poc" value="poc-board-design&lt;br&gt;[IP]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-encpoc" value="encoder-module-poc-board&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="270" y="100" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-encpin" value="encoder-module-pin-agnostic-redesign-review&lt;br&gt;[IP]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="510" y="100" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-ddm" value="design-discussion-merge&lt;br&gt;[IP]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="770" y="100" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-emu" value="extension-mechanical-usage&lt;br&gt;[IP]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="1020" y="100" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-ddmsub" value="16 done subtasks (merge cluster)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="770" y="166" width="220" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-led" value="cypher-input-led-independent-rgb-pwm-review&lt;br&gt;[B]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="230" width="250" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-coupon" value="coupon-testing-review&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="330" y="230" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-cpld" value="cpld-production-replacement&lt;br&gt;[P] (MAX-10 candidate)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="230" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-rotor" value="rotor-block-assembly-discussion&lt;br&gt;[P - queued future topic]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="840" y="230" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-batt" value="battery-connector-final-review&lt;br&gt;[B - supplier response]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="230" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-cons" value="merge-consistency-review&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="350" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-fpn" value="full-pn-review&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="840" y="350" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-miss" value="merge-missing-components&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="470" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-docs" value="design-docs-current-only-sweep&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="330" y="470" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-fpr" value="footprint-requests-pending&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="840" y="470" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-clean" value="todo-clean-up-requirement-details&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="590" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-reqdef" value="requirements-definition-review&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="330" y="590" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-ier1" value="interim-electronics-review-1&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="590" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-ier1note" value="Other interim-electronics-review-1 deps all done" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;dashed=1;fontSize=9;align=left;" vertex="1" parent="1">
+          <mxGeometry x="840" y="590" width="240" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-consol" value="consolidate-design-spec-content&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="710" width="240" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-final" value="merge-final-review&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="830" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-post" value="post-merge-final-design-bom-sweep&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="330" y="950" width="240" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-ddp" value="deep-design-review-process&lt;br&gt;[P] (recurring review-fix-review until 2 clean runs)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="580" y="1065" width="240" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-ier2" value="interim-electronics-review-2&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="1190" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-nextnote" value="IER-3 -&gt; bom-pre-prototype-check -&gt; prototype-pcb-manufacturing + full tail: see page 2" style="text;html=1;fontSize=10;fontColor=#666666;align=left;" vertex="1" parent="1">
+          <mxGeometry x="840" y="1200" width="420" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-panelhead" value="Standalone and deferred (no dependency arrows):" style="text;html=1;fontSize=12;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="350" width="330" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-dab" value="display-addon-board&lt;br&gt;[B - deferred]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="380" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-dap" value="display-aperture (v2.0)&lt;br&gt;[B - deferred]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="450" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="w1-ctlt1" value="ctl-t1-coilcraft-v2-review (v2.0)&lt;br&gt;[B - deferred]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="520" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="w1f1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w1-poc" target="w1-led"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-encpoc" target="w1-led"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-encpoc" target="w1-encpin"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#B85450;" edge="1" parent="1" source="w1-led" target="w1-ddm"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w1-ddm" target="w1-emu"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#82B366;" edge="1" parent="1" source="w1-ddm" target="w1-ddmsub"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#B85450;" edge="1" parent="1" source="w1-led" target="w1-cons"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w1-ddm" target="w1-cons"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#B85450;" edge="1" parent="1" source="w1-led" target="w1-miss"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w1-ddm" target="w1-miss"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#B85450;" edge="1" parent="1" source="w1-led" target="w1-clean"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w1-ddm" target="w1-clean"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-miss" target="w1-clean"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-cons" target="w1-clean"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-cons" target="w1-docs"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-cons" target="w1-reqdef"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-cons" target="w1-final"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-miss" target="w1-final"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-clean" target="w1-final"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w1-ddm" target="w1-final"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w1-emu" target="w1-coupon"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w1-emu" target="w1-rotor"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-encpoc" target="w1-cpld"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w1-emu" target="w1-fpn"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#B85450;" edge="1" parent="1" source="w1-batt" target="w1-fpn"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-coupon" target="w1-fpn"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-fpn" target="w1-fpr"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-ier1" target="w1-consol"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-consol" target="w1-final"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w1-emu" target="w1-post"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-consol" target="w1-post"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-final" target="w1-post"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-post" target="w1-ddp"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-ier1" target="w1-ier2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-coupon" target="w1-ier2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w1-ddp" target="w1-ier2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w1f37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#82B366;dashed=1;" edge="1" parent="1" source="w1-ier1note" target="w1-ier1"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page2-chains" name="2 - Full downstream chains (layered)">
+    <mxGraphModel dx="1600" dy="1300" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="2750" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="w2-title" value="Enigma-NG backlog dependency tree - Page 2: Full downstream chains, layered (rev 4, 2026-12-20)" style="text;html=1;fontSize=16;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="10" width="940" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-lg1" value="In progress (IP)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="1000" y="42" width="115" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-lg2" value="Pending (P)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="42" width="115" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-lg3" value="Done (D)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="42" width="115" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-lg4" value="Blocked (B)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="42" width="115" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-lg5" value="queued future topic" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="42" width="115" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-lgnote" value="Arrow = unblocks, points DOWNWARD. Done deps omitted (open-task edges only). Full chains down to version-one-complete / version-1-documentation." style="text;html=1;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="72" width="620" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-poc" value="poc-board-design&lt;br&gt;[IP]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-encpoc" value="encoder-module-poc-board&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="270" y="100" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-encpin" value="encoder-module-pin-agnostic-redesign-review&lt;br&gt;[IP]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="510" y="100" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-ddm" value="design-discussion-merge&lt;br&gt;[IP]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="770" y="100" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-emu" value="extension-mechanical-usage&lt;br&gt;[IP]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="1020" y="100" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-ddmsub" value="16 done subtasks (merge cluster)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="770" y="166" width="220" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-led" value="cypher-input-led-independent-rgb-pwm-review&lt;br&gt;[B]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="230" width="250" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-coupon" value="coupon-testing-review&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="330" y="230" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-cpld" value="cpld-production-replacement&lt;br&gt;[P] (MAX-10 candidate)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="230" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-rotor" value="rotor-block-assembly-discussion&lt;br&gt;[P - queued future topic]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;dashed=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="840" y="230" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-batt" value="battery-connector-final-review&lt;br&gt;[B - supplier response]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="230" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-cons" value="merge-consistency-review&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="350" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-fpn" value="full-pn-review&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="840" y="350" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-fpnnote" value="Other full-pn deps all done: ctlh1-deferred, rotor-esd-tvs, connector-thermal-verification, am-button-review-production" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;dashed=1;fontSize=9;align=left;" vertex="1" parent="1">
+          <mxGeometry x="330" y="345" width="230" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-miss" value="merge-missing-components&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="470" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-docs" value="design-docs-current-only-sweep&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="330" y="470" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-fpr" value="footprint-requests-pending&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="840" y="470" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-clean" value="todo-clean-up-requirement-details&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="590" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-reqdef" value="requirements-definition-review&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="330" y="590" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-ier1" value="interim-electronics-review-1&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="590" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-ier1note" value="Other interim-electronics-review-1 deps all done" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;dashed=1;fontSize=9;align=left;" vertex="1" parent="1">
+          <mxGeometry x="840" y="590" width="240" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-consol" value="consolidate-design-spec-content&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="710" width="240" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-final" value="merge-final-review&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="830" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-post" value="post-merge-final-design-bom-sweep&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="330" y="950" width="240" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-ddp" value="deep-design-review-process&lt;br&gt;[P] (recurring review-fix-review until 2 clean runs)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="580" y="1065" width="240" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-ier2" value="interim-electronics-review-2&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="1190" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-xnote" value="After IER-2: mechanical design sub-tasks per component (electronics done; PCB layouts ready for prototype manufacture)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;dashed=1;fontSize=9;align=left;" vertex="1" parent="1">
+          <mxGeometry x="840" y="1185" width="300" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-ier3" value="interim-electronics-review-3&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="1310" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-bompre" value="bom-pre-prototype-check&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="580" y="1430" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-pcb" value="prototype-pcb-manufacturing&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="580" y="1550" width="250" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-rerun" value="rerun-deep-reviews&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1670" width="200" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-emc" value="emc-testing&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="280" y="1670" width="190" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-env" value="environmental-testing&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="510" y="1670" width="210" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-ltc" value="ltc3350-telemetry&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1780" width="200" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-cpldt" value="cpld-timing-load&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="280" y="1780" width="190" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-rotordiam" value="rotor-shaft-diameter&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1890" width="200" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-rotorroll" value="rotor-rolling-element&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="260" y="1890" width="200" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-rotoralloy" value="rotor-alloy-grade&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="480" y="1890" width="190" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-rotormech" value="rotor-shaft-mechanism&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="690" y="1890" width="210" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-harness" value="system-assembly-harnesses&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="920" y="1890" width="210" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-sysconn" value="system-assembly-connectors&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="1890" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-sysconfig" value="system-config-variants-diagrams&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="1890" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-usm3" value="usm-3-part-hid-module-mechanical-review&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1630" y="1890" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-psc" value="prototype-system-complete&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="620" y="2000" width="280" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-sect" value="security-testing&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="650" y="2110" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-comp" value="compliance-testing&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="650" y="2220" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-ier4" value="interim-electronics-review-4&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="500" y="2330" width="250" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-bomprod" value="bom-pre-production-check&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="790" y="2330" width="250" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-rcp" value="release-candidate-production&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="620" y="2440" width="280" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-v1doc" value="version-1-documentation&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="500" y="2550" width="250" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-v1" value="version-one-complete&lt;br&gt;[P]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="500" y="2660" width="250" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-panelhead" value="Standalone and deferred (no dependency arrows):" style="text;html=1;fontSize=12;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="350" width="330" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-dab" value="display-addon-board&lt;br&gt;[B - deferred]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="380" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-dap" value="display-aperture (v2.0)&lt;br&gt;[B - deferred]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="450" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="w2-ctlt1" value="ctl-t1-coilcraft-v2-review (v2.0)&lt;br&gt;[B - deferred]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="520" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="w2f1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w2-poc" target="w2-led"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-encpoc" target="w2-led"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-encpoc" target="w2-encpin"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#B85450;" edge="1" parent="1" source="w2-led" target="w2-ddm"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w2-ddm" target="w2-emu"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#82B366;" edge="1" parent="1" source="w2-ddm" target="w2-ddmsub"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#B85450;" edge="1" parent="1" source="w2-led" target="w2-cons"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w2-ddm" target="w2-cons"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#B85450;" edge="1" parent="1" source="w2-led" target="w2-miss"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w2-ddm" target="w2-miss"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#B85450;" edge="1" parent="1" source="w2-led" target="w2-clean"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w2-ddm" target="w2-clean"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-miss" target="w2-clean"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-cons" target="w2-clean"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-cons" target="w2-docs"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-cons" target="w2-reqdef"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-cons" target="w2-final"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-miss" target="w2-final"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-clean" target="w2-final"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w2-ddm" target="w2-final"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w2-emu" target="w2-coupon"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w2-emu" target="w2-rotor"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-encpoc" target="w2-cpld"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w2-emu" target="w2-fpn"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#B85450;" edge="1" parent="1" source="w2-batt" target="w2-fpn"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-coupon" target="w2-fpn"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-fpn" target="w2-fpr"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-ier1" target="w2-consol"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-consol" target="w2-final"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#D79B00;" edge="1" parent="1" source="w2-emu" target="w2-post"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-consol" target="w2-post"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-final" target="w2-post"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-post" target="w2-ddp"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-ier1" target="w2-ier2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-coupon" target="w2-ier2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-ddp" target="w2-ier2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#82B366;dashed=1;" edge="1" parent="1" source="w2-ier1note" target="w2-ier1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#82B366;dashed=1;" edge="1" parent="1" source="w2-fpnnote" target="w2-fpn"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-fpn" target="w2-ier3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-fpr" target="w2-ier3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f41" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-ier2" target="w2-ier3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-fpn" target="w2-bompre"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f43" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-consol" target="w2-bompre"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f44" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-ier3" target="w2-bompre"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f45" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-ier3" target="w2-pcb"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2f46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-bompre" target="w2-pcb"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-pcb" target="w2-rerun"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-pcb" target="w2-emc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-pcb" target="w2-env"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-pcb" target="w2-sysconfig"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-pcb" target="w2-usm3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-rerun" target="w2-ltc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-rerun" target="w2-cpldt"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-ltc" target="w2-rotordiam"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-ltc" target="w2-rotorroll"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-ltc" target="w2-rotoralloy"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-ltc" target="w2-rotormech"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-ltc" target="w2-harness"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-ltc" target="w2-sysconn"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-cpldt" target="w2-rotordiam"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-cpldt" target="w2-rotorroll"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-cpldt" target="w2-rotoralloy"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-cpldt" target="w2-rotormech"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-cpldt" target="w2-harness"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2t19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-cpldt" target="w2-sysconn"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2s1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-rerun" target="w2-psc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2s2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-ltc" target="w2-psc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2s3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-cpldt" target="w2-psc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2s4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-rotordiam" target="w2-psc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2s5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-rotorroll" target="w2-psc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2s6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-rotoralloy" target="w2-psc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2s7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-rotormech" target="w2-psc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2s8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-harness" target="w2-psc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2s9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-sysconn" target="w2-psc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2g1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-psc" target="w2-sect"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2g2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-emc" target="w2-comp"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2g3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-env" target="w2-comp"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2g4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-sect" target="w2-comp"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2g5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-psc" target="w2-ier4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2g6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-comp" target="w2-ier4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2g7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-bompre" target="w2-bomprod"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2g8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-psc" target="w2-bomprod"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2g9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-comp" target="w2-bomprod"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2r1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-rerun" target="w2-rcp"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2r2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-bomprod" target="w2-rcp"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2r3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-comp" target="w2-rcp"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2r4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-ier4" target="w2-rcp"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2v1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-sysconfig" target="w2-v1doc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2v2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-rcp" target="w2-v1doc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2v3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-rcp" target="w2-v1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2v4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6C8EBF;" edge="1" parent="1" source="w2-v1doc" target="w2-v1"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -101,12 +101,14 @@ INSERT OR IGNORE INTO todo_deps (todo_id, depends_on) VALUES
 ('interim-electronics-review-1', 'jtag-integrity-resistor-value-reconcile'),
 ('interim-electronics-review-1', 'mcp23017-gpb7-silicon-fixed-review'),
 ('interim-electronics-review-1', 'rot-i2c-residual-removal'),
-('interim-electronics-review-1', 'consolidate-design-spec-content'),
+-- (IER-1 -> consolidate edge inverted 2026-12-20: consolidate now depends on IER-1)
 ('interim-electronics-review-1', 'usm-spdt-switch-floating-review'),
 ('interim-electronics-review-1', 'tps25751-i2c-review'),
 -- consolidate-design-spec-content
 ('consolidate-design-spec-content', 'enc-connector-review-pre-pcb'),
-('consolidate-design-spec-content', 'review-clean-passes-gate'),
+-- chain re-ordering 2026-12-20 (owner direction): IER-1 -> consolidate -> merge-final-review
+-- -> post-merge-final-design-bom-sweep -> deep-design-review-process -> interim-electronics-review-2
+('consolidate-design-spec-content', 'interim-electronics-review-1'),
 -- system-config-variants-diagrams
 ('system-config-variants-diagrams', 'prototype-pcb-manufacturing'),
 -- interim-electronics-review-2
@@ -136,19 +138,15 @@ INSERT OR IGNORE INTO todo_deps (todo_id, depends_on) VALUES
 ('ctl-t1-transformer-decision', 'ctl-t1-wurth-datasheet-review'),
 ('review-pass-9',             'review-pass-8'),
 ('review-pass-10',            'review-pass-9'),
-('review-pass-11',            'download-missing-3d-models'),
-('review-pass-11',            'review-pass-10'),
-('review-pass-11',            'copilot-dir-restructure'),
-('review-pass-11',            'rename-sys-reset-n'),
-('review-pass-12',            'review-pass-11'),
-('review-pass-11',            'usm-cfg-refmap-removal-review'),
--- review-clean-passes-gate: *** add new review-pass-x dep here whenever a new pass is created ***
-('review-clean-passes-gate',  'review-pass-7'),
-('review-clean-passes-gate',  'review-pass-8'),
-('review-clean-passes-gate',  'review-pass-9'),
-('review-clean-passes-gate',  'review-pass-10'),
-('review-clean-passes-gate',  'review-pass-11'),
-('review-clean-passes-gate',  'review-pass-12'),
+-- review-pass-11/12 + review-clean-passes-gate deps removed 2026-12-20 (owner direction):
+-- consolidated into deep-design-review-process (single recurring review-fix-review process
+-- requiring two consecutive clean full runs)
+-- deep-design-review-process chain (owner direction 2026-12-20):
+('deep-design-review-process', 'post-merge-final-design-bom-sweep'),
+('merge-final-review', 'consolidate-design-spec-content'),
+('post-merge-final-design-bom-sweep', 'merge-final-review'),
+('interim-electronics-review-2', 'deep-design-review-process'),
+('cpld-production-replacement', 'encoder-module-poc-board');
 -- stackup-simplify sweep
 ('am-stackup-simplify',  'grs-stackup-section'),
 ('ctl-stackup-simplify', 'grs-stackup-section'),
@@ -248,5 +246,14 @@ INSERT OR IGNORE INTO todo_deps (todo_id, depends_on) VALUES
 ('post-merge-final-design-bom-sweep', 'extension-mechanical-usage'),
 ('post-merge-final-design-bom-sweep', 'consolidate-design-spec-content'),
 -- usm-3-part-hid-module-mechanical-review
-('usm-3-part-hid-module-mechanical-review', 'prototype-pcb-manufacturing');
+('usm-3-part-hid-module-mechanical-review', 'prototype-pcb-manufacturing'),
+-- Backlog tree re-ordering additions (2026-12-20, owner-directed)
+('cypher-input-led-independent-rgb-pwm-review', 'poc-board-design'),
+('cypher-input-led-independent-rgb-pwm-review', 'encoder-module-poc-board'),
+('design-discussion-merge', 'cypher-input-led-independent-rgb-pwm-review'),
+('extension-mechanical-usage', 'design-discussion-merge'),
+('rotor-block-assembly-discussion', 'extension-mechanical-usage'),
+('encoder-module-pin-agnostic-redesign-review', 'encoder-module-poc-board'),
+('requirements-definition-review', 'merge-consistency-review'),
+('design-docs-current-only-sweep', 'merge-consistency-review');
 PRAGMA foreign_keys = ON;

@@ -1,9 +1,10 @@
 # Reviewing Encoder Module design to make it role-agnostic with direct CPLD-pin-to-connector-pin mapping
 
 **ID:** encoder-module-pin-agnostic-redesign-review
-**Status:** pending
+**Status:** in_progress
 **Category:** Electronics / Architecture Review
 **Source:** User request, 2026-09-18
+**Blocked by:** encoder-module-poc-board (sub-task relationship; owner direction 2026-12-20)
 
 ---
 
@@ -32,6 +33,15 @@ Board, never be tapped by an intermediate HID board). The current single bidirec
 User may end up describing/solving this a different way once the wider role-agnostic redesign is
 examined - do not assume the two-pin solution is final, this todo exists to work through the
 options.
+
+## Structure notes (owner direction, 2026-12-20)
+
+- This task is a SUB-TASK of `encoder-module-poc-board`: the parent is only complete when all of
+  its sub-tasks are complete.
+- RELATED (non-blocking) link to `poc-board-design`: both tasks are designing/creating boards for
+  the PoC.
+- If the encoder design works as expected in the PoC, it becomes the official final v1 encoder
+  module board.
 
 ## Additional known issue to fix as part of this review (2026-09-23)
 

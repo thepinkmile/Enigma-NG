@@ -2,7 +2,7 @@
 
 ## Active Decisions
 
-Merged from `.squad/decisions/inbox/` on 2026-12-19 by Scribe. Original decision dates are kept per entry.
+Merged from `.squad/decisions/inbox/` on 2026-12-19 by Scribe; follow-up merge 2026-12-20. Original decision dates are kept per entry.
 
 ### User directive: LIBRARY_NOTES.md must always be current
 
@@ -32,6 +32,12 @@ Merged from `.squad/decisions/inbox/` on 2026-12-19 by Scribe. Original decision
 - **What:** `T521B106M016ATE100` (KEMET/Skypper... PO-CAP style T521 B-case, 10 uF, 16 V) is CONFIRMED ACCEPTABLE as the SRC-01 selection for the keyboard LED PoC input star, conditional on it satisfying the PoC requirements (owner states all suppliers have this part available). This adopts the Entry 40 recommendation over the NRND `T520B106M016ATE100`.
 - **Why:** Owner decision 2026-12-19. Final joint review of the requirements satisfaction is scheduled AFTER the KiCad library fix-and-verify task completes.
 - **Follow-up:** Review T521 requirements satisfaction together (owner + coordinator) once library work is done; then close PoC CL9 Section 3 Question 1.
+
+#### 2026-12-20: Owner decision — T521B106M016ATE100 confirmed as SRC-01
+
+**By:** Izzy (Product Owner), via Copilot
+**What:** Izzy confirmed `T521B106M016ATE100` as the PoC SRC-01 input-star capacitor selection ("happy that the new component is correct and suitable"), superseding the Entry 39 T520 candidate. Morgan's datasheet pre-verification (KEMET T2076_T52X-530, 11 requirement rows) returned PASS with no FAILs; eight items not datasheet-answerable (startup/settling, ripple spectrum, thermal, effective capacitance under bias, layout clearance, order-time stock check, owner CAD-asset inspection, lifetime interpretation) are deferred to the bulk-caps PoC board per the owner's explicit direction.
+**Why:** Owner confirmation 2026-12-20; closes the clarifications-r9 §3 SRC-01 row (PoC CL9 Q1). Pre-verification only — the part is not bench-qualified.
 
 ### User directive: answer questions about non-required topics substantively
 

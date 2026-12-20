@@ -62,7 +62,7 @@ or Enter switch-count decision are needed.
 
 | ID | Exact owner question | Response |
 | :--- | :--- | :--- |
-| SRC-01 selection | Confirm the recommended `T521B106M016ATE100` replacement for the Entry 39 T520 candidate? Recommendation pending owner confirmation, not an already-approved substitution. | |
+| SRC-01 selection | Confirm the recommended `T521B106M016ATE100` replacement for the Entry 39 T520 candidate? Recommendation pending owner confirmation, not an already-approved substitution. | **CLOSED 2026-12-20.** Owner confirmed `T521B106M016ATE100` as the SRC-01 selection. Morgan's datasheet pre-verification (KEMET T2076_T52X-530, 11 requirement rows: value/tolerance, 16 V with category-5 derating at 34.375% utilization, ESR context, ripple, DCL, temperature, B-case footprint/height, MSL, non-NRND row, termination) returned PASS with no FAILs. Eight non-datasheet items (startup/settling, ripple spectrum, thermal, effective capacitance under bias, layout clearance, order-time stock, CAD-asset inspection, lifetime interpretation) are deferred to the bulk-caps PoC board per owner direction. Decision recorded in `.squad/decisions.md`. |
 
 **Source data answered:** Entry 39 supplied initial SRC-01 `T520B106M016ATE100` and SRC-09
 `FCR7350B` / `FCR7350R`, with local PDFs, gap-filled Markdown and owner-confirmed codes.

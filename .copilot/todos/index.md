@@ -8,7 +8,7 @@
 >
 > **Design Log** entries: `design/Design_Log/` (per-DEC files; see `design/Design_Log/index.md`).
 
-Last updated: 2026-11-05
+Last updated: 2026-12-20
 
 ---
 
@@ -16,7 +16,7 @@ Last updated: 2026-11-05
 
 | ID | File | Status | Blocked By |
 | --- | --- | --- | --- |
-| `extension-mechanical-usage` | [extension-mechanical-usage.md](extension-mechanical-usage.md) | in-progress | — |
+| `extension-mechanical-usage` | [extension-mechanical-usage.md](extension-mechanical-usage.md) | in-progress | `design-discussion-merge` |
 | `coupon-testing-review` | [coupon-testing-review.md](coupon-testing-review.md) | pending | `extension-mechanical-usage` |
 | `battery-connector-final-review` | [battery-connector-final-review.md](battery-connector-final-review.md) | **blocked** | awaiting supplier response |
 | `general-pin-mapping-schematic-capture` | — | done | — |
@@ -29,7 +29,7 @@ Last updated: 2026-11-05
 | `production-folder` | — | done | — |
 | `grs-production-link` | — | done | — |
 | `display-addon-board` | [display-addon-board.md](display-addon-board.md) | **blocked** (v2.0) | — |
-| `cpld-production-replacement` | [cpld-production-replacement.md](cpld-production-replacement.md) | pending | — |
+| `cpld-production-replacement` | [cpld-production-replacement.md](cpld-production-replacement.md) | pending | `encoder-module-poc-board` |
 | `connector-thermal-verification` | — | done | — |
 | `full-pn-review` | [full-pn-review.md](full-pn-review.md) | pending | `extension-mechanical-usage`, `battery-connector-final-review`, `coupon-testing-review`, `am-button-review-production` |
 | `footprint-requests-pending` | [footprint-requests-pending.md](footprint-requests-pending.md) | pending | `full-pn-review` |
@@ -65,8 +65,8 @@ Last updated: 2026-11-05
 | `ctl-t1-wurth-datasheet-review` | — | done | — |
 | `ctl-t1-transformer-decision` | — | done | — |
 | `review-mounting-holes` | — | done | — |
-| `interim-electronics-review-1` | [interim-electronics-review-1.md](interim-electronics-review-1.md) | pending | `review-pass-10`, `stackup-impedance-recalc`, `bulk-caps-per-power-source-or-conversion`, `ctl-l02-refdes-gap`, `enc-cpld-spare-pins-rule`, `jtag-pin1-silkscreen-grs`, `jtag-integrity-resistor-value-reconcile`, `mcp23017-gpb7-silicon-fixed-review`, `rot-i2c-residual-removal`, `consolidate-design-spec-content` |
-| `interim-electronics-review-2` | [interim-electronics-review-2.md](interim-electronics-review-2.md) | pending | `interim-electronics-review-1`, `coupon-testing-review`, `review-mounting-holes` |
+| `interim-electronics-review-1` | [interim-electronics-review-1.md](interim-electronics-review-1.md) | pending | `review-pass-10`, `stackup-impedance-recalc`, `bulk-caps-per-power-source-or-conversion`, `ctl-l02-refdes-gap`, `enc-cpld-spare-pins-rule`, `jtag-pin1-silkscreen-grs`, `jtag-integrity-resistor-value-reconcile`, `mcp23017-gpb7-silicon-fixed-review`, `rot-i2c-residual-removal` |
+| `interim-electronics-review-2` | [interim-electronics-review-2.md](interim-electronics-review-2.md) | pending | `interim-electronics-review-1`, `coupon-testing-review`, `review-mounting-holes`, `deep-design-review-process` |
 | `interim-electronics-review-3` | [interim-electronics-review-3.md](interim-electronics-review-3.md) | pending | `interim-electronics-review-2`, `full-pn-review`, `footprint-requests-pending` |
 | `interim-electronics-review-4` | [interim-electronics-review-4.md](interim-electronics-review-4.md) | pending | `prototype-system-complete`, `compliance-testing` |
 | `prototype-pcb-manufacturing` | [prototype-pcb-manufacturing.md](prototype-pcb-manufacturing.md) | pending | `review-mounting-holes`, `interim-electronics-review-3`, `bom-pre-prototype-check`, `enc-connector-review-pre-pcb` |
@@ -81,9 +81,7 @@ Last updated: 2026-11-05
 | `data-plate-standardisation` | — | done | `review-pass-10` |
 | `design-log-restructure` | — | done | — |
 | `copilot-dir-restructure` | — | done | — |
-| `review-pass-11` | [review-pass-11.md](review-pass-11.md) | pending | `download-missing-3d-models`, `review-pass-10`, `copilot-dir-restructure` |
-| `review-pass-12` | [review-pass-12.md](review-pass-12.md) | pending | `review-pass-11` |
-| `review-clean-passes-gate` | [review-clean-passes-gate.md](review-clean-passes-gate.md) | pending | all `review-pass-x` todos |
+| `deep-design-review-process` | [deep-design-review-process.md](deep-design-review-process.md) | pending | `post-merge-final-design-bom-sweep` |
 | `ascii-to-mermaid-diagrams` | — | done | — |
 | `board-interconnect-diagram` | — | done | — |
 | `system-config-variants-diagrams` | [system-config-variants-diagrams.md](system-config-variants-diagrams.md) | pending | `prototype-pcb-manufacturing` |
@@ -122,7 +120,7 @@ Last updated: 2026-11-05
 | `jtag-integrity-resistor-value-reconcile` | — | done | — |
 | `mcp23017-gpb7-silicon-fixed-review` | — | done | — |
 | `rot-i2c-residual-removal` | — | done | — |
-| `consolidate-design-spec-content` | [consolidate-design-spec-content.md](consolidate-design-spec-content.md) | pending | `enc-connector-review-pre-pcb`, `review-clean-passes-gate` |
+| `consolidate-design-spec-content` | [consolidate-design-spec-content.md](consolidate-design-spec-content.md) | pending | `enc-connector-review-pre-pcb`, `interim-electronics-review-1` |
 | `usm-spdt-switch-floating-review` | — | done | — |
 | `am-button-review-production` | — | done | — |
 | `ctl-t1-tdk-a120-component-analysis` | — | done | — |
@@ -132,12 +130,12 @@ Last updated: 2026-11-05
 | `ctl-t1-coilcraft-v2-review` | [ctl-t1-coilcraft-v2-review.md](ctl-t1-coilcraft-v2-review.md) | **blocked** (v2.0) | `ctl-t1-transformer-decision` |
 | `tps25751-i2c-review` | — | done | — |
 | `rename-sys-reset-n` | — | done | — |
-| `design-discussion-merge` | [design-discussion-merge.md](design-discussion-merge.md) | in-progress | — |
+| `design-discussion-merge` | [design-discussion-merge.md](design-discussion-merge.md) | in-progress | `cypher-input-led-independent-rgb-pwm-review` |
 | `merge-create-cypher-board` | — | done | `design-discussion-merge` |
 | `merge-grs-6layer-stackup` | — | done | `design-discussion-merge` |
 | `merge-cypher-board-j3j6-pinouts` | — | done | — |
 | `merge-actuate-request-routing` | — | done | — |
-| `design-docs-current-only-sweep` | [design-docs-current-only-sweep.md](design-docs-current-only-sweep.md) | pending | — |
+| `design-docs-current-only-sweep` | [design-docs-current-only-sweep.md](design-docs-current-only-sweep.md) | pending | `merge-consistency-review` |
 | `merge-ctl-dock-usb-allocation` | — | done | `design-discussion-merge` |
 | `merge-create-stack-input` | — | done | `design-discussion-merge`, `merge-grs-6layer-stackup` |
 | `merge-update-ctl-board` | — | done | `design-discussion-merge`, `merge-ctl-dock-usb-allocation` |
@@ -164,16 +162,20 @@ Last updated: 2026-11-05
 | `merge-top-level-docs-readme` | — | done | `merge-top-level-docs-classroom-guide` |
 | `merge-remove-old-boards` | — | done | — |
 | `merge-diagrams-review` | — | done | — |
-| `cypher-input-led-independent-rgb-pwm-review` | [cypher-input-led-independent-rgb-pwm-review.md](cypher-input-led-independent-rgb-pwm-review.md) | in_progress | `merge-diagrams-review` |
+| `cypher-input-led-independent-rgb-pwm-review` | [cypher-input-led-independent-rgb-pwm-review.md](cypher-input-led-independent-rgb-pwm-review.md) | blocked | `merge-diagrams-review`, `poc-board-design`, `encoder-module-poc-board` |
 | `merge-consistency-review` | [merge-consistency-review.md](merge-consistency-review.md) | pending | `merge-diagrams-review`, `cypher-input-led-independent-rgb-pwm-review` |
 | `merge-missing-components` | [merge-missing-components.md](merge-missing-components.md) | pending | `cypher-input-led-independent-rgb-pwm-review` |
-| `merge-final-review` | [merge-final-review.md](merge-final-review.md) | pending | `merge-consistency-review`, `merge-missing-components`, `todo-clean-up-requirement-details` |
+| `merge-final-review` | [merge-final-review.md](merge-final-review.md) | pending | `merge-consistency-review`, `merge-missing-components`, `todo-clean-up-requirement-details`, `consolidate-design-spec-content` |
 | `todo-clean-up-requirement-details` | [todo-clean-up-requirement-details.md](todo-clean-up-requirement-details.md) | pending | `merge-missing-components`, `merge-consistency-review` |
-| `encoder-module-pin-agnostic-redesign-review` | [encoder-module-pin-agnostic-redesign-review.md](encoder-module-pin-agnostic-redesign-review.md) | pending | — |
+| `encoder-module-pin-agnostic-redesign-review` | [encoder-module-pin-agnostic-redesign-review.md](encoder-module-pin-agnostic-redesign-review.md) | in-progress | `encoder-module-poc-board` |
 | `usm-3-part-hid-module-mechanical-review` | [usm-3-part-hid-module-mechanical-review.md](usm-3-part-hid-module-mechanical-review.md) | pending | `usm-redesign-implementation`, `prototype-pcb-manufacturing` |
 | `usm-template2-template1-unification-review` | — | done | — |
 | `usm-cfg-refmap-removal-review` | — | done | — |
 | `usm-redesign-implementation` | — | done | — |
 | `mini-stack-connector-flush-protrude-review` | — | done | — |
 | `usm-extension-discussion-diagrams-integration` | — | done | — |
-| `post-merge-final-design-bom-sweep` | [post-merge-final-design-bom-sweep.md](post-merge-final-design-bom-sweep.md) | pending | `extension-mechanical-usage`, `consolidate-design-spec-content` |
+| `post-merge-final-design-bom-sweep` | [post-merge-final-design-bom-sweep.md](post-merge-final-design-bom-sweep.md) | pending | `extension-mechanical-usage`, `consolidate-design-spec-content`, `merge-final-review` |
+| `poc-board-design` | [poc-board-design.md](poc-board-design.md) | in-progress | — |
+| `encoder-module-poc-board` | [encoder-module-poc-board.md](encoder-module-poc-board.md) | pending | — |
+| `rotor-block-assembly-discussion` | [rotor-block-assembly-discussion.md](rotor-block-assembly-discussion.md) | pending | `extension-mechanical-usage` |
+| `requirements-definition-review` | [requirements-definition-review.md](requirements-definition-review.md) | pending | `merge-consistency-review` |
