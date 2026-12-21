@@ -2,7 +2,7 @@
 
 **Author:** Morgan, Senior Electronics Engineer
 **Date:** 2026-12-02
-**Last Updated:** 2026-12-02
+**Last Updated:** 2026-12-20
 **Status:** Focused R9 discussion proposal ready for owner review; engineering and hardware qualification remain open.
 **Scope:** Current nets, options, circuits, probes, pin budgets, sourcing requirements and bounded manual tests.
 
@@ -125,8 +125,8 @@ net in R2 carries a pull-select header unless R4.3 lists it as an exclusion (E20
 
 | Working net / members | Source -> destination | Level / default | Probe ID | Note |
 | :--- | :--- | :--- | :--- | :--- |
-| `BANANA_5V_RAW`, `BANANA_RETURN` | Banana jacks -> protection | 5 V nominal lab supply | `TP-P-RAW`, `TP-P-RETURN` | Connected-first startup and load-step observations (R5.6) |
-| `5V_PROTECTED`, `BULK_STORE_NODE` | Protection -> five-capacitor entry-star hub -> distribution | Supply | `TP-P-PROTECTED`, `TP-P-STORE` | Four 10 uF ceramics plus centre 10 uF KO-CAP (R5.6) |
+| `BANANA_5V_RAW`, `BANANA_RETURN` | Banana jacks -> `5V_PROTECTED` node (direct) | 5 V nominal lab supply | `TP-P-RAW`, `TP-P-RETURN` | Connected-first startup and load-step observations (R5.6). No protection components fitted - chain REJECTED (R5.6.4) |
+| `5V_PROTECTED`, `BULK_STORE_NODE` | `5V_PROTECTED` node -> five-capacitor entry-star hub -> distribution | Supply | `TP-P-PROTECTED`, `TP-P-STORE` | Direct jack-to-star node; `5V_PROTECTED`/`TP-P-PROTECTED` are legacy names kept to avoid churn - they carry NO protection circuit (REJECTED, R5.6.4). Four 10 uF ceramics plus centre 10 uF KO-CAP (R5.6) |
 | `5V_MAIN` branches to I, O | P -> I, P -> O | +5 V | `TP-PI-5V`, `TP-PO-5V` either side of the branch shunt | Per-key LEDs and lens anodes |
 | `3V3_ENIG` branches to U, I, O, J, H | P -> each | +3.3 V; the single VCC for all module banks (Entry 17 item 20) | `TP-PU-3V3`, `TP-PI-3V3`, `TP-PO-3V3`, `TP-PJ-3V3`, `TP-PH-3V3` | One regulator; no parallel sources |
 | `LED_RAIL_LOCAL_I`, `LED_RAIL_LOCAL_O` (option) | Local regulator -> own driver bank | Value from emitter data at fit | `TP-PI-LED-ENTRY`, `TP-PO-LED-ENTRY` | OPT-LEDRAIL |
@@ -137,6 +137,7 @@ net in R2 carries a pull-select header unless R4.3 lists it as an exclusion (E20
 | `JTAG_TDI_USM` | J -> U | Serial data | `TP-JU-TDI` | First TAP; bridge TDI 33 ohm series as Cypher R42 |
 | `JTAG_USM_TDO_HID_TDI` | U -> H | Serial data | `TP-UH-TDO-TDI` | GND-guarded hop (R8.3); 22 ohm series at the U module TDO pin (module R5 Section 13.1) |
 | `JTAG_HID_TDO_RETURN` | H -> J | Serial data | `TP-HJ-TDO-RETURN` | Return to the bridge; 22 ohm series at the H module TDO pin (module R5 Section 13.1) |
+| `JTAG_EXT_TCK`, `JTAG_EXT_TMS`, `JTAG_EXT_TDI`, `JTAG_EXT_TDO`, `JTAG_EXT_VCC_TRGT` | External 10-pin USB-Blaster entry header, in line at the break line of the on-board JTAG break-off tab (R5.7.1, frozen pin map) | JTAG entry point / source B after the tab is broken; default source A is the on-board FT232H with the tab intact (OPT-JTAG-SOURCE) | `TP-J-EXT-TCK`, `-TMS`, `-TDI`, `-TDO` + GND | Header GND pins (2, 10) connect directly to the GND pours by local vias, no dedicated trace; VCC(TRGT) from `3V3_ENIG` via a 0-ohm link position; pins 6/7/8 NC in JTAG mode |
 | `USB_DP`, `USB_DM` | Micro-B receptacle -> FT232H | USB 2.0 differential | `TP-J-USB-DP`, `TP-J-USB-DM` + GND | Low-stub pads only (R5.7) |
 | `USB_VBUS_SENSE` | Micro-B VBUS -> detection divider only | Presence sense; never powers the board | `TP-J-VBUS-SENSE` | Self-powered FT232H (DEC-102) |
 | `USB_GND`, `USB_SHIELD` | Micro-B GND and shell -> GND / chassis scheme | Reference | `TP-J-USB-GND`, `TP-J-USB-SHIELD` | G3; Micro-B ID pin NC |
@@ -164,7 +165,51 @@ follows module R5 CR-10. CONFIG_SEL, JTAGEN and the JTAG pull resistors stay mod
 | `ID{0,1,2}_U`, `ID{0,1,2}_U_PIN` | 1x3 strap header -> 1 kohm -> module ID0-ID2 on J1 | Static 3V3 or GND, always strapped | `TP-U-ID-n`, `TP-U-ID-n-PIN` | R5.8 |
 | `DEV_OE_U`, `DEV_CLRN_U` | 1x3 DEV strap (3V3 / centre / GND) -> 330 ohm -> module `DEV_OE` / `DEV_CLRn` contact on J1 | Dedicated at the PoC baseline (E19 M-13). Default: `DEV_OE` 1-2 (3V3, outputs enabled); `DEV_CLRn` no shunt (module 10 kohm pull-up, running). Module pulls: `DEV_OE` 10 kohm down, `DEV_CLRn` 10 kohm up (module R5 Section 20, CR-8, CR-9) | `TP-U-DEVOE`, `TP-U-DEVCLRN` | R5.8 |
 | `CLK_OPT_U` | Carrier oscillator footprint -> clock contact (J2 CLK0/CLK1, R6.1) | Default not fitted; pull-select header within 10 mm of the contact, no shunt when an oscillator is fitted | `TP-U-CLK` | Next to the clock contact (E19 M-12) |
-| `DBG_U{0..7}` | U spare user I/O -> debug pads | Firmware-defined (trigger, replay, status); pull-select header each | `TP-U-DBG-n` + GND | E19 Item 8, M-3 |
+| `DBG_U{0..7}` | U spare user I/O -> debug pads | Firmware-defined (trigger, replay, status); pull-select header each | `TP-U-DBG-n` + GND | E19 Item 8, M-3. DBG_U spare contacts must avoid module J1-45/J1-47 (reserved for the USM I2C pair below) |
+| `USM_I2C_SCL`, `USM_I2C_SDA` | U spare user I/O on the module's SCL-/SDA-capable contacts (J1-45, FPGA pin 111; J1-47, FPGA pin 110) -> fixed 10 kohm pull-ups to `3V3_ENIG` -> 2x6 IDC box header near the USM site + boundary probes | I2C, 3.3 V; **the FPGA/PoC board is always the SLAVE; the owner's Raspberry Pi Test Controller is the MASTER** (owner clarification 2026-12-21) | `TP-U-USM-SCL`, `TP-U-USM-SDA` + GND | Owner direction 2026-12-20/21: I2C test pins come from USM spare user I/O; IDC ribbon to the Pi GPIO header with power + GND feed (pin plan and budget in the IDC provision below); excluded from bias headers (fixed pull-ups). Header GND pins connect **directly to the board GND pours by local vias - no dedicated trace**; the module's ground reaches the carrier through the J1 GND contacts as part of normal seating and carries no dedicated trace to this header (owner clarification 2026-12-21) |
+
+**I2C role documentation (owner clarification, 2026-12-21):** on this PoC board and on the
+encoder-module FPGA, the I2C role is **always SLAVE**; the **MASTER is the owner's Raspberry Pi
+Test Controller Device** (his custom firmware plus Linux device drivers). The actual control
+mechanism - what the Pi commands and how the EnigmaNG components respond - is part of a **future
+owner discussion** and is not active design now; this PoC board exists to test the feasibility of
+that idea (which the owner estimates is roughly 90% software). The provisions here therefore fix
+only the physical pins, pull-ups, header and probes, and the slave-side role.
+
+**I2C header provision - IDC ribbon to the Pi (owner direction, 2026-12-21):** the 1x4 header is
+replaced by a **2x6 (12-pin) 2.54 mm shrouded IDC box header**, through-hole, polarising key, with
+a 12-way 2.54 mm IDC ribbon to an IDC-to-female-header adapter on the Pi GPIO header (Pi side:
+SDA = GPIO2, SCL = GPIO3, plus GND and the 5 V pins). Pin plan (pin 1 marked, signal/GND
+interleaved for return-path quality):
+
+| IDC pin | Signal | Note |
+| :-- | :-- | :-- |
+| 1 | `USM_I2C_SDA` | Module J1-47, FPGA pin 110 |
+| 2 | GND | Direct to the GND pours, local via - no dedicated trace |
+| 3 | `USM_I2C_SCL` | Module J1-45, FPGA pin 111 |
+| 4 | GND | Direct to the GND pours |
+| 5 | `PI_5V_FEED` | From the `5V_MAIN` Pi branch through a 0-ohm option position (see budget below) |
+| 6 | GND | Direct to the GND pours |
+| 7 | GND | Direct to the GND pours |
+| 8 | `PI_5V_FEED` | Second feed pin, current sharing |
+| 9 | GND | Direct to the GND pours |
+| 10 | GND | Direct to the GND pours |
+| 11 | NC | Spare |
+| 12 | NC | Spare |
+
+- **Ground commoning (the core benefit):** the ribbon GND pins common the PoC board and Pi
+  grounds, removing ground-potential differences between separately powered domains - this holds
+  whether or not the 5 V feed is populated.
+- **Power-feed budget [C]:** the Pi draw is model-dependent (Zero-class ~0.15-0.35 A; Pi 4-class
+  with peripherals ~0.7-1.2 A or more). The PoC board's own worst case is ~1.15 A on `5V_MAIN`
+  (R5.6.4); with a Pi 4-class feed the combined input could reach ~2.3 A and brush the 2.0 A
+  bench limit. Provision: the `PI_5V_FEED` 0-ohm positions are **DNP by default**; populate only
+  after measuring the actual Pi draw at the bench, and give the Pi branch its own shunt-able
+  measurement point. Feeding 5 V into the Pi GPIO 5 V pins is model-dependent (back-feed behaviour
+  into the Pi's own regulator varies by model) - the owner confirms against his specific Pi;
+  powering the Pi from its own USB-C while keeping the ribbon GNDs commoned is the always-safe
+  alternative.
+- The fixed 10 kohm carrier pull-ups on both I2C lines are unchanged; 3.3 V levels on both sides.
 
 ### 2.4 Input-side nets
 
@@ -251,11 +296,11 @@ the only live control.
 | OPT-TIMEOUT | U | Illumination timeout | USM firmware | Any firmware image | No hardware (Entry 15, E19 Item 14) |
 | OPT-REG | P | Local 3V3 source | LDO `TPS75733KTTRG3` | Buck; external bench 3V3 (mutually exclusive) | Never parallel sources |
 | OPT-LEDRAIL-<I/O> | I/O | Own LED supply | Existing 5V / 3V3 branch | Local LED regulator | Never parallel rails |
-| OPT-PROTECT | P | Banana input protection | Reverse-polarity and overcurrent path | Fuse/diode comparison | Bench current limit |
+| OPT-PROTECT | P | Banana input protection | **REJECTED (owner, 2026-12-21): no protection components on this board - do NOT add; not a missing or deferred item** | None - the option is closed | Protection = 2.0 A bench-supply limit + colour-coded leads + mandatory PST-01 polarity check + 3-board quantity; residual reverse-polarity risk accepted (R5.6.4) |
 | OPT-STORE | P | Five-capacitor 5 V entry star | Four 10 uF ceramics plus centre 10 uF KO-CAP | Omission/comparison only with an engineered safe test fit; local regulator bypass retained | R5.6; no extra storage branch |
 | OPT-SHUNT-<branch> | P/I/O | Current measurement | Kelvin shunt or calibrated link | Ammeter insertion | No ground cut |
 | OPT-JTAG-U, OPT-JTAG-H | J | TAP participation | Both included | Bypass one TAP | Cold |
-| OPT-JTAG-SOURCE | J | Programming source | On-board FT232H via the Micro-B port | External JTAG header | One source at a time |
+| OPT-JTAG-SOURCE | J | Programming source | **A: on-board FT232H via the Micro-B port, break-off tab intact (owner-preferred default)** | **B: external USB-Blaster into the in-line header (R5.7.1, frozen pin map) after breaking the tab off** | Physical exclusivity per board (R5.7.1 break-off-tab provision, chosen 2026-12-21); mux and 0-ohm-link schemes are documented rejected alternatives |
 | OPT-JTAG-DAMP | J | TCK/TMS star termination | TCK: 0 ohm `ERJ-2GE0R00X` in the 2 TCK branch positions and the module TCK 68 ohm + 100 pF fitted on both modules (module R5 Section 13.2); TMS: 33 ohm `ERJ-2RKF33R0X` in the 2 TMS branch positions | TCK branches 33 ohm with the module RC removed on both modules; TMS unchanged. Never 33 ohm + RC on TCK; never 0 ohm on TMS | Cold; R5.11. TDO series is on the module (module R5 Section 13.1), not a carrier option |
 
 The raw/conditioned selection is a cold change, as are all bias, code, ID, rail and topology shunts.
@@ -268,9 +313,10 @@ Only RV1 remains a live control. No external stimulus/generator header is added.
 All stimuli come from firmware in the two MAX10 devices; there is no stimulus header. Test points
 let a logic analyser or digital probe read any signal and, where the rules below allow, replay it.
 
-- **Every carrier net that lands on a module contact gets a test point** (114 module user-I/O
-  pins, 90 H and 24 U, on 101 distinct nets because `ENC_ACTIVE_N` and the 12 theme copies join
-  both modules), plus the 10 debug pads (8 U, 2 H): 124 pins on 111 distinct nets in total [C].
+- **Every carrier net that lands on a module contact gets a test point** (116 module user-I/O
+  pins, 90 H and 26 U, on 103 distinct nets because `ENC_ACTIVE_N` and the 12 theme copies join
+  both modules; counts include the 2026-12-20 USM I2C pair), plus the 10 debug pads (8 U, 2 H):
+  126 pins on 113 distinct nets in total [C].
   Add every boundary crossing in R2 and a GND pad within each group of 8 signal pads.
 - **Replay rule:** a probe may drive a net only when its normal source cannot fight it.
   - FPGA-driven nets: firmware sets the source pin to input; no hardware needed.
@@ -367,17 +413,18 @@ routed). A net shared by both modules (`ENC_ACTIVE_N`, the 12 theme nets) gets o
 | U/H | `DEV_OE_{U,H}`, `DEV_CLRN_{U,H}` (DEV variant, below) | 4 |
 | **Baseline bias/DEV headers** | | **95** |
 
-Exclusions (16 of the 111 brought-out nets), with the reason:
+Exclusions (18 of the 113 brought-out nets, including the 2026-12-20 USM I2C pair), with the reason:
 
 | Net(s) | Count | Reason |
 | :--- | :--- | :--- |
 | `ID{0,1,2}_U`, `ID{0,1,2}_H` | 6 | Already 1x3 strap headers (direct 3V3 or GND through 1 kohm); a second header would duplicate the same job |
 | `OUT_CODE_{0..5}_N` | 6 | Already the 6x3 strap block (R5.2), same reason |
-| `IN_SCL`, `IN_SDA`, `OUT_SCL`, `OUT_SDA` | 4 | Need their fixed 10 kohm pull-ups; a 1 kohm pull-down would hold the bus LOW |
+| `IN_SCL`, `IN_SDA`, `OUT_SCL`, `OUT_SDA`, `USM_I2C_SCL`, `USM_I2C_SDA` | 6 | Need their fixed 10 kohm pull-ups; a 1 kohm pull-down would hold the bus LOW |
 | JTAG TCK/TMS/TDI/TDO | (not user I/O) | Pulls are on the module (CR-7, module Round 5); the carrier adds none |
 | nCONFIG, nSTATUS, CONF_DONE | (not exposed) | No configuration contacts (module Round 5); not routed (R2.2) |
 
-Check: 111 module-connected nets - 16 exclusions = 95 baseline bias/DEV headers [C].
+Check: 113 module-connected nets - 18 exclusions = 95 baseline bias/DEV headers [C] (the USM I2C
+pair is brought out but excluded, so the header count is unchanged).
 R-B adds 24 selector 1x3 headers and 12 raw-bias-enable 1x2 headers (R5.12), not extra GPIO.
 Thus 95 + 36 = 131 for these two groups only; unchanged ID/code/other option headers are additional.
 
@@ -633,7 +680,7 @@ without changing the owner's KLE source. Do not add the gap to within-cap stem s
 At the protected **5 V entry hub**, use five nominal **10 uF** star positions:
 four existing `CL31B106KBK6PJE` ceramics (X7R, 50 V, 1206; Consolidated BOM line 109)
 and **one central 10 uF KEMET KO-CAP polymer tantalum**. Entry 40's
-`T521B106M016ATE100` is the **recommended replacement candidate, pending owner confirmation**.
+`T521B106M016ATE100` is the **owner-confirmed SRC-01 selection (2026-12-20; CL9 Section 3)**.
 The Entry 39 `T520B106M016ATE100` candidate and codes remain in README history with its NRND finding;
 this recommendation is not an already-approved part substitution.
 Total nominal capacitance is 50 uF; effective ceramic capacitance depends on bias/temperature.
@@ -654,11 +701,12 @@ the smallest that satisfy ratings, mounting and intentional manual access.
 | Surge / reverse | PDF p. 36: 20.8 V surge through 105 deg C and 13.9 V category surge at 125 deg C, not normal or periodic operation. Transient reverse limits: 2.4/1.6/0.8/0.48/0.16 V at 25/55/85/105/125 deg C. No continuous reverse operation |
 | Package / height | B case, PDF p. 9: 3.5 +/-0.2 x 2.8 +/-0.2 x 1.9 +/-0.1 mm, max component height 2.0 mm. P. 37 nominal reflow lands: two 1.80 x 2.23 mm pads, 1.12 mm gap, courtyard 5.22 x 3.50 mm. Preserve manual access; not forced 7343 |
 | Polarity / assembly | Positive/anode bar, PDF p. 44. Matte-tin termination, standard 7-inch reel, p. 3. MSL 3, 168 h at <=30 deg C/60% RH; Pb-free peak 260 deg C with full profile and max three reflow passes, p. 39 |
-| Lifecycle / source status | Exact T521 p. 25 row has black text `(0.0, 0.0, 0.0)`, not the blue NRND marking on T520. Datasheet selection checks PASS; overall CONDITIONAL on owner selection confirmation and normal engineering/bench qualification; source codes received in Entry 40 |
+| Lifecycle / source status | Exact T521 p. 25 row has black text `(0.0, 0.0, 0.0)`, not the blue NRND marking on T520. Datasheet selection checks PASS; owner confirmed the selection 2026-12-20 (CL9 Section 3); non-datasheet ripple/startup/thermal/effective-C/layout items deferred to the PoC bench (bench test plan); source codes received in Entry 40 |
 
 Primary local evidence is the [T521 gap fill and comparison](KEM_T2076_T52X-530_Datasheet.md#entry-40-t521-qualification-and-comparison),
 checked against [the supplied PDF](KEM_T2076_T52X-530_Datasheet.pdf), especially pp. 25 and 33.
-**Recommendation: use the owner's T521 candidate instead of T520, subject to owner confirmation.**
+**Selection confirmed by the owner 2026-12-20: `T521B106M016ATE100` is the SRC-01 centre
+capacitor, in place of the T520 candidate.**
 It retains the 10 uF/16 V value, 100 milliohm ESR and 16 uA leakage limits, improves the 45 deg C/
 100 kHz ripple rating from 1.10 to 1.410 A RMS, and extends the operating range from
 -55/+105 to -55/+125 deg C with category-5 derating. Both list 2,000-hour qualification endurance
@@ -706,20 +754,51 @@ including measured startup peaks and uncertainty; 6 V is not a normal target.
 If the intended setup exceeds that, first address supply setting/lead/setup and the actual measured
 mechanism, rather than automatically adding another network.
 
-**Separate capture gate:** the TPS757 application section (same source, lines 1917-1938) recommends
-0.22-1 uF local input ceramic bypass and an output network of at least 47 uF, with ESR at least
-0.2 ohm at the 47 uF reference; Figure 29 gives C x ESR >= 9.4e-6 with C >= 47 uF.
-Confirm the full stability region, tolerances, temperature/load and all downstream ceramic branches;
-the module bypasses are part of that connected load. A bare low-ESR ceramic output or a nominal
-47 uF/-20% capacitor is not automatically compliant. The 5 V input KO-CAP does not satisfy this
-3V3 output constraint. Morgan must qualify the complete output network before capture/power-up;
-SRC-13/SRC-14 record needed parts/data without prescribing an extra input damping leg.
+**Output-network qualification (SRC-13/SRC-14, closed at discussion level 2026-12-20):**
+the TPS757 application section (same source, lines 1917-1938) requires an output capacitor of at
+least 47 uF with ESR at least 200 milliohm at the 47 uF reference; Figure 29 states most
+capacitor/ESR combinations with C x ESR >= 9.4e-6 are stable provided C >= 47 uF, and Figures 19/20
+show the boundary moving with load current. ESR here is the TOTAL series resistance including any
+external series resistor and PWB trace resistance. The 5 V input KO-CAP does not satisfy this
+3V3 output constraint and is not reused for it.
 
-The inherited protection candidates are not a completed protection circuit: `LM74700QDBVRQ1`
-requires an appropriate external MOSFET implementation; the resettable fuse does not clamp voltage;
-`SMBJ18A-Q` is not a 5.5/6 V regulator-input clamp. Preserve candidates, but verify the actual path
-and operating limits (SRC-15) rather than assert protection from the names alone.
-Power_Module C23's timing/LDO role conflict is deferred production correction, not a copied PoC solution.
+- **Capacitance accounting on `3V3_ENIG` (nominal):** module bulk 2 x 5 x 10 uF
+  (`CL31B106KBK6PJE`, module R5 Section 10.3) = 100 uF; module pin bypass 2 x 22 x 100 nF =
+  4.4 uF; the 2 x 10 uF VCCA reservoirs sit behind the module ferrite and are excluded from the
+  regulator-node count (margin only). Carrier SRC-14 additions come on top.
+- **Bias/temperature reality:** the local `CL31B106KBK6PJ` datasheet carries NO DC-bias curve [U],
+  so effective C at 3.3 V is an assumption, not local data. Conservative planning assumption:
+  X7R 50 V/1206 at 3.3 V retains >= 75% [G], giving >= ~75 uF effective from module bulk alone.
+  Confirm by bias measurement at bring-up (bench test plan PST-06 method). No wet electrolytic.
+- **The low-ESR finding:** each 1206 MLCC is a few milliohm at 100 kHz [G, general knowledge; the
+  local datasheet specifies no ESR], so the parallel bank total is milliohm-scale - far below the
+  Figure 29 boundary of 9.4e-6 / ~78e-6 = ~0.12 ohm. Read literally, an all-MLCC rail sits in the
+  Figure 29 region of instability. A nominal "47 uF" ceramic alone is therefore NOT compliant.
+- **Issued target (SRC-13), dedicated bulk branch at the TPS757 output pin:** one polymer-tantalum
+  (KO-CAP-class) capacitor, >= 47 uF effective at 3.3 V (polymer shows negligible bias/temperature
+  drift per the T52X benefits list), >= 6.3 V rating, plus a 0.22 ohm >= 0.1 W series resistor
+  (target value; MPN/package are the owner's choice, 0805 class). Branch ESR then >= ~0.27 ohm
+  (0.22 + <= ~50 milliohm polymer) and the branch product >= 1.27e-5, above 9.4e-6 with margin;
+  the product improves further with the rail's total C. Values are targets, not new RefDes.
+- **Isolation fallback (documented, decide at capture):** if bench load-step observation shows
+  3V3 ringing or slow settling, insert a ferrite (target >= 3 A, DCR <= 30 milliohm, so <= ~36 mV
+  drop at 1.2 A - inside the CR-1 3.135-3.465 V window with margin) between the regulator output
+  node and the distributed MLCC islands, so the control loop sees only the controlled-ESR bulk.
+  Check the ferrite pole and IR drop against the module ramp requirement before fitting.
+- **Bench gate:** the stability regions are typical characteristics, not guarantees. A 3V3
+  load-step ringing/settling observation at the regulator output pin is mandatory before trusting
+  the rail (extends the bench test plan PST-04/PST-09 pattern). SRC-13/SRC-14 record the targets;
+  exact MPNs and the isolation decision are capture-time choices, and no extra input damping leg
+  is prescribed.
+- **SRC-14 targets:** TPS757 local input bypass 1 x 1 uF X7R >= 10 V (inside the recommended
+  0.22-1 uF window; reuse a qualified existing MLCC family where suitable); 100 nF X7R >= 10 V
+  0402 per carrier IC power pin; FT232H bypass per the Cypher reference circuit. Module bypass
+  parts are unchanged and not new sourcing.
+
+The input-protection candidates are REJECTED for this design (R5.6.4, owner decision 2026-12-21):
+do not add an ideal-diode stage, PTC or TVS to the PoC board, and do not treat SRC-15 as an open
+or deferred item. Power_Module C23's timing/LDO role conflict is deferred production correction,
+not a copied PoC solution.
 
 #### 5.6.4 Entry 39 Banana-Socket Qualification and Hand-Fit Population
 
@@ -741,11 +820,29 @@ The component's voltage/category marking is not a PoC assembly safety-category c
   The outer positions are labelled PCB stand-offs; confirm their electrical mapping rather than
   treating the drawing as a numbered pinout. Engineer closes pad/drill tolerances, annular rings,
   net assignment, solder access and board-thickness/protrusion compatibility.
-- **Current comparison remains open:** Section 3 OPT-PROTECT specifies a bench current limit
-  without a number; Section 5.6.3 explicitly leaves protection-path qualification open.
-  R9 therefore has no established numeric input limit to compare with 24 A. Derive and document
-  the load/protection/current setting and check the complete path; neither a fuse MPN nor the LDO
-  rating is a chosen board limit. This is engineering work, not a missing owner choice.
+- **Input-protection chain - CONSIDERED AND REJECTED (owner decision, 2026-12-21). Do NOT add
+  any protection chain to this design; this is not a missing or deferred item.** An
+  LM74700-class ideal-diode stage, a resettable PTC and an SMBJ-class TVS were evaluated and
+  explicitly rejected for the PoC board. Rationale (owner): colour-coded red-positive /
+  black-negative banana leads prevent miswiring at the point of connection; three test boards are
+  expected due to MOQ so breaking one is acceptable; the current-limited lab supply is the
+  protection; the extra component cost and board complexity buy zero benefit on a PoC test board.
+  If a future production board ever wants protection, that is a fresh decision at production
+  fold-in time - nothing is pre-defined here.
+  - **Residual risk (accepted):** reverse polarity is unprotected. Mitigations: colour-coded
+    leads, the mandatory PST-01 DMM polarity check across the jacks before first power-up, and
+    the 3-board quantity absorbing any single mistake.
+  - **Measurement purity:** with no chain, PST-02/03/08 see the lab supply directly at the star;
+    no series protection impedance confounds the star measurements.
+
+- **Bench-current limit (lab-supply setting, not a board feature): 2.0 A at the 5.0 V setting.**
+  Derivation [C]: worst-case board load estimate = per-key LEDs 36 channels x ~7 mA ~ 0.25 A +
+  lens LEDs 16 x ~20 mA ~ 0.32 A + 3V3 load via the LDO (2 modules ~0.3 A, FT232H bridge ~0.1 A,
+  carrier logic ~0.1 A) ~ 0.5 A + displays/misc ~0.05 A, total ~1.15 A. The 2.0 A limit is ~1.7x
+  that estimate (no nuisance trip at normal operation or star charging) and far below the 24 A
+  socket rating. With no on-board protection, the supply limit is the sole overcurrent defence.
+  First power-up starts at 0.5 A per the bench test plan PST-02, then raises to 2.0 A.
+
 - Retain red positive / black return markings; verify actual lab-lead engagement, red/black
   spacing for shrouds and fingers, plug/body/lead keep-outs and local mechanical support against
   insertion forces. No fixed plug spacing or torque is invented.
@@ -778,6 +875,96 @@ The component's voltage/category marking is not a PoC assembly safety-category c
 - **Placement:** J section at the far right, on L1 (solid GND reference, K1.6), at the board
   edge. Short 90 ohm D+/D- pair to the FT232H [G], `TP-J-USB-DP`/`-DM` as low-stub pads, ESD from
   the existing `TPD2E2U06DRLR` (line 52) or `TPD4E05U06QDQARQ1` (line 53) at the connector.
+
+#### 5.7.1 External USB-Blaster JTAG entry point (frozen 2026-12-21)
+
+- **Owner direction (gist):** the owner's JTAG header is the **JTAG entry point which feeds the
+  USM encoder module as the first FPGA in the chain**. The owner does not intend the FT232H-bridge
+  pinout for this header. This resolves the README SRC-08 wording "external JTAG connector follows
+  verified bridge pinout", which is superseded by this direction. Owner ruling 2026-12-21: the
+  **default path is the on-board JTAG circuitry (source A, FT232H)**; the external Blaster header
+  (source B) is the **fallback** for the case the on-board circuitry does not work as expected.
+- **Local source:** [USB-Blaster Download Cable User Guide](../max-10-fpga-details/g_usb_blstr_v2.5-876789.pdf),
+  April 2009, Table 2-2 (JTAG mode column) and the 10-pin header figures; generated companion
+  `g_usb_blstr_v2.5-876789.md` in the same folder. Standard 2.54 mm (0.1 in) pitch, 2x5, pin 1 =
+  top-left per the owner's requirement; the guide recommends through-hole for repeated
+  insertion/removal.
+- **Frozen header pin map (JTAG mode, Table 2-2):**
+
+| Pin | Signal | Board-side provision |
+| :-- | :----- | :------------------- |
+| 1 | TCK | In line at the break line, on the star-buffer input node; star to both modules via the existing R5.11 scheme |
+| 2 | GND | **Direct to the board GND pours by local vias - no dedicated trace** (owner clarification 2026-12-21) |
+| 3 | TDO (data from device) | From the TDO-return node at the break line; normal tap point is `JTAG_HID_TDO_RETURN` |
+| 4 | VCC(TRGT) | To `3V3_ENIG` through a 0-ohm link position (see below) |
+| 5 | TMS | In line at the break line, on the star-buffer input node |
+| 6 | No connect (JTAG mode) | Not routed |
+| 7 | No connect (JTAG mode) | Not routed |
+| 8 | No connect (JTAG mode) | Not routed |
+| 9 | TDI (data to device) | In line at the break line; feeds the USM TDI node (first TAP) |
+| 10 | GND | **Direct to the board GND pours by local vias - no dedicated trace** |
+
+- **Pin-1 orientation and silkscreen (required):** square pad on pin 1 (top-left), pin-1 marker on
+  the silkscreen of both faces, header net names silkscreened beside the pins.
+- **VCC(TRGT) is board-supplied, not optional:** the guide states the circuit board must supply
+  VCC(TRGT) and ground for the cable's I/O drivers, and pull-ups on the target must share that
+  supply. The 2009 Table 2-1 predates MAX 10; the closest entries are "as specified by VCCIO"
+  (MAX II family row), and this chain's JTAG bank is bank 1B at VCCIO 3.3 V (module R5 Section
+  13). The 3.3 V recommended window (3.0-3.6 V) covers `3V3_ENIG`. The 0-ohm link position lets
+  the pin be isolated; with the board unpowered the pin reads 0 V and the cable's I/O stage is
+  inert. Reconciled with the earlier draft: the assumed passive "VREF" pin is replaced by this
+  board-supplied sense pin, and the assumed "two or more GND" is exactly pins 2 and 10.
+- **TAP mapping:** TCK/TMS present to the same star nodes the on-board path drives (module TCK
+  J1-3 / TMS J1-6 nets); TDI feeds the USM TDI node (J1-15 net, first TAP); TDO taps the
+  `JTAG_HID_TDO_RETURN` node (USM TDO -> HID TDI hop -> HID TDO return), so the Blaster sees the
+  chain USM-then-HID exactly as the FT232H path does. Module-side pulls and terminations (R5.11,
+  module R5 Section 13) already serve both sources; the carrier adds none.
+- **A/B source selection - break-off-tab evaluation (owner idea, 2026-12-21) and CHOSEN approach:**
+  the owner proposes designing the on-board JTAG circuit (FT232H bridge + Micro-B connector +
+  crystal + its passives) on a **break-off tab**. Default = use it via the USB connector to the
+  PC; if the on-board circuit does not work as expected, break the tab off - the external
+  Blaster header sits on the inside of the break line, in line with the traces, so the external
+  header is used only after the local circuit is disconnected. The owner prefers the on-board
+  circuit and wants both options.
+  - **(a) Feasibility:** workable with the right breakaway detail [G].
+    - Use a **routed-slot breakaway** (full routed slot plus break tabs), not mouse bites: bites
+      leave 0.2-0.5 mm stub remnants and are mechanically weaker; a routed slot severs the copper
+      cleanly. The break line must be placed so that every FT232H-side copper feature is severed
+      and the Blaster header's pads/nodes stay on the main-board side.
+    - Mechanical: the tab must survive USB plug/unplug cycles until the deliberate break. Keep the
+      break slot out of the Micro-B connector's strain-relief zone and keep at least ~2 mm from
+      the slot to any pad (standard router tolerance); the LQFP FT232HL is unbothered at that
+      distance.
+    - **Keep the star buffer (`SN74LVC2G125`) and the branch resistors on the MAIN board**, with
+      the tab's signal ends (FT232H TCK/TMS/TDI outputs and its TDO input) mating the buffer-input
+      pads at the break line; the Blaster header sits on those same buffer-input nodes, in line.
+      After the break, the Blaster then drives through the existing buffer and star, preserving
+      the qualified R5.11 edge-quality analysis. (Putting the buffer on the tab would leave the
+      Blaster driving the 100-200 mm star branches with only the module-end RC termination -
+      avoidable risk, not worth taking.) The buffer's OE, driven from the FT232H side, needs a
+      defined-state pull on the main-board side for the broken-tab case - a capture-time detail.
+    - Signal integrity after break: the in-line header at the break line presents minimal stub;
+      at TCK <= 25 MHz (module R5 Section 13) a few mm of trace and a few pF are negligible, and
+      the module-end 68 ohm + 100 pF RC terminations remain fitted on both modules.
+  - **(b) Versus the quad 2:1 mux (earlier same-day evaluation, now rejected as the provision):**
+    the mux was reversible and needed no break, but cost one IC + decoupling + a select jumper and
+    left "one driver at a time" as a routing rule. The break-off tab adds **zero active parts**
+    (the 10-pin header is already in the plan), makes the mutual exclusion **physical and
+    irreversible** per board - the strongest possible guarantee the two sources never coexist -
+    and matches the owner's preference order (on-board first, Blaster only as fallback). Its one
+    real cost is that breaking is one-shot per board, which the 3-board quantity absorbs.
+  - **(c) Three-board quantity:** natural A/B deployment - e.g. board 1 tab intact (source A),
+    board 2 broken (source B), board 3 spare/experiment. Record each board's tab state on the
+    bench result sheets so A/B comparisons are unambiguous.
+  - **(d) Recommendation and provision: ADOPT the break-off tab** (sub-option: buffer and branch
+    resistors stay on the main board) as the design requirement for `poc-board-design`: routed-
+    slot breakaway outline feature, break-line pad mating for the four signal ends + the tab's
+    TDO-end, Blaster header in line at the break line, defined-state pull on the buffer OE side.
+    The mux and the 0-ohm-link schemes remain documented rejected alternatives.
+- **OPT-JTAG-SOURCE coupling (final):** source A = tab intact, on-board FT232H via the Micro-B
+  port (owner-preferred default); source B = tab broken, Blaster into the in-line header. The two
+  states are physically exclusive per board; no jumper, link or mux is fitted. The frozen pin map
+  above is unchanged.
 
 ### 5.8 ID straps and DEV straps (E19 Item 46, M-13; E20)
 
@@ -1088,10 +1275,11 @@ USB/JTAG backfeeding when removing power.
 | `ENC_ACTIVE_N` | In | 1 |
 | ID0-ID2 | In | 3 |
 | Clock option (J2 CLK0/CLK1) | In | 1 |
-| **Total** | | **22 of 90** (r4: 23) |
-| Debug pads `DBG_U0..7` | In/out | 8 (from the spares) |
+| USM I2C test pair `USM_I2C_SCL`/`USM_I2C_SDA` (module J1-45 pin 111, J1-47 pin 110; owner direction 2026-12-20; R2.3) | In/out | 2 |
+| **Total** | | **24 of 90** (r4: 23) |
+| Debug pads `DBG_U0..7` | In/out | 8 (from the spares; must avoid J1-45/J1-47) |
 | DEV straps `DEV_OE_U`, `DEV_CLRN_U` | In | 2 (dedicated, E19 M-13; R5.8) |
-| **Brought out** | | **32; the other 60 contacts NC (CR-5)** |
+| **Brought out** | | **34; the other 58 contacts NC (CR-5)** |
 
 ### 6.3 HID module
 
@@ -1166,10 +1354,10 @@ actual parts and pad maps before capture; "after test" does not make an unchosen
 | DEV strap series | `ERJ-2RKF3300X` | line 140 | Existing |
 | Lens and display limiting | `ERJ-2RKF3300X`; `ERJ-3EKF1500V` | lines 140; 131 | Existing starting values |
 | Replay isolation links | `ERJ-2GE0R00X` | line 242 | Existing |
-| Entry star outer four / centre | `CL31B106KBK6PJE` / recommended `T521B106M016ATE100` | line 109 / owner Entries 24, 26, 39-40 | Four existing ceramics unchanged; centre SRC-01 replacement recommendation pending owner confirmation, all nominal 10 uF; T520 history/codes retained in README; R5.6.1 |
+| Entry star outer four / centre | `CL31B106KBK6PJE` / `T521B106M016ATE100` | line 109 / owner Entries 24, 26, 39-40; selection confirmed 2026-12-20 | Four existing ceramics unchanged; centre SRC-01 owner-confirmed, all nominal 10 uF; T520 history/codes retained in README; bench deferrals in the bench test plan; R5.6.1 |
 | Banana input sockets | `FCR7350B` / `FCR7350R` | Owner Entry 39; local CLIFF PDF/Markdown | Black/red SRC-09 candidates, hand-fit after delivery; conditional qualification R5.6.4 |
 | 3V3 LDO | `TPS75733KTTRG3` | line 97 | Existing |
-| Input protection | `LM74700QDBVRQ1`; `0ZRB0600FF1A`; `SMBJ18A-Q` | lines 96; 58; 54 | Existing candidates, not a qualified 5.5 V clamp; external MOSFET/path check SRC-15 |
+| Input protection | None - chain **REJECTED** (owner, 2026-12-21) | R5.6.4 | Do NOT add protection components to this design; not a missing or deferred item. Historical candidates (`LM74700QDBVRQ1`, `0ZRB0600FF1A`, `SMBJ18A-Q`) are not part of this board; a future production board would be a fresh decision |
 | Current shunt / monitor | `KRL6432T4-M-R010-F-T1`; `INA219AIDR` | lines 75; 100 | Existing |
 | JTAG bridge, buffer, crystal | `FT232HL-REEL`, `SN74LVC2G125DCUR`, `435F12012IET` | lines 188-190 | Existing |
 | JTAG TMS branch series (2) and bridge TDI series; TCK branches in the A/B alternative (2) | `ERJ-2RKF33R0X` | line 174 | Existing (R5.11) |
@@ -1342,7 +1530,10 @@ greater separation is engineering work, not an owner decision or an approved fin
 | :--- | :--- |
 | Star and scope | Five equal 10 uF positions, centre only KO-CAP; ordinary lab startup/ripple/load steps, no added damping network |
 | SRC-01 / SRC-09 owner data | Entry 39 supplies exact capacitor and black/red socket candidates, local PDFs and all supplier codes; source questions answered, conditional qualification in R5.6.1/R5.6.4 |
-| Entry 40 sourcing | T521 replacement recommendation/codes received, selection confirmation pending; SRC-05 exact QTS supplier codes answered. Downloaded CAD assets reported but uninspected; accepted inventory addition left unchanged |
+| Entry 40 sourcing | T521 replacement/codes received and **selection confirmed by the owner 2026-12-20** (CL9 Section 3); SRC-05 exact QTS supplier codes answered. Downloaded CAD assets reported but uninspected; accepted inventory addition left unchanged |
+| Protection and output network (2026-12-20) | TPS757 output-network targets and SRC-14 bypass targets issued (R5.6.3); input-protection path qualified with a 2.0 A numeric bench-current limit (R5.6.4); bench stability/ringing verification remains a gate |
+| JTAG entry and I2C provisions (2026-12-20/21) | USB-Blaster 10-pin header is the JTAG entry point feeding the USM first; **pin map frozen 2026-12-21** from the local Blaster user guide (R5.7.1); **break-off-tab provision chosen 2026-12-21** (owner idea): source A = on-board FT232H with tab intact (default), source B = Blaster into the in-line header after the break; USM I2C test pair on module J1-45/J1-47 spares with a 2x6 IDC box header and ribbon to the Pi GPIO header, FPGA always SLAVE and the Raspberry Pi Test Controller MASTER, control mechanism deferred to a future owner discussion (R2.3, R4.3, R6.2); all new header GND pins connect directly to the GND pours |
+| Protection population (2026-12-21) | **REJECTED: no protection components on this board - do NOT add; not a missing or deferred item** (colour-coded leads, 3-board MOQ quantity, lab-supply limit; R5.6.4) |
 | Socket population | Owner hand-fits both large THT jacks after delivery; excluded from fabricator assembly; both JLCPCB jack codes require pre-order, Mouser Not Available |
 | Resistor and USB sourcing | 22 ohm, 68 ohm and Micro-B exact supplier confirmations closed; README confirmed table |
 | Connectors | -A everywhere, all module GP QSS; proposal one guided carrier J1, other three non-GP |
@@ -1362,8 +1553,8 @@ greater separation is engineering work, not an owner decision or an approved fin
 | Category | Remaining work | Location |
 | :--- | :--- | :--- |
 | Owner source data | Current SRC-01/SRC-05/SRC-09 identity/data/code questions answered by Entries 39-40; no missing owner-held sourcing-code input | CL9; README source register |
-| Owner selection confirmation | Confirm recommended T521 replacement candidate for SRC-01; owner's question and engineering recommendation do not silently approve substitution | R5.6.1; KEMET PDF pp. 25/33 |
-| Engineering/vendor | Tolerance-aware cap placement and physical travel/support checks; exact package/pad maps, mixed connector mating/tolerances, LDO output stability/protection path, debounce parameters, electrical/LED interfaces and current/thermal sizing | R5-R8; module R5 open questions |
+| Owner selection confirmation | CLOSED 2026-12-20: owner confirmed `T521B106M016ATE100` for SRC-01; bench deferrals tracked in the bench test plan | CL9 Section 3; R5.6.1 |
+| Engineering/vendor | Tolerance-aware cap placement and physical travel/support checks; exact package/pad maps, mixed connector mating/tolerances, bench verification of the issued output-network targets, debounce parameters, electrical/LED interfaces and current/thermal sizing | R5-R8; module R5 open questions |
 | Post-test owner choices | Lighting winner, brightness/range, final debounce preference and optical mounting | G4; no fabricated result |
 | Later production fold-in | Received KLE JSON/PNG plus actual cap data and qualified derived positions; not a missing file request | Entries 30-36; R8.2.2 |
 
@@ -1399,7 +1590,9 @@ No production changes or DECs are created. The README close-out register carries
 | Input | Needed when / disposition |
 | :--- | :--- |
 | Owner source information | Current source-code/data questions answered: SRC-01/SRC-09 in Entry 39, proposed T521 and SRC-05 codes in Entry 40 |
-| Owner selection confirmation | Confirm `T521B106M016ATE100` as the recommended SRC-01 replacement; T520 NRND history/codes retained, no automatic substitution |
+| Owner selection confirmation | CLOSED 2026-12-20: `T521B106M016ATE100` confirmed for SRC-01; T520 NRND history/codes retained |
+| USB-Blaster pin map | CLOSED 2026-12-21: frozen from the local Blaster user guide (R5.7.1) |
+| Protection population decision | CLOSED 2026-12-21: option (c), remove all; residual risk accepted with recorded mitigations (R5.6.4) |
 | Engineering sourcing work | README SRC register: derive remaining targets and qualify proposed test parts before capture; later owner part approvals are not requests to perform engineering calculations |
 | Manufacturer/local evidence | Module mating/package data and remaining selected-component evidence before approval/capture; Entry 39 capacitor/jack PDFs and gap-filled Markdown now local, with jack-data omissions explicitly identified |
 | Physical/layout qualification | Actual Space/Enter/Shift support, seating/travel/return and tolerance-aware inter-key gaps; cap inputs and KLE source received, not missing owner data |
@@ -1408,6 +1601,8 @@ OA-1, PH-1 Shift measurements/centred sockets, optional peg holes, Space/Enter m
 the two-outer-switch Enter choice, common height,
 KLE files, nominal 1U basis and confirmed resistor/USB codes are not open questions.
 Entries 39-40 capacitor/jack identities, local datasheets and capacitor/QTS supplier codes are received.
-T521 selection confirmation remains owner-held; normal bench verification, uninspected CAD review,
-mixed connector fit and socket current/fit qualification remain engineering work.
+T521 selection was confirmed by the owner 2026-12-20 and the USB-Blaster pin map was frozen
+2026-12-21 from the local user guide (R5.7.1); normal bench verification, uninspected CAD review,
+mixed connector fit and socket current/fit qualification remain engineering work. The input-
+protection population was decided 2026-12-21: no protection on the PoC board (R5.6.4).
 Only scoped discussion artifacts change; historical rounds and production files remain untouched.

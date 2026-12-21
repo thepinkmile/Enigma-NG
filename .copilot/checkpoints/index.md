@@ -213,3 +213,4 @@ Checkpoints are listed in chronological order. Checkpoint 1 is the oldest, highe
 | 206 | Session reconciliation; library task dispatched, crashed, load failure found | 206-session-reconciliation-and-library-load-failure.md |
 | 207 | Library repaired, verified and current; decisions backlog merged; launcher tuning + perf capture | 207-library-repair-verification-launcher-tuning.md |
 | 208 | Library symbol restore, .mod rebuilds and store cleanup | 208-library-symbol-restore-mod-rebuilds-cleanup.md |
+| 209 | PoC pre-capture closures, backlog tree re-ordering, launcher consolidation phase 1 | 209-poc-closures-backlog-tree-launcher-consolidation.md |

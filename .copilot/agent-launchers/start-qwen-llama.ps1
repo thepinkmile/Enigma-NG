@@ -272,6 +272,9 @@ $env:COPILOT_PROVIDER_TYPE     = "openai"
 $env:COPILOT_PROVIDER_BASE_URL = $BaseUrl
 $env:COPILOT_PROVIDER_API_KEY  = "local"
 $env:COPILOT_MODEL             = $ModelName
+# Declares image-input capability for the BYOK model: the Copilot CLI treats BYOK/local
+# models as text-only otherwise, so images returned by tools would never reach the model.
+$env:COPILOT_PROVIDER_VISION   = "true"
 $env:COPILOT_OFFLINE           = "true"
 $env:SQUAD_OFFLINE             = "true"
 
@@ -317,7 +320,7 @@ if ($ExtraCopilotArgs.Count -gt 0) {
 try {
     copilot @CopilotArgs
 } finally {
-    Remove-Item Env:COPILOT_PROVIDER_TYPE, Env:COPILOT_PROVIDER_BASE_URL, Env:COPILOT_PROVIDER_API_KEY, Env:COPILOT_MODEL, Env:COPILOT_OFFLINE, Env:SQUAD_OFFLINE, Env:COPILOT_PROVIDER_MAX_OUTPUT_TOKENS, Env:COPILOT_PROVIDER_MAX_PROMPT_TOKENS -ErrorAction SilentlyContinue
+    Remove-Item Env:COPILOT_PROVIDER_TYPE, Env:COPILOT_PROVIDER_BASE_URL, Env:COPILOT_PROVIDER_API_KEY, Env:COPILOT_MODEL, Env:COPILOT_PROVIDER_VISION, Env:COPILOT_OFFLINE, Env:SQUAD_OFFLINE, Env:COPILOT_PROVIDER_MAX_OUTPUT_TOKENS, Env:COPILOT_PROVIDER_MAX_PROMPT_TOKENS -ErrorAction SilentlyContinue
 
     if ($ServerProcess -and -not $KeepServerAlive) {
         Write-Host "Stopping background llama-server (freeing VRAM/RAM)..." -ForegroundColor Cyan

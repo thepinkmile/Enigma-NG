@@ -6,9 +6,29 @@
 
 ---
 
-## Current Status (2026-12-19 - checkpoint 208; symbol gap restored, .mod rebuilds done, store clean)
+## Current Status (2026-12-21 - checkpoint 209; PoC pre-capture closures done, backlog re-ordered, launcher phase 1 built)
 
 **Resume here first.** Read
+`.copilot\checkpoints\209-poc-closures-backlog-tree-launcher-consolidation.md`.
+
+All squad-side pre-capture closures for the keyboard/LED PoC and encoder module are complete: T521
+SRC-01 closed (pre-verification PASS), SK6812MINI-E imported and SIT1602/MAX10 verified (library
+159/159/136/136), Blaster JTAG pin map frozen with the owner's break-off-tab source selection
+adopted, input-protection chain rejected and sealed in DEC-110, I2C 2x6 IDC provision with the
+J1-47/J1-45 pin assignment and the Pi scope rule, PST-05 re-criteria (log ~20-30 degC operational;
+owner-provided IEC figures as absolute max only). The backlog was re-structured per owner direction
+(new PoC tasks, corrected dependency chains incl. the owner-specified review spine, consolidated
+`deep-design-review-process`) and is FROZEN pending the owner's tree review. Launcher: perf capture
+root-caused and fixed, vision declaration added to both current launchers, consolidation phase 1
+built and dry-run verified (`launch-copilot.ps1` + `launch-strata.ps1` + perf poller); phase 2
+(llama) pending a proof session; basalt variant planned. Next-session priorities (owner-stated):
+consolidated-script review -> online-provider changes (session resume + prompt callout; ID
+sanitised) -> llama.cpp implementation -> basalt research/implementation; plus re-presenting the
+parts sourcing table for the owner's feedback.
+
+### Prior status (2026-12-19 - checkpoint 208; symbol gap restored, .mod rebuilds done, store clean)
+
+Read
 `.copilot\checkpoints\208-library-symbol-restore-mod-rebuilds-cleanup.md`.
 
 Overnight follow-up to checkpoint 207, owner-authorised: Scribe completed the decisions pass-2 inbox
@@ -893,10 +913,11 @@ owner-sourced module status LED. Leave the following broader workstreams queued:
 
 ## Next Session Start Point
 
-Follow `.copilot\SESSION_START.md`, then resume from checkpoint **205** and the current handoff.
-Resolve the two KiCad library holds using the downloaded vendor files; **then** check the LED
-candidate if supplied. No connector change, capture/layout, production merge or commit is
-authorised by the pause request.
+Follow `.copilot\SESSION_START.md`, then resume from checkpoint **209** and the current handoff.
+First task: review with the owner whether the new consolidated launcher scripts worked (proof
+session); if proven, discuss the online-provider changes and implement llama.cpp consolidation,
+then research/implement the basalt variant. Re-present the parts sourcing table for owner feedback.
+Capture go-decision and instrument inventory are owner-triggered only.
 
 ### Earlier archive and PoC notes (historical)
 

@@ -57,6 +57,10 @@ Do not fold these into this plan or its DEC:
 Common bench configuration for all electrical tests, updated against the owner's confirmed
 inventory (Sec. 3.1, 2026-12-20):
 
+- **Pi scope rule (owner, 2026-12-21):** the Raspberry Pi Test Controller is attached ONLY for
+  PST-11 and the owner's firmware/software work on the test board. ALL OTHER TESTS assume NO Pi is
+  attached, so nothing external interferes with the readings being tested and logged.
+
 - Scope: 4-channel, up to 100 MHz, FFT-capable (owner-confirmed; confirm FFT on the unit at first
   use). Four 10x passive probes available, compensated.
 - Bandwidth limit: **20 MHz** enabled for all ripple and settling measurements (record when a
@@ -95,15 +99,20 @@ Result-sheet location and process: Sec. 4 and Sec. 5.
   4. Confirm the polarity mark is visually accessible for intentional hand changes (R9 Sec. 5.6.1).
   5. Confirm installed height: body max 2.0 mm plus solder-joint allowance fits any stack-up
      constraint for the position.
-- **Required tools:** Calipers (0.1 mm resolution); camera or phone for photos; this plan open to
-  the land-pattern table.
+  6. **MANDATORY polarity check (board unpowered):** DMM across the banana jacks with the leads
+     connected - red lead to the red (positive) jack, black to black - and confirm polarity at the
+     jack terminals before any power-up. This check is mandatory because the PoC board carries NO
+     input-protection components (chain rejected, R9 Section 5.6.4); the lab-supply limit and this
+     check are the only protections.
+- **Required tools:** Calipers (0.1 mm resolution); camera or phone for photos; DMM; this plan open
+  to the land-pattern table.
 - **Settings/configuration:** Board unpowered. Record board serial and assembly date. Room light
   sufficient for legible photo.
 - **PASS/FAIL criteria:**
   - PASS: polarity correct per p.44; all neighbour gaps >= 1 mm; courtyard clear; mark accessible;
-    height fits.
-  - FAIL: any polarity ambiguity, gap < 1 mm, courtyard overlap, or inaccessible mark. Fix layout
-    or rework, then re-run PST-01.
+    height fits; jack polarity check (step 6) confirmed.
+  - FAIL: any polarity ambiguity, gap < 1 mm, courtyard overlap, inaccessible mark, or failed jack
+    polarity check. Fix layout or rework, then re-run PST-01.
 - **Result sheet:** RS-PST-01 (Sec. 5).
 
 ### 2.2 PST-02 - Connected-first startup at star hub and TPS757 VIN
@@ -116,7 +125,10 @@ Result-sheet location and process: Sec. 4 and Sec. 5.
   2. Scope in single-sequence capture, 5 ms/div across the full enable transient plus settling;
      trigger on VIN crossing 1.0 V rising.
   3. PSU preset: 5.00 V, current limit set to a conservative value for first power-up (start 0.5 A,
-     raise only after a clean run; record the value used).
+     raise only after a clean run; record the value used). Note: the PoC board carries NO
+     input-protection components (chain rejected, R9 Section 5.6.4) - the lab-supply current limit
+     is the sole overcurrent defence, set to 2.0 A after the first clean run; complete the
+     mandatory PST-01 polarity check before this step.
   4. With everything connected and unpowered, enable the supply. Capture one waveform per run.
   5. Repeat for 3 runs. Then repeat once with the maximum expected load connected (modules, or a
      digital load in constant-current mode as a stand-in at the recorded expected current).
@@ -193,34 +205,57 @@ Result-sheet location and process: Sec. 4 and Sec. 5.
   - FAIL: VIN above 6.0 V or sustained oscillation.
 - **Result sheet:** RS-PST-04 (Sec. 5).
 
-### 2.5 PST-05 - Board-level thermal at steady state
+### 2.5 PST-05 - Board-level thermal: touchable surfaces (primary) and component body (secondary)
 
-- **Purpose:** Measure KO-CAP body temperature rise at steady-state load and confirm the thermal
-  environment is consistent with the ripple rating used in PST-03 (deferred item 3).
+- **Purpose:** Two-tier thermal check (owner direction 2026-12-21, criteria revised same day).
+  This is a desk-used device with human interaction (short key presses, 1-10 s), so the PRIMARY
+  activity is LOGGING normal operational touchable-surface temperatures against an expectation
+  band. The COMPONENT-BODY check is secondary: the 85 deg C figure originates from the owner's
+  choice of industrial-range parts for certification headroom (UKCA/CE), not from a touch-safety
+  limit. Confirms the thermal environment is also consistent with the ripple rating used in
+  PST-03.
 - **Procedure:**
   1. Board at representative maximum steady load for >= 30 min soak (or thermal equilibrium:
      temperature change < 1 deg C over 5 min). Load is a digital load (owner-owned, Sec. 3.1) in
      constant-current mode set to the expected maximum PoC input current; record the programmed
      current.
-  2. IR camera shot of the whole board plus a close-up of the KO-CAP (owner camera, Sec. 3.1);
-     optionally cross-check the KO-CAP case with a Type-K thermocouple bonded with kapton.
-  3. Record: KO-CAP body temperature, ambient at board, neighbouring hot parts (TPS757, ceramics)
-     for context.
-  4. Repeat once after a load-step stress cycle (PST-04) to catch transient heating.
+  2. Touchable-surface sweep (primary): IR camera over every surface a user can reach on the
+     assembled PoC setup - keycaps, any exposed plastic, connector bodies, standoffs and board
+     edges reachable from the desk. Record the hottest reachable surface and its location.
+     Cross-check the hottest spot with a Type-K thermocouple if the IR reading is ambiguous
+     (shiny surfaces read low).
+  3. Component-body check (secondary): IR close-up of the KO-CAP plus the other hot parts
+     (TPS757, ceramics); optionally a thermocouple on the KO-CAP case with kapton.
+  4. Record: hottest touchable surface temperature, KO-CAP body temperature, ambient at board.
+  5. Repeat once after a load-step stress cycle (PST-04) to catch transient heating.
 - **Required tools:** IR thermal camera (primary); Type-K thermocouple optional cross-check;
   digital load in constant-current mode; DMM for ambient; camera.
-- **Settings/configuration:** Emissivity set for the case finish or matte tape applied (IR method);
-  digital-load current and soak duration recorded; thermocouple (if used) electrically isolated
-  from the pad net; ambient and soak time recorded.
+- **Settings/configuration:** Emissivity set per surface finish (matte tape on shiny metal for the
+  thermocouple cross-check); digital-load current and soak duration recorded; ambient and soak time
+  recorded; note the human-reachable definition used (anything touchable in normal desk use).
 - **PASS/FAIL criteria:**
-  - PASS: measured KO-CAP body temperature stays at or below 85 deg C, and the PST-03 derated ripple
-    rating at the measured body temperature still exceeds the measured ripple current (self-consistent
-    per datasheet p.34 multipliers). The 85 deg C gate is a proposed conservative engineering gate
-    with large margin to the 125 deg C maximum (datasheet pp.4/25) - flagged for owner confirmation
-    (assumption A-4).
-  - CONDITIONAL: body above 85 deg C but derating self-consistency still holds - record, owner
-    decision.
-  - FAIL: rating self-consistency broken, or body approaching rating limits.
+  - PRIMARY (touchable surfaces - LOGGING, expectation band): record the operational surface
+    temperatures at normal use. **Expectation band ~20-30 deg C**: a desk device used as a
+    keyboard does not run warm, and anything noticeably above this band is itself the flag worth
+    investigating. PASS = logged surfaces inside the band at normal operation; the band is an
+    expectation, not a safety limit.
+  - ABSOLUTE MAX bounds (owner-provided assumed public details, 2026-12-21 - IEC 62368-1 is a
+    paid standard the owner will not purchase; these figures are recorded as owner-cited
+    (via Gemini) assumed public details PENDING verification against any accessible public summary
+    of the standard, and no further standard citation is fabricated here): plastic touchable
+    surfaces with short contact during use (1-10 s): TS1 = 77 deg C; aluminium enclosure general
+    housing, brief touches (<1-10 s): 60-70 deg C depending on touch likelihood; all TS2 limits =
+    the same figures +10 K. The owner considers all of these TOO WARM for the use case - they are
+    hard-max bounds only, never targets.
+  - SECONDARY (component body): KO-CAP body at or below 85 deg C and the PST-03 derated ripple
+    rating at the measured body temperature still exceeds the measured ripple current
+    (self-consistent per datasheet p.34 multipliers). The 85 deg C gate is the certification-
+    headroom figure from the industrial parts selection (owner statement 2026-12-21), with large
+    margin to the 125 deg C part maximum (datasheet pp.4/25).
+  - Verdict mapping: PASS = surfaces within the 20-30 deg C expectation band and component checks
+    pass. CONDITIONAL = surfaces above the band but below the owner-provided absolute-max bounds -
+    record, investigate the cause, owner decision. FAIL = any logged surface at or above the
+    applicable owner-provided absolute-max bound, or component rating self-consistency broken.
 - **Result sheet:** RS-PST-05 (Sec. 5).
 
 ### 2.6 PST-06 - Effective capacitance under bias and temperature
@@ -328,20 +363,39 @@ or exercises the board as a system. Keep their results visually separate in the 
 
 #### 2.9.3 PST-11 - Firmware exercise over JTAG: themes and I2C (added at owner request)
 
+- **Pi note:** PST-11 is the ONLY test in this plan run with the Raspberry Pi Test Controller
+  attached (plus the owner's general firmware/software work) - per the Sec. 2 Pi scope rule, every
+  other test assumes no Pi is attached.
 - **Purpose:** Exercise PoC firmware on the board through the exposed JTAG connection using the
   owner's Altera USB-Blaster: swap firmware images, verify the colour-theme builds render their
   intended colours, and verify I2C transactions on the encoder-module user pins.
 - **Preconditions (board-design requirements, feed into `poc-board-design`):**
-  1. The PoC board must expose a JTAG header matching the USB-Blaster pinout (standard 10-pin
-     Altera/JTAG header or the pins broken out), with pin 1 oriented and silkscreened.
-  2. A second header bank must expose the encoder-module user pins carrying the I2C signals
-     (SDA/SCL plus GND reference) so transactions can be probed without probing module contacts.
+  1. The PoC board must expose the frozen USB-Blaster JTAG entry header (R9 Section 5.7.1, frozen
+     2026-12-21 from the local Blaster user guide): 2.54 mm 2x5, pin 1 top-left = TCK, pin 2 GND,
+     pin 3 TDO, pin 4 VCC(TRGT) from 3V3_ENIG via a 0-ohm link, pin 5 TMS, pins 6/7/8 NC,
+     pin 9 TDI, pin 10 GND; header GND pins connect directly to the GND pours. The header sits in
+     line at the break line of the on-board JTAG break-off tab: on a tab-intact board the default
+     source A (on-board FT232H via the USB connector) is used and the Blaster header is left
+     unconnected; on a broken-tab board the Blaster is the only JTAG source (source B). Record
+     each board's tab state on the result sheet.
+  2. The I2C connection must be exposed so transactions can be probed without probing module
+     contacts. Assigned 2026-12-20/21 (R9 Sections 2.3/5.7.1/6.2): USM I2C SDA = module J1-47
+     (FPGA pin 110, SDA-capable), SCL = module J1-45 (FPGA pin 111, SCL-capable), on a 2x6 IDC
+     box header near the USM site with fixed 10 kohm pull-ups to 3V3_ENIG and boundary test points
+     `TP-U-USM-SCL`/`-SDA`; 12-way IDC ribbon to an adapter on the Pi GPIO header (Pi side SDA =
+     GPIO2, SCL = GPIO3). The ribbon GND pins common the board and Pi grounds; the `PI_5V_FEED`
+     0-ohm positions are DNP by default until the Pi's actual draw is measured (R9 Section 2.3
+     budget note). I2C roles: the FPGA/PoC board is always the SLAVE; the Raspberry Pi Test
+     Controller is the MASTER; the control mechanism itself is a future owner discussion - this
+     test only proves the physical link and slave-side transactions.
   3. PoC firmware builds must exist (theme variants and an I2C test build). **This test is
      CONDITIONAL on the firmware builds existing**; if they do not, mark the run DEFERRED with the
      reason - do not treat as FAIL.
 - **Procedure:**
-  1. Install the USB-Blaster driver on the Quartus host; connect the Blaster to the exposed JTAG
-     header, observing pin-1 orientation; power the board.
+  1. Install the USB-Blaster driver on the Quartus host. On a broken-tab board (source B), connect
+     the Blaster to the in-line JTAG header, observing pin-1 orientation (top-left); on a
+     tab-intact board (source A), use the on-board USB connector instead and leave the Blaster
+     header unconnected. Power the board.
   2. In Quartus Prime Programmer, scan the JTAG chain and confirm the target device is detected;
      record the detected device and cable USB ID.
   3. Program the baseline firmware image (.sof for SRAM work, or .jic for a flash configuration);
@@ -424,7 +478,7 @@ gaps, not confirmed absences.
 | A-1 | Current clamp probe for PST-03 branch current | **PENDING OWNER INVENTORY CHECK** - Sec. 3.2 item 3; order only if the check shows no coverage; interim sense-resistor method is primary until a clamp exists; results marked SENSE-METHOD/ESTIMATE |
 | A-2 | LCR meter with DC-bias capability for PST-06 | **PENDING OWNER INVENTORY CHECK** - Sec. 3.2 items 1-2; an owned DMM may already cover LCR/ESR; if not, order per spec, else PST-06 bias portion stays DEFERRED; 0 V-only measurement is the partial fallback |
 | A-3 | IR thermal camera or Type-K thermocouple for PST-05 | **RESOLVED** - IR thermal camera owned; thermocouple optional cross-check |
-| A-4 | 85 deg C body-temperature gate in PST-05 is proposed, pending owner confirmation | OPEN - owner may adjust the gate before first run |
+| A-4 | PST-05 thermal criteria (owner-set 2026-12-21): logging-based 20-30 deg C expectation band as primary; owner-provided absolute-max figures (77 deg C plastic TS1 / 60-70 deg C aluminium brief-touch / TS2 = +10 K) are assumed public details pending verification against any accessible public summary; 85 deg C component gate is the certification-headroom figure (secondary) | No action stalls testing; verify figures if an accessible public summary becomes available |
 | A-5 | Scope with FFT and >= 100 MHz bandwidth | **RESOLVED** - owner scope is 4-channel, up to 100 MHz, FFT believed available; confirm FFT at first use; if absent, record time-domain captures and note FFT DEFERRED |
 
 ## 4. Evidence rules
@@ -492,7 +546,7 @@ Verdicts are recorded by the owner; the recorder transcribes.
 
 ### RS-PST-05 - Thermal
 
-| Run | Measured value(s): KO-CAP body (deg C), ambient (deg C), delta-T (K), self-consistency check Y/N | Setting actually used: method (IR/TC), emissivity/tape, soak (min) | Date | Operator | Verdict | Notes |
+| Run | Measured value(s): hottest touchable surface (deg C) + location, KO-CAP body (deg C), ambient (deg C), self-consistency check Y/N | Setting actually used: method (IR/TC), emissivity/tape, soak (min), digital-load current (A) | Date | Operator | Verdict | Notes |
 | :-- | :----------- | :----------- | :--- | :------- | :------ | :---- |
 | 1 (steady) | | | | | | |
 | 2 (post load-step) | | | | | | |

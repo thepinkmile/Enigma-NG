@@ -7,6 +7,24 @@ keep near the design docs but is **not** itself a source of design truth.
 
 ## ⏭️ Next Session — Start Here
 
+**2026-12-21 - checkpoint 209.** Follow `.copilot\SESSION_START.md`, then read
+`.copilot\checkpoints\209-poc-closures-backlog-tree-launcher-consolidation.md`. All squad-side
+PoC pre-capture closures are DONE (T521 closed, library 159/159/136/136, Blaster pin map frozen,
+break-off-tab JTAG adopted, DEC-110 seals the protection rejection, I2C provision + Pi scope rule,
+PST-05 re-criteria) — do NOT redo any of it. **First tasks, in the owner's stated order:**
+(1) review WITH the owner whether the new consolidated launcher scripts (`launch-copilot.ps1` /
+`launch-strata.ps1`, phase 1, dry-run verified) worked as expected in his proof session;
+(2) if proven, discuss and apply the online-provider changes (default resume of the owner's online
+session — ID provided by owner at apply time, not persisted per sanitisation — plus the
+default-prompt callout about offline progress and reviewing changes since the last checkpoint),
+then implement the llama.cpp consolidation (phase 2); (3) research and implement the basalt variant
+(`D:\basalt-v0.9.0`, NVFP4 model). In parallel: re-present the component sourcing table
+(`poc-parts-sourcing-table.md`, 12 rows) for the owner's sourcing feedback — he suspects some
+components may be documented incorrectly. The backlog tree is FROZEN pending his full review.
+Capture go-decision and instrument inventory: owner-triggered only — do not push.
+
+### Prior handoff (2026-12-19 - checkpoint 208)
+
 **2026-12-19 - checkpoint 208.** Follow `.copilot\SESSION_START.md`, then read
 `.copilot\checkpoints\208-library-symbol-restore-mod-rebuilds-cleanup.md`. The overnight
 owner-authorised work is DONE: 19 missing symbols restored (library now 158/158/135/135, all four

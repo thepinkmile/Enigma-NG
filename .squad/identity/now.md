@@ -1,24 +1,25 @@
 ---
-updated_at: 2026-12-19T23:55:00+00:00
-focus_area: Checkpoint 208 complete — symbol gap restored, .mod rebuilds done; awaiting owner morning review (T521, backlog re-order, 3 questions)
+updated_at: 2026-12-21T21:45:00+00:00
+focus_area: Checkpoint 209 written — PoC pre-capture closures done; next session starts with consolidated-script proof review
 active_issues: []
 ---
 
 # What We're Focused On
 
-## End-of-session status (2026-12-19, overnight session)
+## End-of-session status (2026-12-21)
 
-Checkpoint 208 written and complete. Owner triaged the checkpoint-207 open items before bed; the
-overnight work executed: Scribe decisions pass-2 (14 stale inbox entries tombstoned), Jordan audit
-(19-symbol gap found, 7499111121A .mod confirmed as renamed old LAN-TRANSFORMER footprint, SIT1602
-padless .mod), then the owner-authorised writer phase (19 symbols restored from the owner's 12-07
-backup copy, both .mod blocks rebuilt, 3D_Models cleanup, vendor zips + strays retired, index lint
-fixed). Library validates 158/158/135/135, all exit 0.
+Checkpoint 209 complete. All squad-side PoC pre-capture closures done: T521 SRC-01 closed,
+library 159/159/136/136 (SK6812MINI-E in, SIT1602 rebuilt, MAX10 verified, qualifier mismatch
+resolved, EnigmaNG naming = option (a)), Blaster pin map frozen, break-off-tab JTAG adopted,
+DEC-110 seals the protection rejection, I2C 2x6 IDC provision + Pi scope rule, PST-05 re-criteria.
+Backlog re-ordered per owner (tree rev 4) and FROZEN pending his review. Launcher: perf capture
+fixed, vision var in both current launchers, consolidation phase 1 built + dry-run verified;
+phase 2 (llama) and basalt variant planned.
 
-**Awaiting owner (morning):** T521B106M016ATE100 joint requirements review; backlog re-ordering
-review (anomalies in checkpoint 208 §6); questions: SK6812MINI-E source zip gone, SIT1602 .mod
-graphics placeholders, cosmetic alignment-hole naming. No launcher tuning this session (owner:
-stats-vs-baseline first). Tonight's git-tracked changes await owner commit (SECONDARY).
+**Next session priorities (owner-stated):** (1) review with owner whether consolidated scripts
+worked; (2) online-provider changes (session resume + prompt callout; ID sanitised — retrieve at
+apply time) then llama.cpp phase 2; (3) basalt research/implementation; (4) re-present parts
+sourcing table for owner feedback. Capture go-decision + instrument check: owner-triggered only.
 
 ## Model policy
 

@@ -21,6 +21,33 @@ automatically: samples/aggregates land in git-ignored `<repo>\temp\agent-launche
 (`llama-perf.csv`, `strata-perf.csv`); folding a session into the log stays manual (owner reviews
 each entry).
 
+---
+
+## Consolidated launchers (launch-copilot.ps1) -- IN PROGRESS, phase 1 complete
+
+Owner-approved consolidation (design review approved 2026-12-21): one main script with a
+`--provider`-style `-Provider` parameter, deferring to provider-specific scripts that own the
+server lifecycle and emit a JSON handoff file; the main script writes a per-PID providers config
+and launches copilot identically for every provider.
+
+| Script | Role |
+| :--- | :--- |
+| `launch-copilot.ps1` | Main launcher. `-Provider online\|strata\|llamacpp`. Owns: copilot arg assembly (agent/resume/default prompt), providers-config writer, session env vars (incl. `COPILOT_PROVIDER_VISION`), stale per-PID temp sweep (>1 day), online branch (no config, explicit unset of `COPILOT_PROVIDERS_CONFIG`), post-session cleanup (env, handoff/config files, identity-checked server stop only when the provider started it). `-SkipCopilotLaunch` debug switch prints the command without launching. |
+| `launch-strata.ps1` | Strata provider script (moved from `start-qwen-strata.ps1` guts): start-or-reuse, 120-poll readiness, model-ID read-back, tuning flags unchanged (`--tune quick`, `--set vram-reserve-mib=650 kv-resident=16384 prefill=4096 STRATA_PIN_BY_NEED=1`), detached perf poller, JSON handoff (providerType/baseUrl/modelId/wireModel/token limits/vision/wireApi/auth/lifecycle/extraCopilotArgs). Never launches copilot; never stops a reused server. |
+| `launch-strata-perf.ps1` | Detached 30 s `/metrics` poller (JSON-first, Prometheus fallback -- the 2026-12-20 fix). Exits when the handoff file is removed, after 1440 samples (12 h cap), or after 120 consecutive unreachable samples. Writes the documented `strata-perf.csv` schema. |
+
+**Phase status (2026-12-21):** phase 1 complete -- vision env var added to both tuned scripts,
+consolidated strata path built and dry-run verified (`-SkipCopilotLaunch`: handoff + providers
+config written correctly against the live server, cleanup and poller exit confirmed). The tuned
+`start-qwen-*.ps1` scripts remain the working launchers until the consolidated path is proven with
+full sessions. **Phase 2 pending:** `launch-llama.ps1` provider script (log-parse perf hook,
+RISK/EXPERIMENT-flagged server args move with it), then old-script retirement (owner decision).
+
+**PLANNED -- basalt provider (after consolidation is proven):** owner has basalt at
+`D:\basalt-v0.9.0` with model `D:\basalt-v0.9.0\models\Qwen4-35B-A3B-NVFP4.basalt` (NVFP4 --
+should use GPU hardware acceleration). To be added as `launch-basalt.ps1` + a `basalt` value for
+`-Provider`, once the strata path has a proven full session. Not implemented.
+
 ## Prerequisites (both scripts)
 
 - GitHub Copilot CLI (`copilot`) on `PATH`.
