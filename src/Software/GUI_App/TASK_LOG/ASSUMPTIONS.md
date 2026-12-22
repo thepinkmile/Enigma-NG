@@ -40,7 +40,7 @@
   - `EnigmaNG.Models.Tests` uses **xunit.v3.mtp-v2 + coverlet.MTP + Microsoft.Testing.Platform**
     (identical to `CodeBreakers.Enigma.Tests`).
   - `EnigmaNG.Integration.Tests` uses **Reqnroll 3.3.4 (Reqnroll.xunit) on classic xunit 2.9.3
-    + VSTest** — Reqnroll has no Microsoft.Testing.Platform package, so it runs on the VSTest
+    and VSTest** — Reqnroll has no Microsoft.Testing.Platform package, so it runs on the VSTest
     runner.
   - `EnigmaNG.UI.Tests` uses **Avalonia.Headless.XUnit 12.2.2 + xunit.v3 + VSTest**.
 - **Why:** matches the CodeBreakers unit-test setup exactly where possible; Reqnroll simply
@@ -228,3 +228,29 @@
 - **Before/After:** Before = `9611e6e~1` (identity-only variant); After = `9611e6e` (slice +
   catalog) and `6737df1` (loader).
 - **Status:** implemented — slice size / reflector scheme / configuration mix all adjustable.
+
+## A-014 — Self-contained software 3D renderer for the Live Model
+
+- **What:** the Live Model 3D viewport (`MachineViewport3D`) is a purpose-built software
+  rasterizer on Avalonia's `DrawingContext` (perspective projection, painter's-algorithm
+  depth sort, normal-based back-face culling, Lambertian flat shading) rather than a 3D
+  library.
+- **Why:** Avalonia 12 has no built-in 3D stack, and the candidate library (TinyFFR.Avalonia)
+  pulls native SDL2/assimp runtimes that risk crashing the headless UI test host. A managed
+  renderer keeps `dotnet test` safe and the dependency surface at zero.
+- **Scope:** low-poly procedural Enigma (body, rotor windows, plugboard, QWERTZ keys, hinged
+  lampboard lid), drag-orbit + scroll-zoom, key-press and lamp animations wired to the
+  simulator. Face count kept ~450 for perf.
+- **Status:** implemented — upgrade path to a real 3D library remains open if the owner wants
+  photorealistic visuals later.
+
+## A-015 — Tooling placement for docs/packaging tasks
+
+- **What:** Doxygen 1.18.0 portable, `dotnet-stryker` 5.2.0 and `vpk` 1.2.161 were installed
+  into `%TEMP%` (no global tools, no environment changes); generated API docs are committed
+  under `docs\api\html\`; Velopack release artifacts (Setup.exe / Portable.zip / nupkg,
+  unsigned, ~260 MB) stay in `%TEMP%\enigmatic-releases` and are NOT committed.
+- **Why:** owner directive — portable tools in TEMP, no installs; heavy binaries must not
+  bloat the repo. Owner decides later whether to install/promote them.
+- **Status:** implemented — regeneration commands documented in `docs\USAGE.md` §9 and
+  `docs\MUTATION_TESTING.md`.

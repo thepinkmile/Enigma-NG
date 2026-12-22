@@ -319,8 +319,13 @@ public sealed class MachineViewport3D : Control
 
     private void BuildEnigmaMesh()
     {
+        // Ground shadow (flat dark quad under the machine, painter-sorted behind everything).
+        _faces.Add(new Face3(
+            [V(-15, -12, -0.75), V(15, -12, -0.75), V(15, 12, -0.75), V(-15, 12, -0.75)],
+            8, 20, 15));
+
         // Body (grey sheet-metal box).
-        AddBox(-13, 13, -10, 10, 0, DeckZ, 74, 78, 82);
+        AddBox(-13, 13, -10, 10, 0, DeckZ, 92, 97, 102);
 
         // Feet.
         foreach (var (fx, fy) in new[] { (-11, -8), (11, -8), (-11, 8), (11, 8) })
@@ -363,7 +368,7 @@ public sealed class MachineViewport3D : Control
     {
         foreach (var (letter, x) in RowLayout(row))
         {
-            AddCylinder(x, y, KeyRadius, DeckZ, DeckZ + 1.15, 8, 184, 188, 192, key: letter, cap: true);
+            AddCylinder(x, y, KeyRadius, DeckZ, DeckZ + 1.15, 8, 205, 210, 214, key: letter, cap: true);
         }
     }
 
@@ -383,7 +388,7 @@ public sealed class MachineViewport3D : Control
         }
 
         // Lid shell (closed-position coords, then rotated about the hinge).
-        AddBoxTransformed(-13, 13, -3, 10, DeckZ, DeckZ + 1.4, 74, 78, 82, RotateLid);
+        AddBoxTransformed(-13, 13, -3, 10, DeckZ, DeckZ + 1.4, 92, 97, 102, RotateLid);
 
         // Lampboard lamps on the inner face (quads just below the lid underside).
         var rows = new (string Row, double Y)[] { (Row1, 0.0), (Row2, 2.6), (Row3, 5.2) };
