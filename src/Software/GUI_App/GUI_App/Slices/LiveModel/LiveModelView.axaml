@@ -45,39 +45,51 @@
         <TextBlock Grid.Row="1" Text="{Binding ActiveTrace}" FontSize="11" FontWeight="Bold"
                    Foreground="#FFB300" TextWrapping="Wrap" Margin="0,0,0,10" MinHeight="18" />
 
-        <!-- ============ Component schematic + lamp ============ -->
-        <Border Grid.Row="2" Classes="panel">
-            <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="SIGNAL PATH" FontSize="12" FontWeight="Bold" Foreground="#80CBC4"
-                           HorizontalAlignment="Center" Margin="0,0,0,6" />
-                <TextBlock Text="{Binding IsExploded, Converter={x:Static vm:ExplodedHintConverter.Instance}}"
-                           FontSize="10" Foreground="#3D6B60" HorizontalAlignment="Center" Margin="0,0,0,8" />
-                <controls:SignalPathVisual x:Name="SignalPath" Height="140"
-                                           IsExploded="{Binding IsExploded}"
-                                           HorizontalAlignment="Stretch" />
+        <!-- ============ 3D machine + signal path + lamp ============ -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+            <Border Classes="panel" Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="ENIGMA — 3D" FontSize="12" FontWeight="Bold" Foreground="#80CBC4"
+                               Margin="0,0,0,6" />
+                    <controls:MachineViewport3D x:Name="Machine3D" Height="260"
+                                                HorizontalAlignment="Stretch" />
+                    <TextBlock Text="Drag to rotate · scroll to zoom" FontSize="10"
+                               Foreground="#3D6B60" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Classes="panel" Width="420">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="SIGNAL PATH" FontSize="12" FontWeight="Bold" Foreground="#80CBC4"
+                               HorizontalAlignment="Center" Margin="0,0,0,6" />
+                    <TextBlock Text="{Binding IsExploded, Converter={x:Static vm:ExplodedHintConverter.Instance}}"
+                               FontSize="10" Foreground="#3D6B60" HorizontalAlignment="Center" Margin="0,0,0,8" />
+                    <controls:SignalPathVisual x:Name="SignalPath" Height="140"
+                                               IsExploded="{Binding IsExploded}"
+                                               HorizontalAlignment="Stretch" />
 
-                <StackPanel Orientation="Horizontal" Spacing="40" HorizontalAlignment="Center" Margin="0,20,0,0">
-                    <StackPanel Spacing="4">
-                        <TextBlock Text="LAMP LIT" FontSize="10" Foreground="#80CBC4" HorizontalAlignment="Center" />
-                        <Border Background="#001A12" BorderBrush="#FFB300" BorderThickness="2" CornerRadius="8"
-                                Width="64" Height="64">
-                            <TextBlock Text="{Binding LitLamp}" FontSize="32" FontWeight="Bold"
-                                       Foreground="#FFB300" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
+                    <StackPanel Orientation="Horizontal" Spacing="30" HorizontalAlignment="Center" Margin="0,16,0,0">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="LAMP LIT" FontSize="10" Foreground="#80CBC4" HorizontalAlignment="Center" />
+                            <Border Background="#001A12" BorderBrush="#FFB300" BorderThickness="2" CornerRadius="8"
+                                    Width="64" Height="64">
+                                <TextBlock Text="{Binding LitLamp}" FontSize="32" FontWeight="Bold"
+                                           Foreground="#FFB300" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="ROTOR POSITIONS" FontSize="10" Foreground="#80CBC4" HorizontalAlignment="Center" />
+                            <TextBlock Text="{Binding RotorPositions}" FontSize="28" FontWeight="Bold"
+                                       Foreground="#80CBC4" HorizontalAlignment="Center" Margin="0,16,0,0" />
+                        </StackPanel>
                     </StackPanel>
-                    <StackPanel Spacing="4">
-                        <TextBlock Text="ROTOR POSITIONS" FontSize="10" Foreground="#80CBC4" HorizontalAlignment="Center" />
-                        <TextBlock Text="{Binding RotorPositions}" FontSize="28" FontWeight="Bold"
-                                   Foreground="#80CBC4" HorizontalAlignment="Center" Margin="0,16,0,0" />
-                    </StackPanel>
-                    <StackPanel Spacing="4" MaxWidth="360">
+                    <StackPanel Spacing="4" Margin="0,12,0,0">
                         <TextBlock Text="CONFIGURATION" FontSize="10" Foreground="#80CBC4" HorizontalAlignment="Center" />
                         <TextBlock Text="{Binding ConfigurationName}" FontSize="13" FontWeight="Bold"
-                                   Foreground="#E0E0E0" HorizontalAlignment="Center" TextWrapping="Wrap" Margin="0,16,0,0" />
+                                   Foreground="#E0E0E0" HorizontalAlignment="Center" TextWrapping="Wrap" Margin="0,4,0,0" />
                     </StackPanel>
                 </StackPanel>
-            </StackPanel>
-        </Border>
+            </Border>
+        </Grid>
 
         <!-- ============ Plaintext / ciphertext logs ============ -->
         <StackPanel Grid.Row="3" Margin="0,12,0,0" Spacing="4">

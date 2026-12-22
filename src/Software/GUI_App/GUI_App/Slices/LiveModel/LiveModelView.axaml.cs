@@ -36,6 +36,12 @@ public partial class LiveModelView : UserControl
         if (sender is Button { Content: char c } && DataContext is LiveModelViewModel vm)
         {
             vm.PressKey(c);
+            Machine3D?.PressKey(c);
+            if (Machine3D is not null && vm.LitLamp.Length == 1)
+            {
+                Machine3D.LightLamp(vm.LitLamp[0]);
+            }
+
             StartSignalAnimation();
         }
     }
@@ -43,6 +49,7 @@ public partial class LiveModelView : UserControl
     private void OnClear(object? sender, RoutedEventArgs e)
     {
         if (DataContext is LiveModelViewModel vm) vm.Clear();
+        Machine3D?.ClearLamps();
         StopSignalAnimation();
     }
 
