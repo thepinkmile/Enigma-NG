@@ -1,0 +1,201 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Models::MachineAlphabet</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1aa9e2c6ddb2ff0b300e6809b64fa43f9b" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Models.MachineAlphabet.Id</definition>
+        <argsstring></argsstring>
+        <name>Id</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineAlphabet.Id</qualifiedname>
+        <briefdescription>
+<para>Stable identifier used in machine definitions and variant plugins. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Alphabets.cs" line="11" column="19" bodyfile="EnigmaNG.Models/Alphabets.cs" bodystart="11" bodyend="11"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1af5b714b623ce1f9d3ebb5b54db58cb83" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Models.MachineAlphabet.Name</definition>
+        <argsstring></argsstring>
+        <name>Name</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineAlphabet.Name</qualifiedname>
+        <briefdescription>
+<para>Human-readable name. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Alphabets.cs" line="14" column="19" bodyfile="EnigmaNG.Models/Alphabets.cs" bodystart="14" bodyend="14"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a711092c0cca339e462a4857497a09e8c" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Models.MachineAlphabet.Characters</definition>
+        <argsstring></argsstring>
+        <name>Characters</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineAlphabet.Characters</qualifiedname>
+        <briefdescription>
+<para>The ordered characters of the domain (no duplicates). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Alphabets.cs" line="17" column="19" bodyfile="EnigmaNG.Models/Alphabets.cs" bodystart="17" bodyend="17"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1aae7ef0ec27f69bd17096f1390d55ad0a" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.MachineAlphabet.Size</definition>
+        <argsstring></argsstring>
+        <name>Size</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineAlphabet.Size</qualifiedname>
+        <briefdescription>
+<para>Number of values in the domain. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Alphabets.cs" line="20" column="16" bodyfile="EnigmaNG.Models/Alphabets.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a3f7735a5cf0a2009b62d624893f76f1c" prot="public" static="yes" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>MachineAlphabet</type>
+        <definition>MachineAlphabet ThePinkMile.Enigmatic.Models.MachineAlphabet.Numeric10</definition>
+        <argsstring></argsstring>
+        <name>Numeric10</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineAlphabet.Numeric10</qualifiedname>
+        <initializer>= new(&quot;numeric-10&quot;, &quot;Numeric 10&quot;, &quot;0123456789&quot;)</initializer>
+        <briefdescription>
+<para>Digits 0-9 (10-numeric rotor variant domain). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Alphabets.cs" line="49" column="35" bodyfile="EnigmaNG.Models/Alphabets.cs" bodystart="49" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ad193dd2be8a9ec72458b0a79765a50e2" prot="public" static="yes" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>MachineAlphabet</type>
+        <definition>MachineAlphabet ThePinkMile.Enigmatic.Models.MachineAlphabet.Alpha26</definition>
+        <argsstring></argsstring>
+        <name>Alpha26</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineAlphabet.Alpha26</qualifiedname>
+        <initializer>= new(&quot;alpha-26&quot;, &quot;Latin 26&quot;, &quot;ABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;)</initializer>
+        <briefdescription>
+<para>Latin A-Z (classic Enigma domain). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Alphabets.cs" line="52" column="35" bodyfile="EnigmaNG.Models/Alphabets.cs" bodystart="52" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a3d18535a7a012c345504181242b52904" prot="public" static="yes" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>MachineAlphabet</type>
+        <definition>MachineAlphabet ThePinkMile.Enigmatic.Models.MachineAlphabet.Base64_64</definition>
+        <argsstring></argsstring>
+        <name>Base64_64</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineAlphabet.Base64_64</qualifiedname>
+        <initializer>= new(
+        &quot;base64-64&quot;, &quot;Base64 64&quot;, &quot;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/&quot;)</initializer>
+        <briefdescription>
+<para>Standard base64 alphabet A-Z a-z 0-9 + / (64-character Enigma-NG custom domain). The rotor-configuration database stores permutations by position (p0..p63), so the character presentation is independent of the wiring data (see TASK_LOG A-005). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Alphabets.cs" line="59" column="35" bodyfile="EnigmaNG.Models/Alphabets.cs" bodystart="59" bodyend="59"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ab888ea5a5a0e0bd88cfa65b8f3bb3f87" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Models.MachineAlphabet.MachineAlphabet</definition>
+        <argsstring>(string id, string name, string characters)</argsstring>
+        <name>MachineAlphabet</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineAlphabet.MachineAlphabet</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>characters</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Alphabets.cs" line="22" column="12" bodyfile="EnigmaNG.Models/Alphabets.cs" bodystart="22" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a8fc2453696a7f33898b646fe741bd14d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.MachineAlphabet.IndexOf</definition>
+        <argsstring>(char value)</argsstring>
+        <name>IndexOf</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineAlphabet.IndexOf</qualifiedname>
+        <param>
+          <type>char</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Position of a character in the domain (case-insensitive). -1 when absent. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Alphabets.cs" line="38" column="16" bodyfile="EnigmaNG.Models/Alphabets.cs" bodystart="38" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a93a5d44b8edc68ec18014dc8da8b35eb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>char</type>
+        <definition>char ThePinkMile.Enigmatic.Models.MachineAlphabet.At</definition>
+        <argsstring>(int index)</argsstring>
+        <name>At</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineAlphabet.At</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>The character at a domain position. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Alphabets.cs" line="41" column="17" bodyfile="EnigmaNG.Models/Alphabets.cs" bodystart="41" bodyend="46"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The value domain a machine variant operates over: an ordered character set whose positions (0..Size-1) are what wirings, rotor positions and ring settings address. Every Enigma-NG variant (10-numeric, 26-alpha, 64-base64) owns exactly one alphabet. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/Alphabets.cs" line="8" column="7" bodyfile="EnigmaNG.Models/Alphabets.cs" bodystart="9" bodyend="61"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ad193dd2be8a9ec72458b0a79765a50e2" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineAlphabet</scope><name>Alpha26</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a93a5d44b8edc68ec18014dc8da8b35eb" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineAlphabet</scope><name>At</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a3d18535a7a012c345504181242b52904" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineAlphabet</scope><name>Base64_64</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a711092c0cca339e462a4857497a09e8c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineAlphabet</scope><name>Characters</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1aa9e2c6ddb2ff0b300e6809b64fa43f9b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineAlphabet</scope><name>Id</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a8fc2453696a7f33898b646fe741bd14d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineAlphabet</scope><name>IndexOf</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ab888ea5a5a0e0bd88cfa65b8f3bb3f87" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineAlphabet</scope><name>MachineAlphabet</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1af5b714b623ce1f9d3ebb5b54db58cb83" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineAlphabet</scope><name>Name</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a3f7735a5cf0a2009b62d624893f76f1c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineAlphabet</scope><name>Numeric10</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1aae7ef0ec27f69bd17096f1390d55ad0a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineAlphabet</scope><name>Size</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

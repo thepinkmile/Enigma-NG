@@ -1,0 +1,202 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant" kind="interface" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Models::IRotorVariant</compoundname>
+    <derivedcompoundref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant" prot="public" virt="non-virtual">ThePinkMile.Enigmatic.Models.Alpha26HistoricalVariant</derivedcompoundref>
+    <derivedcompoundref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant" prot="public" virt="non-virtual">ThePinkMile.Enigmatic.Models.Base6464Variant</derivedcompoundref>
+    <derivedcompoundref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m4_naval_variant" prot="public" virt="non-virtual">ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26M4NavalVariant</derivedcompoundref>
+    <derivedcompoundref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_railway_variant" prot="public" virt="non-virtual">ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26RailwayVariant</derivedcompoundref>
+    <derivedcompoundref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant" prot="public" virt="non-virtual">ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26ZaehlwerkVariant</derivedcompoundref>
+    <derivedcompoundref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant" prot="public" virt="non-virtual">ThePinkMile.Enigmatic.Models.Numeric10Variant</derivedcompoundref>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1aa288276fe1e0cacef1e4501b8d58808d" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Models.IRotorVariant.Id</definition>
+        <argsstring></argsstring>
+        <name>Id</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.IRotorVariant.Id</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1ac3c169b7f55cf6e92657b2f6b2191b2c">Id</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1a7966779a5c6a0c148565217532ba97f0">Id</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m4_naval_variant_1a55ed67b603cdf025627d7d0050bb530a">Id</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_railway_variant_1af39b7ee1b2553d18746f3813c4a48884">Id</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant_1ae57d066a926817c1d0bdee1c2d2b1e54">Id</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a08d3b7ff8bfbabdfc0231ea8f5359f0d">Id</reimplementedby>
+        <briefdescription>
+<para>Stable variant id (e.g. &quot;enigma-alpha26-historical&quot;). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="32" column="12" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="32" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="property" id="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a8b69619f4618360d6262b23c1fe3c583" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Models.IRotorVariant.Name</definition>
+        <argsstring></argsstring>
+        <name>Name</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.IRotorVariant.Name</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1a6dbfe9fd746901636d0950ef5ec92ba6">Name</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1ac773b6cd3bb36c6e1197876fb1bd9288">Name</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m4_naval_variant_1aeae1e8d02267387454b8487356f77c86">Name</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_railway_variant_1a4d58196eff15a30253f3ca7995e1f920">Name</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant_1a27dd61a1779c9d9ab9433fcdc9b83edf">Name</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a64039d55d23a0e3fb2eebc4b3f1f510d">Name</reimplementedby>
+        <briefdescription>
+<para>Display name. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="35" column="12" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="35" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="property" id="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1aac27d82368193fba3d75e3d3d3c67ae4" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref></type>
+        <definition>MachineAlphabet ThePinkMile.Enigmatic.Models.IRotorVariant.Alphabet</definition>
+        <argsstring></argsstring>
+        <name>Alphabet</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.IRotorVariant.Alphabet</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1ad91aa51cb106a698c0d0721bc8a90c28">Alphabet</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1a4a989dbc425dee008e8ab95cb84d9c71">Alphabet</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m4_naval_variant_1a0193cc03df8992e233dc0519354b8e0c">Alphabet</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_railway_variant_1a392a8508df66617bba126d51edfb8217">Alphabet</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant_1a0c9be5f8f2b566b33f1ba884371775a3">Alphabet</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a6edce7306fff43b06f5cbddb3a38aa29">Alphabet</reimplementedby>
+        <briefdescription>
+<para>The value domain this variant operates over. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="38" column="21" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="38" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="property" id="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a13bea0453beb465cb5b7d1c3d5fd1415" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5792625e158dc7792cbbdc5761f8a724" kindref="member">RotorWiringInfo</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;RotorWiringInfo&gt; ThePinkMile.Enigmatic.Models.IRotorVariant.Rotors</definition>
+        <argsstring></argsstring>
+        <name>Rotors</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.IRotorVariant.Rotors</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1a9505e4b5ed89bb08b4eb39a4b27699ed">Rotors</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1aee122a746d7af4dc0c4b0bef23b3e201">Rotors</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m4_naval_variant_1aeeeb3fb68ec94cacb2d6730b406b0625">Rotors</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_railway_variant_1ae4dc5772aa9fef86f07a54776f2a7e08">Rotors</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant_1a2ec2929883d44de5bbc8b562256a6f10">Rotors</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a217c3d1c86c9949956992491ee9587de">Rotors</reimplementedby>
+        <briefdescription>
+<para>The variant&apos;s rotor wiring catalogue. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="41" column="19" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="41" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="property" id="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a8175b3f1c0467631e9575afb5c8cf035" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a1bd9f64bbe721c20c4b3e4fe0cb26ed6" kindref="member">ReflectorWiringInfo</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;ReflectorWiringInfo&gt; ThePinkMile.Enigmatic.Models.IRotorVariant.Reflectors</definition>
+        <argsstring></argsstring>
+        <name>Reflectors</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.IRotorVariant.Reflectors</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1af3bb1cceda144683f0f005d9217cf129">Reflectors</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1a712a42487c9cf89e25d2cb28613a3575">Reflectors</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m4_naval_variant_1ac8379cea257ef9f41caed88ebd70a9ac">Reflectors</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_railway_variant_1aa4a5407358df1890324a1770cdec6834">Reflectors</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant_1a9949c6765afe2c18b79a1cf51d71a485">Reflectors</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a5fe06abc0d32d406d322cadf1c969eac">Reflectors</reimplementedby>
+        <briefdescription>
+<para>The variant&apos;s reflector catalogue (may be empty). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="44" column="19" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="44" bodyend="44"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a54a5017a72deb291a08b20bd2d80487e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set" kindref="compound">SteppingRuleSet</ref></type>
+        <definition>SteppingRuleSet ThePinkMile.Enigmatic.Models.IRotorVariant.DefaultStepping</definition>
+        <argsstring>(int rotorCount)</argsstring>
+        <name>DefaultStepping</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.IRotorVariant.DefaultStepping</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1a0f609bc0507aabf0f1d5fce8ba990020">DefaultStepping</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1af19655d5c04f8ea55d347869254fe2f8">DefaultStepping</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m4_naval_variant_1a45a95a8c43cf42d5e0e26c5143af34d1">DefaultStepping</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_railway_variant_1aa3456fbd5b2a27ba1cac1156193679b1">DefaultStepping</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant_1a73787c55b174a3afeb008960dde77c52">DefaultStepping</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a836bcca62e472ec8cfa7e04922d6890c">DefaultStepping</reimplementedby>
+        <param>
+          <type>int</type>
+          <declname>rotorCount</declname>
+        </param>
+        <briefdescription>
+<para>Default stepping rules for a machine built from this variant with the given rotor count. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="47" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The machine-component variant plugin contract. A variant owns EVERYTHING about one machine family: its alphabet, its rotor wiring catalogue, its reflectors, its default stepping rules and (in later milestones) its keyboard/lampboard/plugboard presentation for that alphabet. <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref> data lives HERE — never in the REST API. Implementations are discovered from the application&apos;s plugin directory or registered built-in; new machine families (Sigaba, TypeX, future variants) are added as plugins without touching core code. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Models.IRotorVariant</label>
+        <link refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant"/>
+      </node>
+      <node id="2">
+        <label>ThePinkMile.Enigmatic.Models.Alpha26HistoricalVariant</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>ThePinkMile.Enigmatic.Models.Base6464Variant</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26M4NavalVariant</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m4_naval_variant"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26RailwayVariant</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_railway_variant"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26ZaehlwerkVariant</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>ThePinkMile.Enigmatic.Models.Numeric10Variant</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="EnigmaNG.Models/Variants.cs" line="29" column="18" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="30" bodyend="48"/>
+    <listofallmembers>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1aac27d82368193fba3d75e3d3d3c67ae4" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::IRotorVariant</scope><name>Alphabet</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a54a5017a72deb291a08b20bd2d80487e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::IRotorVariant</scope><name>DefaultStepping</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1aa288276fe1e0cacef1e4501b8d58808d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::IRotorVariant</scope><name>Id</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a8b69619f4618360d6262b23c1fe3c583" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::IRotorVariant</scope><name>Name</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a8175b3f1c0467631e9575afb5c8cf035" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::IRotorVariant</scope><name>Reflectors</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a13bea0453beb465cb5b7d1c3d5fd1415" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::IRotorVariant</scope><name>Rotors</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

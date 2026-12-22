@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Models::MachineDefinition</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1ab8dd7d34061cf7c2a253d28744c36570" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Models.MachineDefinition.Id</definition>
+        <argsstring></argsstring>
+        <name>Id</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineDefinition.Id</qualifiedname>
+        <initializer>= &quot;&quot;</initializer>
+        <briefdescription>
+<para>Stable configuration id. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="12" column="19" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="12" bodyend="12"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1adccdb41dbbf33f0d398ecd59a313f61e" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Models.MachineDefinition.Name</definition>
+        <argsstring></argsstring>
+        <name>Name</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineDefinition.Name</qualifiedname>
+        <initializer>= &quot;&quot;</initializer>
+        <briefdescription>
+<para>Display name. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="15" column="19" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="15" bodyend="15"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1ad93a9e6ad9a4f290b32fe17f04715687" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Models.MachineDefinition.Description</definition>
+        <argsstring></argsstring>
+        <name>Description</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineDefinition.Description</qualifiedname>
+        <initializer>= &quot;&quot;</initializer>
+        <briefdescription>
+<para>Optional description. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="18" column="19" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="18" bodyend="18"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1a2bade29b842d72b4c1f720f55667ed12" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>string?</type>
+        <definition>string? ThePinkMile.Enigmatic.Models.MachineDefinition.SourceVariantId</definition>
+        <argsstring></argsstring>
+        <name>SourceVariantId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineDefinition.SourceVariantId</qualifiedname>
+        <briefdescription>
+<para>Variant the configuration was authored against (informational; stages reference wiring ids explicitly). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="21" column="19" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="21" bodyend="21"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1a3183007b4c39b43d7bd92e95bc187571" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>List&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition" kindref="compound">MachineStageDefinition</ref> &gt;</type>
+        <definition>List&lt;MachineStageDefinition&gt; ThePinkMile.Enigmatic.Models.MachineDefinition.Stages</definition>
+        <argsstring></argsstring>
+        <name>Stages</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineDefinition.Stages</qualifiedname>
+        <initializer>= []</initializer>
+        <briefdescription>
+<para>Signal pipeline stages in order. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="24" column="17" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="24" bodyend="24"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1a2327b0eb056a3266eafc3c7d6438f348" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_definition" kindref="compound">SteppingRuleSetDefinition</ref>?</type>
+        <definition>SteppingRuleSetDefinition? ThePinkMile.Enigmatic.Models.MachineDefinition.Stepping</definition>
+        <argsstring></argsstring>
+        <name>Stepping</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineDefinition.Stepping</qualifiedname>
+        <briefdescription>
+<para>Stepping rules; null means the variant&apos;s default classic stepping for the rotor count. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="27" column="38" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="27" bodyend="27"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Serializable machine configuration: the source-of-truth document for saved components, pre-canned historical replicas and the owner&apos;s custom configurations. Stages are listed in signal order; variant-owned data is referenced by id (wiring lives in the variants, never in this document or the REST API). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/MachineDefinition.cs" line="9" column="7" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="10" bodyend="28"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1ad93a9e6ad9a4f290b32fe17f04715687" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineDefinition</scope><name>Description</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1ab8dd7d34061cf7c2a253d28744c36570" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineDefinition</scope><name>Id</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1adccdb41dbbf33f0d398ecd59a313f61e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineDefinition</scope><name>Name</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1a2bade29b842d72b4c1f720f55667ed12" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineDefinition</scope><name>SourceVariantId</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1a3183007b4c39b43d7bd92e95bc187571" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineDefinition</scope><name>Stages</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1a2327b0eb056a3266eafc3c7d6438f348" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineDefinition</scope><name>Stepping</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

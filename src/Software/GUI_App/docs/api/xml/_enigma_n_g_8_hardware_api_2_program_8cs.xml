@@ -1,0 +1,390 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_enigma_n_g_8_hardware_api_2_program_8cs" kind="file" language="C#">
+    <compoundname>Program.cs</compoundname>
+    <innerclass refid="class_program" prot="public">Program</innerclass>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services">ThePinkMile::Enigmatic::HardwareApi::Services</innernamespace>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="_enigma_n_g_8_hardware_api_2_program_8cs_1a2f78352277081c620fd4cf92a5ce15e5" prot="public" static="no" mutable="no">
+        <type>var</type>
+        <definition>var builder</definition>
+        <argsstring></argsstring>
+        <name>builder</name>
+        <initializer>= WebApplication.CreateBuilder(args)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="14" column="5" bodyfile="EnigmaNG.HardwareApi/Program.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="_enigma_n_g_8_hardware_api_2_program_8cs_1a7b225fcb720e4d5ed2bbf60e28a25e6d" prot="public" static="no" mutable="no">
+        <type>var</type>
+        <definition>var app</definition>
+        <argsstring></argsstring>
+        <name>app</name>
+        <initializer>= builder.Build()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="20" column="5" bodyfile="EnigmaNG.HardwareApi/Program.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1ac135f01e34424a75936c3f2b25a2e3b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>builder.WebHost.</type>
+        <definition>builder.WebHost. UseUrls</definition>
+        <argsstring>(builder.Configuration[&quot;EnigmaNg:Url&quot;] ?? &quot;http://127.0.0.1:5219&quot;)</argsstring>
+        <name>UseUrls</name>
+        <param>
+          <type>builder.Configuration ?? &quot;http://127.0.0.1:5219&quot;</type>
+          <array>[&quot;EnigmaNg:Url&quot;]</array>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="16" column="15" declfile="EnigmaNG.HardwareApi/Program.cs" declline="16" declcolumn="15"/>
+      </memberdef>
+      <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1a5571953d0312fd4d4b0312ab4ac87a8e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>builder.Services.</type>
+        <definition>builder.Services. AddSingleton&lt; IHardwareService &gt;</definition>
+        <argsstring>(_=&gt; new SimulatedHardwareService(jitterSeed:builder.Configuration.GetValue&lt; int?&gt;(&quot;EnigmaNg:JitterSeed&quot;) ?? 20261222))</argsstring>
+        <name>AddSingleton&lt; IHardwareService &gt;</name>
+        <param>
+          <type>_</type>
+        </param>
+        <param>
+          <type>new </type>
+          <declname>SimulatedHardwareService</declname>
+          <array>jitterSeed:builder.Configuration.GetValue&lt; int?&gt;(&quot;EnigmaNg:JitterSeed&quot;) ?? 20261222</array>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="17" column="8" declfile="EnigmaNG.HardwareApi/Program.cs" declline="17" declcolumn="8"/>
+      </memberdef>
+      <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1a6aefcca0a0a88ff816b87fe81de17f10" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>app.</type>
+        <definition>app. MapGet</definition>
+        <argsstring>(&quot;/health&quot;,()=&gt; Results.Ok(new { status=&quot;ok&quot;, mode=&quot;stand-in&quot;, service=&quot;ThePinkMile.Enigmatic.HardwareApi&quot; }))</argsstring>
+        <name>MapGet</name>
+        <param>
+          <type>&quot;/health&quot;</type>
+        </param>
+        <param>
+          <type>()</type>
+        </param>
+        <param>
+          <type>Results.</type>
+          <declname>Ok</declname>
+          <array>new { status=&quot;ok&quot;, mode=&quot;stand-in&quot;, service=&quot;ThePinkMile.Enigmatic.HardwareApi&quot; }</array>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="22" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="22" declcolumn="4"/>
+      </memberdef>
+      <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1afd6445fd38199272625300c95ad63daa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>app.</type>
+        <definition>app. MapGet</definition>
+        <argsstring>(&quot;/api/hardware/status&quot;,(IHardwareService hw)=&gt; Results.Ok(hw.GetStatus()))</argsstring>
+        <name>MapGet</name>
+        <param>
+          <type>&quot;/api/hardware/status&quot;</type>
+        </param>
+        <param>
+          <type>(IHardwareService hw)</type>
+        </param>
+        <param>
+          <type>Results.</type>
+          <declname>Ok</declname>
+          <array>hw.GetStatus()</array>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="29" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="29" declcolumn="4"/>
+      </memberdef>
+      <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1ae5fde1c402f245f332d6ae63133a26f2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>app.</type>
+        <definition>app. MapGet</definition>
+        <argsstring>(&quot;/api/telemetry&quot;,(IHardwareService hw)=&gt; Results.Ok(hw.GetTelemetry()))</argsstring>
+        <name>MapGet</name>
+        <param>
+          <type>&quot;/api/telemetry&quot;</type>
+        </param>
+        <param>
+          <type>(IHardwareService hw)</type>
+        </param>
+        <param>
+          <type>Results.</type>
+          <declname>Ok</declname>
+          <array>hw.GetTelemetry()</array>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="31" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="31" declcolumn="4"/>
+      </memberdef>
+      <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1a1bb8101bb1f97a98d30552e6619afeff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>app.</type>
+        <definition>app. MapGet</definition>
+        <argsstring>(&quot;/api/system&quot;,(IHardwareService hw)=&gt; Results.Ok(hw.GetSystemStats()))</argsstring>
+        <name>MapGet</name>
+        <param>
+          <type>&quot;/api/system&quot;</type>
+        </param>
+        <param>
+          <type>(IHardwareService hw)</type>
+        </param>
+        <param>
+          <type>Results.</type>
+          <declname>Ok</declname>
+          <array>hw.GetSystemStats()</array>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="33" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="33" declcolumn="4"/>
+      </memberdef>
+      <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1ac43ce2f89396683343acd3978816dbb8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>app.</type>
+        <definition>app. MapGet</definition>
+        <argsstring>(&quot;/api/configuration&quot;,(IHardwareService hw)=&gt; { var config=hw.GetConfiguration();return config is null ? Results.NotFound() :Results.Content(config, &quot;application/json&quot;);})</argsstring>
+        <name>MapGet</name>
+        <param>
+          <type>&quot;/api/configuration&quot;</type>
+        </param>
+        <param>
+          <type>(IHardwareService hw)</type>
+        </param>
+        <param>
+          <type>{ var config=hw.GetConfiguration();return config is null ? Results.NotFound() :Results.Content(config, &quot;application/json&quot;);}</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="35" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="35" declcolumn="4"/>
+      </memberdef>
+      <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1a82fec54138cdc19083ebefacbdd8f51f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>app.</type>
+        <definition>app. MapPut</definition>
+        <argsstring>(&quot;/api/configuration&quot;,(IHardwareService hw, HttpRequest request)=&gt; { return Task.Run(async()=&gt; { using var reader=new StreamReader(request.Body);var body=await reader.ReadToEndAsync(CancellationToken.None);try { hw.SetConfiguration(body);return Results.NoContent();} catch(JsonException e) { return Results.BadRequest(new { error=&quot;Invalid machine configuration.&quot;, detail=e.Message });} });})</argsstring>
+        <name>MapPut</name>
+        <param>
+          <type>&quot;/api/configuration&quot;</type>
+        </param>
+        <param>
+          <type>(IHardwareService hw, HttpRequest request)</type>
+        </param>
+        <param>
+          <type>{ return Task.Run(async()=&gt; { using var reader=new StreamReader(request.Body);var body=await reader.ReadToEndAsync(CancellationToken.None);try { hw.SetConfiguration(body);return Results.NoContent();} catch(JsonException e) { return Results.BadRequest(new { error=&quot;Invalid machine configuration.&quot;, detail=e.Message });} });}</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="41" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="41" declcolumn="4"/>
+      </memberdef>
+      <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1a62be9090ec5d77d66c45f71ca89fd99f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>app.</type>
+        <definition>app. MapGet</definition>
+        <argsstring>(&quot;/api/programming/status&quot;,(IHardwareService hw)=&gt; Results.Ok(hw.GetProgrammingStatus()))</argsstring>
+        <name>MapGet</name>
+        <param>
+          <type>&quot;/api/programming/status&quot;</type>
+        </param>
+        <param>
+          <type>(IHardwareService hw)</type>
+        </param>
+        <param>
+          <type>Results.</type>
+          <declname>Ok</declname>
+          <array>hw.GetProgrammingStatus()</array>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="60" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="60" declcolumn="4"/>
+      </memberdef>
+      <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1ad0ba0637698fd1c50b2462a31962b527" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>app.</type>
+        <definition>app. MapPost</definition>
+        <argsstring>(&quot;/api/programming/start&quot;,(IHardwareService hw, ProgrammingStartRequest request)=&gt; { if(string.IsNullOrWhiteSpace(request.Target)) { return Results.BadRequest(new { error=&quot;A programming target is required.&quot; });} return Results.Ok(hw.StartProgramming(request.Target));})</argsstring>
+        <name>MapPost</name>
+        <param>
+          <type>&quot;/api/programming/start&quot;</type>
+        </param>
+        <param>
+          <type>(IHardwareService hw, ProgrammingStartRequest request)</type>
+        </param>
+        <param>
+          <type>{ if(string.IsNullOrWhiteSpace(request.Target)) { return Results.BadRequest(new { error=&quot;A programming target is required.&quot; });} return Results.Ok(hw.StartProgramming(request.Target));}</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="62" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="62" declcolumn="4"/>
+      </memberdef>
+      <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1aaa3dbf02e269c3ef7e8546d290c6b3dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>app.</type>
+        <definition>app. Run</definition>
+        <argsstring>()</argsstring>
+        <name>Run</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="73" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="73" declcolumn="4"/>
+      </memberdef>
+      <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1ac8ccb3d78d962401c8ee03dbb927718f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>record</type>
+        <definition>record ProgrammingStartRequest</definition>
+        <argsstring>(string? Target)</argsstring>
+        <name>ProgrammingStartRequest</name>
+        <param>
+          <type>string?</type>
+          <declname>Target</declname>
+        </param>
+        <briefdescription>
+<para>Body of POST /api/programming/start. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Target</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Board/target identifier to program.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="77" column="15" declfile="EnigmaNG.HardwareApi/Program.cs" declline="77" declcolumn="15"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">using<sp/></highlight><highlight class="normal">System.Text.Json;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">ThePinkMile.Enigmatic.HardwareApi.Services;</highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Enigma-NG<sp/>stand-in<sp/>hardware<sp/>REST<sp/>API.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Stands<sp/>in<sp/>for<sp/>the<sp/>real<sp/>Raspberry<sp/>Pi<sp/>Linux<sp/>REST<sp/>API<sp/>that<sp/>will<sp/>expose<sp/>the<sp/>physical</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="comment">//<sp/>hardware<sp/>(INA219<sp/>telemetry,<sp/>JTAG/CPLD<sp/>configuration,<sp/>rotor<sp/>position<sp/>feeds)<sp/>over<sp/>HTTP.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Per<sp/>the<sp/>task<sp/>specification<sp/>the<sp/>API<sp/>carries<sp/>DEVICE/RUNTIME<sp/>data<sp/>ONLY:<sp/>rotor<sp/>wiring</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="comment">//<sp/>definitions<sp/>belong<sp/>to<sp/>the<sp/>rotor<sp/>variant<sp/>plugins<sp/>in<sp/>ThePinkMile.Enigmatic.Models,<sp/>never<sp/>to<sp/>this</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="comment">//<sp/>service.<sp/>The<sp/>stand-in<sp/>is<sp/>fully<sp/>mockable<sp/>for<sp/>automated<sp/>tests<sp/>(see</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Tests/ThePinkMile.Enigmatic.Integration.Tests);<sp/>the<sp/>real<sp/>Pi<sp/>implementation<sp/>slots<sp/>in<sp/>behind</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="comment">//<sp/>IHardwareService<sp/>when<sp/>the<sp/>hardware<sp/>exists.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal">var<sp/>builder<sp/>=<sp/>WebApplication.CreateBuilder(args);</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal">builder.WebHost.UseUrls(builder.Configuration[</highlight><highlight class="stringliteral">&quot;EnigmaNg:Url&quot;</highlight><highlight class="normal">]<sp/>??<sp/></highlight><highlight class="stringliteral">&quot;http://127.0.0.1:5219&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="17"><highlight class="normal">builder.Services.AddSingleton&lt;IHardwareService&gt;(_<sp/>=&gt;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>SimulatedHardwareService(jitterSeed:<sp/>builder.Configuration.GetValue&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">?&gt;(</highlight><highlight class="stringliteral">&quot;EnigmaNg:JitterSeed&quot;</highlight><highlight class="normal">)<sp/>??<sp/>20261222));</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal">var<sp/>app<sp/>=<sp/>builder.Build();</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/health&quot;</highlight><highlight class="normal">,<sp/>()<sp/>=&gt;<sp/>Results.Ok(</highlight><highlight class="keyword">new</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/>status<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;ok&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/>mode<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;stand-in&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/>service<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;ThePinkMile.Enigmatic.HardwareApi&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal">}));</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/hardware/status&quot;</highlight><highlight class="normal">,<sp/>(IHardwareService<sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.GetStatus()));</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/telemetry&quot;</highlight><highlight class="normal">,<sp/>(IHardwareService<sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.GetTelemetry()));</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/system&quot;</highlight><highlight class="normal">,<sp/>(IHardwareService<sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.GetSystemStats()));</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/configuration&quot;</highlight><highlight class="normal">,<sp/>(IHardwareService<sp/>hw)<sp/>=&gt;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/>var<sp/>config<sp/>=<sp/>hw.GetConfiguration();</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>config<sp/>is<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal"><sp/>?<sp/>Results.NotFound()<sp/>:<sp/>Results.Content(config,<sp/></highlight><highlight class="stringliteral">&quot;application/json&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="39"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal">app.MapPut(</highlight><highlight class="stringliteral">&quot;/api/configuration&quot;</highlight><highlight class="normal">,<sp/>(IHardwareService<sp/>hw,<sp/>HttpRequest<sp/>request)<sp/>=&gt;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Read<sp/>the<sp/>raw<sp/>body<sp/>so<sp/>the<sp/>exact<sp/>document<sp/>is<sp/>stored<sp/>verbatim<sp/>after<sp/>validation.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Task.Run(async<sp/>()<sp/>=&gt;</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">var<sp/>reader<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>StreamReader(request.Body);</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>body<sp/>=<sp/>await<sp/>reader.ReadToEndAsync(CancellationToken.None);</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>hw.SetConfiguration(body);</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.NoContent();</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(JsonException<sp/>e)</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.BadRequest(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>{<sp/>error<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;Invalid<sp/>machine<sp/>configuration.&quot;</highlight><highlight class="normal">,<sp/>detail<sp/>=<sp/>e.Message<sp/>});</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/>});</highlight></codeline>
+<codeline lineno="58"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/programming/status&quot;</highlight><highlight class="normal">,<sp/>(IHardwareService<sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.GetProgrammingStatus()));</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal">app.MapPost(</highlight><highlight class="stringliteral">&quot;/api/programming/start&quot;</highlight><highlight class="normal">,<sp/>(IHardwareService<sp/>hw,<sp/>ProgrammingStartRequest<sp/>request)<sp/>=&gt;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">string</highlight><highlight class="normal">.IsNullOrWhiteSpace(request.Target))</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.BadRequest(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>{<sp/>error<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;A<sp/>programming<sp/>target<sp/>is<sp/>required.&quot;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Stand-in:<sp/>reports<sp/>the<sp/>operation<sp/>as<sp/>unsupported<sp/>(the<sp/>real<sp/>API<sp/>drives<sp/>the<sp/>JTAG<sp/>chain).</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.Ok(hw.StartProgramming(request.Target));</highlight></codeline>
+<codeline lineno="71"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal">app.Run();</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>record<sp/>ProgrammingStartRequest(</highlight><highlight class="keywordtype">string</highlight><highlight class="normal">?<sp/>Target);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Exposed<sp/>for<sp/>integration<sp/>tests<sp/>(WebApplicationFactory).</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="80" refid="class_program" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">partial<sp/>class<sp/></highlight><highlight class="normal"><ref refid="class_program" kindref="compound">Program</ref><sp/>{<sp/>}</highlight></codeline>
+    </programlisting>
+    <location file="EnigmaNG.HardwareApi/Program.cs"/>
+  </compounddef>
+</doxygen>

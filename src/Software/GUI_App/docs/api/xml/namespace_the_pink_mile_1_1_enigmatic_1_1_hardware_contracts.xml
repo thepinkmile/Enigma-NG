@@ -1,0 +1,173 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts" kind="namespace" language="C#">
+    <compoundname>ThePinkMile::Enigmatic::HardwareContracts</compoundname>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a68893b6328289bac76553b4516888213" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.HardwareContracts.HardwareStatus</definition>
+        <argsstring>([property:JsonPropertyName(&quot;hardwareDetected&quot;)] bool HardwareDetected, [property:JsonPropertyName(&quot;powerSources&quot;)] IReadOnlyList&lt; string &gt; PowerSources, [property:JsonPropertyName(&quot;firmwareVersion&quot;)] string FirmwareVersion, [property:JsonPropertyName(&quot;isSimulated&quot;)] bool IsSimulated)</argsstring>
+        <name>HardwareStatus</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareContracts.HardwareStatus</qualifiedname>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;hardwareDetected&quot;)]</attributes>
+          <type>bool</type>
+          <declname>HardwareDetected</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;powerSources&quot;)]</attributes>
+          <type>IReadOnlyList&lt; string &gt;</type>
+          <declname>PowerSources</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;firmwareVersion&quot;)]</attributes>
+          <type>string</type>
+          <declname>FirmwareVersion</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;isSimulated&quot;)]</attributes>
+          <type>bool</type>
+          <declname>IsSimulated</declname>
+        </param>
+        <briefdescription>
+<para>Hardware presence and power-source status. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareContracts/WireContracts.cs" line="12" column="14" declfile="EnigmaNG.HardwareContracts/WireContracts.cs" declline="12" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ae79c91370bbf0c3fc2d3b79cec06b709" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.HardwareContracts.TelemetryReading</definition>
+        <argsstring>([property:JsonPropertyName(&quot;sensorId&quot;)] string SensorId, [property:JsonPropertyName(&quot;i2CAddress&quot;)] string I2CAddress, [property:JsonPropertyName(&quot;rail&quot;)] string Rail, [property:JsonPropertyName(&quot;voltageVolts&quot;)] double VoltageVolts, [property:JsonPropertyName(&quot;currentAmps&quot;)] double CurrentAmps, [property:JsonPropertyName(&quot;powerWatts&quot;)] double PowerWatts, [property:JsonPropertyName(&quot;timestampUtc&quot;)] DateTime TimestampUtc)</argsstring>
+        <name>TelemetryReading</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareContracts.TelemetryReading</qualifiedname>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;sensorId&quot;)]</attributes>
+          <type>string</type>
+          <declname>SensorId</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;i2CAddress&quot;)]</attributes>
+          <type>string</type>
+          <declname>I2CAddress</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;rail&quot;)]</attributes>
+          <type>string</type>
+          <declname>Rail</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;voltageVolts&quot;)]</attributes>
+          <type>double</type>
+          <declname>VoltageVolts</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;currentAmps&quot;)]</attributes>
+          <type>double</type>
+          <declname>CurrentAmps</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;powerWatts&quot;)]</attributes>
+          <type>double</type>
+          <declname>PowerWatts</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;timestampUtc&quot;)]</attributes>
+          <type>DateTime</type>
+          <declname>TimestampUtc</declname>
+        </param>
+        <briefdescription>
+<para>One telemetry reading from a monitored rail/sensor (INA219). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareContracts/WireContracts.cs" line="19" column="14" declfile="EnigmaNG.HardwareContracts/WireContracts.cs" declline="19" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a9b1729e0f60c479586b43615aec72bcb" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.HardwareContracts.ProgrammingStatus</definition>
+        <argsstring>([property:JsonPropertyName(&quot;isProgramming&quot;)] bool IsProgramming, [property:JsonPropertyName(&quot;progressPercent&quot;)] double ProgressPercent, [property:JsonPropertyName(&quot;currentTarget&quot;)] string? CurrentTarget)</argsstring>
+        <name>ProgrammingStatus</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareContracts.ProgrammingStatus</qualifiedname>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;isProgramming&quot;)]</attributes>
+          <type>bool</type>
+          <declname>IsProgramming</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;progressPercent&quot;)]</attributes>
+          <type>double</type>
+          <declname>ProgressPercent</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;currentTarget&quot;)]</attributes>
+          <type>string?</type>
+          <declname>CurrentTarget</declname>
+        </param>
+        <briefdescription>
+<para>JTAG/CPLD programming status (stubbed in the stand-in). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareContracts/WireContracts.cs" line="31" column="14" declfile="EnigmaNG.HardwareContracts/WireContracts.cs" declline="31" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a5a22fa8d34df29d55f6e2226f7671df2" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.HardwareContracts.SystemStats</definition>
+        <argsstring>([property:JsonPropertyName(&quot;cpuTempC&quot;)] double CpuTempC, [property:JsonPropertyName(&quot;efuseTempC&quot;)] double EfuseTempC, [property:JsonPropertyName(&quot;cpuUsagePercent&quot;)] double CpuUsagePercent, [property:JsonPropertyName(&quot;ramUsedMb&quot;)] double RamUsedMb, [property:JsonPropertyName(&quot;ramTotalMb&quot;)] double RamTotalMb, [property:JsonPropertyName(&quot;timestampUtc&quot;)] DateTime TimestampUtc)</argsstring>
+        <name>SystemStats</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareContracts.SystemStats</qualifiedname>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;cpuTempC&quot;)]</attributes>
+          <type>double</type>
+          <declname>CpuTempC</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;efuseTempC&quot;)]</attributes>
+          <type>double</type>
+          <declname>EfuseTempC</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;cpuUsagePercent&quot;)]</attributes>
+          <type>double</type>
+          <declname>CpuUsagePercent</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;ramUsedMb&quot;)]</attributes>
+          <type>double</type>
+          <declname>RamUsedMb</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;ramTotalMb&quot;)]</attributes>
+          <type>double</type>
+          <declname>RamTotalMb</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;timestampUtc&quot;)]</attributes>
+          <type>DateTime</type>
+          <declname>TimestampUtc</declname>
+        </param>
+        <briefdescription>
+<para>Dynamic system health for dashboard gauges (thermal + CPU + RAM). Values are simulated in the stand-in (plausible, time-varying) and read from real sensors in the Pi implementation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareContracts/WireContracts.cs" line="40" column="14" declfile="EnigmaNG.HardwareContracts/WireContracts.cs" declline="40" declcolumn="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.HardwareContracts/WireContracts.cs" line="3" column="1"/>
+  </compounddef>
+</doxygen>

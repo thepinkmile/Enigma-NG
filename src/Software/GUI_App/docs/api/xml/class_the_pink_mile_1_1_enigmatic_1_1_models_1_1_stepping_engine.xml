@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_engine" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Models::SteppingEngine</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_engine_1aadf0678a643f2df9d8a88faafa7804ad" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.SteppingEngine.StepKey</definition>
+        <argsstring>(IReadOnlyList&lt; RotorStage &gt; rotors, SteppingRuleSet rules)</argsstring>
+        <name>StepKey</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.SteppingEngine.StepKey</qualifiedname>
+        <param>
+          <type>IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage" kindref="compound">RotorStage</ref> &gt;</type>
+          <declname>rotors</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set" kindref="compound">SteppingRuleSet</ref></type>
+          <declname>rules</declname>
+        </param>
+        <briefdescription>
+<para>Applies one key-press stepping event to the rotor slots (signal order, fastest first). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Stepping.cs" line="150" column="17" bodyfile="EnigmaNG.Models/Stepping.cs" bodystart="150" bodyend="192"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Executes a SteppingRuleSet against the rotor slots of a machine. All directives are computed from the pre-step state and then applied together, so carry and anomaly interactions match the mechanical behaviour they model. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/Stepping.cs" line="145" column="7" bodyfile="EnigmaNG.Models/Stepping.cs" bodystart="146" bodyend="193"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_engine_1aadf0678a643f2df9d8a88faafa7804ad" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::SteppingEngine</scope><name>StepKey</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Models::MachinePipeline</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline_1aa5feb25fcec170fef53d076ce7efae43" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage" kindref="compound">MachineStage</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;MachineStage&gt; ThePinkMile.Enigmatic.Models.MachinePipeline.Stages</definition>
+        <argsstring></argsstring>
+        <name>Stages</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachinePipeline.Stages</qualifiedname>
+        <briefdescription>
+<para>Stages in signal order. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachinePipeline.cs" line="93" column="26" bodyfile="EnigmaNG.Models/MachinePipeline.cs" bodystart="93" bodyend="93"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline_1a3ee0c967bc676f6450e9dbeca4aeb50d" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage" kindref="compound">RotorStage</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;RotorStage&gt; ThePinkMile.Enigmatic.Models.MachinePipeline.Rotors</definition>
+        <argsstring></argsstring>
+        <name>Rotors</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachinePipeline.Rotors</qualifiedname>
+        <briefdescription>
+<para>Rotor stages in signal order (fastest first) — the stepping-engine slot order. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachinePipeline.cs" line="96" column="26" bodyfile="EnigmaNG.Models/MachinePipeline.cs" bodystart="96" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline_1ae7de7e66bd791d2761001d45f3b00439" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.MachinePipeline.RotorCount</definition>
+        <argsstring></argsstring>
+        <name>RotorCount</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachinePipeline.RotorCount</qualifiedname>
+        <briefdescription>
+<para>Number of rotor stages. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachinePipeline.cs" line="117" column="16" bodyfile="EnigmaNG.Models/MachinePipeline.cs" bodystart="117" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline_1a69266a81eb73a3ef201c7cddd144c842" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Models.MachinePipeline.MachinePipeline</definition>
+        <argsstring>(IReadOnlyList&lt; MachineStage &gt; stages)</argsstring>
+        <name>MachinePipeline</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachinePipeline.MachinePipeline</qualifiedname>
+        <param>
+          <type>IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage" kindref="compound">MachineStage</ref> &gt;</type>
+          <declname>stages</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachinePipeline.cs" line="98" column="12" bodyfile="EnigmaNG.Models/MachinePipeline.cs" bodystart="98" bodyend="114"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The ordered signal pipeline: [Keyboard] ... stages ... [Lampboard], with an optional single Reflector and any number of Rotor/Plugboard stages between the endpoints. Plugboard stages may sit anywhere between keyboard and lampboard (including after the reflector) and multiple passes are supported — the Enigma-NG configurable-path model. Rotor slots are numbered in signal order (slot 0 = fastest, first rotor the signal meets). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/MachinePipeline.cs" line="90" column="7" bodyfile="EnigmaNG.Models/MachinePipeline.cs" bodystart="91" bodyend="118"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline_1a69266a81eb73a3ef201c7cddd144c842" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachinePipeline</scope><name>MachinePipeline</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline_1ae7de7e66bd791d2761001d45f3b00439" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachinePipeline</scope><name>RotorCount</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline_1a3ee0c967bc676f6450e9dbeca4aeb50d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachinePipeline</scope><name>Rotors</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline_1aa5feb25fcec170fef53d076ce7efae43" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachinePipeline</scope><name>Stages</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

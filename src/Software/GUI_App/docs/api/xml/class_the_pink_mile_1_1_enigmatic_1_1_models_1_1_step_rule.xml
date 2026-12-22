@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Models::StepRule</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1ac37fdd2a6a75457f1be863434dcf845b" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5690f50e1a20e17e56ff644f87640539" kindref="member">SteppingTrigger</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;SteppingTrigger&gt; ThePinkMile.Enigmatic.Models.StepRule.Triggers</definition>
+        <argsstring></argsstring>
+        <name>Triggers</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.StepRule.Triggers</qualifiedname>
+        <briefdescription>
+<para>OR-combined step conditions. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Stepping.cs" line="41" column="26" bodyfile="EnigmaNG.Models/Stepping.cs" bodystart="41" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1a25fa24f486e63c262d0ecc0fc9a3d313" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a4d429ae22e5c25466e96f736fd844ceb" kindref="member">StepDirection</ref></type>
+        <definition>StepDirection ThePinkMile.Enigmatic.Models.StepRule.Direction</definition>
+        <argsstring></argsstring>
+        <name>Direction</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.StepRule.Direction</qualifiedname>
+        <briefdescription>
+<para>Uniform step direction (used when no per-position profile applies). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Stepping.cs" line="44" column="26" bodyfile="EnigmaNG.Models/Stepping.cs" bodystart="44" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1aa14d60bb50eb0f6670af6e04f4a6b169" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.StepRule.Magnitude</definition>
+        <argsstring></argsstring>
+        <name>Magnitude</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.StepRule.Magnitude</qualifiedname>
+        <briefdescription>
+<para>Uniform number of positions stepped (used when no per-position profile applies). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Stepping.cs" line="47" column="16" bodyfile="EnigmaNG.Models/Stepping.cs" bodystart="47" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1a9c3f496dfd6a6cc8b0673b48338096f0" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1adaee8eb1c80f14f350488922bbff3f5f" kindref="member">PositionalStep</ref> &gt;?</type>
+        <definition>IReadOnlyList&lt;PositionalStep&gt;? ThePinkMile.Enigmatic.Models.StepRule.PositionalSteps</definition>
+        <argsstring></argsstring>
+        <name>PositionalSteps</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.StepRule.PositionalSteps</qualifiedname>
+        <briefdescription>
+<para>Optional per-position step directives, indexed by rotor position. When set and the rotor&apos;s current position is in range, that entry overrides the uniform Direction/Magnitude. Null = uniform stepping. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Stepping.cs" line="54" column="26" bodyfile="EnigmaNG.Models/Stepping.cs" bodystart="54" bodyend="54"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1a5cb5cb849ccba6f6eff41c6e7ed03992" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Models.StepRule.StepRule</definition>
+        <argsstring>(IEnumerable&lt; SteppingTrigger &gt; triggers, StepDirection direction=StepDirection.Forward, int magnitude=1, IReadOnlyList&lt; PositionalStep &gt;? positionalSteps=null)</argsstring>
+        <name>StepRule</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.StepRule.StepRule</qualifiedname>
+        <param>
+          <type>IEnumerable&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5690f50e1a20e17e56ff644f87640539" kindref="member">SteppingTrigger</ref> &gt;</type>
+          <declname>triggers</declname>
+        </param>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a4d429ae22e5c25466e96f736fd844ceb" kindref="member">StepDirection</ref></type>
+          <declname>direction</declname>
+          <defval><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a4d429ae22e5c25466e96f736fd844ceba67d2f6740a8eaebf4d5c6f79be8da481" kindref="member">StepDirection.Forward</ref></defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>magnitude</declname>
+          <defval>1</defval>
+        </param>
+        <param>
+          <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1adaee8eb1c80f14f350488922bbff3f5f" kindref="member">PositionalStep</ref> &gt;?</type>
+          <declname>positionalSteps</declname>
+          <defval>null</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Stepping.cs" line="56" column="12" bodyfile="EnigmaNG.Models/Stepping.cs" bodystart="56" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1a52034bb2389464ede90974de62068381" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1adaee8eb1c80f14f350488922bbff3f5f" kindref="member">PositionalStep</ref></type>
+        <definition>PositionalStep ThePinkMile.Enigmatic.Models.StepRule.StepDelta</definition>
+        <argsstring>(int position)</argsstring>
+        <name>StepDelta</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.StepRule.StepDelta</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>position</declname>
+        </param>
+        <briefdescription>
+<para>Resolves the step directive for a rotor currently at <emphasis>position</emphasis> : the per-position entry when a profile is set and the position is in range, otherwise the uniform Direction/Magnitude. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Stepping.cs" line="88" column="27" bodyfile="EnigmaNG.Models/Stepping.cs" bodystart="88" bodyend="96"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>One rotor slot&apos;s stepping rule: when any StepRule.Triggers condition holds, move the rotor by the resolved step delta. The delta is uniform (Direction/Magnitude) unless a per-position profile (PositionalSteps) is set, in which case the entry for the rotor&apos;s current position wins — matching the owner&apos;s per-position EEPROM bits while staying fully backward-compatible with the historical single-step-forwards configuration. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/Stepping.cs" line="38" column="7" bodyfile="EnigmaNG.Models/Stepping.cs" bodystart="39" bodyend="97"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1a25fa24f486e63c262d0ecc0fc9a3d313" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::StepRule</scope><name>Direction</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1aa14d60bb50eb0f6670af6e04f4a6b169" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::StepRule</scope><name>Magnitude</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1a9c3f496dfd6a6cc8b0673b48338096f0" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::StepRule</scope><name>PositionalSteps</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1a52034bb2389464ede90974de62068381" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::StepRule</scope><name>StepDelta</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1a5cb5cb849ccba6f6eff41c6e7ed03992" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::StepRule</scope><name>StepRule</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1ac37fdd2a6a75457f1be863434dcf845b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::StepRule</scope><name>Triggers</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

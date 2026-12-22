@@ -1,0 +1,430 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_models" kind="namespace" language="C#">
+    <compoundname>ThePinkMile::Enigmatic::Models</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant" prot="public">ThePinkMile::Enigmatic::Models::Alpha26HistoricalVariant</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant" prot="public">ThePinkMile::Enigmatic::Models::Base6464Variant</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog" prot="public">ThePinkMile::Enigmatic::Models::ConfigurationCatalog</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader" prot="public">ThePinkMile::Enigmatic::Models::ConfigurationLoader</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines" prot="public">ThePinkMile::Enigmatic::Models::HistoricalMachines</innerclass>
+    <innerclass refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant" prot="public">ThePinkMile::Enigmatic::Models::IRotorVariant</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" prot="public">ThePinkMile::Enigmatic::Models::MachineAlphabet</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" prot="public">ThePinkMile::Enigmatic::Models::MachineDefinition</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline" prot="public">ThePinkMile::Enigmatic::Models::MachinePipeline</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator" prot="public">ThePinkMile::Enigmatic::Models::MachineSimulator</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage" prot="public">ThePinkMile::Enigmatic::Models::MachineStage</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition" prot="public">ThePinkMile::Enigmatic::Models::MachineStageDefinition</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant" prot="public">ThePinkMile::Enigmatic::Models::Numeric10Variant</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage" prot="public">ThePinkMile::Enigmatic::Models::RotorStage</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_engine" prot="public">ThePinkMile::Enigmatic::Models::SteppingEngine</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set" prot="public">ThePinkMile::Enigmatic::Models::SteppingRuleSet</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_definition" prot="public">ThePinkMile::Enigmatic::Models::SteppingRuleSetDefinition</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule" prot="public">ThePinkMile::Enigmatic::Models::StepRule</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_definition" prot="public">ThePinkMile::Enigmatic::Models::StepRuleDefinition</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry" prot="public">ThePinkMile::Enigmatic::Models::VariantRegistry</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" prot="public">ThePinkMile::Enigmatic::Models::Wiring</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a315ef0b342b499d74db25b00ae2385c0" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>MachineStageKind</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStageKind</qualifiedname>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a315ef0b342b499d74db25b00ae2385c0a6ce4d85a628a88bbdb3ac24a8e5a9c2e" prot="public">
+          <name>Keyboard</name>
+          <briefdescription>
+<para>Signal entry point (exactly one, first in the pipeline). </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a315ef0b342b499d74db25b00ae2385c0aca1507081492425db6600187bf0aec8f" prot="public">
+          <name>Rotor</name>
+          <briefdescription>
+<para>A rotor (wiring + stepping slot). One or more, 3-30 in shipped presets. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a315ef0b342b499d74db25b00ae2385c0a36fe16a917a1444491dfcfcb8469406e" prot="public">
+          <name>Plugboard</name>
+          <briefdescription>
+<para>A plugboard pairing stage (involutive wiring). One or more passes may be placed anywhere between keyboard and lampboard. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a315ef0b342b499d74db25b00ae2385c0aacdfd4a8183090ecaf76f87fbf8d4930" prot="public">
+          <name>Reflector</name>
+          <briefdescription>
+<para>A reflector (involutive wiring). Zero or one; the signal reverses here. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a315ef0b342b499d74db25b00ae2385c0afc71a7a3e7a31ca8d54c1f45385f019a" prot="public">
+          <name>Lampboard</name>
+          <briefdescription>
+<para>Signal exit point (exactly one, last in the pipeline). </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Kinds of stage a configurable signal pipeline can contain. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachinePipeline.cs" line="4" column="7" bodyfile="EnigmaNG.Models/MachinePipeline.cs" bodystart="5" bodyend="20"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a4d429ae22e5c25466e96f736fd844ceb" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>StepDirection</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.StepDirection</qualifiedname>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a4d429ae22e5c25466e96f736fd844ceba67d2f6740a8eaebf4d5c6f79be8da481" prot="public">
+          <name>Forward</name>
+          <briefdescription>
+<para>Forward (increasing position). </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a4d429ae22e5c25466e96f736fd844cebab3263eb38f8903efc271cc7a760da510" prot="public">
+          <name>Backward</name>
+          <briefdescription>
+<para>Backward (decreasing position) — Enigma-NG multi-bidirectional stepping. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Direction a rotor step moves the rotor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/RotorStage.cs" line="4" column="7" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="5" bodyend="11"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5690f50e1a20e17e56ff644f87640539" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>SteppingTrigger</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.SteppingTrigger</qualifiedname>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5690f50e1a20e17e56ff644f87640539a68eec46437c384d8dad18d5464ebc35c" prot="public">
+          <name>Always</name>
+          <briefdescription>
+<para>The rotor always steps on every key press (the fast/rightmost rotor). </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5690f50e1a20e17e56ff644f87640539a11dc6b1e67d35ccca92b665a6aeec9e3" prot="public">
+          <name>NextFasterAtTurnover</name>
+          <briefdescription>
+<para>The next-faster rotor (the rotor stage before this one in signal order) sits at its turnover. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5690f50e1a20e17e56ff644f87640539aa01d0e8c6801f0968773be635f3ac39d" prot="public">
+          <name>SelfAtTurnover</name>
+          <briefdescription>
+<para>This rotor itself sits at its turnover (the classic anomaly when combined with carry). </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Condition that can make a rotor step on a key press. Multiple triggers per rule are OR-combined. Triggers are evaluated against the PRE-STEP state of every rotor (all directives are computed first, then applied — this reproduces the classic middle-rotor double-step anomaly). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Stepping.cs" line="9" column="7" bodyfile="EnigmaNG.Models/Stepping.cs" bodystart="10" bodyend="19"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1abe028711913369ab919632574ffc2ac4" prot="public" static="no" mutable="no">
+        <type>readonly record struct</type>
+        <definition>readonly record struct ThePinkMile::Enigmatic::Models.SignalHop(MachineStageKind Stage, int? RotorSlot, int From, int To, bool IsReturn)</definition>
+        <argsstring>(MachineStageKind Stage, int? RotorSlot, int From, int To, bool IsReturn)</argsstring>
+        <name>SignalHop</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.SignalHop</qualifiedname>
+        <briefdescription>
+<para>One hop of the signal path, for trace visualisation (light-trail animation). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Stage</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Stage kind the signal passed through.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>RotorSlot</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Rotor slot index (signal order) when <emphasis>Stage</emphasis>  is Rotor.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>From</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input domain position.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>To</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Output domain position.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>IsReturn</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True on the reflector-to-lampboard pass.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineSimulator.cs" line="9" column="17" bodyfile="EnigmaNG.Models/MachineSimulator.cs" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1adaee8eb1c80f14f350488922bbff3f5f" prot="public" static="no" mutable="no">
+        <type>readonly record struct</type>
+        <definition>readonly record struct ThePinkMile::Enigmatic::Models.PositionalStep(StepDirection Direction, int Magnitude)</definition>
+        <argsstring>(StepDirection Direction, int Magnitude)</argsstring>
+        <name>PositionalStep</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.PositionalStep</qualifiedname>
+        <briefdescription>
+<para>One position&apos;s step directive: the direction and magnitude a rotor moves when it steps from that position. <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models" kindref="compound">Models</ref> the owner&apos;s rotor EEPROM, which stores step direction/magnitude bits alongside the 6-bit character index for each position (TASK_LOG A-007). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Direction</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Step direction (forward or backward).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Magnitude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of positions to step (0..PositionCount-1).</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Stepping.cs" line="28" column="17" bodyfile="EnigmaNG.Models/Stepping.cs" bodystart="28" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5e5f73e70eef6eac03eae53bf74dafc9" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Models.SimulatedKeyStroke</definition>
+        <argsstring>(char Input, char Output, IReadOnlyList&lt; int &gt; PositionsAfter, IReadOnlyList&lt; SignalHop &gt; Trace)</argsstring>
+        <name>SimulatedKeyStroke</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.SimulatedKeyStroke</qualifiedname>
+        <param>
+          <type>char</type>
+          <declname>Input</declname>
+        </param>
+        <param>
+          <type>char</type>
+          <declname>Output</declname>
+        </param>
+        <param>
+          <type>IReadOnlyList&lt; int &gt;</type>
+          <declname>PositionsAfter</declname>
+        </param>
+        <param>
+          <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1abe028711913369ab919632574ffc2ac4" kindref="member">SignalHop</ref> &gt;</type>
+          <declname>Trace</declname>
+        </param>
+        <briefdescription>
+<para>Result of one simulated key press. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Input</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Input character.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Output</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Lamp output character.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>PositionsAfter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Rotor positions after stepping (signal order, fastest first).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Trace</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Signal hops for visualisation.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineSimulator.cs" line="16" column="14" declfile="EnigmaNG.Models/MachineSimulator.cs" declline="16" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5792625e158dc7792cbbdc5761f8a724" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Models.RotorWiringInfo</definition>
+        <argsstring>(string Id, string Name, Wiring Wiring, int TurnoverIndex)</argsstring>
+        <name>RotorWiringInfo</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.RotorWiringInfo</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>Id</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>Name</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
+          <declname>Wiring</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>TurnoverIndex</declname>
+        </param>
+        <briefdescription>
+<para>A rotor wiring offered by a variant: identity, display name, permutation and turnover. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Stable wiring id within the variant (used by machine definitions).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Display name (e.g. &quot;I&quot;, &quot;II&quot;).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The rotor permutation over the variant alphabet.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>TurnoverIndex</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Domain position at which the rotor&apos;s turnover triggers stepping rules.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="12" column="14" declfile="EnigmaNG.Models/Variants.cs" declline="12" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a1bd9f64bbe721c20c4b3e4fe0cb26ed6" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Models.ReflectorWiringInfo</definition>
+        <argsstring>(string Id, string Name, Wiring Wiring)</argsstring>
+        <name>ReflectorWiringInfo</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.ReflectorWiringInfo</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>Id</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>Name</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
+          <declname>Wiring</declname>
+        </param>
+        <briefdescription>
+<para>A reflector wiring offered by a variant. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Stable wiring id within the variant.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Display name (e.g. &quot;UKW-B&quot;).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The involution permutation over the variant alphabet.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="18" column="14" declfile="EnigmaNG.Models/Variants.cs" declline="18" declcolumn="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/Alphabets.cs" line="1" column="1"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_8c0bd1e230880f6a838cd9b8f4518de6" kind="dir">
+    <compoundname>EnigmaNG.HardwareApi</compoundname>
+    <innerfile refid="_enigma_n_g_8_hardware_api_2_program_8cs">Program.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.HardwareApi/"/>
+  </compounddef>
+</doxygen>

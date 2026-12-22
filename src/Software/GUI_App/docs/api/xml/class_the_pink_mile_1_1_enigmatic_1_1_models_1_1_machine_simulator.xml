@@ -1,0 +1,234 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Models::MachineSimulator</compoundname>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1ab10bc28bedcb054e99713f62875cbf2c" prot="private" static="no" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline" kindref="compound">MachinePipeline</ref></type>
+        <definition>readonly MachinePipeline ThePinkMile.Enigmatic.Models.MachineSimulator._pipeline</definition>
+        <argsstring></argsstring>
+        <name>_pipeline</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineSimulator._pipeline</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineSimulator.cs" line="27" column="38" bodyfile="EnigmaNG.Models/MachineSimulator.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a2bd0542b4b43c8bfbe6bfc407582cbbf" prot="private" static="no" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set" kindref="compound">SteppingRuleSet</ref></type>
+        <definition>readonly SteppingRuleSet ThePinkMile.Enigmatic.Models.MachineSimulator._stepping</definition>
+        <argsstring></argsstring>
+        <name>_stepping</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineSimulator._stepping</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineSimulator.cs" line="28" column="38" bodyfile="EnigmaNG.Models/MachineSimulator.cs" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a6b29e91361af56db6422dca5c3013f3d" prot="private" static="no" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref></type>
+        <definition>readonly MachineAlphabet ThePinkMile.Enigmatic.Models.MachineSimulator._alphabet</definition>
+        <argsstring></argsstring>
+        <name>_alphabet</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineSimulator._alphabet</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineSimulator.cs" line="29" column="38" bodyfile="EnigmaNG.Models/MachineSimulator.cs" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1ad974d1e62ccd9a27f1193cb1105ff91f" prot="private" static="no" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_engine" kindref="compound">SteppingEngine</ref></type>
+        <definition>readonly SteppingEngine ThePinkMile.Enigmatic.Models.MachineSimulator._engine</definition>
+        <argsstring></argsstring>
+        <name>_engine</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineSimulator._engine</qualifiedname>
+        <initializer>= new()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineSimulator.cs" line="30" column="37" bodyfile="EnigmaNG.Models/MachineSimulator.cs" bodystart="30" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a2f6f0e2a37749b79552fa1ddd3477ef3" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline" kindref="compound">MachinePipeline</ref></type>
+        <definition>MachinePipeline ThePinkMile.Enigmatic.Models.MachineSimulator.Pipeline</definition>
+        <argsstring></argsstring>
+        <name>Pipeline</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineSimulator.Pipeline</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineSimulator.cs" line="32" column="28" bodyfile="EnigmaNG.Models/MachineSimulator.cs" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1ad17ad2fe9baebdd73d70e32db50dff67" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set" kindref="compound">SteppingRuleSet</ref></type>
+        <definition>SteppingRuleSet ThePinkMile.Enigmatic.Models.MachineSimulator.Stepping</definition>
+        <argsstring></argsstring>
+        <name>Stepping</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineSimulator.Stepping</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineSimulator.cs" line="33" column="28" bodyfile="EnigmaNG.Models/MachineSimulator.cs" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a4021449ce55bb363cf6f6b87f8efef03" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref></type>
+        <definition>MachineAlphabet ThePinkMile.Enigmatic.Models.MachineSimulator.Alphabet</definition>
+        <argsstring></argsstring>
+        <name>Alphabet</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineSimulator.Alphabet</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineSimulator.cs" line="34" column="28" bodyfile="EnigmaNG.Models/MachineSimulator.cs" bodystart="34" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a2c4dded915c12c2ef29593720482edb5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Models.MachineSimulator.MachineSimulator</definition>
+        <argsstring>(MachinePipeline pipeline, SteppingRuleSet stepping, MachineAlphabet alphabet)</argsstring>
+        <name>MachineSimulator</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineSimulator.MachineSimulator</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline" kindref="compound">MachinePipeline</ref></type>
+          <declname>pipeline</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set" kindref="compound">SteppingRuleSet</ref></type>
+          <declname>stepping</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref></type>
+          <declname>alphabet</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineSimulator.cs" line="36" column="12" bodyfile="EnigmaNG.Models/MachineSimulator.cs" bodystart="36" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a2d7736c3953a57699f31fb47d01c3291" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5e5f73e70eef6eac03eae53bf74dafc9" kindref="member">SimulatedKeyStroke</ref></type>
+        <definition>SimulatedKeyStroke ThePinkMile.Enigmatic.Models.MachineSimulator.ExecuteKey</definition>
+        <argsstring>(char input)</argsstring>
+        <name>ExecuteKey</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineSimulator.ExecuteKey</qualifiedname>
+        <param>
+          <type>char</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+<para>Simulates one key press and returns the lamp output plus the full signal trace. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineSimulator.cs" line="52" column="31" bodyfile="EnigmaNG.Models/MachineSimulator.cs" bodystart="52" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a67147bb712747fb7f22305b6c60fac27" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Models.MachineSimulator.ExecuteText</definition>
+        <argsstring>(string text)</argsstring>
+        <name>ExecuteText</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineSimulator.ExecuteText</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+<para>Simulates a whole string (one key press per character). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineSimulator.cs" line="99" column="19" bodyfile="EnigmaNG.Models/MachineSimulator.cs" bodystart="99" bodyend="105"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a514b0fef701d1dc9e4b37f04169f9f0d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.MachineSimulator.ResetRotorPositions</definition>
+        <argsstring>(params int[] positions)</argsstring>
+        <name>ResetRotorPositions</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineSimulator.ResetRotorPositions</qualifiedname>
+        <param>
+          <type>params int[]</type>
+          <declname>positions</declname>
+        </param>
+        <briefdescription>
+<para>Resets every rotor to its given position (signal order). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineSimulator.cs" line="108" column="17" bodyfile="EnigmaNG.Models/MachineSimulator.cs" bodystart="108" bodyend="117"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a593102aae468abcca629d4bc455f7cbd" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int?</type>
+        <definition>int? ThePinkMile.Enigmatic.Models.MachineSimulator.RotorSlotOf</definition>
+        <argsstring>(MachineStage stage)</argsstring>
+        <name>RotorSlotOf</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineSimulator.RotorSlotOf</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage" kindref="compound">MachineStage</ref></type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineSimulator.cs" line="119" column="17" bodyfile="EnigmaNG.Models/MachineSimulator.cs" bodystart="119" bodyend="127"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Executes key presses through a MachinePipeline: stepping first (per the configured SteppingRuleSet), then the forward pass through the stages in order, the reflector reversal (if present), then the return pass through the remaining stages in reverse order. Plugboard stages are traversed on both passes, exactly where the configuration places them. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/MachineSimulator.cs" line="25" column="7" bodyfile="EnigmaNG.Models/MachineSimulator.cs" bodystart="26" bodyend="128"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a6b29e91361af56db6422dca5c3013f3d" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineSimulator</scope><name>_alphabet</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1ad974d1e62ccd9a27f1193cb1105ff91f" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineSimulator</scope><name>_engine</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1ab10bc28bedcb054e99713f62875cbf2c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineSimulator</scope><name>_pipeline</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a2bd0542b4b43c8bfbe6bfc407582cbbf" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineSimulator</scope><name>_stepping</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a4021449ce55bb363cf6f6b87f8efef03" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineSimulator</scope><name>Alphabet</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a2d7736c3953a57699f31fb47d01c3291" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineSimulator</scope><name>ExecuteKey</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a67147bb712747fb7f22305b6c60fac27" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineSimulator</scope><name>ExecuteText</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a2c4dded915c12c2ef29593720482edb5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineSimulator</scope><name>MachineSimulator</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a2f6f0e2a37749b79552fa1ddd3477ef3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineSimulator</scope><name>Pipeline</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a514b0fef701d1dc9e4b37f04169f9f0d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineSimulator</scope><name>ResetRotorPositions</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a593102aae468abcca629d4bc455f7cbd" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineSimulator</scope><name>RotorSlotOf</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1ad17ad2fe9baebdd73d70e32db50dff67" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineSimulator</scope><name>Stepping</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

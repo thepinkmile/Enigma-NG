@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_definition" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Models::StepRuleDefinition</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_definition_1a9c246c7514a12b7c948c147ae74c8407" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>List&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5690f50e1a20e17e56ff644f87640539" kindref="member">SteppingTrigger</ref> &gt;</type>
+        <definition>List&lt;SteppingTrigger&gt; ThePinkMile.Enigmatic.Models.StepRuleDefinition.Triggers</definition>
+        <argsstring></argsstring>
+        <name>Triggers</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.StepRuleDefinition.Triggers</qualifiedname>
+        <initializer>= []</initializer>
+        <briefdescription>
+<para>OR-combined triggers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="75" column="17" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="75" bodyend="75"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_definition_1abe14e9dbe4f88b34ee7a83e5729af8f3" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a4d429ae22e5c25466e96f736fd844ceb" kindref="member">StepDirection</ref></type>
+        <definition>StepDirection ThePinkMile.Enigmatic.Models.StepRuleDefinition.Direction</definition>
+        <argsstring></argsstring>
+        <name>Direction</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.StepRuleDefinition.Direction</qualifiedname>
+        <briefdescription>
+<para>Step direction. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="78" column="26" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="78" bodyend="78"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_definition_1a7853d9dd17fdee9bbb0d06005df6206e" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.StepRuleDefinition.Magnitude</definition>
+        <argsstring></argsstring>
+        <name>Magnitude</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.StepRuleDefinition.Magnitude</qualifiedname>
+        <initializer>= 1</initializer>
+        <briefdescription>
+<para>Step magnitude. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="81" column="16" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="81" bodyend="81"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Serializable step rule (mirrors StepRule). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/MachineDefinition.cs" line="72" column="7" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="73" bodyend="82"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_definition_1abe14e9dbe4f88b34ee7a83e5729af8f3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::StepRuleDefinition</scope><name>Direction</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_definition_1a7853d9dd17fdee9bbb0d06005df6206e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::StepRuleDefinition</scope><name>Magnitude</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_definition_1a9c246c7514a12b7c948c147ae74c8407" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::StepRuleDefinition</scope><name>Triggers</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

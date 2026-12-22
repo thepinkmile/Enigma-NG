@@ -1,0 +1,228 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Models::MachineStage</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1a1b7afdeea2cc3ace78f36791269fee76" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a315ef0b342b499d74db25b00ae2385c0" kindref="member">MachineStageKind</ref></type>
+        <definition>MachineStageKind ThePinkMile.Enigmatic.Models.MachineStage.Kind</definition>
+        <argsstring></argsstring>
+        <name>Kind</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStage.Kind</qualifiedname>
+        <briefdescription>
+<para>Stage kind. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachinePipeline.cs" line="30" column="29" bodyfile="EnigmaNG.Models/MachinePipeline.cs" bodystart="30" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1af13fda1da1db49a56ac66bac5d6a753b" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage" kindref="compound">RotorStage</ref>?</type>
+        <definition>RotorStage? ThePinkMile.Enigmatic.Models.MachineStage.Rotor</definition>
+        <argsstring></argsstring>
+        <name>Rotor</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStage.Rotor</qualifiedname>
+        <briefdescription>
+<para>Rotor payload (Rotor stages only). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachinePipeline.cs" line="33" column="23" bodyfile="EnigmaNG.Models/MachinePipeline.cs" bodystart="33" bodyend="33"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1af6f6001b9e266c6174b25333c5d515eb" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref>?</type>
+        <definition>Wiring? ThePinkMile.Enigmatic.Models.MachineStage.Pairing</definition>
+        <argsstring></argsstring>
+        <name>Pairing</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStage.Pairing</qualifiedname>
+        <briefdescription>
+<para>Pairing payload (Plugboard and Reflector stages only). A reflector must be an involution; a plugboard may be any permutation (one-way or symmetric — see Plugboard). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachinePipeline.cs" line="39" column="19" bodyfile="EnigmaNG.Models/MachinePipeline.cs" bodystart="39" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1ac1738894b70d0f4b77dc8c673fb3a94d" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string?</type>
+        <definition>string? ThePinkMile.Enigmatic.Models.MachineStage.Label</definition>
+        <argsstring></argsstring>
+        <name>Label</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStage.Label</qualifiedname>
+        <briefdescription>
+<para>Optional display label. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachinePipeline.cs" line="42" column="19" bodyfile="EnigmaNG.Models/MachinePipeline.cs" bodystart="42" bodyend="42"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1ab257b63adbc809e356dbcdf71750e3d3" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Models.MachineStage.MachineStage</definition>
+        <argsstring>(MachineStageKind kind, RotorStage? rotor, Wiring? pairing, string? label)</argsstring>
+        <name>MachineStage</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStage.MachineStage</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a315ef0b342b499d74db25b00ae2385c0" kindref="member">MachineStageKind</ref></type>
+          <declname>kind</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage" kindref="compound">RotorStage</ref>?</type>
+          <declname>rotor</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref>?</type>
+          <declname>pairing</declname>
+        </param>
+        <param>
+          <type>string?</type>
+          <declname>label</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachinePipeline.cs" line="44" column="13" bodyfile="EnigmaNG.Models/MachinePipeline.cs" bodystart="44" bodyend="50"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1af7a88e08844543e2d091c466afb1fc4b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>MachineStage</type>
+        <definition>static MachineStage ThePinkMile.Enigmatic.Models.MachineStage.Keyboard</definition>
+        <argsstring>(string? label=null)</argsstring>
+        <name>Keyboard</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStage.Keyboard</qualifiedname>
+        <param>
+          <type>string?</type>
+          <declname>label</declname>
+          <defval>null</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachinePipeline.cs" line="52" column="32" bodyfile="EnigmaNG.Models/MachinePipeline.cs" bodystart="52" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1ab065d21661e0c7ec8d03d2d92e006ab8" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>MachineStage</type>
+        <definition>static MachineStage ThePinkMile.Enigmatic.Models.MachineStage.Lampboard</definition>
+        <argsstring>(string? label=null)</argsstring>
+        <name>Lampboard</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStage.Lampboard</qualifiedname>
+        <param>
+          <type>string?</type>
+          <declname>label</declname>
+          <defval>null</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachinePipeline.cs" line="54" column="32" bodyfile="EnigmaNG.Models/MachinePipeline.cs" bodystart="54" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1a4b38fa6d6751152d37cd7103c8cc9d9c" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>MachineStage</type>
+        <definition>static MachineStage ThePinkMile.Enigmatic.Models.MachineStage.RotorStage_</definition>
+        <argsstring>(RotorStage rotor, string? label=null)</argsstring>
+        <name>RotorStage_</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStage.RotorStage_</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage" kindref="compound">RotorStage</ref></type>
+          <declname>rotor</declname>
+        </param>
+        <param>
+          <type>string?</type>
+          <declname>label</declname>
+          <defval>null</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachinePipeline.cs" line="56" column="32" bodyfile="EnigmaNG.Models/MachinePipeline.cs" bodystart="56" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1ac55c74ab5c231eaf10dd3424774f76ac" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>MachineStage</type>
+        <definition>static MachineStage ThePinkMile.Enigmatic.Models.MachineStage.Plugboard</definition>
+        <argsstring>(Wiring pairing, string? label=null)</argsstring>
+        <name>Plugboard</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStage.Plugboard</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
+          <declname>pairing</declname>
+        </param>
+        <param>
+          <type>string?</type>
+          <declname>label</declname>
+          <defval>null</defval>
+        </param>
+        <briefdescription>
+<para>Adds a plugboard stage. The wiring may be <bold>any permutation</bold>: the owner&apos;s physical plugboard is a one-way (directed) traversal, and historical machines are mimicked by configuring two passes with opposing (inverse) wirings (TASK_LOG A-006). A symmetric involution (e.g. Wiring.FromPairs) remains the historical convenience; one-way wirings are equally valid and let custom builds route the passes independently. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachinePipeline.cs" line="69" column="32" bodyfile="EnigmaNG.Models/MachinePipeline.cs" bodystart="69" bodyend="73"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1ac623ca9cc81cebee4a5d76c4a38fb367" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>MachineStage</type>
+        <definition>static MachineStage ThePinkMile.Enigmatic.Models.MachineStage.Reflector</definition>
+        <argsstring>(Wiring pairing, string? label=null)</argsstring>
+        <name>Reflector</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStage.Reflector</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
+          <declname>pairing</declname>
+        </param>
+        <param>
+          <type>string?</type>
+          <declname>label</declname>
+          <defval>null</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachinePipeline.cs" line="75" column="32" bodyfile="EnigmaNG.Models/MachinePipeline.cs" bodystart="75" bodyend="80"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>One stage of the configurable signal pipeline. The payload matches Kind: rotors carry a RotorStage, plugboards and reflectors carry an involutive Wiring. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/MachinePipeline.cs" line="27" column="7" bodyfile="EnigmaNG.Models/MachinePipeline.cs" bodystart="28" bodyend="81"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1af7a88e08844543e2d091c466afb1fc4b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStage</scope><name>Keyboard</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1a1b7afdeea2cc3ace78f36791269fee76" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStage</scope><name>Kind</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1ac1738894b70d0f4b77dc8c673fb3a94d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStage</scope><name>Label</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1ab065d21661e0c7ec8d03d2d92e006ab8" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStage</scope><name>Lampboard</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1ab257b63adbc809e356dbcdf71750e3d3" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStage</scope><name>MachineStage</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1af6f6001b9e266c6174b25333c5d515eb" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStage</scope><name>Pairing</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1ac55c74ab5c231eaf10dd3424774f76ac" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStage</scope><name>Plugboard</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1ac623ca9cc81cebee4a5d76c4a38fb367" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStage</scope><name>Reflector</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1af13fda1da1db49a56ac66bac5d6a753b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStage</scope><name>Rotor</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1a4b38fa6d6751152d37cd7103c8cc9d9c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStage</scope><name>RotorStage_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,314 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Models::RotorStage</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a7f9b45eaca7191dc7b998275cba9b4a1" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>Wiring</type>
+        <definition>Wiring ThePinkMile.Enigmatic.Models.RotorStage.Wiring</definition>
+        <argsstring></argsstring>
+        <name>Wiring</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.RotorStage.Wiring</qualifiedname>
+        <briefdescription>
+<para>The rotor&apos;s permutation wiring. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/RotorStage.cs" line="21" column="19" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="21" bodyend="21"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1aa9d6ec91b9c0377841cbc41c10238e73" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.RotorStage.TurnoverIndex</definition>
+        <argsstring></argsstring>
+        <name>TurnoverIndex</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.RotorStage.TurnoverIndex</qualifiedname>
+        <briefdescription>
+<para>Domain position at which this rotor&apos;s turnover triggers the stepping rules that reference SteppingTrigger.SelfAtTurnover / next-faster carry. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/RotorStage.cs" line="27" column="16" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="27" bodyend="27"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a8503b67812f9fbd2c07f4d9ef6ec601f" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.RotorStage.Position</definition>
+        <argsstring></argsstring>
+        <name>Position</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.RotorStage.Position</qualifiedname>
+        <briefdescription>
+<para>Current position (always within [0, Size)). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/RotorStage.cs" line="35" column="16" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="36" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1ab9999e997533f7b3c29a414c4f219d7a" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.RotorStage.RingSetting</definition>
+        <argsstring></argsstring>
+        <name>RingSetting</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.RotorStage.RingSetting</qualifiedname>
+        <briefdescription>
+<para>Ring setting (Grundstellung offset between position and wiring). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/RotorStage.cs" line="46" column="16" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="47" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a85d2485f2987242ab938741d4c24ecd5" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.RotorStage.Size</definition>
+        <argsstring></argsstring>
+        <name>Size</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.RotorStage.Size</qualifiedname>
+        <briefdescription>
+<para>Domain size of this rotor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/RotorStage.cs" line="57" column="16" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a5fdf8b9e0945fe1548da23645bdd29f7" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Models.RotorStage.IsAtTurnover</definition>
+        <argsstring></argsstring>
+        <name>IsAtTurnover</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.RotorStage.IsAtTurnover</qualifiedname>
+        <briefdescription>
+<para>True when the rotor currently sits at its turnover position. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/RotorStage.cs" line="60" column="17" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="60" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1acf53ae16292019c28344792ba3bcef39" prot="private" static="no" mutable="no">
+        <type>readonly int</type>
+        <definition>readonly int ThePinkMile.Enigmatic.Models.RotorStage._size</definition>
+        <argsstring></argsstring>
+        <name>_size</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.RotorStage._size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/RotorStage.cs" line="29" column="26" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1ad88aa0446cc81a46ed83132333228963" prot="private" static="no" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a7f9b45eaca7191dc7b998275cba9b4a1" kindref="member">Wiring</ref></type>
+        <definition>readonly Wiring ThePinkMile.Enigmatic.Models.RotorStage._inverse</definition>
+        <argsstring></argsstring>
+        <name>_inverse</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.RotorStage._inverse</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/RotorStage.cs" line="30" column="29" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a20ab9aa79d5ec69c7cca0897390988f3" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.RotorStage._position</definition>
+        <argsstring></argsstring>
+        <name>_position</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.RotorStage._position</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/RotorStage.cs" line="31" column="17" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a0bbbeadb34325cbb51efa3f78d855feb" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.RotorStage._ringSetting</definition>
+        <argsstring></argsstring>
+        <name>_ringSetting</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.RotorStage._ringSetting</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/RotorStage.cs" line="32" column="17" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="32" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a51d2fa270f80f88e91913926d28a6777" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Models.RotorStage.RotorStage</definition>
+        <argsstring>(Wiring wiring, int turnoverIndex, int position=0, int ringSetting=0)</argsstring>
+        <name>RotorStage</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.RotorStage.RotorStage</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a7f9b45eaca7191dc7b998275cba9b4a1" kindref="member">Wiring</ref></type>
+          <declname>wiring</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>turnoverIndex</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>position</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>ringSetting</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/RotorStage.cs" line="62" column="12" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="62" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a57c68a6757b1481bf1fe2351fe93e7ac" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.RotorStage.Forward</definition>
+        <argsstring>(int input)</argsstring>
+        <name>Forward</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.RotorStage.Forward</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+<para>Translates a signal position through the rotor in the forward direction (keyboard-to-reflector pass). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/RotorStage.cs" line="88" column="16" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="88" bodyend="93"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1af1fab57e4937a62d48684bc9da06584f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.RotorStage.Backward</definition>
+        <argsstring>(int input)</argsstring>
+        <name>Backward</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.RotorStage.Backward</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>input</declname>
+        </param>
+        <briefdescription>
+<para>Translates a signal position through the rotor in the backward direction (reflector-to-lampboard pass). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/RotorStage.cs" line="99" column="16" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="99" bodyend="105"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a3aa8b877520ecbb55085bd3933438039" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.RotorStage.Step</definition>
+        <argsstring>(int magnitude, StepDirection direction)</argsstring>
+        <name>Step</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.RotorStage.Step</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>magnitude</declname>
+        </param>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a4d429ae22e5c25466e96f736fd844ceb" kindref="member">StepDirection</ref></type>
+          <declname>direction</declname>
+        </param>
+        <briefdescription>
+<para>Moves the rotor by <emphasis>magnitude</emphasis>  positions in the given direction, wrapping within the domain (multi-bidirectional, multi-position stepping). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/RotorStage.cs" line="111" column="17" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="111" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a9d190a144f28a496b49b486f4a6515c7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.RotorStage.Reset</definition>
+        <argsstring>(int position)</argsstring>
+        <name>Reset</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.RotorStage.Reset</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>position</declname>
+        </param>
+        <briefdescription>
+<para>Resets the rotor to an explicit position. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/RotorStage.cs" line="120" column="17" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="120" bodyend="120"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a245dddf215d6123d6b42a574d1b14f1f" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.RotorStage.Mod</definition>
+        <argsstring>(int value)</argsstring>
+        <name>Mod</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.RotorStage.Mod</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/RotorStage.cs" line="122" column="17" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="122" bodyend="122"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A rotor with wiring, turnover and mutable position/ring state. Signal translation is generic over the domain size (10, 26, 64 or any future variant), unlike the 26-only CodeBreakers example this project was specified against. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/RotorStage.cs" line="18" column="7" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="19" bodyend="123"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1ad88aa0446cc81a46ed83132333228963" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::RotorStage</scope><name>_inverse</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a20ab9aa79d5ec69c7cca0897390988f3" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::RotorStage</scope><name>_position</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a0bbbeadb34325cbb51efa3f78d855feb" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::RotorStage</scope><name>_ringSetting</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1acf53ae16292019c28344792ba3bcef39" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::RotorStage</scope><name>_size</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1af1fab57e4937a62d48684bc9da06584f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::RotorStage</scope><name>Backward</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a57c68a6757b1481bf1fe2351fe93e7ac" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::RotorStage</scope><name>Forward</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a5fdf8b9e0945fe1548da23645bdd29f7" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::RotorStage</scope><name>IsAtTurnover</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a245dddf215d6123d6b42a574d1b14f1f" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::RotorStage</scope><name>Mod</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a8503b67812f9fbd2c07f4d9ef6ec601f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::RotorStage</scope><name>Position</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a9d190a144f28a496b49b486f4a6515c7" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::RotorStage</scope><name>Reset</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1ab9999e997533f7b3c29a414c4f219d7a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::RotorStage</scope><name>RingSetting</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a51d2fa270f80f88e91913926d28a6777" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::RotorStage</scope><name>RotorStage</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a85d2485f2987242ab938741d4c24ecd5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::RotorStage</scope><name>Size</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a3aa8b877520ecbb55085bd3933438039" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::RotorStage</scope><name>Step</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1aa9d6ec91b9c0377841cbc41c10238e73" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::RotorStage</scope><name>TurnoverIndex</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a7f9b45eaca7191dc7b998275cba9b4a1" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::RotorStage</scope><name>Wiring</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

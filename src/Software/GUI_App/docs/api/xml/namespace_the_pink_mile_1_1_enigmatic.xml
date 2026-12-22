@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_the_pink_mile_1_1_enigmatic" kind="namespace" language="C#">
+    <compoundname>ThePinkMile::Enigmatic</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_app" prot="public">ThePinkMile::Enigmatic::App</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_motion_preference" prot="public">ThePinkMile::Enigmatic::MotionPreference</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_program" prot="package">ThePinkMile::Enigmatic::Program</innerclass>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts">ThePinkMile::Enigmatic::HardwareContracts</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models">ThePinkMile::Enigmatic::Models</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/Alphabets.cs" line="1" column="1"/>
+  </compounddef>
+</doxygen>

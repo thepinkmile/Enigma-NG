@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_motion_preference" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::MotionPreference</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_motion_preference_1a9206451ebbfeb7ee0a5d4003968ea22d" prot="public" static="yes" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.MotionPreference.ReducedMotion</definition>
+        <argsstring></argsstring>
+        <name>ReducedMotion</name>
+        <qualifiedname>ThePinkMile.Enigmatic.MotionPreference.ReducedMotion</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="GUI_App/MotionPreference.cs" line="10" column="24" bodyfile="GUI_App/MotionPreference.cs" bodystart="10" bodyend="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>App-wide motion preference (Settings → Display). When ReducedMotion is true, decorative animations — currently the Live Model signal-path pulse — are suppressed and the end state is shown directly. Wired from <computeroutput>SettingsViewModel.ReduceMotion</computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="GUI_App/MotionPreference.cs" line="8" column="15" bodyfile="GUI_App/MotionPreference.cs" bodystart="9" bodyend="11"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_motion_preference_1a9206451ebbfeb7ee0a5d4003968ea22d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::MotionPreference</scope><name>ReducedMotion</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

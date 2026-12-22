@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Models::VariantRegistry</compoundname>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a4346ffe904c2c2449d43d114496d29b3" prot="private" static="no" mutable="no">
+        <type>readonly Dictionary&lt; string, <ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant" kindref="compound">IRotorVariant</ref> &gt;</type>
+        <definition>readonly Dictionary&lt;string, IRotorVariant&gt; ThePinkMile.Enigmatic.Models.VariantRegistry._variants</definition>
+        <argsstring></argsstring>
+        <name>_variants</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.VariantRegistry._variants</qualifiedname>
+        <initializer>= new(StringComparer.Ordinal)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="58" column="33" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="58" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a34a78921e62a33c3b31aaa2555dd9b8f" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyCollection&lt; <ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant" kindref="compound">IRotorVariant</ref> &gt;</type>
+        <definition>IReadOnlyCollection&lt;IRotorVariant&gt; ThePinkMile.Enigmatic.Models.VariantRegistry.All</definition>
+        <argsstring></argsstring>
+        <name>All</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.VariantRegistry.All</qualifiedname>
+        <briefdescription>
+<para>All registered variants. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="61" column="32" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="61" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a47fdebf54bc4e02f5b77867aa14840b8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.VariantRegistry.Register</definition>
+        <argsstring>(IRotorVariant variant)</argsstring>
+        <name>Register</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.VariantRegistry.Register</qualifiedname>
+        <param>
+          <type><ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant" kindref="compound">IRotorVariant</ref></type>
+          <declname>variant</declname>
+        </param>
+        <briefdescription>
+<para>Registers a variant (built-in or plugin). First registration wins on id collision. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="64" column="17" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="64" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1acae5a96142f9215c376013a54ea98a3c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant" kindref="compound">IRotorVariant</ref>?</type>
+        <definition>IRotorVariant? ThePinkMile.Enigmatic.Models.VariantRegistry.Find</definition>
+        <argsstring>(string id)</argsstring>
+        <name>Find</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.VariantRegistry.Find</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Looks up a variant by id. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="72" column="26" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="72" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1abee571e0d1f2acd8627fe7430e56e1fc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.VariantRegistry.DiscoverFrom</definition>
+        <argsstring>(string directory)</argsstring>
+        <name>DiscoverFrom</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.VariantRegistry.DiscoverFrom</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>directory</declname>
+        </param>
+        <briefdescription>
+<para>Discovers plugin variants from a directory: loads each *.dll (recursively), skipping assemblies that fail to load, and registers any <ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant" kindref="compound">IRotorVariant</ref> implementations found. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="78" column="16" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="78" bodyend="106"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a3675744588224efd73a53ec7ca7c7921" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry" kindref="compound">VariantRegistry</ref></type>
+        <definition>static VariantRegistry ThePinkMile.Enigmatic.Models.VariantRegistry.CreateWithBuiltIns</definition>
+        <argsstring>()</argsstring>
+        <name>CreateWithBuiltIns</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.VariantRegistry.CreateWithBuiltIns</qualifiedname>
+        <briefdescription>
+<para>Creates a registry pre-loaded with the shipped built-in variants. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="109" column="35" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="109" bodyend="119"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Registry of machine-component variants: built-ins plus plug-in discovered variants. Discovery loads every *.dll from a plugin directory (and its subdirectories), scans for non-abstract IRotorVariant implementations and registers them; built-ins win on id collision. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/Variants.cs" line="56" column="7" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="57" bodyend="120"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a4346ffe904c2c2449d43d114496d29b3" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::VariantRegistry</scope><name>_variants</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a34a78921e62a33c3b31aaa2555dd9b8f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::VariantRegistry</scope><name>All</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a3675744588224efd73a53ec7ca7c7921" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::VariantRegistry</scope><name>CreateWithBuiltIns</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1abee571e0d1f2acd8627fe7430e56e1fc" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::VariantRegistry</scope><name>DiscoverFrom</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1acae5a96142f9215c376013a54ea98a3c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::VariantRegistry</scope><name>Find</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a47fdebf54bc4e02f5b77867aa14840b8" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::VariantRegistry</scope><name>Register</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

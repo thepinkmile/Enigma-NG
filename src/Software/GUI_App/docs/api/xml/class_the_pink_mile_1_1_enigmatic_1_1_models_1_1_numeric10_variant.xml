@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Models::Numeric10Variant</compoundname>
+    <basecompoundref refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant" prot="public" virt="non-virtual">ThePinkMile.Enigmatic.Models.IRotorVariant</basecompoundref>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a08d3b7ff8bfbabdfc0231ea8f5359f0d" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Models.Numeric10Variant.Id</definition>
+        <argsstring></argsstring>
+        <name>Id</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Numeric10Variant.Id</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1aa288276fe1e0cacef1e4501b8d58808d">Id</reimplements>
+        <briefdescription>
+<para>Stable variant id (e.g. &quot;enigma-alpha26-historical&quot;). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="159" column="19" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a64039d55d23a0e3fb2eebc4b3f1f510d" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Models.Numeric10Variant.Name</definition>
+        <argsstring></argsstring>
+        <name>Name</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Numeric10Variant.Name</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a8b69619f4618360d6262b23c1fe3c583">Name</reimplements>
+        <briefdescription>
+<para>Display name. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="160" column="19" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="160" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a6edce7306fff43b06f5cbddb3a38aa29" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref></type>
+        <definition>MachineAlphabet ThePinkMile.Enigmatic.Models.Numeric10Variant.Alphabet</definition>
+        <argsstring></argsstring>
+        <name>Alphabet</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Numeric10Variant.Alphabet</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1aac27d82368193fba3d75e3d3d3c67ae4">Alphabet</reimplements>
+        <briefdescription>
+<para>The value domain this variant operates over. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="161" column="28" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="161" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a217c3d1c86c9949956992491ee9587de" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5792625e158dc7792cbbdc5761f8a724" kindref="member">RotorWiringInfo</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;RotorWiringInfo&gt; ThePinkMile.Enigmatic.Models.Numeric10Variant.Rotors</definition>
+        <argsstring></argsstring>
+        <name>Rotors</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Numeric10Variant.Rotors</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a13bea0453beb465cb5b7d1c3d5fd1415">Rotors</reimplements>
+        <initializer>=
+    [
+        new(&quot;identity&quot;, &quot;Identity&quot;, <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a54273956902debf877c671d6bf2ea89d" kindref="member">Wiring.Identity</ref>(MachineAlphabet.Numeric10.Size), 0)
+    ]</initializer>
+        <briefdescription>
+<para>The variant&apos;s rotor wiring catalogue. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="163" column="26" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="163" bodyend="163"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a5fe06abc0d32d406d322cadf1c969eac" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a1bd9f64bbe721c20c4b3e4fe0cb26ed6" kindref="member">ReflectorWiringInfo</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;ReflectorWiringInfo&gt; ThePinkMile.Enigmatic.Models.Numeric10Variant.Reflectors</definition>
+        <argsstring></argsstring>
+        <name>Reflectors</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Numeric10Variant.Reflectors</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a8175b3f1c0467631e9575afb5c8cf035">Reflectors</reimplements>
+        <initializer>=
+    [
+        new(&quot;identity&quot;, &quot;Identity&quot;, <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a54273956902debf877c671d6bf2ea89d" kindref="member">Wiring.Identity</ref>(MachineAlphabet.Numeric10.Size))
+    ]</initializer>
+        <briefdescription>
+<para>The variant&apos;s reflector catalogue (may be empty). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="168" column="26" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="168" bodyend="168"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a836bcca62e472ec8cfa7e04922d6890c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set" kindref="compound">SteppingRuleSet</ref></type>
+        <definition>SteppingRuleSet ThePinkMile.Enigmatic.Models.Numeric10Variant.DefaultStepping</definition>
+        <argsstring>(int rotorCount)</argsstring>
+        <name>DefaultStepping</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Numeric10Variant.DefaultStepping</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a54a5017a72deb291a08b20bd2d80487e">DefaultStepping</reimplements>
+        <param>
+          <type>int</type>
+          <declname>rotorCount</declname>
+        </param>
+        <briefdescription>
+<para>Default stepping rules for a machine built from this variant with the given rotor count. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Variants.cs" line="173" column="28" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="173" bodyend="173"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>10-numeric variant. The catalogue ships the identity wiring plus a placeholder set; historical numeric machines (if any are specified by the owner) extend this plugin. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Models.Numeric10Variant</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>ThePinkMile.Enigmatic.Models.IRotorVariant</label>
+        <link refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Models.Numeric10Variant</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>ThePinkMile.Enigmatic.Models.IRotorVariant</label>
+        <link refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant"/>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.Models/Variants.cs" line="157" column="7" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="158" bodyend="174"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a6edce7306fff43b06f5cbddb3a38aa29" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Numeric10Variant</scope><name>Alphabet</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a836bcca62e472ec8cfa7e04922d6890c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Numeric10Variant</scope><name>DefaultStepping</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a08d3b7ff8bfbabdfc0231ea8f5359f0d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Numeric10Variant</scope><name>Id</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a64039d55d23a0e3fb2eebc4b3f1f510d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Numeric10Variant</scope><name>Name</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a5fe06abc0d32d406d322cadf1c969eac" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Numeric10Variant</scope><name>Reflectors</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a217c3d1c86c9949956992491ee9587de" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Numeric10Variant</scope><name>Rotors</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

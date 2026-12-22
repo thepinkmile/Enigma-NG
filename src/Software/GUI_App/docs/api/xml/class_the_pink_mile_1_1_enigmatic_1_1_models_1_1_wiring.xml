@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Models::Wiring</compoundname>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a628d35515d61897e5d5b805b753fc952" prot="private" static="no" mutable="no">
+        <type>readonly int[]</type>
+        <definition>readonly int [] ThePinkMile.Enigmatic.Models.Wiring._map</definition>
+        <argsstring></argsstring>
+        <name>_map</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Wiring._map</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Wiring.cs" line="10" column="26" bodyfile="EnigmaNG.Models/Wiring.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a69f2242e1b8ed37409f083f149dabf36" prot="private" static="no" mutable="no">
+        <type>readonly int[]</type>
+        <definition>readonly int [] ThePinkMile.Enigmatic.Models.Wiring._inverse</definition>
+        <argsstring></argsstring>
+        <name>_inverse</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Wiring._inverse</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Wiring.cs" line="11" column="26" bodyfile="EnigmaNG.Models/Wiring.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1aab318f5418c3903ce8ec959d7e3f7d87" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.Wiring.Size</definition>
+        <argsstring></argsstring>
+        <name>Size</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Wiring.Size</qualifiedname>
+        <briefdescription>
+<para>Domain size the wiring permutes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Wiring.cs" line="14" column="16" bodyfile="EnigmaNG.Models/Wiring.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a7e8412b246e4f9fcff1d19c5a7525c6d" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.Wiring.this[int index]</definition>
+        <argsstring></argsstring>
+        <name>this[int index]</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Wiring.this[int index]</qualifiedname>
+        <briefdescription>
+<para>Output position for an input position. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Wiring.cs" line="17" column="16" bodyfile="EnigmaNG.Models/Wiring.cs" bodystart="18" bodyend="25"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1ad31a7836b5eb47229ae7a4890e2cc0a3" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Models.Wiring.IsInvolution</definition>
+        <argsstring></argsstring>
+        <name>IsInvolution</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Wiring.IsInvolution</qualifiedname>
+        <briefdescription>
+<para>True when the wiring is its own inverse (valid plugboard/reflector pairing). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Wiring.cs" line="83" column="17" bodyfile="EnigmaNG.Models/Wiring.cs" bodystart="84" bodyend="94"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a75a98d04e984ffe83800a6c07abeefa5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Models.Wiring.Wiring</definition>
+        <argsstring>(int[] map)</argsstring>
+        <name>Wiring</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Wiring.Wiring</qualifiedname>
+        <param>
+          <type>int[]</type>
+          <declname>map</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Wiring.cs" line="27" column="12" bodyfile="EnigmaNG.Models/Wiring.cs" bodystart="27" bodyend="46"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1ab7ffff14c2d2872e6fe821b586ab2a14" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Wiring</type>
+        <definition>Wiring ThePinkMile.Enigmatic.Models.Wiring.Inverse</definition>
+        <argsstring>()</argsstring>
+        <name>Inverse</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Wiring.Inverse</qualifiedname>
+        <briefdescription>
+<para>The inverse wiring (undoes this mapping). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Wiring.cs" line="80" column="19" bodyfile="EnigmaNG.Models/Wiring.cs" bodystart="80" bodyend="80"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a54273956902debf877c671d6bf2ea89d" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Wiring</type>
+        <definition>static Wiring ThePinkMile.Enigmatic.Models.Wiring.Identity</definition>
+        <argsstring>(int size)</argsstring>
+        <name>Identity</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Wiring.Identity</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>The identity wiring (input position passes through unchanged). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Wiring.cs" line="49" column="26" bodyfile="EnigmaNG.Models/Wiring.cs" bodystart="49" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1aef24bf33be34aca5779b82c6c2430011" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Wiring</type>
+        <definition>static Wiring ThePinkMile.Enigmatic.Models.Wiring.FromCharacterMap</definition>
+        <argsstring>(string map, MachineAlphabet alphabet)</argsstring>
+        <name>FromCharacterMap</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Wiring.FromCharacterMap</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>map</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref></type>
+          <declname>alphabet</declname>
+        </param>
+        <briefdescription>
+<para>Builds a wiring from a character map string over an alphabet: position i maps to the alphabet position of map[i] (e.g. rotor I over A-Z: &quot;EKMFLGDQVZNTOWYHXUSPAIBRCJ&quot;). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Wiring.cs" line="59" column="26" bodyfile="EnigmaNG.Models/Wiring.cs" bodystart="59" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1acedb2a284e0a414cd1b982df861d2830" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Wiring</type>
+        <definition>static Wiring ThePinkMile.Enigmatic.Models.Wiring.FromPairs</definition>
+        <argsstring>(int size, params(int A, int B)[] pairs)</argsstring>
+        <name>FromPairs</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Wiring.FromPairs</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type>params(int A, int B)[]</type>
+          <declname>pairs</declname>
+        </param>
+        <briefdescription>
+<para>Builds an involution wiring from disjoint position pairs (plugboard). Unpaired positions map to themselves. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Wiring.cs" line="100" column="26" bodyfile="EnigmaNG.Models/Wiring.cs" bodystart="100" bodyend="122"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A validated permutation over a domain of Size positions. Rotor wirings, plugboard mappings and reflector mappings are all wirings; plugboards and reflectors are additionally required to be involutions (self-inverse pairings). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/Wiring.cs" line="8" column="7" bodyfile="EnigmaNG.Models/Wiring.cs" bodystart="9" bodyend="123"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a69f2242e1b8ed37409f083f149dabf36" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Wiring</scope><name>_inverse</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a628d35515d61897e5d5b805b753fc952" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Wiring</scope><name>_map</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1aef24bf33be34aca5779b82c6c2430011" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Wiring</scope><name>FromCharacterMap</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1acedb2a284e0a414cd1b982df861d2830" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Wiring</scope><name>FromPairs</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a54273956902debf877c671d6bf2ea89d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Wiring</scope><name>Identity</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1ab7ffff14c2d2872e6fe821b586ab2a14" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Wiring</scope><name>Inverse</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1ad31a7836b5eb47229ae7a4890e2cc0a3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Wiring</scope><name>IsInvolution</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1aab318f5418c3903ce8ec959d7e3f7d87" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Wiring</scope><name>Size</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a7e8412b246e4f9fcff1d19c5a7525c6d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Wiring</scope><name>this[int index]</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a75a98d04e984ffe83800a6c07abeefa5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Wiring</scope><name>Wiring</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

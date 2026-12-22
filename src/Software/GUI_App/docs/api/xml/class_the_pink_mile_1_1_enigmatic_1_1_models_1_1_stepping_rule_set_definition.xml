@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_definition" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Models::SteppingRuleSetDefinition</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_definition_1aff5e10ed27c952bf606aea6da573e2c7" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>List&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_definition" kindref="compound">StepRuleDefinition</ref> &gt;</type>
+        <definition>List&lt;StepRuleDefinition&gt; ThePinkMile.Enigmatic.Models.SteppingRuleSetDefinition.Rules</definition>
+        <argsstring></argsstring>
+        <name>Rules</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.SteppingRuleSetDefinition.Rules</qualifiedname>
+        <initializer>= []</initializer>
+        <briefdescription>
+<para>One rule per rotor slot, fastest first. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="68" column="17" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="68" bodyend="68"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Serializable stepping rules (mirrors SteppingRuleSet). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/MachineDefinition.cs" line="65" column="7" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="66" bodyend="69"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_definition_1aff5e10ed27c952bf606aea6da573e2c7" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::SteppingRuleSetDefinition</scope><name>Rules</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

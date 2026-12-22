@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Models::SteppingRuleSet</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_1a3c57ad934007aa08f4a7324794abea9e" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule" kindref="compound">StepRule</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;StepRule&gt; ThePinkMile.Enigmatic.Models.SteppingRuleSet.Rules</definition>
+        <argsstring></argsstring>
+        <name>Rules</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.SteppingRuleSet.Rules</qualifiedname>
+        <briefdescription>
+<para>One rule per rotor slot (signal order, fastest first). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Stepping.cs" line="109" column="26" bodyfile="EnigmaNG.Models/Stepping.cs" bodystart="109" bodyend="109"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_1a88cd2921d56169aaad1b5dbb33a82f71" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.SteppingRuleSet.RotorCount</definition>
+        <argsstring></argsstring>
+        <name>RotorCount</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.SteppingRuleSet.RotorCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Stepping.cs" line="111" column="16" bodyfile="EnigmaNG.Models/Stepping.cs" bodystart="111" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_1a767a6a23becbfa45ee231ef632c8782b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Models.SteppingRuleSet.SteppingRuleSet</definition>
+        <argsstring>(IReadOnlyList&lt; StepRule &gt; rules)</argsstring>
+        <name>SteppingRuleSet</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.SteppingRuleSet.SteppingRuleSet</qualifiedname>
+        <param>
+          <type>IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule" kindref="compound">StepRule</ref> &gt;</type>
+          <declname>rules</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Stepping.cs" line="113" column="12" bodyfile="EnigmaNG.Models/Stepping.cs" bodystart="113" bodyend="118"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_1ae3c1ea500cf71038f90fca5cc435f994" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>SteppingRuleSet</type>
+        <definition>static SteppingRuleSet ThePinkMile.Enigmatic.Models.SteppingRuleSet.HistoricalClassic</definition>
+        <argsstring>(int rotorCount)</argsstring>
+        <name>HistoricalClassic</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.SteppingRuleSet.HistoricalClassic</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>rotorCount</declname>
+        </param>
+        <briefdescription>
+<para>The classic Enigma carry formula (matches the CodeBreakers reference for 3-rotor machines and the historical anomaly): the fast rotor always steps; every other rotor steps when the next-faster rotor is at its turnover OR when it is itself at its turnover. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/Stepping.cs" line="126" column="35" bodyfile="EnigmaNG.Models/Stepping.cs" bodystart="126" bodyend="137"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Per-slot stepping rules for a machine configuration. Slot 0 is the FASTEST rotor (first rotor encountered in signal order from the keyboard); slot i-1 is faster than slot i. The owner&apos;s custom machine expresses multi-bidirectional and externally coupled (Sigaba-style) stepping as data through these rules — the historical Enigma behaviour is one configuration, not hardwired logic. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/Stepping.cs" line="106" column="7" bodyfile="EnigmaNG.Models/Stepping.cs" bodystart="107" bodyend="138"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_1ae3c1ea500cf71038f90fca5cc435f994" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::SteppingRuleSet</scope><name>HistoricalClassic</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_1a88cd2921d56169aaad1b5dbb33a82f71" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::SteppingRuleSet</scope><name>RotorCount</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_1a3c57ad934007aa08f4a7324794abea9e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::SteppingRuleSet</scope><name>Rules</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_1a767a6a23becbfa45ee231ef632c8782b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::SteppingRuleSet</scope><name>SteppingRuleSet</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

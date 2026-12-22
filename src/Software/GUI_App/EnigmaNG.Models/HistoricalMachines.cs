@@ -1,7 +1,7 @@
 namespace ThePinkMile.Enigmatic.Models;
 
 /// <summary>
-/// Historical machine variants with wiring extracted from the <c>src\Data</c> content
+/// Historical machine variants with wiring extracted from the <c>src/Data</c> content
 /// library (<c>configurations/*.md</c>) — the library is the wiring source of truth; the
 /// variants merely own it. Stepping approximations (where the content library documents
 /// behaviour the classic carry model cannot express) are noted per variant.

@@ -1,0 +1,176 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Models::MachineStageDefinition</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a64b484221a3cd6e64b866f8ff9b2634c" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a315ef0b342b499d74db25b00ae2385c0" kindref="member">MachineStageKind</ref></type>
+        <definition>MachineStageKind ThePinkMile.Enigmatic.Models.MachineStageDefinition.Kind</definition>
+        <argsstring></argsstring>
+        <name>Kind</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStageDefinition.Kind</qualifiedname>
+        <briefdescription>
+<para>Stage kind. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="34" column="29" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="34" bodyend="34"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a42f7a87954b2bdf8c9d9f46225227c08" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>string?</type>
+        <definition>string? ThePinkMile.Enigmatic.Models.MachineStageDefinition.RotorVariantId</definition>
+        <argsstring></argsstring>
+        <name>RotorVariantId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStageDefinition.RotorVariantId</qualifiedname>
+        <briefdescription>
+<para>Variant providing the rotor wiring (Rotor stages). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="37" column="19" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="37" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a3d08587f927c4f02fb8ec48ba58300df" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>string?</type>
+        <definition>string? ThePinkMile.Enigmatic.Models.MachineStageDefinition.RotorWiringId</definition>
+        <argsstring></argsstring>
+        <name>RotorWiringId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStageDefinition.RotorWiringId</qualifiedname>
+        <briefdescription>
+<para><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref> id within the variant (Rotor stages). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="40" column="19" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="40" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1ad2bf392653142a6cde481c86d66c2672" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.MachineStageDefinition.RingSetting</definition>
+        <argsstring></argsstring>
+        <name>RingSetting</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStageDefinition.RingSetting</qualifiedname>
+        <briefdescription>
+<para>Ring setting (Rotor stages). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="43" column="16" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="43" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1adc5625d9d05233fbd633f8fdd1a5ef0a" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Models.MachineStageDefinition.Position</definition>
+        <argsstring></argsstring>
+        <name>Position</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStageDefinition.Position</qualifiedname>
+        <briefdescription>
+<para>Initial position (Rotor stages). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="46" column="16" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="46" bodyend="46"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a3d76fb4b7fa15f35a8ac0c8d5d89d6f8" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>int?</type>
+        <definition>int? ThePinkMile.Enigmatic.Models.MachineStageDefinition.TurnoverOverride</definition>
+        <argsstring></argsstring>
+        <name>TurnoverOverride</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStageDefinition.TurnoverOverride</qualifiedname>
+        <briefdescription>
+<para>Overrides the variant wiring&apos;s turnover when set (Rotor stages). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="49" column="16" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="49" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a79b504b7ef88d168904194c1ac50d199" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>List&lt; int[]&gt;?</type>
+        <definition>List&lt;int[]&gt;? ThePinkMile.Enigmatic.Models.MachineStageDefinition.PlugboardPairs</definition>
+        <argsstring></argsstring>
+        <name>PlugboardPairs</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStageDefinition.PlugboardPairs</qualifiedname>
+        <briefdescription>
+<para>Position pairs (Plugboard stages); unpaired positions map to themselves. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="52" column="17" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="52" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a53b9d9107981605be8fcb676e352d350" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>string?</type>
+        <definition>string? ThePinkMile.Enigmatic.Models.MachineStageDefinition.ReflectorVariantId</definition>
+        <argsstring></argsstring>
+        <name>ReflectorVariantId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStageDefinition.ReflectorVariantId</qualifiedname>
+        <briefdescription>
+<para>Variant providing the reflector wiring (Reflector stages). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="55" column="19" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="55" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a9b0964788cd9a17b43d76e3514c62edb" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>string?</type>
+        <definition>string? ThePinkMile.Enigmatic.Models.MachineStageDefinition.ReflectorWiringId</definition>
+        <argsstring></argsstring>
+        <name>ReflectorWiringId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStageDefinition.ReflectorWiringId</qualifiedname>
+        <briefdescription>
+<para><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref> id within the variant (Reflector stages). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="58" column="19" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="58" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a9acf4960d18e4e5715bf8704c443fdb8" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>string?</type>
+        <definition>string? ThePinkMile.Enigmatic.Models.MachineStageDefinition.Label</definition>
+        <argsstring></argsstring>
+        <name>Label</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.MachineStageDefinition.Label</qualifiedname>
+        <briefdescription>
+<para>Optional display label. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/MachineDefinition.cs" line="61" column="19" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="61" bodyend="61"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>One stage of a MachineDefinition. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/MachineDefinition.cs" line="31" column="7" bodyfile="EnigmaNG.Models/MachineDefinition.cs" bodystart="32" bodyend="62"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a64b484221a3cd6e64b866f8ff9b2634c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStageDefinition</scope><name>Kind</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a9acf4960d18e4e5715bf8704c443fdb8" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStageDefinition</scope><name>Label</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a79b504b7ef88d168904194c1ac50d199" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStageDefinition</scope><name>PlugboardPairs</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1adc5625d9d05233fbd633f8fdd1a5ef0a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStageDefinition</scope><name>Position</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a53b9d9107981605be8fcb676e352d350" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStageDefinition</scope><name>ReflectorVariantId</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a9b0964788cd9a17b43d76e3514c62edb" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStageDefinition</scope><name>ReflectorWiringId</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1ad2bf392653142a6cde481c86d66c2672" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStageDefinition</scope><name>RingSetting</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a42f7a87954b2bdf8c9d9f46225227c08" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStageDefinition</scope><name>RotorVariantId</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a3d08587f927c4f02fb8ec48ba58300df" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStageDefinition</scope><name>RotorWiringId</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a3d76fb4b7fa15f35a8ac0c8d5d89d6f8" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::MachineStageDefinition</scope><name>TurnoverOverride</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

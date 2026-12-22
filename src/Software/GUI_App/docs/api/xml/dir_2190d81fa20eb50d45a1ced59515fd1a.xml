@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_2190d81fa20eb50d45a1ced59515fd1a" kind="dir">
+    <compoundname>EnigmaNG.Models</compoundname>
+    <innerfile refid="_alphabets_8cs">Alphabets.cs</innerfile>
+    <innerfile refid="_configuration_catalog_8cs">ConfigurationCatalog.cs</innerfile>
+    <innerfile refid="_configuration_loader_8cs">ConfigurationLoader.cs</innerfile>
+    <innerfile refid="_historical_machines_8cs">HistoricalMachines.cs</innerfile>
+    <innerfile refid="_machine_definition_8cs">MachineDefinition.cs</innerfile>
+    <innerfile refid="_machine_pipeline_8cs">MachinePipeline.cs</innerfile>
+    <innerfile refid="_machine_simulator_8cs">MachineSimulator.cs</innerfile>
+    <innerfile refid="_rotor_stage_8cs">RotorStage.cs</innerfile>
+    <innerfile refid="_stepping_8cs">Stepping.cs</innerfile>
+    <innerfile refid="_variants_8cs">Variants.cs</innerfile>
+    <innerfile refid="_wiring_8cs">Wiring.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/"/>
+  </compounddef>
+</doxygen>

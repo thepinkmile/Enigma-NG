@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Models::ConfigurationLoader</compoundname>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1a6b0c09085d8f674f6b7572a192d98f26" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline" kindref="compound">MachinePipeline</ref></type>
+        <definition>static MachinePipeline ThePinkMile.Enigmatic.Models.ConfigurationLoader.BuildPipeline</definition>
+        <argsstring>(MachineDefinition definition, VariantRegistry registry)</argsstring>
+        <name>BuildPipeline</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.ConfigurationLoader.BuildPipeline</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref></type>
+          <declname>definition</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry" kindref="compound">VariantRegistry</ref></type>
+          <declname>registry</declname>
+        </param>
+        <briefdescription>
+<para>Builds the signal pipeline for a definition. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/ConfigurationLoader.cs" line="13" column="35" bodyfile="EnigmaNG.Models/ConfigurationLoader.cs" bodystart="13" bodyend="57"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1a6c68d7e0f2c360e2d5639b1542149f6e" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator" kindref="compound">MachineSimulator</ref></type>
+        <definition>static MachineSimulator ThePinkMile.Enigmatic.Models.ConfigurationLoader.BuildSimulator</definition>
+        <argsstring>(MachineDefinition definition, VariantRegistry registry)</argsstring>
+        <name>BuildSimulator</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.ConfigurationLoader.BuildSimulator</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref></type>
+          <declname>definition</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry" kindref="compound">VariantRegistry</ref></type>
+          <declname>registry</declname>
+        </param>
+        <briefdescription>
+<para>Builds a running simulator for a definition, using the variant&apos;s default stepping unless the definition carries explicit rules. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/ConfigurationLoader.cs" line="61" column="36" bodyfile="EnigmaNG.Models/ConfigurationLoader.cs" bodystart="61" bodyend="73"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1a66100cc488283c9b447d7bfb87926f8c" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant" kindref="compound">IRotorVariant</ref></type>
+        <definition>static IRotorVariant ThePinkMile.Enigmatic.Models.ConfigurationLoader.ResolveMachineVariant</definition>
+        <argsstring>(MachineDefinition definition, VariantRegistry registry)</argsstring>
+        <name>ResolveMachineVariant</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.ConfigurationLoader.ResolveMachineVariant</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref></type>
+          <declname>definition</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry" kindref="compound">VariantRegistry</ref></type>
+          <declname>registry</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/ConfigurationLoader.cs" line="75" column="34" bodyfile="EnigmaNG.Models/ConfigurationLoader.cs" bodystart="75" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1a5031d49c398298996c90aae6be00c147" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant" kindref="compound">IRotorVariant</ref></type>
+        <definition>static IRotorVariant ThePinkMile.Enigmatic.Models.ConfigurationLoader.FindVariant</definition>
+        <argsstring>(VariantRegistry registry, string? variantId, string kind)</argsstring>
+        <name>FindVariant</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.ConfigurationLoader.FindVariant</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry" kindref="compound">VariantRegistry</ref></type>
+          <declname>registry</declname>
+        </param>
+        <param>
+          <type>string?</type>
+          <declname>variantId</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>kind</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/ConfigurationLoader.cs" line="91" column="34" bodyfile="EnigmaNG.Models/ConfigurationLoader.cs" bodystart="91" bodyend="100"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1af23f4ca7d425dc442ab4fbb081914889" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
+        <definition>static Wiring ThePinkMile.Enigmatic.Models.ConfigurationLoader.BuildPlugboard</definition>
+        <argsstring>(MachineStageDefinition stage, int size)</argsstring>
+        <name>BuildPlugboard</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.ConfigurationLoader.BuildPlugboard</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition" kindref="compound">MachineStageDefinition</ref></type>
+          <declname>stage</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/ConfigurationLoader.cs" line="102" column="27" bodyfile="EnigmaNG.Models/ConfigurationLoader.cs" bodystart="102" bodyend="112"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Builds executable machines (pipeline + simulator) from serialised MachineDefinition documents, resolving variant-owned wiring through a VariantRegistry. This is what makes the pre-canned configurations (historical replicas and the custom Base64-64 set) actually runnable in the Live Model — the definitions reference wiring by id; the loader resolves it here, never over the wire. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Models/ConfigurationLoader.cs" line="10" column="15" bodyfile="EnigmaNG.Models/ConfigurationLoader.cs" bodystart="11" bodyend="113"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1a6b0c09085d8f674f6b7572a192d98f26" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationLoader</scope><name>BuildPipeline</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1af23f4ca7d425dc442ab4fbb081914889" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationLoader</scope><name>BuildPlugboard</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1a6c68d7e0f2c360e2d5639b1542149f6e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationLoader</scope><name>BuildSimulator</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1a5031d49c398298996c90aae6be00c147" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationLoader</scope><name>FindVariant</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1a66100cc488283c9b447d7bfb87926f8c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationLoader</scope><name>ResolveMachineVariant</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

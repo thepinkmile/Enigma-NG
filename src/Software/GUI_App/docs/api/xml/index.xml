@@ -1,0 +1,354 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.18.0" xml:lang="en-US">
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant" kind="class"><name>ThePinkMile::Enigmatic::Models::Alpha26HistoricalVariant</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1ac3c169b7f55cf6e92657b2f6b2191b2c" kind="property"><name>Id</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1a6dbfe9fd746901636d0950ef5ec92ba6" kind="property"><name>Name</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1ad91aa51cb106a698c0d0721bc8a90c28" kind="property"><name>Alphabet</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1a9505e4b5ed89bb08b4eb39a4b27699ed" kind="property"><name>Rotors</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1af3bb1cceda144683f0f005d9217cf129" kind="property"><name>Reflectors</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1a0f609bc0507aabf0f1d5fce8ba990020" kind="function"><name>DefaultStepping</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m4_naval_variant" kind="class"><name>ThePinkMile::Enigmatic::Models::HistoricalMachines::Alpha26M4NavalVariant</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m4_naval_variant_1a55ed67b603cdf025627d7d0050bb530a" kind="property"><name>Id</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m4_naval_variant_1aeae1e8d02267387454b8487356f77c86" kind="property"><name>Name</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m4_naval_variant_1a0193cc03df8992e233dc0519354b8e0c" kind="property"><name>Alphabet</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m4_naval_variant_1aeeeb3fb68ec94cacb2d6730b406b0625" kind="property"><name>Rotors</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m4_naval_variant_1ac8379cea257ef9f41caed88ebd70a9ac" kind="property"><name>Reflectors</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m4_naval_variant_1ac66c9185036fee67c136ef38cf29a168" kind="variable"><name>NoTurnover</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m4_naval_variant_1a45a95a8c43cf42d5e0e26c5143af34d1" kind="function"><name>DefaultStepping</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_railway_variant" kind="class"><name>ThePinkMile::Enigmatic::Models::HistoricalMachines::Alpha26RailwayVariant</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_railway_variant_1af39b7ee1b2553d18746f3813c4a48884" kind="property"><name>Id</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_railway_variant_1a4d58196eff15a30253f3ca7995e1f920" kind="property"><name>Name</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_railway_variant_1a392a8508df66617bba126d51edfb8217" kind="property"><name>Alphabet</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_railway_variant_1ae4dc5772aa9fef86f07a54776f2a7e08" kind="property"><name>Rotors</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_railway_variant_1aa4a5407358df1890324a1770cdec6834" kind="property"><name>Reflectors</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_railway_variant_1aa3456fbd5b2a27ba1cac1156193679b1" kind="function"><name>DefaultStepping</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant" kind="class"><name>ThePinkMile::Enigmatic::Models::HistoricalMachines::Alpha26ZaehlwerkVariant</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant_1ae57d066a926817c1d0bdee1c2d2b1e54" kind="property"><name>Id</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant_1a27dd61a1779c9d9ab9433fcdc9b83edf" kind="property"><name>Name</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant_1a0c9be5f8f2b566b33f1ba884371775a3" kind="property"><name>Alphabet</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant_1a2ec2929883d44de5bbc8b562256a6f10" kind="property"><name>Rotors</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant_1a9949c6765afe2c18b79a1cf51d71a485" kind="property"><name>Reflectors</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant_1a73787c55b174a3afeb008960dde77c52" kind="function"><name>DefaultStepping</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_app" kind="class"><name>ThePinkMile::Enigmatic::App</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_app_1a770591262672b2ce384ada5433da39d6" kind="property"><name>Services</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_app_1ac678c1d5f0a3d3804cc65a13d864ac74" kind="function"><name>Initialize</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_app_1a6c6b2e4822666eb57a2f8293f9f25417" kind="function"><name>OnFrameworkInitializationCompleted</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_app_1afb29264b84361046770fa49182f658ef" kind="function"><name>BuildServices</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant" kind="class"><name>ThePinkMile::Enigmatic::Models::Base6464Variant</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1ac2a20bf503fa56e2d95931fdca2b8412" kind="variable"><name>Catalog</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1aee122a746d7af4dc0c4b0bef23b3e201" kind="variable"><name>Rotors</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1a7966779a5c6a0c148565217532ba97f0" kind="property"><name>Id</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1ac773b6cd3bb36c6e1197876fb1bd9288" kind="property"><name>Name</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1a4a989dbc425dee008e8ab95cb84d9c71" kind="property"><name>Alphabet</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1aee122a746d7af4dc0c4b0bef23b3e201" kind="property"><name>Rotors</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1a712a42487c9cf89e25d2cb28613a3575" kind="property"><name>Reflectors</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1af19655d5c04f8ea55d347869254fe2f8" kind="function"><name>DefaultStepping</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1a7c9ea7f073cc4fdde1e40bd576785924" kind="function"><name>LoadCatalog</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1a9df0ba33ca5591b738683bd0858044b0" kind="function"><name>BuildReflector</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog" kind="class"><name>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a536b2e151c03981fe7072df2aaa7b791" kind="variable"><name>HistoricalVariantId</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a20d2ca9a8f469af2292d462569488d3d" kind="variable"><name>CustomVariantId</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1af97d2f7941938900c41e734871d3e88f" kind="variable"><name>M4VariantId</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a175f66a8464a173ba44936b0ec19e21f" kind="variable"><name>ZaehlwerkVariantId</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1afbf388f8f62b7912ceacfef834e12042" kind="variable"><name>RailwayVariantId</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a7399bbe633a4092bb9902caf5bb95273" kind="property"><name>All</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1aadf275a2b4bb1a3c9b2a08d9d6ca8bac" kind="function"><name>BuildAll</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1af798fa4babf2f459d17127c398adc0b7" kind="function"><name>EnigmaIWehrmacht</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a83f59f25149f0112592754e93e0a8705" kind="function"><name>EnigmaM4Naval</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a23207149cd316875611c604098ab5aa7" kind="function"><name>EnigmaGAbwehr</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a3a0524e77b15eca44ad4f5eddd76d444" kind="function"><name>EnigmaZaehlwerkA28</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a7e480bc130b76bf699c7e2e354dd9fcf" kind="function"><name>EnigmaKRailway</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a859c045c05b6b26c451cf2de5eadad61" kind="function"><name>Custom64</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader" kind="class"><name>ThePinkMile::Enigmatic::Models::ConfigurationLoader</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1a6b0c09085d8f674f6b7572a192d98f26" kind="function"><name>BuildPipeline</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1a6c68d7e0f2c360e2d5639b1542149f6e" kind="function"><name>BuildSimulator</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1a66100cc488283c9b447d7bfb87926f8c" kind="function"><name>ResolveMachineVariant</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1a5031d49c398298996c90aae6be00c147" kind="function"><name>FindVariant</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1af23f4ca7d425dc442ab4fbb081914889" kind="function"><name>BuildPlugboard</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines" kind="class"><name>ThePinkMile::Enigmatic::Models::HistoricalMachines</name>
+  </compound>
+  <compound refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant" kind="interface"><name>ThePinkMile::Enigmatic::Models::IRotorVariant</name>
+    <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1aa288276fe1e0cacef1e4501b8d58808d" kind="property"><name>Id</name></member>
+    <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a8b69619f4618360d6262b23c1fe3c583" kind="property"><name>Name</name></member>
+    <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1aac27d82368193fba3d75e3d3d3c67ae4" kind="property"><name>Alphabet</name></member>
+    <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a13bea0453beb465cb5b7d1c3d5fd1415" kind="property"><name>Rotors</name></member>
+    <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a8175b3f1c0467631e9575afb5c8cf035" kind="property"><name>Reflectors</name></member>
+    <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a54a5017a72deb291a08b20bd2d80487e" kind="function"><name>DefaultStepping</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kind="class"><name>ThePinkMile::Enigmatic::Models::MachineAlphabet</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1aa9e2c6ddb2ff0b300e6809b64fa43f9b" kind="property"><name>Id</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1af5b714b623ce1f9d3ebb5b54db58cb83" kind="property"><name>Name</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a711092c0cca339e462a4857497a09e8c" kind="property"><name>Characters</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1aae7ef0ec27f69bd17096f1390d55ad0a" kind="property"><name>Size</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a3f7735a5cf0a2009b62d624893f76f1c" kind="property"><name>Numeric10</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ad193dd2be8a9ec72458b0a79765a50e2" kind="property"><name>Alpha26</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a3d18535a7a012c345504181242b52904" kind="property"><name>Base64_64</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ab888ea5a5a0e0bd88cfa65b8f3bb3f87" kind="function"><name>MachineAlphabet</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a8fc2453696a7f33898b646fe741bd14d" kind="function"><name>IndexOf</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a93a5d44b8edc68ec18014dc8da8b35eb" kind="function"><name>At</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kind="class"><name>ThePinkMile::Enigmatic::Models::MachineDefinition</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1ab8dd7d34061cf7c2a253d28744c36570" kind="property"><name>Id</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1adccdb41dbbf33f0d398ecd59a313f61e" kind="property"><name>Name</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1ad93a9e6ad9a4f290b32fe17f04715687" kind="property"><name>Description</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1a2bade29b842d72b4c1f720f55667ed12" kind="property"><name>SourceVariantId</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1a3183007b4c39b43d7bd92e95bc187571" kind="property"><name>Stages</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition_1a2327b0eb056a3266eafc3c7d6438f348" kind="property"><name>Stepping</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline" kind="class"><name>ThePinkMile::Enigmatic::Models::MachinePipeline</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline_1aa5feb25fcec170fef53d076ce7efae43" kind="property"><name>Stages</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline_1a3ee0c967bc676f6450e9dbeca4aeb50d" kind="property"><name>Rotors</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline_1ae7de7e66bd791d2761001d45f3b00439" kind="property"><name>RotorCount</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline_1a69266a81eb73a3ef201c7cddd144c842" kind="function"><name>MachinePipeline</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator" kind="class"><name>ThePinkMile::Enigmatic::Models::MachineSimulator</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1ab10bc28bedcb054e99713f62875cbf2c" kind="variable"><name>_pipeline</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a2bd0542b4b43c8bfbe6bfc407582cbbf" kind="variable"><name>_stepping</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a6b29e91361af56db6422dca5c3013f3d" kind="variable"><name>_alphabet</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1ad974d1e62ccd9a27f1193cb1105ff91f" kind="variable"><name>_engine</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a2f6f0e2a37749b79552fa1ddd3477ef3" kind="property"><name>Pipeline</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1ad17ad2fe9baebdd73d70e32db50dff67" kind="property"><name>Stepping</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a4021449ce55bb363cf6f6b87f8efef03" kind="property"><name>Alphabet</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a2c4dded915c12c2ef29593720482edb5" kind="function"><name>MachineSimulator</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a2d7736c3953a57699f31fb47d01c3291" kind="function"><name>ExecuteKey</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a67147bb712747fb7f22305b6c60fac27" kind="function"><name>ExecuteText</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a514b0fef701d1dc9e4b37f04169f9f0d" kind="function"><name>ResetRotorPositions</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator_1a593102aae468abcca629d4bc455f7cbd" kind="function"><name>RotorSlotOf</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage" kind="class"><name>ThePinkMile::Enigmatic::Models::MachineStage</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1a1b7afdeea2cc3ace78f36791269fee76" kind="property"><name>Kind</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1af13fda1da1db49a56ac66bac5d6a753b" kind="property"><name>Rotor</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1af6f6001b9e266c6174b25333c5d515eb" kind="property"><name>Pairing</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1ac1738894b70d0f4b77dc8c673fb3a94d" kind="property"><name>Label</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1ab257b63adbc809e356dbcdf71750e3d3" kind="function"><name>MachineStage</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1af7a88e08844543e2d091c466afb1fc4b" kind="function"><name>Keyboard</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1ab065d21661e0c7ec8d03d2d92e006ab8" kind="function"><name>Lampboard</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1a4b38fa6d6751152d37cd7103c8cc9d9c" kind="function"><name>RotorStage_</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1ac55c74ab5c231eaf10dd3424774f76ac" kind="function"><name>Plugboard</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_1ac623ca9cc81cebee4a5d76c4a38fb367" kind="function"><name>Reflector</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition" kind="class"><name>ThePinkMile::Enigmatic::Models::MachineStageDefinition</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a64b484221a3cd6e64b866f8ff9b2634c" kind="property"><name>Kind</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a42f7a87954b2bdf8c9d9f46225227c08" kind="property"><name>RotorVariantId</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a3d08587f927c4f02fb8ec48ba58300df" kind="property"><name>RotorWiringId</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1ad2bf392653142a6cde481c86d66c2672" kind="property"><name>RingSetting</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1adc5625d9d05233fbd633f8fdd1a5ef0a" kind="property"><name>Position</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a3d76fb4b7fa15f35a8ac0c8d5d89d6f8" kind="property"><name>TurnoverOverride</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a79b504b7ef88d168904194c1ac50d199" kind="property"><name>PlugboardPairs</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a53b9d9107981605be8fcb676e352d350" kind="property"><name>ReflectorVariantId</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a9b0964788cd9a17b43d76e3514c62edb" kind="property"><name>ReflectorWiringId</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition_1a9acf4960d18e4e5715bf8704c443fdb8" kind="property"><name>Label</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_motion_preference" kind="class"><name>ThePinkMile::Enigmatic::MotionPreference</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_motion_preference_1a9206451ebbfeb7ee0a5d4003968ea22d" kind="property"><name>ReducedMotion</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant" kind="class"><name>ThePinkMile::Enigmatic::Models::Numeric10Variant</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a08d3b7ff8bfbabdfc0231ea8f5359f0d" kind="property"><name>Id</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a64039d55d23a0e3fb2eebc4b3f1f510d" kind="property"><name>Name</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a6edce7306fff43b06f5cbddb3a38aa29" kind="property"><name>Alphabet</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a217c3d1c86c9949956992491ee9587de" kind="property"><name>Rotors</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a5fe06abc0d32d406d322cadf1c969eac" kind="property"><name>Reflectors</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a836bcca62e472ec8cfa7e04922d6890c" kind="function"><name>DefaultStepping</name></member>
+  </compound>
+  <compound refid="class_program" kind="class"><name>Program</name>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_program" kind="class"><name>ThePinkMile::Enigmatic::Program</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_program_1af54a4669861a6ea2751d66a79dd8977d" kind="function"><name>BuildAvaloniaApp</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_program_1ae2c9d8ff98cb54ba011bdf883ea241f6" kind="function"><name>Main</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage" kind="class"><name>ThePinkMile::Enigmatic::Models::RotorStage</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a7f9b45eaca7191dc7b998275cba9b4a1" kind="property"><name>Wiring</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1aa9d6ec91b9c0377841cbc41c10238e73" kind="property"><name>TurnoverIndex</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a8503b67812f9fbd2c07f4d9ef6ec601f" kind="property"><name>Position</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1ab9999e997533f7b3c29a414c4f219d7a" kind="property"><name>RingSetting</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a85d2485f2987242ab938741d4c24ecd5" kind="property"><name>Size</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a5fdf8b9e0945fe1548da23645bdd29f7" kind="property"><name>IsAtTurnover</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1acf53ae16292019c28344792ba3bcef39" kind="variable"><name>_size</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1ad88aa0446cc81a46ed83132333228963" kind="variable"><name>_inverse</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a20ab9aa79d5ec69c7cca0897390988f3" kind="variable"><name>_position</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a0bbbeadb34325cbb51efa3f78d855feb" kind="variable"><name>_ringSetting</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a51d2fa270f80f88e91913926d28a6777" kind="function"><name>RotorStage</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a57c68a6757b1481bf1fe2351fe93e7ac" kind="function"><name>Forward</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1af1fab57e4937a62d48684bc9da06584f" kind="function"><name>Backward</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a3aa8b877520ecbb55085bd3933438039" kind="function"><name>Step</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a9d190a144f28a496b49b486f4a6515c7" kind="function"><name>Reset</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a245dddf215d6123d6b42a574d1b14f1f" kind="function"><name>Mod</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_engine" kind="class"><name>ThePinkMile::Enigmatic::Models::SteppingEngine</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_engine_1aadf0678a643f2df9d8a88faafa7804ad" kind="function"><name>StepKey</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set" kind="class"><name>ThePinkMile::Enigmatic::Models::SteppingRuleSet</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_1a3c57ad934007aa08f4a7324794abea9e" kind="property"><name>Rules</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_1a88cd2921d56169aaad1b5dbb33a82f71" kind="property"><name>RotorCount</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_1a767a6a23becbfa45ee231ef632c8782b" kind="function"><name>SteppingRuleSet</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_1ae3c1ea500cf71038f90fca5cc435f994" kind="function"><name>HistoricalClassic</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_definition" kind="class"><name>ThePinkMile::Enigmatic::Models::SteppingRuleSetDefinition</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_definition_1aff5e10ed27c952bf606aea6da573e2c7" kind="property"><name>Rules</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule" kind="class"><name>ThePinkMile::Enigmatic::Models::StepRule</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1ac37fdd2a6a75457f1be863434dcf845b" kind="property"><name>Triggers</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1a25fa24f486e63c262d0ecc0fc9a3d313" kind="property"><name>Direction</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1aa14d60bb50eb0f6670af6e04f4a6b169" kind="property"><name>Magnitude</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1a9c3f496dfd6a6cc8b0673b48338096f0" kind="property"><name>PositionalSteps</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1a5cb5cb849ccba6f6eff41c6e7ed03992" kind="function"><name>StepRule</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_1a52034bb2389464ede90974de62068381" kind="function"><name>StepDelta</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_definition" kind="class"><name>ThePinkMile::Enigmatic::Models::StepRuleDefinition</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_definition_1a9c246c7514a12b7c948c147ae74c8407" kind="property"><name>Triggers</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_definition_1abe14e9dbe4f88b34ee7a83e5729af8f3" kind="property"><name>Direction</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_definition_1a7853d9dd17fdee9bbb0d06005df6206e" kind="property"><name>Magnitude</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry" kind="class"><name>ThePinkMile::Enigmatic::Models::VariantRegistry</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a4346ffe904c2c2449d43d114496d29b3" kind="variable"><name>_variants</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a34a78921e62a33c3b31aaa2555dd9b8f" kind="property"><name>All</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a47fdebf54bc4e02f5b77867aa14840b8" kind="function"><name>Register</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1acae5a96142f9215c376013a54ea98a3c" kind="function"><name>Find</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1abee571e0d1f2acd8627fe7430e56e1fc" kind="function"><name>DiscoverFrom</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a3675744588224efd73a53ec7ca7c7921" kind="function"><name>CreateWithBuiltIns</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kind="class"><name>ThePinkMile::Enigmatic::Models::Wiring</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a628d35515d61897e5d5b805b753fc952" kind="variable"><name>_map</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a69f2242e1b8ed37409f083f149dabf36" kind="variable"><name>_inverse</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1aab318f5418c3903ce8ec959d7e3f7d87" kind="property"><name>Size</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a7e8412b246e4f9fcff1d19c5a7525c6d" kind="property"><name>this[int index]</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1ad31a7836b5eb47229ae7a4890e2cc0a3" kind="property"><name>IsInvolution</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a75a98d04e984ffe83800a6c07abeefa5" kind="function"><name>Wiring</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1ab7ffff14c2d2872e6fe821b586ab2a14" kind="function"><name>Inverse</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a54273956902debf877c671d6bf2ea89d" kind="function"><name>Identity</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1aef24bf33be34aca5779b82c6c2430011" kind="function"><name>FromCharacterMap</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1acedb2a284e0a414cd1b982df861d2830" kind="function"><name>FromPairs</name></member>
+  </compound>
+  <compound refid="namespace_avalonia" kind="namespace"><name>Avalonia</name>
+  </compound>
+  <compound refid="namespace_avalonia_1_1_controls_1_1_application_lifetimes" kind="namespace"><name>Avalonia::Controls::ApplicationLifetimes</name>
+  </compound>
+  <compound refid="namespace_avalonia_1_1_markup_1_1_xaml" kind="namespace"><name>Avalonia::Markup::Xaml</name>
+  </compound>
+  <compound refid="namespace_microsoft_1_1_extensions_1_1_dependency_injection" kind="namespace"><name>Microsoft::Extensions::DependencyInjection</name>
+  </compound>
+  <compound refid="namespace_system_1_1_reflection" kind="namespace"><name>System::Reflection</name>
+  </compound>
+  <compound refid="namespace_system_1_1_runtime_1_1_loader" kind="namespace"><name>System::Runtime::Loader</name>
+  </compound>
+  <compound refid="namespace_system_1_1_text_1_1_json" kind="namespace"><name>System::Text::Json</name>
+  </compound>
+  <compound refid="namespace_system_1_1_text_1_1_json_1_1_serialization" kind="namespace"><name>System::Text::Json::Serialization</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile" kind="namespace"><name>ThePinkMile</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic" kind="namespace"><name>ThePinkMile::Enigmatic</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services" kind="namespace"><name>ThePinkMile::Enigmatic::HardwareApi::Services</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts" kind="namespace"><name>ThePinkMile::Enigmatic::HardwareContracts</name>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a68893b6328289bac76553b4516888213" kind="function"><name>HardwareStatus</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ae79c91370bbf0c3fc2d3b79cec06b709" kind="function"><name>TelemetryReading</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a9b1729e0f60c479586b43615aec72bcb" kind="function"><name>ProgrammingStatus</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a5a22fa8d34df29d55f6e2226f7671df2" kind="function"><name>SystemStats</name></member>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models" kind="namespace"><name>ThePinkMile::Enigmatic::Models</name>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a315ef0b342b499d74db25b00ae2385c0" kind="enum"><name>MachineStageKind</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a315ef0b342b499d74db25b00ae2385c0a6ce4d85a628a88bbdb3ac24a8e5a9c2e" kind="enumvalue"><name>Keyboard</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a315ef0b342b499d74db25b00ae2385c0aca1507081492425db6600187bf0aec8f" kind="enumvalue"><name>Rotor</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a315ef0b342b499d74db25b00ae2385c0a36fe16a917a1444491dfcfcb8469406e" kind="enumvalue"><name>Plugboard</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a315ef0b342b499d74db25b00ae2385c0aacdfd4a8183090ecaf76f87fbf8d4930" kind="enumvalue"><name>Reflector</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a315ef0b342b499d74db25b00ae2385c0afc71a7a3e7a31ca8d54c1f45385f019a" kind="enumvalue"><name>Lampboard</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a4d429ae22e5c25466e96f736fd844ceb" kind="enum"><name>StepDirection</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a4d429ae22e5c25466e96f736fd844ceba67d2f6740a8eaebf4d5c6f79be8da481" kind="enumvalue"><name>Forward</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a4d429ae22e5c25466e96f736fd844cebab3263eb38f8903efc271cc7a760da510" kind="enumvalue"><name>Backward</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5690f50e1a20e17e56ff644f87640539" kind="enum"><name>SteppingTrigger</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5690f50e1a20e17e56ff644f87640539a68eec46437c384d8dad18d5464ebc35c" kind="enumvalue"><name>Always</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5690f50e1a20e17e56ff644f87640539a11dc6b1e67d35ccca92b665a6aeec9e3" kind="enumvalue"><name>NextFasterAtTurnover</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5690f50e1a20e17e56ff644f87640539aa01d0e8c6801f0968773be635f3ac39d" kind="enumvalue"><name>SelfAtTurnover</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1abe028711913369ab919632574ffc2ac4" kind="variable"><name>SignalHop</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1adaee8eb1c80f14f350488922bbff3f5f" kind="variable"><name>PositionalStep</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5e5f73e70eef6eac03eae53bf74dafc9" kind="function"><name>SimulatedKeyStroke</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5792625e158dc7792cbbdc5761f8a724" kind="function"><name>RotorWiringInfo</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a1bd9f64bbe721c20c4b3e4fe0cb26ed6" kind="function"><name>ReflectorWiringInfo</name></member>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_shell" kind="namespace"><name>ThePinkMile::Enigmatic::Shell</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration" kind="namespace"><name>ThePinkMile::Enigmatic::Slices::Configuration</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations" kind="namespace"><name>ThePinkMile::Enigmatic::Slices::Configurations</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard" kind="namespace"><name>ThePinkMile::Enigmatic::Slices::Dashboard</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware" kind="namespace"><name>ThePinkMile::Enigmatic::Slices::Hardware</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history" kind="namespace"><name>ThePinkMile::Enigmatic::Slices::History</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model" kind="namespace"><name>ThePinkMile::Enigmatic::Slices::LiveModel</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map" kind="namespace"><name>ThePinkMile::Enigmatic::Slices::Map</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles" kind="namespace"><name>ThePinkMile::Enigmatic::Slices::Profiles</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings" kind="namespace"><name>ThePinkMile::Enigmatic::Slices::Settings</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline" kind="namespace"><name>ThePinkMile::Enigmatic::Slices::Timeline</name>
+  </compound>
+  <compound refid="_enigma_n_g_8_hardware_api_2_program_8cs" kind="file"><name>Program.cs</name>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a2f78352277081c620fd4cf92a5ce15e5" kind="variable"><name>builder</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a7b225fcb720e4d5ed2bbf60e28a25e6d" kind="variable"><name>app</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1ac135f01e34424a75936c3f2b25a2e3b1" kind="function"><name>UseUrls</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a5571953d0312fd4d4b0312ab4ac87a8e" kind="function"><name>AddSingleton&lt; IHardwareService &gt;</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a6aefcca0a0a88ff816b87fe81de17f10" kind="function"><name>MapGet</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1afd6445fd38199272625300c95ad63daa" kind="function"><name>MapGet</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1ae5fde1c402f245f332d6ae63133a26f2" kind="function"><name>MapGet</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a1bb8101bb1f97a98d30552e6619afeff" kind="function"><name>MapGet</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1ac43ce2f89396683343acd3978816dbb8" kind="function"><name>MapGet</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a82fec54138cdc19083ebefacbdd8f51f" kind="function"><name>MapPut</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a62be9090ec5d77d66c45f71ca89fd99f" kind="function"><name>MapGet</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1ad0ba0637698fd1c50b2462a31962b527" kind="function"><name>MapPost</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1aaa3dbf02e269c3ef7e8546d290c6b3dd" kind="function"><name>Run</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1ac8ccb3d78d962401c8ee03dbb927718f" kind="function"><name>ProgrammingStartRequest</name></member>
+  </compound>
+  <compound refid="_g_u_i___app_2_program_8cs" kind="file"><name>Program.cs</name>
+  </compound>
+  <compound refid="_wire_contracts_8cs" kind="file"><name>WireContracts.cs</name>
+  </compound>
+  <compound refid="_alphabets_8cs" kind="file"><name>Alphabets.cs</name>
+  </compound>
+  <compound refid="_configuration_catalog_8cs" kind="file"><name>ConfigurationCatalog.cs</name>
+  </compound>
+  <compound refid="_configuration_loader_8cs" kind="file"><name>ConfigurationLoader.cs</name>
+  </compound>
+  <compound refid="_historical_machines_8cs" kind="file"><name>HistoricalMachines.cs</name>
+  </compound>
+  <compound refid="_machine_definition_8cs" kind="file"><name>MachineDefinition.cs</name>
+  </compound>
+  <compound refid="_machine_pipeline_8cs" kind="file"><name>MachinePipeline.cs</name>
+  </compound>
+  <compound refid="_machine_simulator_8cs" kind="file"><name>MachineSimulator.cs</name>
+  </compound>
+  <compound refid="_rotor_stage_8cs" kind="file"><name>RotorStage.cs</name>
+  </compound>
+  <compound refid="_stepping_8cs" kind="file"><name>Stepping.cs</name>
+  </compound>
+  <compound refid="_variants_8cs" kind="file"><name>Variants.cs</name>
+  </compound>
+  <compound refid="_wiring_8cs" kind="file"><name>Wiring.cs</name>
+  </compound>
+  <compound refid="_app_8axaml_8cs" kind="file"><name>App.axaml.cs</name>
+  </compound>
+  <compound refid="_motion_preference_8cs" kind="file"><name>MotionPreference.cs</name>
+  </compound>
+  <compound refid="dir_8c0bd1e230880f6a838cd9b8f4518de6" kind="dir"><name>EnigmaNG.HardwareApi</name>
+  </compound>
+  <compound refid="dir_bd7c141c1c4c8c71bbbb5fd90f7e3e5b" kind="dir"><name>EnigmaNG.HardwareContracts</name>
+  </compound>
+  <compound refid="dir_2190d81fa20eb50d45a1ced59515fd1a" kind="dir"><name>EnigmaNG.Models</name>
+  </compound>
+  <compound refid="dir_fd7b0320871195d968e6f80017d1e880" kind="dir"><name>GUI_App</name>
+  </compound>
+</doxygenindex>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_bd7c141c1c4c8c71bbbb5fd90f7e3e5b" kind="dir">
+    <compoundname>EnigmaNG.HardwareContracts</compoundname>
+    <innerfile refid="_wire_contracts_8cs">WireContracts.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.HardwareContracts/"/>
+  </compounddef>
+</doxygen>

@@ -236,9 +236,9 @@ PrintWindow harness (no extra tooling needed):
 
 ## 9. Known limitations / follow-ups
 
-- **Doxygen code documentation** — a `Doxyfile` is provided at the solution root; Doxygen is
-  not installed in the build environment, so run `doxygen Doxyfile` locally to generate the
-  HTML API docs into `docs\api\`.
+- **Doxygen code documentation** — generated and committed under `docs\api\html\`
+  (open `index.html`). Regenerate with a portable Doxygen run from `src\Software\GUI_App`:
+  `doxygen.exe Doxyfile`.
 - **Installer** — the Velopack win-x64 installer packaging is a follow-up (tooling not
   installed in the build environment).
 - **Stryker mutation testing** — mutation testing is configured but the Stryker global tool

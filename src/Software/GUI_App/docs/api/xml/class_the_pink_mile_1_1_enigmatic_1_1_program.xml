@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_program" kind="class" language="C#" prot="package" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Program</compoundname>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_program_1af54a4669861a6ea2751d66a79dd8977d" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>AppBuilder</type>
+        <definition>static AppBuilder ThePinkMile.Enigmatic.Program.BuildAvaloniaApp</definition>
+        <argsstring>()</argsstring>
+        <name>BuildAvaloniaApp</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Program.BuildAvaloniaApp</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="GUI_App/Program.cs" line="8" column="30" bodyfile="GUI_App/Program.cs" bodystart="8" bodyend="12"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_program_1ae2c9d8ff98cb54ba011bdf883ea241f6" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void ThePinkMile.Enigmatic.Program.Main</definition>
+        <argsstring>(string[] args)</argsstring>
+        <name>Main</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Program.Main</qualifiedname>
+        <param>
+          <type>string[]</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="GUI_App/Program.cs" line="15" column="24" bodyfile="GUI_App/Program.cs" bodystart="15" bodyend="15"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="GUI_App/Program.cs" line="5" column="9" bodyfile="GUI_App/Program.cs" bodystart="6" bodyend="16"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_program_1af54a4669861a6ea2751d66a79dd8977d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Program</scope><name>BuildAvaloniaApp</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_program_1ae2c9d8ff98cb54ba011bdf883ea241f6" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Program</scope><name>Main</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
