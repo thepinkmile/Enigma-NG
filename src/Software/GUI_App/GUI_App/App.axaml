@@ -3,6 +3,12 @@
              x:Class="GUI_App.App"
              RequestedThemeVariant="Dark">
     <Application.Styles>
-        <FluentTheme />
+        <!-- Material Design theme (Material.Avalonia 3.x toolkit styles). -->
+        <StyleInclude Source="avares://Material.Styles/MaterialToolKit.xaml" />
     </Application.Styles>
+
+    <!-- NOTE: the Enigma-NG wireframe palette lives in Shell/MainWindow.axaml
+         (Window.Resources), not here: Avalonia does not resolve {StaticResource}
+         from application level inside Style setters. Every slice renders inside
+         the shell window, so window-scoped resources reach all of them. -->
 </Application>

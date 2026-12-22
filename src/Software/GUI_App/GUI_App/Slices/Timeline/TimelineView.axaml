@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="GUI_App.Slices.Timeline.TimelineView">
+    <Grid RowDefinitions="Auto,*" Margin="24,20">
+        <TextBlock Grid.Row="0" Text="Educational — Timeline" FontSize="20" FontWeight="Bold"
+                   Foreground="{StaticResource Accent}" />
+        <StackPanel Grid.Row="1" Margin="0,10,0,0" Spacing="6">
+            <TextBlock Text="The history of cipher machines, era by era" FontSize="13" Foreground="{StaticResource NavText}" />
+            <TextBlock Text="Screen layout lands in M4 — this slice proves vertical-slice routing."
+                       FontSize="12" Foreground="{StaticResource MutedText}" />
+        </StackPanel>
+    </Grid>
+</UserControl>

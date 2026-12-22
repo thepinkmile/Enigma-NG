@@ -1,5 +1,15 @@
 using Avalonia.Headless.XUnit;
-using GUI_App.Views;
+using GUI_App.Shell;
+using GUI_App.Slices.Configuration;
+using GUI_App.Slices.Configurations;
+using GUI_App.Slices.Dashboard;
+using GUI_App.Slices.Hardware;
+using GUI_App.Slices.History;
+using GUI_App.Slices.LiveModel;
+using GUI_App.Slices.Map;
+using GUI_App.Slices.Profiles;
+using GUI_App.Slices.Settings;
+using GUI_App.Slices.Timeline;
 using Xunit;
 
 // xunit.v3 extensibility pattern used by Avalonia.Headless.XUnit 12.x:
@@ -9,15 +19,54 @@ using Xunit;
 
 namespace EnigmaNG.UI.Tests;
 
+/// <summary>In-memory hardware client so shell tests never touch a real port.</summary>
+file sealed class StubHardwareClient : IHardwareClient
+{
+    public bool Detected { get; set; }
+
+    public Task<bool> ProbeAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult(Detected);
+
+    public Task<HardwareStatusDto?> GetStatusAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<HardwareStatusDto?>(null);
+
+    public Task<IReadOnlyList<TelemetryDto>> GetTelemetryAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<IReadOnlyList<TelemetryDto>>(Array.Empty<TelemetryDto>());
+
+    public Task<string?> GetConfigurationAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<string?>(null);
+
+    public Task<bool> SetConfigurationAsync(string definitionJson, CancellationToken cancellationToken = default) =>
+        Task.FromResult(true);
+
+    public Task<ProgrammingStatusDto> GetProgrammingStatusAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult(new ProgrammingStatusDto(false, 0, null));
+
+    public Task<ProgrammingStatusDto> StartProgrammingAsync(string target, CancellationToken cancellationToken = default) =>
+        Task.FromResult(new ProgrammingStatusDto(false, 0, null));
+}
+
 public class SmokeUiTests
 {
+    private static ShellViewModel CreateShell(bool hardwareDetected) => new(
+        new StubHardwareClient { Detected = hardwareDetected },
+        new DashboardViewModel(),
+        new HistoryViewModel(),
+        new ConfigurationViewModel(),
+        new LiveModelViewModel(),
+        new TimelineViewModel(),
+        new MapViewModel(),
+        new ProfilesViewModel(),
+        new ConfigurationsViewModel(),
+        new SettingsViewModel());
+
     [AvaloniaFact]
     public void MainWindow_Opens_With_Title()
     {
-        var window = new MainWindow
+        var window = new MainWindow(CreateShell(hardwareDetected: false))
         {
             Width = 1920,
-            Height = 1080
+            Height = 1080,
         };
         window.Show();
 
@@ -25,5 +74,54 @@ public class SmokeUiTests
         Assert.NotNull(window.Content);
 
         window.Close();
+    }
+
+    [AvaloniaFact]
+    public void Shell_Falls_Back_To_NoHardware_Mode_When_Api_Unreachable()
+    {
+        var shell = CreateShell(hardwareDetected: false);
+        shell.InitializeAsync().GetAwaiter().GetResult();
+
+        Assert.False(shell.IsSplashVisible);
+        Assert.True(shell.IsNoHardwareMode);
+        Assert.False(shell.IsHardwareNavEnabled);
+        Assert.Equal(SliceId.Dashboard, shell.ActiveSlice);
+        Assert.Equal("No hardware — educational mode", shell.StatusNetwork);
+    }
+
+    [AvaloniaFact]
+    public void Shell_Refuses_Hardware_Slices_In_NoHardware_Mode()
+    {
+        var shell = CreateShell(hardwareDetected: false);
+        shell.InitializeAsync().GetAwaiter().GetResult();
+
+        shell.Navigate(SliceId.History);
+        shell.Navigate(SliceId.Configuration);
+        shell.Navigate(SliceId.LiveModel);
+
+        Assert.Equal(SliceId.Dashboard, shell.ActiveSlice);
+
+        // Educational slices stay available in No-Hardware mode.
+        shell.Navigate(SliceId.Timeline);
+        Assert.Equal(SliceId.Timeline, shell.ActiveSlice);
+        Assert.Equal("Educational — Timeline", shell.HeaderTitle);
+    }
+
+    [AvaloniaFact]
+    public void Shell_Navigates_Between_Slices_When_Hardware_Present()
+    {
+        var shell = CreateShell(hardwareDetected: true);
+        shell.InitializeAsync().GetAwaiter().GetResult();
+
+        Assert.False(shell.IsNoHardwareMode);
+
+        shell.Navigate(SliceId.Configuration);
+        Assert.Equal(SliceId.Configuration, shell.ActiveSlice);
+        Assert.True(shell.HardwareSectionOpen);
+        Assert.Equal("Hardware — Configuration", shell.HeaderTitle);
+
+        shell.Navigate(SliceId.Settings);
+        Assert.Equal(SliceId.Settings, shell.ActiveSlice);
+        Assert.Equal("Settings", shell.HeaderTitle);
     }
 }

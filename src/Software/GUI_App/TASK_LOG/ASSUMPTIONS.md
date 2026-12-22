@@ -109,6 +109,40 @@
   the wire key changes too.
 - **Commit:** `e9b950d` (before = parent `82d5fdb`).
 
+## A-009 — Avalonia 12: `IsVisible` is a plain bool (no tri-state Visibility enum)
+
+- **What:** show/hide in the shell binds booleans directly (`IsVisible="{Binding IsRailExpanded}"`).
+  There is no `Visibility.Visible/Collapsed/Hidden` enum in Avalonia 12 — an early draft of a
+  `BoolToVisibilityConverter` failed to compile (CS0103) and was removed.
+- **Why:** matches the framework; one less converter and one less failure mode.
+- **Effect if changed:** none expected; if a future Avalonia reintroduces tri-state visibility,
+  these bindings keep working (bool → visible).
+- **Commit:** M3 commit (see TIMELOG).
+
+## A-010 — Wireframe palette is window-scoped, not application-scoped
+
+- **What:** the 15 palette brushes (CanvasBg, RailBg, Accent, …) live in
+  `Shell/MainWindow.axaml` `<Window.Resources>`, not `<Application.Resources>`.
+- **Why:** Avalonia does not resolve `{StaticResource}` from application level inside Style
+  setters (the headless UI test failed with "Static resource 'ToggleBg' not found" at the app
+  level). Window scope resolves deterministically for the shell's styles and every child slice
+  (all slices render inside the shell window).
+- **Effect if changed:** a slice rendered outside the shell window would lose palette access —
+  not a supported scenario.
+- **Commit:** M3 commit (see TIMELOG).
+
+## A-011 — GUI duplicates the REST DTOs instead of referencing EnigmaNG.HardwareApi
+
+- **What:** `Slices/Hardware/HardwareContracts.cs` declares GUI-side DTOs with explicit
+  `[JsonPropertyName]` attributes matching the stand-in API's camelCase wire format (including
+  the `i2CAddress` quirk, A-008), rather than referencing the HardwareApi project's records.
+- **Why:** EnigmaNG.HardwareApi is a web-app project (own entry point); referencing it from the
+  Avalonia app would drag the web stack into the GUI and couple the two release cycles. The
+  explicit attributes make the wire contract self-documenting on the GUI side.
+- **Effect if changed:** if the API's wire format changes, the GUI DTOs must be updated too
+  (the integration tests pin the API side; a contract test could be added later).
+- **Commit:** M3 commit (see TIMELOG).
+
 ## OPEN QUESTION — traversal semantics for stages placed AFTER the reflector
 
 - **Current behaviour (M1):** every non-reflector stage is traversed exactly twice — once

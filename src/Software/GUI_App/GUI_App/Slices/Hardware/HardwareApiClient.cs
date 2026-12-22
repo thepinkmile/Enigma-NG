@@ -1,0 +1,76 @@
+using System.Net.Http.Json;
+using System.Text;
+using System.Text.Json;
+
+namespace GUI_App.Slices.Hardware;
+
+/// <summary>HttpClient-backed implementation of <see cref="IHardwareClient"/> against
+/// the stand-in (or real) Enigma-NG hardware REST API.</summary>
+public sealed class HardwareApiClient : IHardwareClient
+{
+    private readonly HttpClient _http;
+
+    // DTOs carry explicit [JsonPropertyName] attributes, so naming policy is irrelevant;
+    // case-insensitive reads are kept as a safety net.
+    private static readonly JsonSerializerOptions Json = new() { PropertyNameCaseInsensitive = true };
+
+    public HardwareApiClient(HttpClient http) => _http = http;
+
+    public async Task<bool> ProbeAsync(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            using var response = await _http.GetAsync("/health", cancellationToken);
+            return response.IsSuccessStatusCode;
+        }
+        catch (HttpRequestException)
+        {
+            return false;
+        }
+        catch (TaskCanceledException)
+        {
+            return false;
+        }
+        catch (OperationCanceledException)
+        {
+            return false;
+        }
+    }
+
+    public Task<HardwareStatusDto?> GetStatusAsync(CancellationToken cancellationToken = default) =>
+        _http.GetFromJsonAsync<HardwareStatusDto>("/api/hardware/status", Json, cancellationToken);
+
+    public async Task<IReadOnlyList<TelemetryDto>> GetTelemetryAsync(CancellationToken cancellationToken = default) =>
+        await _http.GetFromJsonAsync<IReadOnlyList<TelemetryDto>>("/api/telemetry", Json, cancellationToken)
+        ?? Array.Empty<TelemetryDto>();
+
+    public async Task<string?> GetConfigurationAsync(CancellationToken cancellationToken = default)
+    {
+        using var response = await _http.GetAsync("/api/configuration", cancellationToken);
+        if (!response.IsSuccessStatusCode)
+        {
+            return null;
+        }
+
+        return await response.Content.ReadAsStringAsync(cancellationToken);
+    }
+
+    public async Task<bool> SetConfigurationAsync(string definitionJson, CancellationToken cancellationToken = default)
+    {
+        using var content = new StringContent(definitionJson, Encoding.UTF8, "application/json");
+        using var response = await _http.PutAsync("/api/configuration", content, cancellationToken);
+        return response.IsSuccessStatusCode;
+    }
+
+    public Task<ProgrammingStatusDto> GetProgrammingStatusAsync(CancellationToken cancellationToken = default) =>
+        _http.GetFromJsonAsync<ProgrammingStatusDto>("/api/programming/status", Json, cancellationToken)
+            .ContinueWith(t => t.Result ?? new ProgrammingStatusDto(false, 0, null), cancellationToken);
+
+    public async Task<ProgrammingStatusDto> StartProgrammingAsync(string target, CancellationToken cancellationToken = default)
+    {
+        using var response = await _http.PostAsJsonAsync("/api/programming/start", new { target }, cancellationToken);
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<ProgrammingStatusDto>(Json, cancellationToken)
+            ?? new ProgrammingStatusDto(false, 0, null);
+    }
+}

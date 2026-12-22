@@ -1,0 +1,251 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="using:GUI_App.Shell"
+        xmlns:dashboard="using:GUI_App.Slices.Dashboard"
+        xmlns:history="using:GUI_App.Slices.History"
+        xmlns:configuration="using:GUI_App.Slices.Configuration"
+        xmlns:livemodel="using:GUI_App.Slices.LiveModel"
+        xmlns:timeline="using:GUI_App.Slices.Timeline"
+        xmlns:map="using:GUI_App.Slices.Map"
+        xmlns:profiles="using:GUI_App.Slices.Profiles"
+        xmlns:configurations="using:GUI_App.Slices.Configurations"
+        xmlns:settings="using:GUI_App.Slices.Settings"
+        x:Class="GUI_App.Shell.MainWindow"
+        x:DataType="shell:ShellViewModel"
+        Title="Enigma-NG"
+        Width="1280" Height="720"
+        Background="{StaticResource CanvasBg}">
+
+    <!-- Enigma-NG wireframe palette (design/Software/GUI_App/Wireframes/00-app-shell.drawio).
+         Window-scoped so Style setters and every child slice resolve them deterministically. -->
+    <Window.Resources>
+        <SolidColorBrush x:Key="CanvasBg" Color="#002B22" />
+        <SolidColorBrush x:Key="RailBg" Color="#004D40" />
+        <SolidColorBrush x:Key="RailBorder" Color="#003530" />
+        <SolidColorBrush x:Key="HeaderBg" Color="#003D33" />
+        <SolidColorBrush x:Key="StatusBg" Color="#001F18" />
+        <SolidColorBrush x:Key="SubNavBg" Color="#003D33" />
+        <SolidColorBrush x:Key="Accent" Color="#FFB300" />
+        <SolidColorBrush x:Key="AccentText" Color="#000000" />
+        <SolidColorBrush x:Key="NavText" Color="#80CBC4" />
+        <SolidColorBrush x:Key="ToggleBg" Color="#005D4F" />
+        <SolidColorBrush x:Key="ToggleBorder" Color="#006655" />
+        <SolidColorBrush x:Key="Divider" Color="#005D4F" />
+        <SolidColorBrush x:Key="MutedText" Color="#3D6B60" />
+        <SolidColorBrush x:Key="VersionText" Color="#607D8B" />
+        <SolidColorBrush x:Key="ContentBorder" Color="#004D40" />
+    </Window.Resources>
+
+    <Window.Styles>
+        <Style Selector="Button.railToggle /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource ToggleBg}" />
+        </Style>
+        <Style Selector="Button.railToggle:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource ToggleBorder}" />
+        </Style>
+        <Style Selector="Button.railNav">
+            <Setter Property="Padding" Value="16,10" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+        </Style>
+        <Style Selector="Button.railNav /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Button.railNav:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource ToggleBg}" />
+        </Style>
+        <Style Selector="Button.railSubNav">
+            <Setter Property="Padding" Value="28,7" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+        <Style Selector="Button.railSubNav /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Button.railSubNav:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource ToggleBg}" />
+        </Style>
+    </Window.Styles>
+
+    <Grid ColumnDefinitions="Auto,*" RowDefinitions="64,*,40">
+
+        <!-- ============ Navigation rail (collapsible 72/240 px) ============ -->
+        <Border Grid.RowSpan="3"
+                Width="{Binding RailWidth}"
+                Background="{StaticResource RailBg}"
+                BorderBrush="{StaticResource RailBorder}"
+                BorderThickness="0,0,1,0">
+            <Grid RowDefinitions="Auto,*,Auto">
+
+                <Button Grid.Row="0" Classes="railToggle" Margin="12,12,12,8"
+                        Click="OnToggleRail">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="&#9776;" FontSize="16" Foreground="White" VerticalAlignment="Center" />
+                        <TextBlock Text="Collapse" FontSize="13" Foreground="White" VerticalAlignment="Center"
+                                   IsVisible="{Binding IsRailExpanded}" />
+                    </StackPanel>
+                </Button>
+
+                <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+
+                        <!-- Dashboard -->
+                        <Button Classes="railNav" Click="OnNavDashboard" ToolTip.Tip="Dashboard">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <TextBlock Text="&#9638;" FontSize="18" VerticalAlignment="Center"
+                                           Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Dashboard}" />
+                                <TextBlock Text="Dashboard" FontSize="13" VerticalAlignment="Center"
+                                           IsVisible="{Binding IsRailExpanded}"
+                                           Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Dashboard}" />
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Hardware (section header) -->
+                        <Button Classes="railNav" Click="OnToggleHardware"
+                                IsEnabled="{Binding IsHardwareNavEnabled}" ToolTip.Tip="Hardware">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <TextBlock Text="&#9881;" FontSize="18" VerticalAlignment="Center"
+                                           Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Configuration}" />
+                                <TextBlock Text="Hardware" FontSize="13" VerticalAlignment="Center"
+                                           IsVisible="{Binding IsRailExpanded}"
+                                           Foreground="{StaticResource NavText}" />
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Hardware sub-nav -->
+                        <Border IsVisible="{Binding HardwareSubNavVisible}" Background="{StaticResource SubNavBg}">
+                            <StackPanel>
+                                <Button Classes="railSubNav" Click="OnNavHistory"
+                                        Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=History}">
+                                    <TextBlock Text="&#9671;  History" />
+                                </Button>
+                                <Button Classes="railSubNav" Click="OnNavConfiguration"
+                                        Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Configuration}">
+                                    <TextBlock Text="&#9671;  Configuration" />
+                                </Button>
+                                <Button Classes="railSubNav" Click="OnNavLiveModel"
+                                        Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=LiveModel}">
+                                    <TextBlock Text="&#9671;  Live Model" />
+                                </Button>
+                                <Button Classes="railSubNav" Click="OnNavCustom">
+                                    <TextBlock Text="&#9670;  Custom..." Foreground="{StaticResource Accent}" />
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Educational (section header) -->
+                        <Button Classes="railNav" Click="OnToggleEducational" ToolTip.Tip="Educational">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <TextBlock Text="&#10033;" FontSize="18" VerticalAlignment="Center" Foreground="{StaticResource NavText}" />
+                                <TextBlock Text="Educational" FontSize="13" VerticalAlignment="Center" Foreground="{StaticResource NavText}"
+                                           IsVisible="{Binding IsRailExpanded}" />
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Educational sub-nav -->
+                        <Border IsVisible="{Binding EducationalSubNavVisible}" Background="{StaticResource SubNavBg}">
+                            <StackPanel>
+                                <Button Classes="railSubNav" Click="OnNavTimeline"
+                                        Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Timeline}">
+                                    <TextBlock Text="&#9675;  Timeline" />
+                                </Button>
+                                <Button Classes="railSubNav" Click="OnNavMap"
+                                        Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Map}">
+                                    <TextBlock Text="&#9675;  Map" />
+                                </Button>
+                                <Button Classes="railSubNav" Click="OnNavProfiles"
+                                        Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Profiles}">
+                                    <TextBlock Text="&#9675;  Profiles" />
+                                </Button>
+                                <Button Classes="railSubNav" Click="OnNavConfigurations"
+                                        Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Configurations}">
+                                    <TextBlock Text="&#9675;  Configurations" />
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Bottom: Settings + logo/version -->
+                <StackPanel Grid.Row="2">
+                    <Button Classes="railNav" Click="OnNavSettings" ToolTip.Tip="Settings">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <TextBlock Text="&#9874;" FontSize="18" VerticalAlignment="Center"
+                                       Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Settings}" />
+                            <TextBlock Text="Settings" FontSize="13" VerticalAlignment="Center"
+                                       IsVisible="{Binding IsRailExpanded}"
+                                       Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Settings}" />
+                        </StackPanel>
+                    </Button>
+                    <Border Background="{StaticResource RailBg}" Padding="12,10" Margin="0,6,0,10">
+                        <StackPanel>
+                            <TextBlock Text="ENIGMA-NG" FontSize="12" FontWeight="Bold"
+                                       Foreground="{StaticResource NavText}" HorizontalAlignment="Center"
+                                       IsVisible="{Binding IsRailExpanded}" />
+                            <TextBlock Text="{Binding VersionText}" FontSize="10"
+                                       Foreground="{StaticResource VersionText}" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ============ Header ============ -->
+        <Border Grid.Column="1" Grid.Row="0"
+                Background="{StaticResource HeaderBg}"
+                BorderBrush="{StaticResource RailBorder}"
+                BorderThickness="0,0,0,1">
+            <StackPanel Margin="20,0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding HeaderTitle}" FontSize="22" FontWeight="Bold" Foreground="White" />
+                <TextBlock Text="{Binding HeaderTagline}" FontSize="12" Foreground="{StaticResource NavText}" />
+            </StackPanel>
+        </Border>
+
+        <!-- ============ Content (active vertical slice) ============ -->
+        <ContentControl Grid.Column="1" Grid.Row="1" Content="{Binding CurrentSlice}">
+            <ContentControl.DataTemplates>
+                <DataTemplate DataType="{x:Type dashboard:DashboardViewModel}"><dashboard:DashboardView /></DataTemplate>
+                <DataTemplate DataType="{x:Type history:HistoryViewModel}"><history:HistoryView /></DataTemplate>
+                <DataTemplate DataType="{x:Type configuration:ConfigurationViewModel}"><configuration:ConfigurationView /></DataTemplate>
+                <DataTemplate DataType="{x:Type livemodel:LiveModelViewModel}"><livemodel:LiveModelView /></DataTemplate>
+                <DataTemplate DataType="{x:Type timeline:TimelineViewModel}"><timeline:TimelineView /></DataTemplate>
+                <DataTemplate DataType="{x:Type map:MapViewModel}"><map:MapView /></DataTemplate>
+                <DataTemplate DataType="{x:Type profiles:ProfilesViewModel}"><profiles:ProfilesView /></DataTemplate>
+                <DataTemplate DataType="{x:Type configurations:ConfigurationsViewModel}"><configurations:ConfigurationsView /></DataTemplate>
+                <DataTemplate DataType="{x:Type settings:SettingsViewModel}"><settings:SettingsView /></DataTemplate>
+            </ContentControl.DataTemplates>
+        </ContentControl>
+
+        <!-- ============ Status bar ============ -->
+        <Border Grid.Column="1" Grid.Row="2" Background="{StaticResource StatusBg}">
+            <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto" Margin="10,0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding StatusClock}" FontSize="11" Foreground="{StaticResource NavText}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="|" FontSize="11" Foreground="{StaticResource MutedText}" Margin="14,0" />
+                <TextBlock Grid.Column="2" Text="{Binding StatusNetwork}" FontSize="11" Foreground="{StaticResource NavText}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="3" Text="|" FontSize="11" Foreground="{StaticResource MutedText}" Margin="14,0" />
+                <TextBlock Grid.Column="4" Text="{Binding ActiveConfiguration, StringFormat='Active Config:  {0}'}"
+                           FontSize="11" Foreground="{StaticResource Accent}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="5" Text="{Binding ProgrammingLabel}" FontSize="11"
+                           Foreground="{StaticResource NavText}" HorizontalAlignment="Right" Margin="0,0,10,0" VerticalAlignment="Center" />
+                <ProgressBar Grid.Column="6" Value="{Binding ProgrammingProgress}" Maximum="100"
+                             Width="200" Height="14" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <!-- ============ Splash overlay (launch → hardware detection) ============ -->
+        <Border Grid.RowSpan="3" Grid.ColumnSpan="2"
+                Background="{StaticResource CanvasBg}"
+                IsVisible="{Binding IsSplashVisible}"
+                ZIndex="10">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="16">
+                <TextBlock Text="ENIGMA-NG" FontSize="42" FontWeight="Bold"
+                           Foreground="{StaticResource Accent}" HorizontalAlignment="Center" />
+                <TextBlock Text="Initialising — detecting hardware…" FontSize="14"
+                           Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
+                <ProgressBar IsIndeterminate="True" Width="240" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

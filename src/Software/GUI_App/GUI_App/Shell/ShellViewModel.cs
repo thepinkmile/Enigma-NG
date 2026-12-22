@@ -1,0 +1,200 @@
+using System.Reflection;
+using Avalonia.Threading;
+using CommunityToolkit.Mvvm.ComponentModel;
+using GUI_App.Slices.Configuration;
+using GUI_App.Slices.Configurations;
+using GUI_App.Slices.Dashboard;
+using GUI_App.Slices.Hardware;
+using GUI_App.Slices.History;
+using GUI_App.Slices.LiveModel;
+using GUI_App.Slices.Map;
+using GUI_App.Slices.Profiles;
+using GUI_App.Slices.Settings;
+using GUI_App.Slices.Timeline;
+
+namespace GUI_App.Shell;
+
+/// <summary>Top-level navigation areas of the app (one per screen / vertical slice).</summary>
+public enum SliceId
+{
+    Dashboard,
+    History,
+    Configuration,
+    LiveModel,
+    Timeline,
+    Map,
+    Profiles,
+    Configurations,
+    Settings,
+}
+
+/// <summary>
+/// Shell state: collapsible nav rail, splash → hardware-detection → dashboard flow,
+/// No-Hardware (educational-only) mode, header and status-bar content. Screens are
+/// stand-alone vertical slices under Slices/&lt;Name&gt;/; the shell only routes to them.
+/// </summary>
+public sealed partial class ShellViewModel : ObservableObject
+{
+    private readonly IHardwareClient _hardware;
+    private readonly Dictionary<SliceId, object> _slices;
+    private readonly DispatcherTimer _clockTimer;
+
+    [ObservableProperty] private bool _isRailExpanded;
+    [ObservableProperty] private bool _isSplashVisible = true;
+    [ObservableProperty] private bool _isNoHardwareMode;
+    [ObservableProperty] private SliceId _activeSlice = SliceId.Dashboard;
+    [ObservableProperty] private object? _currentSlice;
+    [ObservableProperty] private string _headerTitle = "Dashboard";
+    [ObservableProperty] private string _headerTagline = "System power, telemetry and hardware status";
+    [ObservableProperty] private string _statusClock = "";
+    [ObservableProperty] private string _statusNetwork = "Offline";
+    [ObservableProperty] private string _activeConfiguration = "No active configuration";
+    [ObservableProperty] private string _programmingLabel = "Ready";
+    [ObservableProperty] private double _programmingProgress;
+    [ObservableProperty] private bool _hardwareSectionOpen;
+    [ObservableProperty] private bool _educationalSectionOpen;
+
+    /// <summary>Rail width: 72 px collapsed, 240 px expanded (wireframe 00-app-shell).</summary>
+    public double RailWidth => IsRailExpanded ? 240 : 72;
+
+    /// <summary>Hardware nav is locked in No-Hardware mode (educational-only).</summary>
+    public bool IsHardwareNavEnabled => !IsNoHardwareMode;
+
+    public bool HardwareSubNavVisible => IsRailExpanded && HardwareSectionOpen && IsHardwareNavEnabled;
+
+    public bool EducationalSubNavVisible => IsRailExpanded && EducationalSectionOpen;
+
+    public string VersionText { get; } = FormatVersion();
+
+    partial void OnIsRailExpandedChanged(bool value)
+    {
+        OnPropertyChanged(nameof(RailWidth));
+        OnPropertyChanged(nameof(HardwareSubNavVisible));
+        OnPropertyChanged(nameof(EducationalSubNavVisible));
+    }
+
+    partial void OnHardwareSectionOpenChanged(bool value) => OnPropertyChanged(nameof(HardwareSubNavVisible));
+
+    partial void OnEducationalSectionOpenChanged(bool value) => OnPropertyChanged(nameof(EducationalSubNavVisible));
+
+    partial void OnIsNoHardwareModeChanged(bool value)
+    {
+        OnPropertyChanged(nameof(IsHardwareNavEnabled));
+        OnPropertyChanged(nameof(HardwareSubNavVisible));
+    }
+
+    public ShellViewModel(
+        IHardwareClient hardware,
+        DashboardViewModel dashboard,
+        HistoryViewModel history,
+        ConfigurationViewModel configuration,
+        LiveModelViewModel liveModel,
+        TimelineViewModel timeline,
+        MapViewModel map,
+        ProfilesViewModel profiles,
+        ConfigurationsViewModel configurations,
+        SettingsViewModel settings)
+    {
+        _hardware = hardware;
+        _slices = new Dictionary<SliceId, object>
+        {
+            [SliceId.Dashboard] = dashboard,
+            [SliceId.History] = history,
+            [SliceId.Configuration] = configuration,
+            [SliceId.LiveModel] = liveModel,
+            [SliceId.Timeline] = timeline,
+            [SliceId.Map] = map,
+            [SliceId.Profiles] = profiles,
+            [SliceId.Configurations] = configurations,
+            [SliceId.Settings] = settings,
+        };
+        CurrentSlice = dashboard;
+
+        _clockTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        _clockTimer.Tick += (_, _) => StatusClock = DateTime.Now.ToString("dd MMM yyyy  HH:mm:ss");
+        StatusClock = DateTime.Now.ToString("dd MMM yyyy  HH:mm:ss");
+        _clockTimer.Start();
+    }
+
+    /// <summary>Routes to a screen; hardware slices are refused in No-Hardware mode.</summary>
+    public void Navigate(SliceId slice)
+    {
+        if (!IsHardwareNavEnabled && slice is SliceId.History or SliceId.Configuration or SliceId.LiveModel)
+        {
+            return;
+        }
+
+        ActiveSlice = slice;
+        CurrentSlice = _slices[slice];
+        (HeaderTitle, HeaderTagline) = slice switch
+        {
+            SliceId.Dashboard => ("Dashboard", "System power, telemetry and hardware status"),
+            SliceId.History => ("Hardware — History", "Power events, rotor programming history and diagnostics"),
+            SliceId.Configuration => ("Hardware — Configuration", "Configure rotors, plugboard and reflector for your Enigma-NG build"),
+            SliceId.LiveModel => ("Hardware — Live Model", "Real-time visualisation of the physical machine"),
+            SliceId.Timeline => ("Educational — Timeline", "The history of cipher machines, era by era"),
+            SliceId.Map => ("Educational — Map", "Where the machines were built, used and broken"),
+            SliceId.Profiles => ("Educational — Profiles", "The people and operators behind the machines"),
+            SliceId.Configurations => ("Educational — Configurations", "Pre-canned machine configurations to explore"),
+            SliceId.Settings => ("Settings", "Application, display and hardware connection settings"),
+            _ => (slice.ToString(), string.Empty),
+        };
+
+        if (slice is SliceId.History or SliceId.Configuration or SliceId.LiveModel)
+        {
+            HardwareSectionOpen = true;
+        }
+
+        if (slice is SliceId.Timeline or SliceId.Map or SliceId.Profiles or SliceId.Configurations)
+        {
+            EducationalSectionOpen = true;
+        }
+    }
+
+    /// <summary>
+    /// Splash → hardware detection → dashboard (or No-Hardware educational-only mode),
+    /// per design/Software/GUI_App/Wireframes/00-app-navigation-flow.drawio.
+    /// </summary>
+    public async Task InitializeAsync()
+    {
+        var detected = false;
+        try
+        {
+            detected = await _hardware.ProbeAsync();
+        }
+        catch
+        {
+            detected = false;
+        }
+
+        IsNoHardwareMode = !detected;
+
+        if (detected)
+        {
+            try
+            {
+                var status = await _hardware.GetStatusAsync();
+                StatusNetwork = status is null
+                    ? "Connected"
+                    : $"{string.Join(" · ", status.PowerSources)}{(status.IsSimulated ? " (simulated)" : string.Empty)}";
+            }
+            catch
+            {
+                StatusNetwork = "Status unavailable";
+            }
+        }
+        else
+        {
+            StatusNetwork = "No hardware — educational mode";
+        }
+
+        IsSplashVisible = false;
+        Navigate(SliceId.Dashboard);
+    }
+
+    private static string FormatVersion()
+    {
+        var version = Assembly.GetExecutingAssembly().GetName().Version;
+        return version is null ? "v0.0.0" : $"v{version.Major}.{version.Minor}.{version.Build}";
+    }
+}
