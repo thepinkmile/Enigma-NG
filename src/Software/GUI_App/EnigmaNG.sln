@@ -2,17 +2,17 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.3.11527.330 d18.3
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GUI_App", "GUI_App.csproj", "{A1A10001-0000-4000-8000-000000000001}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GUI_App", "GUI_App\GUI_App.csproj", "{A1A10001-0000-4000-8000-000000000001}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EnigmaNG.Models", "..\EnigmaNG.Models\EnigmaNG.Models.csproj", "{A1A10001-0000-4000-8000-000000000002}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EnigmaNG.Models", "EnigmaNG.Models\EnigmaNG.Models.csproj", "{A1A10001-0000-4000-8000-000000000002}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EnigmaNG.HardwareApi", "..\EnigmaNG.HardwareApi\EnigmaNG.HardwareApi.csproj", "{A1A10001-0000-4000-8000-000000000003}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EnigmaNG.HardwareApi", "EnigmaNG.HardwareApi\EnigmaNG.HardwareApi.csproj", "{A1A10001-0000-4000-8000-000000000003}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EnigmaNG.Models.Tests", "..\Tests\EnigmaNG.Models.Tests\EnigmaNG.Models.Tests.csproj", "{A1A10001-0000-4000-8000-000000000004}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EnigmaNG.Models.Tests", "Tests\EnigmaNG.Models.Tests\EnigmaNG.Models.Tests.csproj", "{A1A10001-0000-4000-8000-000000000004}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EnigmaNG.Integration.Tests", "..\Tests\EnigmaNG.Integration.Tests\EnigmaNG.Integration.Tests.csproj", "{A1A10001-0000-4000-8000-000000000005}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EnigmaNG.Integration.Tests", "Tests\EnigmaNG.Integration.Tests\EnigmaNG.Integration.Tests.csproj", "{A1A10001-0000-4000-8000-000000000005}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EnigmaNG.UI.Tests", "..\Tests\EnigmaNG.UI.Tests\EnigmaNG.UI.Tests.csproj", "{A1A10001-0000-4000-8000-000000000006}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EnigmaNG.UI.Tests", "Tests\EnigmaNG.UI.Tests\EnigmaNG.UI.Tests.csproj", "{A1A10001-0000-4000-8000-000000000006}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

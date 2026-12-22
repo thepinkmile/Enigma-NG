@@ -453,4 +453,4 @@ temp/
 src/Electronics/Library/
 
 # Reqnroll generated feature code (regenerated at build)
-src/Software/Tests/EnigmaNG.Integration.Tests/Features/*.feature.cs
+src/Software/GUI_App/Tests/EnigmaNG.Integration.Tests/Features/*.feature.cs
