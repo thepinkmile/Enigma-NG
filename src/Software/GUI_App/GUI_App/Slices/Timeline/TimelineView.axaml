@@ -17,10 +17,16 @@
       <CheckBox IsChecked="{Binding ShowAsiaPacific}" Content="Asian / Pacific" />
       <CheckBox IsChecked="{Binding ShowAllied}" Content="Allied" />
       <TextBlock Text="{Binding RangeLabel}" Opacity="0.6" VerticalAlignment="Center" Margin="16,0,0,0" />
+      <Button Content="−" Click="OnZoomOut" Margin="16,0,0,0" Padding="8,2" FontSize="13"
+              ToolTip.Tip="Zoom out" />
+      <Button Content="+" Click="OnZoomIn" Padding="8,2" FontSize="13" ToolTip.Tip="Zoom in" />
+      <TextBlock Text="Wheel to zoom · drag scrollbars to pan" Opacity="0.45" FontSize="10"
+                 VerticalAlignment="Center" Margin="8,0,0,0" />
     </StackPanel>
 
     <!-- Scrollable ruler + tracks -->
-    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+    <ScrollViewer x:Name="TimelineScroll" Grid.Row="1" HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Disabled" PointerWheelChanged="OnTimelineWheel">
       <StackPanel Width="{Binding TrackWidth}">
 
         <!-- Year ruler -->

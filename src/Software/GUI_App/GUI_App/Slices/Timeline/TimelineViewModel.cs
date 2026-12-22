@@ -15,11 +15,7 @@ public enum Theater
 /// <param name="Title">Short event title.</param>
 /// <param name="Description">Representative detail (content-library research pass will expand).</param>
 /// <param name="Theater">Track / colour grouping.</param>
-public sealed record TimelineEvent(int Year, string Title, string Description, Theater Theater)
-{
-    /// <summary>Horizontal offset in pixels for year-proportional ruler placement.</summary>
-    public double LeftOffset => (Year - 1918) * 30.0;
-}
+public sealed record TimelineEvent(int Year, string Title, string Description, Theater Theater);
 
 /// <summary>A year tick on the shared ruler.</summary>
 public sealed record RulerTick(int Year, double LeftOffset);
@@ -35,13 +31,39 @@ public sealed partial class TimelineViewModel : ObservableObject
 {
     public const int StartYear = 1918;
     public const int EndYear = 1952;
-    public const double PixelsPerYear = 30.0;
+    public const double MinPixelsPerYear = 12;
+    public const double MaxPixelsPerYear = 120;
 
-    /// <summary>Fixed track width so the ruler scrolls horizontally.</summary>
+    /// <summary>Horizontal scale of the year axis; wheel/buttons zoom this. The setter
+    /// clamps to [MinPixelsPerYear, MaxPixelsPerYear] and raises the dependents.</summary>
+    private double _pixelsPerYear = 30;
+
+    public double PixelsPerYear
+    {
+        get => _pixelsPerYear;
+        set
+        {
+            var clamped = Math.Clamp(value, MinPixelsPerYear, MaxPixelsPerYear);
+            if (Math.Abs(_pixelsPerYear - clamped) < 1e-9)
+            {
+                return;
+            }
+
+            _pixelsPerYear = clamped;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(TrackWidth));
+            OnPropertyChanged(nameof(Ticks));
+        }
+    }
+
+    /// <summary>Track width so the ruler scrolls horizontally; grows with zoom.</summary>
     public double TrackWidth => (EndYear - StartYear) * PixelsPerYear + 60;
 
     /// <summary>Bindable "Full range: 1918—1952" caption (const years are not bindable).</summary>
     public string RangeLabel => $"Full range: {StartYear}—{EndYear}";
+
+    /// <summary>Shared year ruler ticks; every 2 years, or every year when zoomed in.</summary>
+    public IReadOnlyList<RulerTick> Ticks => BuildTicks(PixelsPerYear, PixelsPerYear >= 60 ? 1 : 2);
 
     [ObservableProperty] private TimelineEvent? _selected;
     [ObservableProperty] private bool _showGerman = true;
@@ -77,9 +99,6 @@ public sealed partial class TimelineViewModel : ObservableObject
         new(1945, "VE-Day", "Allied ultra intelligence from cipher machines proves decisive across the European theatre.", Theater.Allied),
     ];
 
-    /// <summary>Shared year ruler ticks every 2 years.</summary>
-    public IReadOnlyList<RulerTick> Ticks { get; } = BuildTicks();
-
     public TimelineViewModel()
     {
         Selected = German[0];
@@ -93,12 +112,12 @@ public sealed partial class TimelineViewModel : ObservableObject
         _ => Array.Empty<TimelineEvent>(),
     };
 
-    private static IReadOnlyList<RulerTick> BuildTicks()
+    private static IReadOnlyList<RulerTick> BuildTicks(double pixelsPerYear, int interval)
     {
         var ticks = new List<RulerTick>();
-        for (var year = StartYear; year <= EndYear; year += 2)
+        for (var year = StartYear; year <= EndYear; year += interval)
         {
-            ticks.Add(new RulerTick(year, (year - StartYear) * PixelsPerYear));
+            ticks.Add(new RulerTick(year, (year - StartYear) * pixelsPerYear));
         }
 
         return ticks;

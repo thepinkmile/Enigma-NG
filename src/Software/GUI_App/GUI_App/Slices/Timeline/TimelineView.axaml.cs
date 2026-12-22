@@ -1,6 +1,8 @@
+using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 
@@ -10,6 +12,8 @@ namespace ThePinkMile.Enigmatic.Slices.Timeline;
 /// Educational Timeline slice view (wireframe 05). The year ruler and the three theatre tracks
 /// are laid out year-proportionally on <see cref="Canvas"/> surfaces; markers are built in code
 /// so each can be positioned precisely via <see cref="Canvas.SetLeft"/> and made clickable.
+/// The axis is zoomable (mouse wheel anchored at the cursor, or the +/− buttons) and the
+/// tracks scroll horizontally; markers and ruler rebuild on every zoom step.
 /// </summary>
 public partial class TimelineView : UserControl
 {
@@ -17,6 +21,8 @@ public partial class TimelineView : UserControl
     private static readonly IBrush AsiaBrush = Brush.Parse("#E65100");
     private static readonly IBrush AlliedBrush = Brush.Parse("#1565C0");
     private static readonly IBrush RulerLine = Brush.Parse("#44506080");
+
+    private bool _subscribed;
 
     public TimelineView()
     {
@@ -31,6 +37,23 @@ public partial class TimelineView : UserControl
             return;
         }
 
+        if (!_subscribed)
+        {
+            vm.PropertyChanged += (_, args) =>
+            {
+                if (args.PropertyName == nameof(TimelineViewModel.PixelsPerYear))
+                {
+                    Rebuild(vm);
+                }
+            };
+            _subscribed = true;
+        }
+
+        Rebuild(vm);
+    }
+
+    private void Rebuild(TimelineViewModel vm)
+    {
         BuildRuler(vm);
         BuildTrack(vm, GermanTrack, vm.German, GermanBrush);
         BuildTrack(vm, AsiaTrack, vm.AsiaPacific, AsiaBrush);
@@ -83,11 +106,47 @@ public partial class TimelineView : UserControl
         foreach (var evt in events)
         {
             var marker = BuildMarker(vm, evt, color);
-            Canvas.SetLeft(marker, evt.LeftOffset + 8);
+            Canvas.SetLeft(marker, (evt.Year - TimelineViewModel.StartYear) * vm.PixelsPerYear + 8);
             Canvas.SetTop(marker, 22);
             canvas.Children.Add(marker);
         }
     }
+
+    /// <summary>Zooms the year axis by <paramref name="factor"/>, keeping the world year under
+    /// <paramref name="pointerX"/> (viewport-relative) fixed.</summary>
+    private void ZoomAt(double factor, double pointerX)
+    {
+        if (DataContext is not TimelineViewModel vm)
+        {
+            return;
+        }
+
+        var old = vm.PixelsPerYear;
+        var next = Math.Clamp(old * factor, TimelineViewModel.MinPixelsPerYear, TimelineViewModel.MaxPixelsPerYear);
+        if (Math.Abs(next - old) < 1e-6)
+        {
+            return;
+        }
+
+        var contentX = TimelineScroll.Offset.X + pointerX;
+        var yearAtCursor = TimelineViewModel.StartYear + contentX / old;
+
+        vm.PixelsPerYear = next; // raises PropertyChanged → Rebuild
+
+        var newContentX = (yearAtCursor - TimelineViewModel.StartYear) * next;
+        var maxOffset = Math.Max(0, vm.TrackWidth - TimelineScroll.Bounds.Width);
+        TimelineScroll.Offset = new Vector(Math.Clamp(newContentX - pointerX, 0, maxOffset), TimelineScroll.Offset.Y);
+    }
+
+    private void OnTimelineWheel(object? sender, PointerWheelEventArgs e)
+    {
+        ZoomAt(e.Delta.Y > 0 ? 1.2 : 1 / 1.2, e.GetPosition(TimelineScroll).X);
+        e.Handled = true;
+    }
+
+    private void OnZoomIn(object? sender, RoutedEventArgs e) => ZoomAt(1.25, TimelineScroll.Bounds.Width / 2);
+
+    private void OnZoomOut(object? sender, RoutedEventArgs e) => ZoomAt(1 / 1.25, TimelineScroll.Bounds.Width / 2);
 
     private static Button BuildMarker(TimelineViewModel vm, TimelineEvent evt, IBrush color)
     {
