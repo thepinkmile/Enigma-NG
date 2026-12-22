@@ -97,6 +97,18 @@
   the generic `SteppingEngine`, not hardwired logic — per the task brief.
 - **Commit:** `82d5fdb` (before = parent `2123240`).
 
+## A-008 — REST API wire contract: camelCase JSON, and `I2cAddress` serialises as `i2CAddress`
+
+- **What:** the stand-in API (and any future client of it) uses .NET Web-default JSON:
+  camelCase property names and string enums. One visible quirk: the `TelemetryReading.I2cAddress`
+  property serialises as `i2CAddress` because System.Text.Json's camelCase policy only lowercases
+  the leading uppercase run ("I" → "i", then stops at the digit).
+- **Why:** consistent, conventional wire format; the quirk is .NET behaviour, not a typo.
+- **Effect if changed:** GUI/API clients must read `i2CAddress` (integration test step
+  `ThenTheSensorReportsAddress` documents this). If the property were renamed (e.g. `Address`),
+  the wire key changes too.
+- **Commit:** `e9b950d` (before = parent `82d5fdb`).
+
 ## OPEN QUESTION — traversal semantics for stages placed AFTER the reflector
 
 - **Current behaviour (M1):** every non-reflector stage is traversed exactly twice — once
