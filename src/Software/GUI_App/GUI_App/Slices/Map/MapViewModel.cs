@@ -82,6 +82,12 @@ public sealed partial class MapViewModel : ObservableObject
         new("Cape Matapan", "Greece",
             "First naval battle decided by Enigma intelligence (March 1941), on decrypts of Italian naval signals.",
             34.90, 22.40, Alliance.Allied, 1),
+        new("Dollis Hill", "United Kingdom",
+            "Post Office Research Station where Tommy Flowers built Colossus — the first programmable electronic computer — to read the Lorenz 'Tunny' cipher.",
+            51.555, -0.2375, Alliance.Allied, 1),
+        new("Washington, D.C.", "United States",
+            "US Army Signal Intelligence Service broke Japan's PURPLE diplomatic cipher machine here in 1940; 'Magic' decrypts shaped the road to Pearl Harbor.",
+            38.89, -77.03, Alliance.Allied, 2),
     ];
 
     public MapViewModel() => Selected = Locations[0];
