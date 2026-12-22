@@ -126,6 +126,7 @@
 | [Spanish Civil War Enigma Break](timeline/spanish-enigma-break-1937.md) | Dilly Knox breaks commercial Enigma K in operational use | 24 Apr 1937 |
 | [First Bombe Operational](timeline/bombe-operational-1940.md) | *Victory* (March); *Agnus Dei* with diagonal board (Aug) | Mar–Aug 1940 |
 | [Luftwaffe Red Network Broken](timeline/luftwaffe-red-break-1940.md) | Herivel tip enables daily reading of Luftwaffe Enigma | 22 May 1940 |
+| [Japanese PURPLE Broken](timeline/purple-cipher-1940.md) | US breaks the Fuji diplomatic cipher machine; Magic intelligence begins | Sep–Oct 1940 |
 
 ### World War II — Intelligence Operations (1941–1944)
 
@@ -134,9 +135,11 @@
 | [Battle of Cape Matapan](timeline/matapan-1941.md) | First naval battle decided by Enigma intelligence | 28 Mar 1941 |
 | [U-110 Capture](timeline/u110-capture-1941.md) | HMS *Bulldog* captures Enigma, codes, and codebooks | 9 May 1941 |
 | [Geese Letter](timeline/geese-letter-1941.md) | Turing, Welchman, Alexander, Milner-Barry write to Churchill | 21 Oct 1941 |
+| [Banburismus](timeline/banburismus-1941.md) | Turing's sequential-statistical depth-finding enables the naval Enigma read | Spring–Jun 1941 |
 | [Abwehr Enigma Broken](timeline/abwehr-enigma-broken-1941.md) | Knox breaks G-machine; enables Double Cross System | 8 Dec 1941 |
 | [M4 Shark Blackout](timeline/m4-blackout-1942.md) | 4-rotor Enigma creates 10-month Atlantic intelligence gap | 1 Feb–Dec 1942 |
 | [U-559 Capture](timeline/u559-capture-1942.md) | Fasson and Grazier die recovering M4 Shark cribs | 30 Oct 1942 |
+| [Colossus and Tunny](timeline/colossus-tunny-1943.md) | First programmable electronic computer reads the Lorenz cipher | Dec 1943–1944 |
 | [Operation Mincemeat](timeline/operation-mincemeat-1943.md) | Deception plan confirmed by Abwehr Enigma decrypts | Apr–Jul 1943 |
 | [Kursk and Cairncross](timeline/kursk-cairncross-1943.md) | Bletchley decrypts passed to USSR via spy ring | Jul 1943 |
 | [D-Day and Operation Fortitude](timeline/dday-1944.md) | Ultra enables Normandy success by confirming deception | 6 Jun 1944 |
