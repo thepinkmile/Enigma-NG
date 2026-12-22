@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
+using CommunityToolkit.Mvvm.ComponentModel;
 using ThePinkMile.Enigmatic.Models;
 
 namespace ThePinkMile.Enigmatic.Slices.History;
@@ -5,77 +8,227 @@ namespace ThePinkMile.Enigmatic.Slices.History;
 /// <summary>One row of the rotor/reflector specifications table.</summary>
 /// <param name="Name">Rotor or reflector name (e.g. "Rotor I", "UKW-B").</param>
 /// <param name="Wiring">Output mapping A→Z as characters.</param>
-/// <param name="Turnover">Turnover letter, or empty for reflectors.</param>
+/// <param name="Turnover">Turnover letter, "—" for fixed/no-notch stages, empty for reflectors.</param>
 public sealed record RotorSpecRow(string Name, string Wiring, string Turnover);
 
 /// <summary>
-/// History slice (wireframe 02): the historical dossier for the selected machine — title,
-/// period photograph, description, references and a rotor/reflector specification table.
-/// The specification table is generated from the <see cref="Alpha26HistoricalVariant"/> model
-/// (real wirings + turnovers); the prose is representative pending the content-library
-/// research pass, which will populate richer per-machine histories from <c>src\Data</c>.
+/// One machine dossier: the wireframe-02 content (title, period photograph, description,
+/// references) plus the catalog definition whose stages generate the specification table.
 /// </summary>
-public sealed class HistoryViewModel
+/// <param name="Name">Dossier title.</param>
+/// <param name="Subtitle">Era / adoption line.</param>
+/// <param name="Image">Embedded period photograph (Assets/Images), or null when the library has none.</param>
+/// <param name="ImageCaption">Photo caption.</param>
+/// <param name="ImageAttribution">Photo licence attribution.</param>
+/// <param name="Description">Library-sourced prose paragraphs.</param>
+/// <param name="References">Further-reading lines.</param>
+/// <param name="DefinitionId">ConfigurationCatalog definition providing the machine's stages.</param>
+public sealed record MachineDossier(
+    string Name,
+    string Subtitle,
+    string? Image,
+    string ImageCaption,
+    string ImageAttribution,
+    IReadOnlyList<string> Description,
+    IReadOnlyList<string> References,
+    string DefinitionId)
 {
-    private readonly Alpha26HistoricalVariant _variant = new();
+    /// <summary>Combo/list display text.</summary>
+    public override string ToString() => Name;
+}
 
-    public string MachineName { get; } = "Enigma I — Wehrmacht / Luftwaffe (Three-Rotor Standard Machine)";
+/// <summary>
+/// History slice (wireframe 02): the historical dossier for the selected machine — title,
+/// period photograph, description, references and a rotor/reflector specification table
+/// generated from the machine's catalog definition (real wirings + turnovers resolved
+/// through the variant registry). The machine list covers every modelled machine:
+/// Enigma I, M4 naval, Abwehr G, Zählwerk A28 and Railway K.
+/// </summary>
+public sealed partial class HistoryViewModel : ObservableObject
+{
+    private static readonly VariantRegistry s_registry = VariantRegistry.CreateWithBuiltIns();
 
-    public string Subtitle { get; } =
-        "German Military Cipher Machine  ·  Adopted 1930  ·  Production approx. 40,000 units  ·  Three Rotors + Plugboard";
-
-    public string ImageCaption { get; } =
-        "Enigma I three-rotor machine — standard Wehrmacht / Luftwaffe issue, c. 1940";
-
-    /// <summary>Embedded period photograph (Assets/Images); see src\Data\images\manifest.md.</summary>
-    public string Image { get; } = "enigma-i-Wehrmacht.jpg";
-
-    public string ImageAttribution { get; } =
-        "Alessandro Nassiri / Museo Nazionale Scienza e Tecnologia Leonardo da Vinci / CC BY-SA, via Wikimedia Commons";
-
-    /// <summary>Representative historical description (content-library research pass will expand per machine).</summary>
-    public IReadOnlyList<string> Description { get; } =
+    public IReadOnlyList<MachineDossier> Machines { get; } =
     [
-        "The Enigma I, also known as the Wehrmacht Enigma or Service Enigma, was the primary cipher " +
-        "machine adopted by the German Army (Heer) and Air Force (Luftwaffe) in 1930. It evolved from " +
-        "the commercial Enigma D variant, adding a plugboard (Steckerbrett) that dramatically multiplied " +
-        "the number of possible key settings. The machine used three interchangeable rotors selected from " +
-        "a set of five (I–V), a reflector (UKW-A or UKW-B), and up to ten plugboard pairs.",
-        "Bletchley Park codebreakers, led by Alan Turing and Gordon Welchman, attacked Enigma traffic from " +
-        "1940 onward using electromechanical Bombe machines. The fundamental weakness exploited was the " +
-        "machine's inability to encrypt a letter as itself — a consequence of the reflector design — combined " +
-        "with predictable operator procedures (stereotyped cribs). Despite procedural improvements throughout " +
-        "the war, the basic Enigma I architecture was never fundamentally redesigned.",
+        new(
+            "Enigma I — Wehrmacht / Luftwaffe (Three-Rotor Standard Machine)",
+            "German Military Cipher Machine  ·  Adopted 1930  ·  Production approx. 40,000 units  ·  Three Rotors + Plugboard",
+            "enigma-i-Wehrmacht.jpg",
+            "Enigma I three-rotor machine — standard Wehrmacht / Luftwaffe issue, c. 1940",
+            "Alessandro Nassiri / Museo Nazionale Scienza e Tecnologia Leonardo da Vinci / CC BY-SA, via Wikimedia Commons",
+            [
+                "The Enigma I, also known as the Wehrmacht Enigma or Service Enigma, was the primary cipher " +
+                "machine adopted by the German Army (Heer) and Air Force (Luftwaffe) in 1930. It evolved from " +
+                "the commercial Enigma D variant, adding a plugboard (Steckerbrett) that dramatically multiplied " +
+                "the number of possible key settings. The machine used three interchangeable rotors selected from " +
+                "a set of five (I–V), a reflector (UKW-A or UKW-B), and up to ten plugboard pairs.",
+                "Bletchley Park codebreakers, led by Alan Turing and Gordon Welchman, attacked Enigma traffic from " +
+                "1940 onward using electromechanical Bombe machines. The fundamental weakness exploited was the " +
+                "machine's inability to encrypt a letter as itself — a consequence of the reflector design — combined " +
+                "with predictable operator procedures (stereotyped cribs). Despite procedural improvements throughout " +
+                "the war, the basic Enigma I architecture was never fundamentally redesigned.",
+            ],
+            [
+                "Cryptomuseum.com — Enigma I (Wehrmacht / Luftwaffe Service Machine)",
+                "Wikipedia: Enigma machine — Wehrmacht variants and key settings",
+                "Bletchley Park Trust: How Enigma Was Broken — Turing's Bombe & Crib-Based Attack",
+            ],
+            "enigma-i-wehrmacht"),
+
+        new(
+            "Enigma M4 — Kriegsmarine 'Shark' (Four-Rotor U-boat Machine)",
+            "Kriegsmarine U-boat Cipher Machine  ·  In service 1 February 1942  ·  Four Rotors (3 + Greek wheel)",
+            "enigma-m4-naval.jpg",
+            "Enigma M4 four-rotor machine with thin Greek wheel — Kriegsmarine U-boat issue, c. 1942",
+            "Bundesarchiv / CC BY-SA, via Wikimedia Commons",
+            [
+                "On 1 February 1942 the Kriegsmarine switched Atlantic U-boat communications to the four-rotor M4 " +
+                "(Bletchley codename 'Shark'). The thin extra rotor (Beta or Gamma) paired with a thin reflector " +
+                "multiplied the Bombe's search space by 676 and produced a ten-month intelligence blackout — the " +
+                "'Second Happy Time' for U-boats off the American coast.",
+                "The blackout ended in December 1942 when material captured from U-559 (Fasson and Grazier, both " +
+                "killed) provided the short-signal cribs that, with the new four-rotor Bombes, broke Shark. Naval " +
+                "Enigma was read continuously for the rest of the war.",
+            ],
+            [
+                "Hinsley et al., British Intelligence in the Second World War (HMSO)",
+                "Harding, Stephen — The Last Battle",
+                "Wikipedia: Enigma machine — Four-rotor U-boat Enigma",
+            ],
+            "enigma-m4-naval"),
+
+        new(
+            "Enigma G — Abwehr Intelligence Machine",
+            "Abwehr / Diplomatic Cipher Machine  ·  c. 1939–1945  ·  Four Rotors, No Plugboard",
+            "enigma-g-abwehr.jpg",
+            "Enigma G (Abwehr) four-rotor machine without plugboard — German military intelligence issue",
+            "Deutsches Museum / CC BY-SA, via Wikimedia Commons",
+            [
+                "The Abwehr Enigma ('G') served German military intelligence and some diplomatic links. It used " +
+                "four rotors but no plugboard, and its rotors stepped in a fixed order without the fast/slow " +
+                "anomaly of the military machines.",
+                "Dilly Knox broke the G-machine on 8 December 1941 — the read that underpinned the Double Cross " +
+                "system and operations from El Alamein to Normandy. Because German agents kept using it after " +
+                "Dönitz banned Enigma for U-boats, the break stayed valuable to the Allies until VE-Day.",
+            ],
+            [
+                "Maurice Jones — The Codebreakers of Bletchley Park",
+                "Wikipedia: Abwehr Enigma",
+            ],
+            "enigma-g-abwehr"),
+
+        new(
+            "Zählwerk A28 — Commercial Counting Machine",
+            "Commercial / Abwehr Cipher Machine  ·  1930s  ·  Three Rotors + Counting Wheel",
+            null,
+            string.Empty,
+            string.Empty,
+            [
+                "The Zählwerk A28 added a mechanical counting mechanism (the 'Zählwerk') that recorded how many " +
+                "letters each rotor had advanced — an early step towards the stepped-odometer idea that later " +
+                "machines (and the Enigma-NG stator) generalise. Commercial and some Abwehr links used it in the " +
+                "1930s.",
+                "Its wirings survive in the content library and are modelled here as a full pipeline: the A28's " +
+                "rotor set differs from the military I–V, and its reflector is shared with the Abwehr G machine.",
+            ],
+            [
+                "Cryptomuseum.com — Zählwerk A28",
+                "src/Data/configurations/enigma-zählwerk-a28.md (content library)",
+            ],
+            "enigma-zaehlwerk-a28"),
+
+        new(
+            "Enigma K Railway ('Rocket') — Reichsbahn Cipher Machine",
+            "Reichsbahn Cipher Machine  ·  Adopted 1942  ·  Three Rotors, No Plugboard",
+            null,
+            string.Empty,
+            string.Empty,
+            [
+                "The Railway K ('Rocket') served the Deutsche Reichsbahn from 1942: a compact three-rotor Enigma " +
+                "without plugboard for German rail administration traffic.",
+                "Railway Enigma traffic was intercepted and read during the war; its wirings are preserved in the " +
+                "content library and modelled here as a loadable pipeline.",
+            ],
+            [
+                "Cryptomuseum.com — Enigma K Railway",
+                "src/Data/configurations/enigma-k-railway.md (content library)",
+            ],
+            "enigma-k-railway"),
     ];
 
-    public IReadOnlyList<string> References { get; } =
-    [
-        "Cryptomuseum.com — Enigma I (Wehrmacht / Luftwaffe Service Machine)",
-        "Wikipedia: Enigma machine — Wehrmacht variants and key settings",
-        "Bletchley Park Trust: How Enigma Was Broken — Turing's Bombe & Crib-Based Attack",
-    ];
+    [NotifyPropertyChangedFor(nameof(MachineName), nameof(Subtitle), nameof(Image), nameof(ImageCaption),
+        nameof(ImageAttribution), nameof(Description), nameof(References), nameof(RotorSpecs), nameof(HasImage))]
+    [ObservableProperty] private MachineDossier? _selected;
 
-    /// <summary>Rotor/reflector specification table generated from the historical variant model.</summary>
-    public IReadOnlyList<RotorSpecRow> RotorSpecs { get; }
+    public HistoryViewModel() => Selected = Machines[0];
 
-    public HistoryViewModel()
+    public bool HasImage => !string.IsNullOrEmpty(Selected?.Image);
+
+    public string MachineName => Selected?.Name ?? string.Empty;
+    public string Subtitle => Selected?.Subtitle ?? string.Empty;
+    public string? Image => Selected?.Image;
+    public string ImageCaption => Selected?.ImageCaption ?? string.Empty;
+    public string ImageAttribution => Selected?.ImageAttribution ?? string.Empty;
+    public IReadOnlyList<string> Description => Selected?.Description ?? [];
+    public IReadOnlyList<string> References => Selected?.References ?? [];
+
+    /// <summary>Rotor/reflector specification table generated from the selected machine's
+    /// catalog definition (wirings resolved through the variant registry).</summary>
+    public IReadOnlyList<RotorSpecRow> RotorSpecs
     {
-        var rows = new List<RotorSpecRow>();
-        foreach (var rotor in _variant.Rotors)
+        get
         {
-            rows.Add(new RotorSpecRow($"Rotor {rotor.Name}", CharacterMap(rotor.Wiring), TurnoverLetter(rotor.TurnoverIndex)));
-        }
+            if (ConfigurationCatalog.All.FirstOrDefault(d => d.Id == Selected?.DefinitionId) is not { } def)
+            {
+                return [];
+            }
 
-        foreach (var reflector in _variant.Reflectors)
-        {
-            rows.Add(new RotorSpecRow(reflector.Name, CharacterMap(reflector.Wiring), string.Empty));
-        }
+            var rows = new List<RotorSpecRow>();
+            foreach (var stage in def.Stages)
+            {
+                switch (stage.Kind)
+                {
+                    case MachineStageKind.Rotor:
+                    {
+                        var variant = stage.RotorVariantId is null ? null : s_registry.Find(stage.RotorVariantId);
+                        var wiring = variant?.Rotors.FirstOrDefault(r => r.Id == stage.RotorWiringId);
+                        if (wiring is null)
+                        {
+                            continue;
+                        }
 
-        RotorSpecs = rows;
+                        var turnover = wiring.TurnoverIndex < wiring.Wiring.Size
+                            ? ((char)('A' + wiring.TurnoverIndex)).ToString()
+                            : "—";
+                        rows.Add(new RotorSpecRow(
+                            string.IsNullOrWhiteSpace(stage.Label) ? $"Rotor {wiring.Name}" : stage.Label,
+                            CharacterMap(wiring.Wiring),
+                            turnover));
+                        break;
+                    }
+
+                    case MachineStageKind.Reflector:
+                    {
+                        var variant = stage.ReflectorVariantId is null ? null : s_registry.Find(stage.ReflectorVariantId);
+                        var wiring = variant?.Reflectors.FirstOrDefault(r => r.Id == stage.ReflectorWiringId);
+                        if (wiring is null)
+                        {
+                            continue;
+                        }
+
+                        rows.Add(new RotorSpecRow(
+                            string.IsNullOrWhiteSpace(stage.Label) ? wiring.Name : stage.Label,
+                            CharacterMap(wiring.Wiring),
+                            string.Empty));
+                        break;
+                    }
+                }
+            }
+
+            return rows;
+        }
     }
 
     private static string CharacterMap(Wiring wiring) =>
         string.Concat(Enumerable.Range(0, wiring.Size).Select(i => (char)('A' + wiring[i])));
-
-    private static string TurnoverLetter(int turnoverIndex) => ((char)('A' + turnoverIndex)).ToString();
 }

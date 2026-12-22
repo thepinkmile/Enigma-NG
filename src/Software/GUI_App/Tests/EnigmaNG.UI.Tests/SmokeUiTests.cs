@@ -231,4 +231,25 @@ public class SmokeUiTests
         Assert.Contains(rows, r => r.Component.Contains("UKW") && r.Turnover == "—" && r.Notes.Contains("involution"));
         Assert.Contains(rows, r => r.Component.Contains("Plugboard"));
     }
+
+    [AvaloniaFact]
+    public void History_Machine_Selector_Regenerates_Spec_Table()
+    {
+        var vm = new HistoryViewModel();
+        Assert.Equal("enigma-i-wehrmacht", vm.Selected!.DefinitionId);
+        var iRows = vm.RotorSpecs;
+        Assert.Contains(iRows, r => r.Name == "Rotor I (fast)" || r.Name.Contains("Rotor I"));
+        Assert.Contains(iRows, r => r.Turnover == "Q"); // Rotor I turnover Q
+
+        vm.Selected = vm.Machines.Single(m => m.DefinitionId == "enigma-m4-naval");
+        var m4Rows = vm.RotorSpecs;
+        Assert.Contains(m4Rows, r => r.Name.Contains("VIII"));
+        Assert.Contains(m4Rows, r => r.Name.Contains("Greek") && r.Turnover == "—");
+        Assert.DoesNotContain(m4Rows, r => r.Name.Contains("Rotor I (fast)"));
+        Assert.True(vm.HasImage);
+
+        vm.Selected = vm.Machines.Single(m => m.DefinitionId == "enigma-zaehlwerk-a28");
+        Assert.False(vm.HasImage);
+        Assert.NotEmpty(vm.RotorSpecs);
+    }
 }

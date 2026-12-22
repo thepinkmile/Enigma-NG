@@ -17,13 +17,18 @@
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="24,20">
 
+            <!-- Machine selector (wireframe 02 machine list) -->
+            <TextBlock Text="MACHINE" FontSize="10" FontWeight="Bold" Foreground="#80CBC4" />
+            <ComboBox ItemsSource="{Binding Machines}" SelectedItem="{Binding Selected}"
+                      MinWidth="480" HorizontalAlignment="Left" Margin="0,4,0,12" />
+
             <!-- Title + subtitle -->
             <TextBlock Text="{Binding MachineName}" FontSize="22" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" />
             <TextBlock Text="{Binding Subtitle}" FontSize="12" Foreground="#80CBC4" Margin="0,6,0,0" TextWrapping="Wrap" />
 
             <!-- Period photograph -->
             <Border Background="#001A12" BorderBrush="#003D33" BorderThickness="1" CornerRadius="6"
-                    Height="240" Margin="0,16,0,0">
+                    Height="240" Margin="0,16,0,0" IsVisible="{Binding HasImage}">
                 <Grid>
                     <Image Source="{Binding Image, Converter={x:Static controls:EmbeddedImageConverter.Instance}}"
                            Stretch="Uniform" />
