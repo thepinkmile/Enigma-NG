@@ -176,10 +176,14 @@ each figure (parsed from the content library), with licence attribution where re
 
 Pre-canned **historical machine configurations** (wireframe 08): the five fully-pipelined
 machines the content library documents — **Enigma I**, **Enigma M4 (Shark)**, **Enigma G
-(Abwehr)**, **Zählwerk A28** and **Railway K** — plus descriptive entries for TypeX,
-SIGABA and NEMA pending published wirings. Select one and press **SET AS CURRENT
-CONFIGURATION** to hand it to the hardware **Configuration** screen, prefilled and ready to
-apply (edits you make there layer on top of the historical base).
+(Abwehr)**, **Zählwerk A28** and **Railway K** — plus the remaining library-documented
+historical machines (A/B, Funkschlüssel C, D, K, Swiss-K, KD, M3, T "Tirpitz", Z
+numbers-machine, printing series, CCM) and descriptive entries for TypeX, SIGABA and NEMA
+pending published wirings. Each entry shows a period photograph where the library has one,
+a colour-coded **SETUP** chain, the component pipeline and a rotor-specification table
+(wiring / turnover / notes resolved from the variant models). Select a pipelined machine and
+press **SET AS CURRENT CONFIGURATION** to hand it to the hardware **Configuration** screen,
+prefilled and ready to apply (edits you make there layer on top of the historical base).
 
 ![Configurations list](images/configurations.png)
 

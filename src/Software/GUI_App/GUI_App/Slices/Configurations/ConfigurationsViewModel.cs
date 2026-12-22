@@ -28,8 +28,10 @@ public sealed record MachineConfiguration(
 /// Educational Configurations slice (wireframe 08): the historical machines only, per owner
 /// directive. Machines with library-sourced wiring (Enigma I, M4, Abwehr G, Zählwerk A28,
 /// K Railway) show their full stage pipeline and offer "Set as Current Configuration", which
-/// hands the definition to the hardware Configuration slice ready to apply. TypeX / SIGABA /
-/// NEMA remain descriptive until their wiring is modelled. The owner's custom Base64-64
+/// hands the definition to the hardware Configuration slice ready to apply. The remaining
+/// library-documented machines (A/B, C, D, K, Swiss-K, KD, M3, T, Z, printing series, CCM)
+/// and the different-family machines (TypeX / SIGABA / NEMA) stay honestly labelled
+/// descriptive until their wirings are modelled. The owner's custom Base64-64
 /// configurations live on the hardware Configuration page's catalog selector.
 /// </summary>
 public sealed partial class ConfigurationsViewModel : ObservableObject
@@ -163,6 +165,42 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
             list.Add(new MachineConfiguration(
                 def.Name, era, def.Description, rotorCount, "Enigma (Latin 26)", def, photo));
         }
+
+        // Further historical machines documented in the content library; their wirings are
+        // not yet modelled as variants, so they stay descriptive (honest labelling).
+        list.Add(new("Enigma A & B", "Commercial, 1923–1928",
+            "First commercially marketed Enigmas — A with glow-lamp output, B the three-rotor commercial model (including the Swedish A-133). Wiring pending.",
+            3, "Enigma (Latin 26)", null));
+        list.Add(new("Funkschlüssel C (Naval)", "Kriegsmarine, 1926",
+            "First military Enigma: 28-contact rotors and a five-rotor selector ring, issued to the German Navy in 1926. Wiring pending.",
+            5, "Enigma (Latin 26)", null));
+        list.Add(new("Enigma D", "Commercial export, 1927–1930s",
+            "First Enigma with QWERTZ key order and a fully settable UKW reflector; the direct ancestor of every later military Enigma. Wiring pending.",
+            3, "Enigma (Latin 26)", null));
+        list.Add(new("Enigma K", "Commercial / diplomatic, 1930s",
+            "Plugboard-less commercial Enigma sold to Austria, Spain, Italy, Sweden and Croatia; broken by Dilly Knox and Mavis Lever in the Spanish Civil War. Wiring pending.",
+            3, "Enigma (Latin 26)", null));
+        list.Add(new("Swiss-K Enigma", "Swiss forces, WWII",
+            "Swiss-modified Enigma K with rewired rotors, used by the Swiss Army, Air Force and Foreign Ministry; broken by Bletchley Park and France. Wiring pending.",
+            3, "Enigma (Latin 26)", null));
+        list.Add(new("Enigma KD", "Mil Amt intelligence link, WWII",
+            "Enigma K variant with field-rewirable UKW-D and nine-notch rotors, used on the Berlin–Madrid–Lisbon intelligence link. Wiring pending.",
+            3, "Enigma (Latin 26)", null));
+        list.Add(new("Enigma M3 (Naval)", "Kriegsmarine surface fleet, 1930s–1942",
+            "Standard Kriegsmarine three-rotor Enigma for surface ships and shore stations; the U-boat arm moved to M4 in February 1942. Wiring pending.",
+            3, "Enigma (Latin 26)", null));
+        list.Add(new("Enigma T (Tirpitz)", "German–Japanese liaison, WWII",
+            "Eight-rotor Enigma with a unique non-standard ETW for Japanese–German liaison — the only Enigma used by two Axis powers. Wiring pending.",
+            8, "Enigma T (future plugin)", null));
+        list.Add(new("Enigma Z (Zahlenmaschine)", "Numbers traffic, WWII",
+            "Numbers-only Enigma with ten-contact rotors (digits 0–9) for weather reports and pre-coded text. Wiring pending.",
+            0, "Enigma Z (future plugin)", null));
+        list.Add(new("Printing Enigmas", "Commercial / diplomatic, 1930s",
+            "Handelsmaschine, PE26 and H29: Enigmas with typewriter-style printed output for continuous-text traffic instead of glow-lamps. Wiring pending.",
+            3, "Enigma (Latin 26)", null));
+        list.Add(new("Combined Cipher Machine", "Allied interoperability, WWII",
+            "The CCM paired British TypeX with American SIGABA so Allied commands could interoperate without exposing either national machine. Wiring pending.",
+            0, "Allied systems", null));
 
         // Descriptive historical machines — wiring not in the content library (different
         // machine families); honest labelling until their pipelines are modelled.
