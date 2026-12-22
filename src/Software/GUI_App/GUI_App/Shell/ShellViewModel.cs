@@ -110,6 +110,17 @@ public sealed partial class ShellViewModel : ObservableObject
         };
         CurrentSlice = dashboard;
 
+        // Wire "Load into Live Model" from the Configurations slice: load the chosen
+        // configuration into the Live Model simulator and navigate there.
+        configurations.LoadAction = config =>
+        {
+            if (config.Definition is not null)
+            {
+                liveModel.LoadConfiguration(config.Definition);
+                Navigate(SliceId.LiveModel);
+            }
+        };
+
         _clockTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         _clockTimer.Tick += (_, _) => StatusClock = DateTime.Now.ToString("dd MMM yyyy  HH:mm:ss");
         StatusClock = DateTime.Now.ToString("dd MMM yyyy  HH:mm:ss");

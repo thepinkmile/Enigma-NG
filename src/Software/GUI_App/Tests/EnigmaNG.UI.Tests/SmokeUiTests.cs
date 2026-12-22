@@ -167,4 +167,26 @@ public class SmokeUiTests
 
         window.Close();
     }
+
+    [AvaloniaFact]
+    public void Configurations_Load_Into_Live_Model_And_Navigate()
+    {
+        // No-Hardware mode: Configurations (educational) and Live Model are both available.
+        var shell = CreateShell(hardwareDetected: false);
+        shell.InitializeAsync().GetAwaiter().GetResult();
+
+        shell.Navigate(SliceId.Configurations);
+        Assert.Equal(SliceId.Configurations, shell.ActiveSlice);
+
+        var configurations = Assert.IsType<ConfigurationsViewModel>(shell.CurrentSlice);
+        var config = configurations.Configurations.First(c => c.Definition is not null);
+        configurations.Selected = config;
+
+        configurations.LoadSelected();
+
+        // The shell wires LoadAction: the config loads into the Live Model and navigates there.
+        Assert.Equal(SliceId.LiveModel, shell.ActiveSlice);
+        var liveModel = Assert.IsType<LiveModelViewModel>(shell.CurrentSlice);
+        Assert.Equal(config.Name, liveModel.ConfigurationName);
+    }
 }

@@ -30,7 +30,7 @@ public sealed record MachineConfiguration(
 /// </summary>
 public sealed partial class ConfigurationsViewModel : ObservableObject
 {
-    [NotifyPropertyChangedFor(nameof(SelectedStages), nameof(HasStages))]
+    [NotifyPropertyChangedFor(nameof(SelectedStages), nameof(HasStages), nameof(CanLoad))]
     [ObservableProperty] private MachineConfiguration? _selected;
 
     public IReadOnlyList<MachineConfiguration> Configurations { get; } = Build();
@@ -40,6 +40,21 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
 
     /// <summary>True when the selected configuration has a loadable component pipeline.</summary>
     public bool HasStages => Selected?.Definition is { Stages.Count: > 0 };
+
+    /// <summary>True when the selected configuration can be loaded into the Live Model.</summary>
+    public bool CanLoad => Selected?.Definition is not null;
+
+    /// <summary>Set by the shell to wire "Load into Live Model" (loads the config and navigates).</summary>
+    public Action<MachineConfiguration>? LoadAction { get; set; }
+
+    /// <summary>Requests loading the selected configuration, if it has a loadable pipeline.</summary>
+    public void LoadSelected()
+    {
+        if (Selected is { Definition: not null } config)
+        {
+            LoadAction?.Invoke(config);
+        }
+    }
 
     public ConfigurationsViewModel() => Selected = Configurations[0];
 

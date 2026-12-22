@@ -54,6 +54,10 @@
                         </Border>
                     </StackPanel>
 
+                    <Button Content="LOAD INTO LIVE MODEL" Click="OnLoadIntoLiveModel"
+                            IsVisible="{Binding CanLoad}" HorizontalAlignment="Left" Margin="0,0,0,12"
+                            ToolTip.Tip="Run this configuration in the Live Model simulator" />
+
                     <TextBlock Text="{Binding Selected.Description}" FontSize="12" Foreground="#AAAAAA" TextWrapping="Wrap" />
 
                     <!-- Component pipeline -->

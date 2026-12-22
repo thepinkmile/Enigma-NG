@@ -14,7 +14,7 @@ namespace GUI_App.Slices.LiveModel;
 /// </summary>
 public sealed partial class LiveModelViewModel : ObservableObject
 {
-    private readonly MachineSimulator _simulator;
+    private MachineSimulator _simulator;
 
     [ObservableProperty] private string _plaintextLog = string.Empty;
     [ObservableProperty] private string _ciphertextLog = string.Empty;
@@ -57,6 +57,26 @@ public sealed partial class LiveModelViewModel : ObservableObject
     public void ToggleExploded() => IsExploded = !IsExploded;
 
     public void ToggleSignalTrace() => SignalTraceOn = !SignalTraceOn;
+
+    /// <summary>
+    /// Loads a pre-canned configuration (historical replica or custom Base64-64) as the active
+    /// machine, rebuilding the simulator from its <see cref="MachineDefinition"/> via the
+    /// <see cref="ConfigurationLoader"/> and resetting the logs.
+    /// </summary>
+    public void LoadConfiguration(MachineDefinition definition)
+    {
+        ArgumentNullException.ThrowIfNull(definition);
+
+        _simulator = ConfigurationLoader.BuildSimulator(definition, VariantRegistry.CreateWithBuiltIns());
+        ConfigurationName = definition.Name;
+        PlaintextLog = string.Empty;
+        CiphertextLog = string.Empty;
+        LitLamp = string.Empty;
+        ActiveTrace = string.Empty;
+
+        var rotorCount = definition.Stages.Count(s => s.Kind == MachineStageKind.Rotor);
+        RotorPositions = new string('A', Math.Max(1, rotorCount));
+    }
 
     private static char PositionToLetter(int position) => (char)('A' + (position % 26));
 
