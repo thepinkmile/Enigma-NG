@@ -39,11 +39,12 @@ public class VariantCatalogTests
     {
         var all = ConfigurationCatalog.All;
 
-        // 1 historical replica (Enigma I) + 10 custom Base64-64 configurations.
-        Assert.Equal(11, all.Count);
+        // 5 historical machines (Enigma I, M4, Abwehr G, Zählwerk A28, K Railway)
+        // + 10 custom Base64-64 configurations.
+        Assert.Equal(15, all.Count);
 
-        var historical = all.Single(d => d.SourceVariantId == ConfigurationCatalog.HistoricalVariantId);
-        Assert.Equal(3, historical.Stages.Count(s => s.Kind == MachineStageKind.Rotor));
+        var enigmaI = all.Single(d => d.Id == "enigma-i-wehrmacht");
+        Assert.Equal(3, enigmaI.Stages.Count(s => s.Kind == MachineStageKind.Rotor));
 
         var customs = all.Where(d => d.SourceVariantId == ConfigurationCatalog.CustomVariantId).ToList();
         Assert.Equal(10, customs.Count);

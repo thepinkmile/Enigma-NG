@@ -1,0 +1,103 @@
+namespace ThePinkMile.Enigmatic.Models;
+
+/// <summary>
+/// Historical machine variants with wiring extracted from the <c>src\Data</c> content
+/// library (<c>configurations/*.md</c>) — the library is the wiring source of truth; the
+/// variants merely own it. Stepping approximations (where the content library documents
+/// behaviour the classic carry model cannot express) are noted per variant.
+/// </summary>
+public static class HistoricalMachines
+{
+    // ---- Enigma M4 (Kriegsmarine "Shark") ------------------------------------
+    // Naval rotors VI–VIII + the fixed Greek wheels Beta/Gamma + thin reflectors,
+    // from configurations/enigma-m4-naval.md. The historical M4 keeps the Greek wheel
+    // stationary: modelled by giving the rotor ahead of it (VI) a never-firing turnover,
+    // so the classic carry chain steps the three fast rotors and leaves Beta fixed.
+
+    /// <summary>Enigma M4 naval variant: rotors VI–VIII + Beta/Gamma, thin UKW-b/UKW-c.</summary>
+    public sealed class Alpha26M4NavalVariant : IRotorVariant
+    {
+        public string Id => "enigma-m4-naval";
+        public string Name => "Enigma M4 (Latin 26, naval)";
+        public MachineAlphabet Alphabet => MachineAlphabet.Alpha26;
+
+        /// <summary>Turnover index that never fires (positions are 0–25): used for the
+        /// fixed Greek wheel and for the rotor whose turnover must not step it.</summary>
+        public const int NoTurnover = 26;
+
+        public IReadOnlyList<RotorWiringInfo> Rotors { get; } =
+        [
+            // Naval-exclusive rotors (double notch H+U, turnover Z+M) — Z chosen as the
+            // single turnover the classic model can express; VI never fires (fixes Beta).
+            new("VI", "VI", Wiring.FromCharacterMap("JPGVOUMFYQBENHZRDKASXLICTW", MachineAlphabet.Alpha26), NoTurnover),
+            new("VII", "VII", Wiring.FromCharacterMap("NZJHGRCXMYSWBOUFAIVLPEKQDT", MachineAlphabet.Alpha26), 25 /* Z */),
+            new("VIII", "VIII", Wiring.FromCharacterMap("FKQHTLXOCBJSPDZRAMEWNIUYGV", MachineAlphabet.Alpha26), 25 /* Z */),
+            // Greek wheels (Zusatzwalzen): fixed, no notch.
+            new("Beta", "Beta (thin, fixed)", Wiring.FromCharacterMap("LEYJVCNIXWPBQMDRTAKZGFUHOS", MachineAlphabet.Alpha26), NoTurnover),
+            new("Gamma", "Gamma (thin, fixed)", Wiring.FromCharacterMap("FSOKANUERHMBTIYCWLQPZXVGJD", MachineAlphabet.Alpha26), NoTurnover),
+        ];
+
+        public IReadOnlyList<ReflectorWiringInfo> Reflectors { get; } =
+        [
+            new("UKW-B-thin", "UKW-b (thin)", Wiring.FromCharacterMap("ENKQAUYWJICOPBLMDXZVFTHRGS", MachineAlphabet.Alpha26)),
+            new("UKW-C-thin", "UKW-c (thin)", Wiring.FromCharacterMap("RDOBJNTKVEHMLFCWZAXGYIPSUQ", MachineAlphabet.Alpha26)),
+        ];
+
+        public SteppingRuleSet DefaultStepping(int rotorCount) => SteppingRuleSet.HistoricalClassic(rotorCount);
+    }
+
+    // ---- Enigma Zählwerk A28 / Abwehr G driven UKW ----------------------------
+    // From configurations/enigma-zählwerk-a28.md and enigma-g-abwehr.md (both quote the
+    // same driven-UKW wiring). Gear (cogwheel) stepping with multi-position turnover is
+    // approximated by the first documented turnover per rotor.
+
+    /// <summary>Zählwerk A28 variant: cogwheel rotors I–III + the shared driven UKW.</summary>
+    public sealed class Alpha26ZaehlwerkVariant : IRotorVariant
+    {
+        public string Id => "enigma-zaehlwerk-a28";
+        public string Name => "Enigma Zählwerk A28 (Latin 26)";
+        public MachineAlphabet Alphabet => MachineAlphabet.Alpha26;
+
+        public IReadOnlyList<RotorWiringInfo> Rotors { get; } =
+        [
+            new("I", "I", Wiring.FromCharacterMap("LPGSZMHAEOQKVXRFYBUTNICJDW", MachineAlphabet.Alpha26), 18 /* S */),
+            new("II", "II", Wiring.FromCharacterMap("SLVGBTFXJQOHEWIRZYAMKPCNDU", MachineAlphabet.Alpha26), 18 /* S */),
+            new("III", "III", Wiring.FromCharacterMap("CJGDPSHKTURAWZXFMYNQOBVLIE", MachineAlphabet.Alpha26), 20 /* U */),
+        ];
+
+        public IReadOnlyList<ReflectorWiringInfo> Reflectors { get; } =
+        [
+            // Driven UKW — settable and (historically) moving during encipherment; the
+            // classic model treats it as a fixed involution. Shared with the Abwehr G.
+            new("UKW-Driven", "Driven UKW (A28 / Abwehr G)", Wiring.FromCharacterMap("IMETCGFRAYSQBZXWLHKDVUPOJN", MachineAlphabet.Alpha26)),
+        ];
+
+        public SteppingRuleSet DefaultStepping(int rotorCount) => SteppingRuleSet.HistoricalClassic(rotorCount);
+    }
+
+    // ---- Enigma K Railway ("Rocket") ------------------------------------------
+    // From configurations/enigma-k-railway.md: uniquely rewired rotors (single notches —
+    // exact in the classic model) and a uniquely rewired UKW.
+
+    /// <summary>K railway variant: rewired rotors I–III + rewired UKW.</summary>
+    public sealed class Alpha26RailwayVariant : IRotorVariant
+    {
+        public string Id => "enigma-k-railway";
+        public string Name => "Enigma K Railway (Latin 26)";
+        public MachineAlphabet Alphabet => MachineAlphabet.Alpha26;
+
+        public IReadOnlyList<RotorWiringInfo> Rotors { get; } =
+        [
+            new("I", "I", Wiring.FromCharacterMap("EVLPKUDJHTGSZFRABWYICOXNMQ", MachineAlphabet.Alpha26), 24 /* Y */),
+            new("II", "II", Wiring.FromCharacterMap("HXMQKGJTSCZFLBERNAWYIDOVPU", MachineAlphabet.Alpha26), 4 /* E */),
+            new("III", "III", Wiring.FromCharacterMap("JHDBSKYPZNMVXURECLIGQOAWTF", MachineAlphabet.Alpha26), 13 /* N */),
+        ];
+
+        public IReadOnlyList<ReflectorWiringInfo> Reflectors { get; } =
+        [
+            new("UKW-Railway", "Rewired UKW (Railway)", Wiring.FromCharacterMap("DNSAJQIPGEXRWBVHFLCZYOMKUT", MachineAlphabet.Alpha26)),
+        ];
+
+        public SteppingRuleSet DefaultStepping(int rotorCount) => SteppingRuleSet.HistoricalClassic(rotorCount);
+    }
+}

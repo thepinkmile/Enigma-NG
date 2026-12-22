@@ -11,13 +11,23 @@ public static class ConfigurationCatalog
 {
     public const string HistoricalVariantId = "enigma-alpha26-historical";
     public const string CustomVariantId = "enigma-ng-base64-64";
+    public const string M4VariantId = "enigma-m4-naval";
+    public const string ZaehlwerkVariantId = "enigma-zaehlwerk-a28";
+    public const string RailwayVariantId = "enigma-k-railway";
 
     /// <summary>All pre-canned configurations (historical first, then the custom set).</summary>
     public static IReadOnlyList<MachineDefinition> All { get; } = BuildAll();
 
     private static IReadOnlyList<MachineDefinition> BuildAll()
     {
-        var configs = new List<MachineDefinition> { EnigmaIWehrmacht() };
+        var configs = new List<MachineDefinition>
+        {
+            EnigmaIWehrmacht(),
+            EnigmaM4Naval(),
+            EnigmaGAbwehr(),
+            EnigmaZaehlwerkA28(),
+            EnigmaKRailway(),
+        };
 
         var rotorIds = new Base6464Variant().Rotors.Select(r => r.Id).ToArray();
 
@@ -68,6 +78,76 @@ public static class ConfigurationCatalog
             new() { Kind = MachineStageKind.Rotor, RotorVariantId = HistoricalVariantId, RotorWiringId = "II", Position = 0, Label = "Rotor II (middle)" },
             new() { Kind = MachineStageKind.Rotor, RotorVariantId = HistoricalVariantId, RotorWiringId = "I", Position = 0, Label = "Rotor I (slow)" },
             new() { Kind = MachineStageKind.Reflector, ReflectorVariantId = HistoricalVariantId, ReflectorWiringId = "UKW-B", Label = "UKW-B" },
+            new() { Kind = MachineStageKind.Lampboard, Label = "Lampboard" },
+        ],
+    };
+
+    private static MachineDefinition EnigmaM4Naval() => new()
+    {
+        Id = "enigma-m4-naval",
+        Name = "Enigma M4 — Kriegsmarine (Shark)",
+        Description = "Four-rotor U-boat Enigma: naval rotors VIII/VII/VI with the fixed Greek wheel Beta and a thin UKW-C reflector. The Greek wheel historically never steps — modelled by the slow rotor's turnover never firing.",
+        SourceVariantId = M4VariantId,
+        Stages =
+        [
+            new() { Kind = MachineStageKind.Keyboard, Label = "Keyboard" },
+            new() { Kind = MachineStageKind.Plugboard, Label = "Plugboard" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = M4VariantId, RotorWiringId = "VIII", Position = 0, Label = "Rotor VIII (fast)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = M4VariantId, RotorWiringId = "VII", Position = 0, Label = "Rotor VII (middle)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = M4VariantId, RotorWiringId = "VI", Position = 0, Label = "Rotor VI (slow)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = M4VariantId, RotorWiringId = "Beta", Position = 0, Label = "Greek wheel Beta (fixed)" },
+            new() { Kind = MachineStageKind.Reflector, ReflectorVariantId = M4VariantId, ReflectorWiringId = "UKW-C-thin", Label = "UKW-c (thin)" },
+            new() { Kind = MachineStageKind.Lampboard, Label = "Lampboard" },
+        ],
+    };
+
+    private static MachineDefinition EnigmaGAbwehr() => new()
+    {
+        Id = "enigma-g-abwehr",
+        Name = "Enigma G — Abwehr (Ch. 15)",
+        Description = "Three-rotor military-intelligence machine (the '11-15-17 machine'): rotors I/II/III, the driven UKW (approximated as fixed) and no plugboard.",
+        SourceVariantId = HistoricalVariantId,
+        Stages =
+        [
+            new() { Kind = MachineStageKind.Keyboard, Label = "Keyboard" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = HistoricalVariantId, RotorWiringId = "I", Position = 0, Label = "Rotor I (fast)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = HistoricalVariantId, RotorWiringId = "II", Position = 0, Label = "Rotor II (middle)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = HistoricalVariantId, RotorWiringId = "III", Position = 0, Label = "Rotor III (slow)" },
+            new() { Kind = MachineStageKind.Reflector, ReflectorVariantId = ZaehlwerkVariantId, ReflectorWiringId = "UKW-Driven", Label = "Driven UKW" },
+            new() { Kind = MachineStageKind.Lampboard, Label = "Lampboard" },
+        ],
+    };
+
+    private static MachineDefinition EnigmaZaehlwerkA28() => new()
+    {
+        Id = "enigma-zaehlwerk-a28",
+        Name = "Enigma Zählwerk A28",
+        Description = "Cogwheel-driven counting Enigma with the driven UKW (shared with the Abwehr G). Gear stepping is approximated classically; the counter sits outside the signal path.",
+        SourceVariantId = ZaehlwerkVariantId,
+        Stages =
+        [
+            new() { Kind = MachineStageKind.Keyboard, Label = "Keyboard" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = ZaehlwerkVariantId, RotorWiringId = "I", Position = 0, Label = "Rotor I (fast)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = ZaehlwerkVariantId, RotorWiringId = "II", Position = 0, Label = "Rotor II (middle)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = ZaehlwerkVariantId, RotorWiringId = "III", Position = 0, Label = "Rotor III (slow)" },
+            new() { Kind = MachineStageKind.Reflector, ReflectorVariantId = ZaehlwerkVariantId, ReflectorWiringId = "UKW-Driven", Label = "Driven UKW" },
+            new() { Kind = MachineStageKind.Lampboard, Label = "Lampboard" },
+        ],
+    };
+
+    private static MachineDefinition EnigmaKRailway() => new()
+    {
+        Id = "enigma-k-railway",
+        Name = "Enigma K Railway ('Rocket')",
+        Description = "Reichsbahn Enigma with uniquely rewired rotors and reflector (broken by Tiltman, 25 July 1940); no plugboard; exact single-notch stepping.",
+        SourceVariantId = RailwayVariantId,
+        Stages =
+        [
+            new() { Kind = MachineStageKind.Keyboard, Label = "Keyboard" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = RailwayVariantId, RotorWiringId = "I", Position = 0, Label = "Rotor I (fast)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = RailwayVariantId, RotorWiringId = "II", Position = 0, Label = "Rotor II (middle)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = RailwayVariantId, RotorWiringId = "III", Position = 0, Label = "Rotor III (slow)" },
+            new() { Kind = MachineStageKind.Reflector, ReflectorVariantId = RailwayVariantId, ReflectorWiringId = "UKW-Railway", Label = "Rewired UKW" },
             new() { Kind = MachineStageKind.Lampboard, Label = "Lampboard" },
         ],
     };

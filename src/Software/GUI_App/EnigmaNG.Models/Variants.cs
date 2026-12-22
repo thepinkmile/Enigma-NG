@@ -112,6 +112,9 @@ public sealed class VariantRegistry
         registry.Register(new Alpha26HistoricalVariant());
         registry.Register(new Numeric10Variant());
         registry.Register(new Base6464Variant());
+        registry.Register(new HistoricalMachines.Alpha26M4NavalVariant());
+        registry.Register(new HistoricalMachines.Alpha26ZaehlwerkVariant());
+        registry.Register(new HistoricalMachines.Alpha26RailwayVariant());
         return registry;
     }
 }
@@ -119,8 +122,8 @@ public sealed class VariantRegistry
 /// <summary>
 /// Classic 26-letter Enigma variant: historical rotor wirings I-V and reflectors UKW-A/B/C
 /// sourced from the repository's own data (src/Data/configurations/enigma-i-Wehrmacht.md),
-/// cross-checked against the CodeBreakers reference implementation. Rotor VI-VIII and the
-/// M4/Kirchner/Greek additions land with the historical preset work (M6).
+/// cross-checked against the CodeBreakers reference implementation. The M4 naval rotors,
+/// Zählwerk A28 and K Railway wirings live in <see cref="HistoricalMachines"/>.
 /// </summary>
 public sealed class Alpha26HistoricalVariant : IRotorVariant
 {

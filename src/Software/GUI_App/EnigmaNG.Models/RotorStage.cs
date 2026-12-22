@@ -62,12 +62,17 @@ public sealed class RotorStage
     public RotorStage(Wiring wiring, int turnoverIndex, int position = 0, int ringSetting = 0)
     {
         ArgumentNullException.ThrowIfNull(wiring);
-        ArgumentNullException.ThrowIfNull(wiring);
         _size = wiring.Size;
         Wiring = wiring;
-        if (turnoverIndex < 0 || turnoverIndex >= _size)
+
+        // turnoverIndex == _size is the "no notch" sentinel: positions are 0.._size-1, so a
+        // sentinel turnover never matches and the rotor never triggers a step (the historical
+        // M4 Greek wheel, and fixed rotors generally, use it).
+        if (turnoverIndex < 0 || turnoverIndex > _size)
         {
-            throw new ArgumentOutOfRangeException(nameof(turnoverIndex), turnoverIndex, $"Turnover must be within [0,{_size}).");
+            throw new ArgumentOutOfRangeException(
+                nameof(turnoverIndex), turnoverIndex,
+                $"Turnover must be within [0,{_size}] — {_size} means 'no notch' (never triggers a step).");
         }
 
         TurnoverIndex = turnoverIndex;
