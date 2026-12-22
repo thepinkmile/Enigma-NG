@@ -1,15 +1,15 @@
-# Enigma-NG GUI App — Usage Guide
+# Enigmatic — Usage Guide
 
 > **Status:** living document for the `feature/ai-app-gen` rebuild.
-> **Scope:** how to build, run and use the Enigma-NG desktop application.
-> Screenshots are marked `<!-- SCREENSHOT: ... -->`; capture them from a running build
-> (see *Capturing screenshots* below) and drop them beside this file.
+> **Scope:** how to build, run and use the Enigmatic desktop application.
+> Screenshots were captured from a running build with the PrintWindow harness
+> (see *Capturing screenshots* below).
 
 ---
 
 ## 1. What this app is
 
-The Enigma-NG GUI is an Avalonia / .NET desktop application for the owner's Enigma-NG
+The Enigmatic GUI is an Avalonia / .NET desktop application for the owner's Enigma-NG
 machine: a configurable electromechanical cipher machine built around a Compute Module 5
 controller, a rotor stator (up to 30 rotor boards), a power module and optional reflector /
 plugboard extensions.
@@ -54,8 +54,6 @@ dotnet test .\src\Software\GUI_App\Tests\EnigmaNG.Integration.Tests\EnigmaNG.Int
 dotnet test .\src\Software\GUI_App\Tests\EnigmaNG.UI.Tests\EnigmaNG.UI.Tests.csproj
 ```
 
-<!-- SCREENSHOT: splash screen during hardware detection -->
-
 ---
 
 ## 3. Startup and the two modes
@@ -72,8 +70,7 @@ On launch the app shows a **splash**, probes the hardware REST API, then routes 
 The stand-in REST API (`EnigmaNG.HardwareApi`) simulates a connected machine entirely in
 memory, so the full UI can be exercised before physical hardware exists.
 
-<!-- SCREENSHOT: dashboard in hardware mode -->
-<!-- SCREENSHOT: dashboard in no-hardware (educational) mode -->
+![Dashboard in hardware mode](images/dashboard.png)
 
 ---
 
@@ -90,8 +87,6 @@ hamburger toggle.
 
 The header shows the current screen's title and tagline; the status bar shows a live clock
 and the network/hardware state.
-
-<!-- SCREENSHOT: expanded nav rail -->
 
 ---
 
@@ -112,80 +107,87 @@ The at-a-glance hardware state (wireframe 01):
 
 Telemetry refreshes every second while the screen is visible.
 
-<!-- SCREENSHOT: dashboard gauges + thermal graph close-up -->
-
 ### 5.2 History
 
 The historical dossier for a machine (wireframe 02): title, period photograph (with licence
 attribution), description, references, and a **rotor/reflector specification table**
 generated from the variant model (real wirings + turnovers).
 
-<!-- SCREENSHOT: history dossier with rotor spec table -->
+![History dossier](images/history.png)
 
 ### 5.3 Configuration
 
-Configure the physical machine (wireframe 03): Historical/Custom mode toggle, per-rotor
-type + ring + start position, reflector selector, plugboard pair list, and a Saved
-Components drawer. **Apply to Machine** / **Save Config** build a `MachineDefinition` and
-send it to the device over the REST API.
+Configure the physical machine (wireframe 03): **Based on configuration** catalogue
+selector (any historical or custom definition — the pipeline prefills and rotor types
+lock to the variant), Historical/Custom mode toggle, per-rotor type + ring + start
+position, reflector selector, plugboard pair list, and a Saved Components drawer.
+**Apply to Machine** / **Save Config** build a `MachineDefinition` and send it to the
+device over the REST API.
 
-<!-- SCREENSHOT: configuration screen -->
+![Configuration screen](images/configuration.png)
 
 ### 5.4 Live Model
 
 The interactive Enigma simulator (wireframe 04) — the centrepiece visualisation:
 
+- The **3D Enigma viewport** (left) renders a low-poly machine — body, rotor windows,
+  plugboard, QWERTZ keyboard and hinged lampboard lid — with a pure software 3D renderer.
+  **Drag to rotate, scroll to zoom.** Pressing a key depresses its 3D key and lights the
+  matching 3D lamp; CLEAR extinguishes the lampboard.
 - Press any key on the **on-screen keyboard** (or use the machine) to encode. A glowing
-  **pulse animates along the signal path** — keyboard → plugboard → rotors → reflector →
-  and back out to the lampboard — highlighting each stage in flight.
+  **pulse animates along the signal path** (right) — keyboard → plugboard → rotors →
+  reflector → and back out to the lampboard — highlighting each stage in flight.
 - **EXPLODED VIEW** separates the component chain into a staggered exploded diagram.
 - The **lit lamp**, **rotor positions**, **active configuration**, and the plaintext /
   ciphertext logs update with every stroke.
 - In No-Hardware mode this runs the pure software model; with hardware connected it mirrors
   the physical machine.
 
-<!-- SCREENSHOT: live model with signal pulse mid-trace -->
-<!-- SCREENSHOT: live model exploded view -->
+![Live Model with 3D viewport and signal path](images/live_model.png)
 
 ### 5.5 Timeline
 
 Three horizontal, left-to-right **ruler-style timelines** over a shared 1918–1952 axis
 (wireframe 05): **German** (red), **Asian / Pacific** (orange) and **Allied** (blue). Toggle
-theatre filters, scroll horizontally, and click any year-proportional marker to read the
-event detail.
+theatre filters, **scroll horizontally, zoom with the mouse wheel** (12–120 px/year) and
+click any year-proportional marker to read the event detail.
 
-<!-- SCREENSHOT: timeline three-track view -->
+![Timeline three-track view](images/timeline.png)
 
 ### 5.6 Map
 
-An equirectangular **European-theatre map** (28°N–67°N, 15°W–45°E) with diamond pins
-projected from each location's lat/long (wireframe 06). Pins are colour-coded by alliance
-(blue = Allied, red = Axis) and the selected pin glows amber. The detail pane shows the
+An equirectangular **world topographic map** (CC BY-SA 4.0, Wikimedia Commons) drawn under
+a scale+translate camera: **scroll wheel zooms around the cursor, press-drag pans**, like a
+web map. Diamond pins project from each location's lat/long; pins are colour-coded by
+alliance (blue = Allied, red = Axis) and the selected pin glows amber. Pins live in a
+screen-space overlay so they stay constant size at any zoom. The detail pane shows the
 location's history and a place photo where available.
 
-<!-- SCREENSHOT: map with pins -->
+![Map with pins](images/map.png)
 
 ### 5.7 Profiles
 
-The people behind the machines (wireframe 07) — portrait, role and biography for each
-figure, with licence attribution where required.
+The people behind the machines (wireframe 07) — portrait, role and **full biography** for
+each figure (parsed from the content library), with licence attribution where required.
 
-<!-- SCREENSHOT: profiles screen with portrait -->
+![Profiles screen with portrait](images/profiles.png)
 
 ### 5.8 Configurations
 
-Pre-canned machine configurations (wireframe 08): the historical **Enigma I** replica plus
-**10 custom Base64-64 configurations** spanning 3–30 rotors (including a dual-plugboard
-variant). Select one to see its rotor count, owning variant and component pipeline, then
-**Load into Live Model** to run it in the simulator.
+Pre-canned **historical machine configurations** (wireframe 08): the five fully-pipelined
+machines the content library documents — **Enigma I**, **Enigma M4 (Shark)**, **Enigma G
+(Abwehr)**, **Zählwerk A28** and **Railway K** — plus descriptive entries for TypeX,
+SIGABA and NEMA pending published wirings. Select one and press **SET AS CURRENT
+CONFIGURATION** to hand it to the hardware **Configuration** screen, prefilled and ready to
+apply (edits you make there layer on top of the historical base).
 
-<!-- SCREENSHOT: configurations list + pipeline -->
+![Configurations list](images/configurations.png)
 
 ### 5.9 Settings
 
 Application, display and hardware connection settings, and the about page.
 
-<!-- SCREENSHOT: settings screen -->
+![Settings screen](images/settings.png)
 
 ---
 
@@ -214,16 +216,21 @@ stepping** and **two plugboard passes** placed anywhere between keyboard and lam
 
 ## 8. Capturing screenshots
 
-Screenshots for this guide should be captured from a running build:
+Screenshots for this guide are captured from a running build with the built-in
+PrintWindow harness (no extra tooling needed):
 
-1. `dotnet run --project .\src\Software\GUI_App\GUI_App\GUI_App.csproj`
-2. Navigate to the screen (use No-Hardware mode for the educational screens).
-3. Capture the window and save under `docs\images\` using the filename hinted at each
-   `<!-- SCREENSHOT: ... -->` marker, then replace the marker with
-   `![caption](images/<file>.png)`.
+1. Start the stand-in API:
+   `.\src\Software\GUI_App\EnigmaNG.HardwareApi\bin\Debug\net11.0\EnigmaNG.HardwareApi.exe`
+2. The app accepts a startup deep-link — `Enigmatic.exe --slice <SliceId>`
+   (`Dashboard`, `History`, `Configuration`, `LiveModel`, `Timeline`, `Map`, `Profiles`,
+   `Configurations`, `Settings`) — which opens that screen after hardware detection.
+3. Capture the window with `PrintWindow` (`PW_RENDERFULLCONTENT`) and save the PNG under
+   `docs\images\` with the filename used by the matching `![...](images/...)` reference.
+   The harness script used for the current captures is kept at
+   `%TEMP%\enigmatic-capture.ps1` (PowerShell; loops the nine screens, ~7 s each).
 
-> Note: automated headless screenshot capture is not yet wired up; captures are manual for
-> now. (A headless render harness is a candidate follow-up.)
+> New screens added later: add a `![caption](images/<file>.png)` reference in the screen
+> guide above and capture it with the same flow.
 
 ---
 

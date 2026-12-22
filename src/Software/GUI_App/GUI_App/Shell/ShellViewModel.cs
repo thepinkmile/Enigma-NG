@@ -43,6 +43,12 @@ public sealed partial class ShellViewModel : ObservableObject
     [ObservableProperty] private bool _isSplashVisible = true;
     [ObservableProperty] private bool _isNoHardwareMode;
     [ObservableProperty] private SliceId _activeSlice = SliceId.Dashboard;
+
+    /// <summary>
+    /// Optional startup deep-link (`--slice <id>`); honoured by <see cref="InitializeAsync"/>
+    /// so hardware detection does not clobber the requested screen.
+    /// </summary>
+    public SliceId? StartupSlice { get; set; }
     [ObservableProperty] private object? _currentSlice;
     [ObservableProperty] private string _headerTitle = "Dashboard";
     [ObservableProperty] private string _headerTagline = "System power, telemetry and hardware status";
@@ -206,7 +212,7 @@ public sealed partial class ShellViewModel : ObservableObject
         }
 
         IsSplashVisible = false;
-        Navigate(SliceId.Dashboard);
+        Navigate(StartupSlice ?? SliceId.Dashboard);
     }
 
     private static string FormatVersion()

@@ -1,7 +1,21 @@
 # docs/images
 
-Screenshots for `USAGE.md` live here. Capture them from a running build
-(`dotnet run --project ..\GUI_App\GUI_App.csproj`) and reference them from the guide as
-`![caption](images/<file>.png)`.
+Screenshots referenced from `../USAGE.md` live here. They were captured from a running
+build with the built-in Windows `PrintWindow` API (see *Capturing screenshots* in
+`../USAGE.md`) — no third-party tooling required.
 
-Suggested filenames are hinted at each `<!-- SCREENSHOT: ... -->` marker in `../USAGE.md`.
+Current captures (1280×720, stand-in hardware API running):
+
+| File | Screen |
+| --- | --- |
+| `dashboard.png` | Dashboard (hardware mode, live telemetry) |
+| `history.png` | Hardware — History dossier |
+| `configuration.png` | Hardware — Configuration |
+| `live_model.png` | Live Model (3D viewport + signal path) |
+| `timeline.png` | Educational — Timeline (three tracks) |
+| `map.png` | Educational — Map (world map + pins) |
+| `profiles.png` | Educational — Profiles |
+| `configurations.png` | Educational — Configurations |
+| `settings.png` | Settings |
+
+The app supports a `--slice <SliceId>` startup deep-link for automated capture.

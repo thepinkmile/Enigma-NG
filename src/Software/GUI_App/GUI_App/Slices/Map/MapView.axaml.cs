@@ -6,6 +6,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 
 namespace ThePinkMile.Enigmatic.Slices.Map;
 
@@ -40,6 +41,47 @@ public partial class MapView : UserControl
     private double _maxScale = 20;
     private bool _cameraReady;
 
+    private static Bitmap? _worldMap;
+
+    /// <summary>
+    /// Loads the embedded world map. The <see cref="Bitmap"/> string constructor only
+    /// accepts filesystem paths, so embedded assets must go through
+    /// <see cref="Avalonia.Platform.AssetLoader.Open"/>.
+    /// </summary>
+    private static Bitmap LoadWorldMap()
+    {
+        if (_worldMap is not null)
+        {
+            return _worldMap;
+        }
+
+        try
+        {
+            using var stream = AssetLoader.Open(new Uri("avares://Enigmatic/Assets/Images/equirect-world-topographic.jpg"));
+            _worldMap = new Bitmap(stream);
+        }
+        catch (Exception)
+        {
+            // Missing-asset fallback: flat dark tile so the UI still renders.
+            var fb = new WriteableBitmap(
+                new PixelSize(1, 1),
+                new Vector(96, 96),
+                Avalonia.Platform.PixelFormat.Bgra8888,
+                AlphaFormat.Opaque);
+            var pixel = new byte[] { 0x12, 0x1A, 0x00, 0xFF };
+            using var locked = fb.Lock();
+            for (var i = 0; i < pixel.Length; i++)
+            {
+                System.Runtime.InteropServices.Marshal.WriteByte(
+                    new IntPtr(locked.Address.ToInt64() + i), pixel[i]);
+            }
+
+            _worldMap = fb;
+        }
+
+        return _worldMap;
+    }
+
     private sealed record PinEntry(
         MachineLocation Location,
         Button Pin,
@@ -56,7 +98,7 @@ public partial class MapView : UserControl
         world.RenderTransform = new TransformGroup { Children = { _scale, _translate } };
         var image = new Image
         {
-            Source = new Bitmap("avares://Enigmatic/Assets/Images/equirect-world-topographic.jpg"),
+            Source = LoadWorldMap(),
             Width = MapViewModel.WorldWidth,
             Height = MapViewModel.WorldHeight,
             Stretch = Stretch.Fill,

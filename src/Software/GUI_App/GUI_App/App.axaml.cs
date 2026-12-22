@@ -29,6 +29,19 @@ public partial class App : Application
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
+            // Optional startup deep-link: `--slice <SliceId>` opens a specific screen
+            // after hardware detection (used by the screenshot harness in docs).
+            var shell = Services.GetRequiredService<ShellViewModel>();
+            var args = Environment.GetCommandLineArgs();
+            for (var i = 0; i < args.Length - 1; i++)
+            {
+                if (args[i] == "--slice" && Enum.TryParse<SliceId>(args[i + 1], true, out var slice))
+                {
+                    shell.StartupSlice = slice;
+                    break;
+                }
+            }
+
             desktop.MainWindow = Services.GetRequiredService<MainWindow>();
         }
 
