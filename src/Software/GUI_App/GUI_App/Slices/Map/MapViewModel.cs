@@ -70,6 +70,18 @@ public sealed partial class MapViewModel : ObservableObject
         new("Lorient", "France",
             "Atlantic U-boat base whose Enigma traffic was a primary target of Allied cryptanalysis.",
             47.75, -3.37, Alliance.Axis, 4),
+        new("London", "United Kingdom",
+            "Broadway Buildings was GC&CS's home before the move to Bletchley Park; ultra was distributed from the capital.",
+            51.51, -0.13, Alliance.Allied, 2),
+        new("Cambridge", "United Kingdom",
+            "Welchman, Alexander and Milner-Barry — university men recruited into Bletchley's huts — came via Cambridge.",
+            52.20, 0.12, Alliance.Allied, 3),
+        new("Bydgoszcz", "Poland",
+            "Polish Cipher Bureau station where Rejewski, Różycki and Zygalski broke the Enigma in 1932.",
+            53.12, 18.00, Alliance.Allied, 2),
+        new("Cape Matapan", "Greece",
+            "First naval battle decided by Enigma intelligence (March 1941), on decrypts of Italian naval signals.",
+            34.90, 22.40, Alliance.Allied, 1),
     ];
 
     public MapViewModel() => Selected = Locations[0];
