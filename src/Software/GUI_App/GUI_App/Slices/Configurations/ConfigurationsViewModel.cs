@@ -14,13 +14,15 @@ namespace ThePinkMile.Enigmatic.Slices.Configurations;
 /// <param name="RotorCount">Rotor stages (0 when unknown/descriptive-only).</param>
 /// <param name="VariantName">Machine-component family label.</param>
 /// <param name="Definition">The full pipeline, or null for descriptive-only entries.</param>
+/// <param name="Photo">Optional period photograph (embedded asset filename) for the detail pane.</param>
 public sealed record MachineConfiguration(
     string Name,
     string Era,
     string Description,
     int RotorCount,
     string VariantName,
-    MachineDefinition? Definition);
+    MachineDefinition? Definition,
+    string? Photo = null);
 
 /// <summary>
 /// Educational Configurations slice (wireframe 08): the historical machines only, per owner
@@ -41,7 +43,7 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
 
     private static readonly VariantRegistry s_registry = VariantRegistry.CreateWithBuiltIns();
 
-    [NotifyPropertyChangedFor(nameof(SelectedStages), nameof(HasStages), nameof(CanSetCurrent), nameof(SelectedRotorSpecs))]
+    [NotifyPropertyChangedFor(nameof(SelectedStages), nameof(HasStages), nameof(CanSetCurrent), nameof(SelectedRotorSpecs), nameof(HasPhoto))]
     [ObservableProperty] private MachineConfiguration? _selected;
 
     public IReadOnlyList<MachineConfiguration> Configurations { get; } = Build();
@@ -54,6 +56,9 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
 
     /// <summary>True when the selected configuration can be set as the current machine configuration.</summary>
     public bool CanSetCurrent => Selected?.Definition is not null;
+
+    /// <summary>True when the selected configuration has a period photograph to show.</summary>
+    public bool HasPhoto => !string.IsNullOrEmpty(Selected?.Photo);
 
     /// <summary>Wireframe-08 rotor/reflector specification table: wiring ids plus turnover
     /// letters resolved from the owning variants (fixed rotors and plugboards annotated).</summary>
@@ -141,21 +146,22 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
         var list = new List<MachineConfiguration>();
 
         // Historical machines with full library-sourced pipelines (ConfigurationCatalog).
-        var historical = new (string Id, string Era)[]
+        // Photo = period photograph from the content library (src\Data\images, licence-tracked).
+        var historical = new (string Id, string Era, string? Photo)[]
         {
-            ("enigma-i-wehrmacht", "German Military, 1928–1945"),
-            ("enigma-m4-naval", "Kriegsmarine (Shark), 1942–1945"),
-            ("enigma-g-abwehr", "Abwehr intelligence, c. 1939–1945"),
-            ("enigma-zaehlwerk-a28", "Commercial / Abwehr, 1930s"),
-            ("enigma-k-railway", "Reichsbahn ('Rocket'), 1942–1945"),
+            ("enigma-i-wehrmacht", "German Military, 1928–1945", "enigma-i-Wehrmacht.jpg"),
+            ("enigma-m4-naval", "Kriegsmarine (Shark), 1942–1945", "enigma-m4-naval.jpg"),
+            ("enigma-g-abwehr", "Abwehr intelligence, c. 1939–1945", "enigma-g-abwehr.jpg"),
+            ("enigma-zaehlwerk-a28", "Commercial / Abwehr, 1930s", null),
+            ("enigma-k-railway", "Reichsbahn ('Rocket'), 1942–1945", null),
         };
 
-        foreach (var (id, era) in historical)
+        foreach (var (id, era, photo) in historical)
         {
             var def = ConfigurationCatalog.All.Single(d => d.Id == id);
             var rotorCount = def.Stages.Count(s => s.Kind == MachineStageKind.Rotor);
             list.Add(new MachineConfiguration(
-                def.Name, era, def.Description, rotorCount, "Enigma (Latin 26)", def));
+                def.Name, era, def.Description, rotorCount, "Enigma (Latin 26)", def, photo));
         }
 
         // Descriptive historical machines — wiring not in the content library (different

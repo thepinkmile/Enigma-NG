@@ -58,6 +58,13 @@
                             IsVisible="{Binding CanSetCurrent}" HorizontalAlignment="Left" Margin="0,0,0,12"
                             ToolTip.Tip="Hand this configuration to the Hardware Configuration page, ready to apply" />
 
+                    <!-- Period photograph (wireframe 08) -->
+                    <Border Height="180" Margin="0,0,0,12" CornerRadius="6" ClipToBounds="True"
+                            Background="#001A12" IsVisible="{Binding HasPhoto}">
+                        <Image Source="{Binding Selected.Photo, Converter={x:Static controls:EmbeddedImageConverter.Instance}}"
+                               Stretch="UniformToFill" />
+                    </Border>
+
                     <TextBlock Text="{Binding Selected.Description}" FontSize="12" Foreground="#AAAAAA" TextWrapping="Wrap" />
 
                     <!-- Visual pipeline representation -->
