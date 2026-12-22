@@ -7,8 +7,26 @@
         <StyleInclude Source="avares://Material.Styles/MaterialToolKit.xaml" />
     </Application.Styles>
 
-    <!-- NOTE: the Enigma-NG wireframe palette lives in Shell/MainWindow.axaml
-         (Window.Resources), not here: Avalonia does not resolve {StaticResource}
-         from application level inside Style setters. Every slice renders inside
-         the shell window, so window-scoped resources reach all of them. -->
+    <!-- Enigma-NG wireframe palette (design/Software/GUI_App/Wireframes/00-app-shell.drawio).
+         Application level: {StaticResource} in root-level element attributes and bindings
+         resolves here for every control. NOTE: {StaticResource} inside Style setters does
+         NOT walk the resource tree (Avalonia limitation) — style setters elsewhere use the
+         literal hex values instead. See TASK_LOG A-010. -->
+    <Application.Resources>
+        <SolidColorBrush x:Key="CanvasBg" Color="#002B22" />
+        <SolidColorBrush x:Key="RailBg" Color="#004D40" />
+        <SolidColorBrush x:Key="RailBorder" Color="#003530" />
+        <SolidColorBrush x:Key="HeaderBg" Color="#003D33" />
+        <SolidColorBrush x:Key="StatusBg" Color="#001F18" />
+        <SolidColorBrush x:Key="SubNavBg" Color="#003D33" />
+        <SolidColorBrush x:Key="Accent" Color="#FFB300" />
+        <SolidColorBrush x:Key="AccentText" Color="#000000" />
+        <SolidColorBrush x:Key="NavText" Color="#80CBC4" />
+        <SolidColorBrush x:Key="ToggleBg" Color="#005D4F" />
+        <SolidColorBrush x:Key="ToggleBorder" Color="#006655" />
+        <SolidColorBrush x:Key="Divider" Color="#005D4F" />
+        <SolidColorBrush x:Key="MutedText" Color="#3D6B60" />
+        <SolidColorBrush x:Key="VersionText" Color="#607D8B" />
+        <SolidColorBrush x:Key="ContentBorder" Color="#004D40" />
+    </Application.Resources>
 </Application>

@@ -48,17 +48,21 @@ file sealed class StubHardwareClient : IHardwareClient
 
 public class SmokeUiTests
 {
-    private static ShellViewModel CreateShell(bool hardwareDetected) => new(
-        new StubHardwareClient { Detected = hardwareDetected },
-        new DashboardViewModel(),
-        new HistoryViewModel(),
-        new ConfigurationViewModel(),
-        new LiveModelViewModel(),
-        new TimelineViewModel(),
-        new MapViewModel(),
-        new ProfilesViewModel(),
-        new ConfigurationsViewModel(),
-        new SettingsViewModel());
+    private static ShellViewModel CreateShell(bool hardwareDetected)
+    {
+        var client = new StubHardwareClient { Detected = hardwareDetected };
+        return new ShellViewModel(
+            client,
+            new DashboardViewModel(client),
+            new HistoryViewModel(),
+            new ConfigurationViewModel(),
+            new LiveModelViewModel(),
+            new TimelineViewModel(),
+            new MapViewModel(),
+            new ProfilesViewModel(),
+            new ConfigurationsViewModel(),
+            new SettingsViewModel());
+    }
 
     [AvaloniaFact]
     public void MainWindow_Opens_With_Title()

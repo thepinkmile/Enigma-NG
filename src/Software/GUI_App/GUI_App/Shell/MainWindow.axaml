@@ -16,32 +16,15 @@
         Width="1280" Height="720"
         Background="{StaticResource CanvasBg}">
 
-    <!-- Enigma-NG wireframe palette (design/Software/GUI_App/Wireframes/00-app-shell.drawio).
-         Window-scoped so Style setters and every child slice resolve them deterministically. -->
-    <Window.Resources>
-        <SolidColorBrush x:Key="CanvasBg" Color="#002B22" />
-        <SolidColorBrush x:Key="RailBg" Color="#004D40" />
-        <SolidColorBrush x:Key="RailBorder" Color="#003530" />
-        <SolidColorBrush x:Key="HeaderBg" Color="#003D33" />
-        <SolidColorBrush x:Key="StatusBg" Color="#001F18" />
-        <SolidColorBrush x:Key="SubNavBg" Color="#003D33" />
-        <SolidColorBrush x:Key="Accent" Color="#FFB300" />
-        <SolidColorBrush x:Key="AccentText" Color="#000000" />
-        <SolidColorBrush x:Key="NavText" Color="#80CBC4" />
-        <SolidColorBrush x:Key="ToggleBg" Color="#005D4F" />
-        <SolidColorBrush x:Key="ToggleBorder" Color="#006655" />
-        <SolidColorBrush x:Key="Divider" Color="#005D4F" />
-        <SolidColorBrush x:Key="MutedText" Color="#3D6B60" />
-        <SolidColorBrush x:Key="VersionText" Color="#607D8B" />
-        <SolidColorBrush x:Key="ContentBorder" Color="#004D40" />
-    </Window.Resources>
-
+    <!-- Palette comes from App.axaml <Application.Resources> (root-level attributes and
+         bindings resolve there). Style setters below use literal hex because {StaticResource}
+         in setters does not walk the resource tree (TASK_LOG A-010). -->
     <Window.Styles>
         <Style Selector="Button.railToggle /template/ ContentPresenter">
-            <Setter Property="Background" Value="{StaticResource ToggleBg}" />
+            <Setter Property="Background" Value="#005D4F" />
         </Style>
         <Style Selector="Button.railToggle:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="{StaticResource ToggleBorder}" />
+            <Setter Property="Background" Value="#006655" />
         </Style>
         <Style Selector="Button.railNav">
             <Setter Property="Padding" Value="16,10" />
@@ -52,7 +35,7 @@
             <Setter Property="Background" Value="Transparent" />
         </Style>
         <Style Selector="Button.railNav:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="{StaticResource ToggleBg}" />
+            <Setter Property="Background" Value="#005D4F" />
         </Style>
         <Style Selector="Button.railSubNav">
             <Setter Property="Padding" Value="28,7" />
@@ -64,7 +47,7 @@
             <Setter Property="Background" Value="Transparent" />
         </Style>
         <Style Selector="Button.railSubNav:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="{StaticResource ToggleBg}" />
+            <Setter Property="Background" Value="#005D4F" />
         </Style>
     </Window.Styles>
 

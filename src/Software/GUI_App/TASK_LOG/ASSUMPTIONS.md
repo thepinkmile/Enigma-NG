@@ -119,17 +119,21 @@
   these bindings keep working (bool → visible).
 - **Commit:** M3 commit `78c22e7`.
 
-## A-010 — Wireframe palette is window-scoped, not application-scoped
+## A-010 — Palette lives at application level; Style setters use literal hex
 
-- **What:** the 15 palette brushes (CanvasBg, RailBg, Accent, …) live in
-  `Shell/MainWindow.axaml` `<Window.Resources>`, not `<Application.Resources>`.
-- **Why:** Avalonia does not resolve `{StaticResource}` from application level inside Style
-  setters (the headless UI test failed with "Static resource 'ToggleBg' not found" at the app
-  level). Window scope resolves deterministically for the shell's styles and every child slice
-  (all slices render inside the shell window).
-- **Effect if changed:** a slice rendered outside the shell window would lose palette access —
-  not a supported scenario.
-- **Commit:** M3 commit `78c22e7`.
+- **What:** the 15 palette brushes (CanvasBg, RailBg, Accent, …) live in `App.axaml`
+  `<Application.Resources>`. Root-level element attributes and bindings reference them via
+  `{StaticResource}` everywhere. `{StaticResource}` inside **Style setters** does NOT resolve
+  (it does not walk the resource tree at populate time), so style setters use the literal hex
+  values instead (e.g. `#005D4F`, `#80CBC4`).
+- **Why:** empirically established across two failures: (1) app-level palette + window Style
+  setter → "Static resource 'ToggleBg' not found"; (2) window-level palette + child UserControl
+  Style setter → "Static resource 'NavText' not found". Root-level attributes resolve against
+  the application level in both cases.
+- **Effect if changed:** if the palette changes, the literal-hex Style setters must be updated
+  in lockstep (MainWindow rail-toggle/railNav/railSubNav states, Dashboard panelTitle/panel).
+  A future Avalonia that fixes setter resolution would let these revert to `{StaticResource}`.
+- **Commit:** M3 commit `78c22e7` (window-scoped attempt); final form lands with M4a.
 
 ## A-011 — GUI duplicates the REST DTOs instead of referencing EnigmaNG.HardwareApi
 
