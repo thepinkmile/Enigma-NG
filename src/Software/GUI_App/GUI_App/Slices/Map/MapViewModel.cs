@@ -2,30 +2,83 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace GUI_App.Slices.Map;
 
+/// <summary>Which side a location belonged to (drives pin colour).</summary>
+public enum Alliance
+{
+    Allied,
+    Axis,
+}
+
 /// <summary>A location relevant to Enigma / cipher-machine history.</summary>
 /// <param name="Name">Place name.</param>
 /// <param name="Country">Country.</param>
 /// <param name="Description">Representative detail (content-library research pass will expand).</param>
-public sealed record MachineLocation(string Name, string Country, string Description);
+/// <param name="Latitude">Latitude in degrees (positive north).</param>
+/// <param name="Longitude">Longitude in degrees (positive east).</param>
+/// <param name="Alliance">Side of the conflict (pin colour).</param>
+/// <param name="EventCount">Number of associated events (shown under the pin).</param>
+/// <param name="Image">Embedded place photo filename under Assets/Images, or null.</param>
+public sealed record MachineLocation(
+    string Name,
+    string Country,
+    string Description,
+    double Latitude,
+    double Longitude,
+    Alliance Alliance,
+    int EventCount,
+    string? Image = null);
 
 /// <summary>
-/// Educational Map slice (wireframe 06): where the machines were built, used and broken,
-/// with a location detail pane. The map surface itself is a placeholder for M4; the
-/// content-library research pass will supply richer per-location histories from <c>src\Data</c>.
+/// Educational Map slice (wireframe 06): where the machines were built, used and broken.
+/// The centre pane is an equirectangular European-theatre map (28°N–67°N, 15°W–45°E) with
+/// diamond pins projected from lat/long, colour-coded by alliance and highlighted when
+/// selected. Place photos come from <c>src\Data\images</c> where available.
 /// </summary>
 public sealed partial class MapViewModel : ObservableObject
 {
+    /// <summary>European-theatre window shown by the map (wireframe 06 info bar).</summary>
+    public const double MinLat = 28, MaxLat = 67, MinLon = -15, MaxLon = 45;
+
     [ObservableProperty] private MachineLocation? _selected;
 
     public IReadOnlyList<MachineLocation> Locations { get; } =
     [
-        new("Bletchley Park", "United Kingdom", "Headquarters of Britain's Government Code and Cypher School; home of the Bombe and the Enigma-breaking effort."),
-        new("Berlin", "Germany", "Centre of Enigma manufacture, distribution and military cipher administration."),
-        new("Poznań / Warsaw", "Poland", "The Polish Cipher Bureau achieved the first reconstruction of the Enigma's wiring in the early 1930s."),
-        new("Paris", "France", "Host to the German military cipher school and, today, an Enigma museum collection."),
-        new("Washington, D.C.", "United States", "US signals intelligence and the development of the heavier SIGABA rotor machine."),
-        new("Lorient / La Pallice", "France", "Atlantic U-boat bases whose traffic was a primary target of Allied Enigma cryptanalysis."),
+        new("Bletchley Park", "United Kingdom",
+            "Headquarters of Britain's Government Code and Cypher School; home of the Bombe and the Enigma-breaking effort.",
+            52.0, -0.74, Alliance.Allied, 8, "bletchley-park-mansion.jpg"),
+        new("Berlin", "Germany",
+            "Centre of Enigma manufacture, distribution and military cipher administration.",
+            52.52, 13.40, Alliance.Axis, 6),
+        new("Warsaw", "Poland",
+            "The Polish Cipher Bureau achieved the first reconstruction of the Enigma's wiring in the early 1930s.",
+            52.23, 21.01, Alliance.Allied, 4),
+        new("Paris", "France",
+            "Host to the German military cipher school and, today, an Enigma museum collection.",
+            48.86, 2.35, Alliance.Allied, 5),
+        new("Moscow", "USSR",
+            "Soviet-side cipher cooperation and Lend-Lease communications during the war.",
+            55.75, 37.62, Alliance.Allied, 3),
+        new("Rome", "Italy",
+            "Regia Marineria cipher machines and Italian Enigma variants across the Mediterranean theatre.",
+            41.90, 12.50, Alliance.Axis, 3),
+        new("Cairo", "Egypt",
+            "North African theatre cryptanalysis; signals intelligence from the desert war.",
+            30.04, 31.24, Alliance.Allied, 2),
+        new("Gleiwitz", "Germany",
+            "Cipher-machine manufacture and the Abwehr's research establishment in Silesia.",
+            50.29, 18.67, Alliance.Axis, 1),
+        new("Lorient", "France",
+            "Atlantic U-boat base whose Enigma traffic was a primary target of Allied cryptanalysis.",
+            47.75, -3.37, Alliance.Axis, 4),
     ];
 
     public MapViewModel() => Selected = Locations[0];
+
+    /// <summary>Equirectangular projection: longitude → x pixel within the map width.</summary>
+    public double ProjectX(double longitude, double width) =>
+        (longitude - MinLon) / (MaxLon - MinLon) * width;
+
+    /// <summary>Equirectangular projection: latitude → y pixel within the map height.</summary>
+    public double ProjectY(double latitude, double height) =>
+        (MaxLat - latitude) / (MaxLat - MinLat) * height;
 }

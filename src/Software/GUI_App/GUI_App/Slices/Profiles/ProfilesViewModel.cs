@@ -6,12 +6,19 @@ namespace GUI_App.Slices.Profiles;
 /// <param name="Name">Full name.</param>
 /// <param name="Role">Nationality / role label.</param>
 /// <param name="Description">Representative detail (content-library research pass will expand).</param>
-public sealed record CipherProfile(string Name, string Role, string Description);
+/// <param name="Image">Embedded portrait filename under Assets/Images, or null for a placeholder.</param>
+/// <param name="Attribution">Licence attribution shown under the portrait (null when none required).</param>
+public sealed record CipherProfile(
+    string Name,
+    string Role,
+    string Description,
+    string? Image = null,
+    string? Attribution = null);
 
 /// <summary>
 /// Educational Profiles slice (wireframe 07): the people and operators behind the machines,
-/// with a profile detail pane. Representative figures are included; the content-library
-/// research pass will expand these from <c>src\Data</c> (which already holds portrait images).
+/// with a profile detail pane. Portraits are the PD / CC / CC0 assets in <c>src\Data\images</c>
+/// (see manifest.md); the content-library research pass will expand the biographies.
 /// </summary>
 public sealed partial class ProfilesViewModel : ObservableObject
 {
@@ -19,12 +26,42 @@ public sealed partial class ProfilesViewModel : ObservableObject
 
     public IReadOnlyList<CipherProfile> Profiles { get; } =
     [
-        new("Marian Rejewski", "Poland — Mathematician", "First to reconstruct the Enigma's rotor wiring using permutation theory, alongside Różycki and Zygalski."),
-        new("Alan Turing", "United Kingdom — Mathematician", "Designed the Bombe at Bletchley Park and shaped the cryptanalytic effort and the theory of computation."),
-        new("Gordon Welchman", "United Kingdom — Mathematician", "Added the diagonal board to the Bombe, dramatically accelerating Enigma attack."),
-        new("Arvid Damm", "Sweden — Engineer", "Swedish engineer whose Enigma AB laid the groundwork for the commercial rotor machine."),
-        new("Willi Korn", "Germany — Engineer", "Deutsche Werk's engineer who drove the commercial and military development of Enigma."),
-        new("Frank Rowlett", "United States — Cryptanalyst", "Key figure in US signals intelligence and the heavier SIGABA rotor machine."),
+        new("Arthur Scherbius", "Germany — Engineer",
+            "Patented the Enigma cipher machine in 1918; his Chiffriermaschinen AG brought the rotor machine to market.",
+            "arthur-scherbius.jpg"),
+        new("Marian Rejewski", "Poland — Mathematician",
+            "First to reconstruct the Enigma's rotor wiring using permutation theory, alongside Różycki and Zygalski.",
+            "marian-rejewski.jpg", "Marian Rejewski's daughter / CC BY-SA 4.0, via Wikimedia Commons"),
+        new("Jerzy Różycki", "Poland — Mathematician",
+            "Polish Cipher Bureau cryptanalyst who, with Rejewski, broke the military Enigma's wiring in 1932.",
+            "jerzy-rozycki.jpg"),
+        new("Henryk Zygalski", "Poland — Mathematician",
+            "Designed the perforated 'Zygalski sheets' that helped the Poles read Enigma messages before 1939.",
+            "henryk-zygalski.jpg"),
+        new("Alan Turing", "United Kingdom — Mathematician",
+            "Designed the Bombe at Bletchley Park and shaped the cryptanalytic effort and the theory of computation.",
+            "alan-turing.jpg"),
+        new("Hugh Alexander", "United Kingdom — Cryptanalyst",
+            "Chess champion turned Bletchley Park head of research; later Chief of Staff at GCHQ.",
+            "hugh-alexander.jpg", "CC0, via Wikimedia Commons"),
+        new("William Friedman", "United States — Cryptanalyst",
+            "Co-founder of US signals intelligence; led American cryptanalysis and the SIGABA programme.",
+            "william-friedman.jpg", "PD-USGov-NSA"),
+        new("Winston Churchill", "United Kingdom — Prime Minister",
+            "Championed ultra intelligence and its secrecy during the Second World War.",
+            "winston-churchill.jpg", "Library of Congress Prints & Photographs Division"),
+        new("Charles Babbage", "United Kingdom — Polymath",
+            "Victorian computing pioneer whose design lineage runs through to the rotor machines.",
+            "charles-babbage.jpg"),
+        new("Charles Wheatstone", "United Kingdom — Scientist",
+            "Telegraph and bridgecipher pioneer; a figure in the lineage of British codebreaking.",
+            "charles-wheatstone.jpg"),
+        new("Blaise de Vigenère", "France — Diplomat",
+            "Renaissance diplomat described as the author of the polyalphabetic 'cipher of the kings'.",
+            "blaise-de-vigenere.jpg"),
+        new("Al-Kindi", "Abbasid court — Polymath",
+            "9th-century polymath whose manuscript laid out the first known framework for cryptanalysis.",
+            "al-kindi-manuscript.png"),
     ];
 
     public ProfilesViewModel() => Selected = Profiles[0];

@@ -33,4 +33,13 @@
     <ProjectReference Include="..\EnigmaNG.HardwareContracts\EnigmaNG.HardwareContracts.csproj" />
   </ItemGroup>
 
+  <!-- Educational image assets (portraits, machine photos, locations) live in the shared
+       content library at src\Data\images and are embedded as Avalonia resources (linked, not
+       copied) so the app can show them via avares:// without a runtime file dependency.
+       Only PD / CC / CC0 / OGL licensed files are present (see src\Data\images\manifest.md). -->
+  <ItemGroup>
+    <AvaloniaResource Include="..\..\..\Data\images\*.jpg" Link="Assets\Images\%(Filename)%(Extension)" />
+    <AvaloniaResource Include="..\..\..\Data\images\*.png" Link="Assets\Images\%(Filename)%(Extension)" />
+  </ItemGroup>
+
 </Project>

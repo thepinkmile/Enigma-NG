@@ -27,6 +27,12 @@ public sealed class HistoryViewModel
     public string ImageCaption { get; } =
         "Enigma I three-rotor machine — standard Wehrmacht / Luftwaffe issue, c. 1940";
 
+    /// <summary>Embedded period photograph (Assets/Images); see src\Data\images\manifest.md.</summary>
+    public string Image { get; } = "enigma-i-Wehrmacht.jpg";
+
+    public string ImageAttribution { get; } =
+        "Alessandro Nassiri / Museo Nazionale Scienza e Tecnologia Leonardo da Vinci / CC BY-SA, via Wikimedia Commons";
+
     /// <summary>Representative historical description (content-library research pass will expand per machine).</summary>
     public IReadOnlyList<string> Description { get; } =
     [

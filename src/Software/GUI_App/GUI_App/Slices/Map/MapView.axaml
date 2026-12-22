@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:GUI_App.Slices.Map"
+             xmlns:controls="using:GUI_App.Controls"
              x:Class="GUI_App.Slices.Map.MapView"
              x:DataType="vm:MapViewModel">
 
@@ -15,24 +16,25 @@
     </UserControl.Styles>
 
     <Grid ColumnDefinitions="*,380" Margin="20,16">
-        <!-- Map surface placeholder -->
-        <Border Grid.Column="0" Background="#001A12" BorderBrush="#004D40" BorderThickness="1"
-                CornerRadius="8" Margin="0,0,12,0" MinHeight="360">
-            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="8">
-                <TextBlock Text="[ WORLD MAP — location markers ]" FontSize="14" Foreground="#3D6B60" HorizontalAlignment="Center" />
-                <TextBlock Text="Select a location from the list to see its history." FontSize="11"
-                           Foreground="#2A5040" HorizontalAlignment="Center" />
-            </StackPanel>
-        </Border>
+        <!-- Map surface (centre pane): equirectangular European-theatre map with pins -->
+        <Grid Grid.Column="0" RowDefinitions="*,Auto" Margin="0,0,12,0">
+            <Border Grid.Row="0" Background="#001A12" BorderBrush="#004D40" BorderThickness="1"
+                    CornerRadius="8" MinHeight="360">
+                <Canvas x:Name="MapCanvas" ClipToBounds="True" />
+            </Border>
+            <TextBlock Grid.Row="1" FontSize="11" Foreground="#80CBC4" Margin="4,6,0,0"
+                       Text="Showing: European Theater  |  28°N – 67°N, 15°W – 45°E" />
+        </Grid>
 
         <!-- Location list + detail -->
         <StackPanel Grid.Column="1" Spacing="12">
             <ListBox ItemsSource="{Binding Locations}" SelectedItem="{Binding Selected}"
-                     MaxHeight="220" Background="Transparent" BorderBrush="#004D40">
+                     MaxHeight="200" Background="Transparent" BorderBrush="#004D40">
                 <ListBox.ItemTemplate>
                     <DataTemplate DataType="{x:Type vm:MachineLocation}">
                         <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,3">
-                            <TextBlock Text="◉" FontSize="11" Foreground="#FFB300" />
+                            <Ellipse Width="10" Height="10" VerticalAlignment="Center"
+                                     Fill="{Binding Alliance, Converter={x:Static vm:AllianceToBrushConverter.Instance}}" />
                             <TextBlock Text="{Binding Name}" FontSize="12" Foreground="#80CBC4" />
                             <TextBlock Text="{Binding Country}" FontSize="10" Foreground="#3D6B60" />
                         </StackPanel>
@@ -44,7 +46,17 @@
                 <StackPanel>
                     <TextBlock Text="{Binding Selected.Name}" FontSize="16" FontWeight="Bold" Foreground="White" />
                     <TextBlock Text="{Binding Selected.Country}" FontSize="11" Foreground="#FFB300" Margin="0,2,0,8" />
+
+                    <!-- Place photo (when available) -->
+                    <Border Height="140" Background="#002B22" CornerRadius="6" Margin="0,0,0,10"
+                            IsVisible="{Binding Selected.Image, Converter={x:Static controls:StringToBoolConverter.Instance}}">
+                        <Image Source="{Binding Selected.Image, Converter={x:Static controls:EmbeddedImageConverter.Instance}}"
+                               Stretch="UniformToFill" />
+                    </Border>
+
                     <TextBlock Text="{Binding Selected.Description}" FontSize="11" Foreground="#AAAAAA" TextWrapping="Wrap" />
+                    <TextBlock Margin="0,10,0,0" FontSize="10" Foreground="#3D6B60"
+                               Text="{Binding Selected.EventCount, StringFormat={}{0} event(s) associated}}" />
                 </StackPanel>
             </Border>
         </StackPanel>
