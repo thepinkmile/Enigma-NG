@@ -19,7 +19,7 @@ public class SimulatorTests
     private static MachineSimulator EnigmaI(Wiring fast, Wiring middle, Wiring slow,
         int fastPos, int midPos, int slowPos, int fastRing, int midRing, int slowRing,
         Wiring? reflector = null, (int, int)[]? plugPairs = null, bool plugboardAfterReflector = false,
-        int fastTurn = 21, int midTurn = 4, int slowTurn = 16)
+        int fastTurn = 21, int midTurn = 4, int slowTurn = 16, Wiring? plugboardWiring = null)
     {
         var rotors = new[]
         {
@@ -28,7 +28,7 @@ public class SimulatorTests
             MachineStage.RotorStage_(new RotorStage(slow, slowTurn, slowPos, slowRing), "slow")
         };
 
-        var plugboard = MachineStage.Plugboard(Wiring.FromPairs(26, plugPairs ?? []));
+        var plugboard = MachineStage.Plugboard(plugboardWiring ?? Wiring.FromPairs(26, plugPairs ?? []));
         var reflect = MachineStage.Reflector(reflector ?? Ukwb);
 
         List<MachineStage> middleStages = plugboardAfterReflector
@@ -55,13 +55,13 @@ public class SimulatorTests
     [Fact]
     public void Plugboard_Round_Trips_And_Stays_Symmetric()
     {
-        // NOTE: the CodeBreakers reference plugboard is ASYMMETRIC (one-directional
-        // connections), which is not how a real Enigma plugboard works — see TASK_LOG A-006.
-        // This model enforces the historical symmetric involution, so plugboard golden
-        // vectors from the reference oracle are deliberately NOT reused. Instead we assert
-        // the properties a correct plugboard machine must have:
-        //  1. the plugboard wiring is an involution (enforced at stage construction),
-        //  2. encode -> reset -> decode round-trips for any plugboard configuration.
+        // NOTE (A-006 resolved): the owner's physical plugboard is a ONE-WAY traversal;
+        // historical machines are mimicked by configuring two passes with opposing (inverse)
+        // wirings. The model accepts ANY permutation at plugboard construction. This test uses
+        // a symmetric involution (Wiring.FromPairs) — the historical convenience — because
+        // encode -> reset -> decode reciprocity holds for involutions. One-way plugboards are
+        // accepted and deterministic but not self-reciprocal (see OneWay_Plugboard_* tests).
+        // Plugboard golden vectors from the CodeBreakers oracle are deliberately NOT reused.
         var sim = EnigmaI(RotorIII, RotorII, RotorI, 0, 0, 0, 0, 0, 0, plugPairs: [(0, 1), (2, 3)]);
         const string plain = "HELLOWORLD"; // no spaces: the alphabet has no space character
         var cipher = sim.ExecuteText(plain);
@@ -73,6 +73,37 @@ public class SimulatorTests
         var cipher2 = sim2.ExecuteText(plain);
         sim2.ResetRotorPositions(3, 1, 2);
         Assert.Equal(plain, sim2.ExecuteText(cipher2));
+    }
+
+    [Fact]
+    public void OneWay_Plugboard_Is_Accepted_And_TwoInverse_Passes_Are_Reciprocal()
+    {
+        // A-006 (resolved): the owner's plugboard is a one-way traversal, so ANY permutation
+        // is valid at construction. Build a genuinely asymmetric wiring and its inverse — the
+        // two-pass pattern used to mimic historical machines.
+        const int size = 26;
+        var oneWay = new Wiring(Enumerable.Range(0, size).Select(i => (i * 7 + 3) % size).ToArray());
+        Assert.False(oneWay.IsInvolution, "sanity: this wiring should be one-way.");
+        var inverse = oneWay.Inverse();
+
+        // Construction must not throw for a one-way wiring.
+        var stage = MachineStage.Plugboard(oneWay);
+        Assert.NotNull(stage.Pairing);
+
+        // Two inverse passes compose to the identity at the plugboard: P then P^-1 = identity.
+        for (var i = 0; i < size; i++)
+        {
+            Assert.Equal(i, inverse[oneWay[i]]);
+        }
+
+        // End-to-end: a machine with a one-way plugboard encodes deterministically
+        // (same plaintext + same rotor start -> same ciphertext), even though it is not
+        // self-reciprocal like an involution plugboard.
+        var sim = EnigmaI(RotorIII, RotorII, RotorI, 0, 0, 0, 0, 0, 0, plugboardWiring: oneWay);
+        var cipher = sim.ExecuteText("HELLO");
+        Assert.Equal(5, cipher.Length);
+        sim.ResetRotorPositions(0, 0, 0);
+        Assert.Equal(cipher, sim.ExecuteText("HELLO"));
     }
 
     [Fact]

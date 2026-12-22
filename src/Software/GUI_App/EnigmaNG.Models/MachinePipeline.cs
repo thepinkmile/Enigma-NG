@@ -32,7 +32,10 @@ public sealed class MachineStage
     /// <summary>Rotor payload (Rotor stages only).</summary>
     public RotorStage? Rotor { get; }
 
-    /// <summary>Pairing payload (Plugboard and Reflector stages only; must be an involution).</summary>
+    /// <summary>
+    /// Pairing payload (Plugboard and Reflector stages only). A reflector must be an involution;
+    /// a plugboard may be any permutation (one-way or symmetric — see <see cref="Plugboard"/>).
+    /// </summary>
     public Wiring? Pairing { get; }
 
     /// <summary>Optional display label.</summary>
@@ -56,10 +59,16 @@ public sealed class MachineStage
         return new MachineStage(MachineStageKind.Rotor, rotor, null, label);
     }
 
+    /// <summary>
+    /// Adds a plugboard stage. The wiring may be <b>any permutation</b>: the owner's physical
+    /// plugboard is a one-way (directed) traversal, and historical machines are mimicked by
+    /// configuring two passes with opposing (inverse) wirings (TASK_LOG A-006). A symmetric
+    /// involution (e.g. <see cref="Wiring.FromPairs"/>) remains the historical convenience;
+    /// one-way wirings are equally valid and let custom builds route the passes independently.
+    /// </summary>
     public static MachineStage Plugboard(Wiring pairing, string? label = null)
     {
         ArgumentNullException.ThrowIfNull(pairing);
-        if (!pairing.IsInvolution) throw new ArgumentException("Plugboard wiring must be an involution.", nameof(pairing));
         return new MachineStage(MachineStageKind.Plugboard, null, pairing, label);
     }
 

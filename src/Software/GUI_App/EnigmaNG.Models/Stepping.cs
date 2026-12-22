@@ -19,29 +19,80 @@ public enum SteppingTrigger
 }
 
 /// <summary>
+/// One position's step directive: the direction and magnitude a rotor moves when it steps
+/// from that position. Models the owner's rotor EEPROM, which stores step direction/magnitude
+/// bits alongside the 6-bit character index for each position (TASK_LOG A-007).
+/// </summary>
+/// <param name="Direction">Step direction (forward or backward).</param>
+/// <param name="Magnitude">Number of positions to step (0..PositionCount-1).</param>
+public readonly record struct PositionalStep(StepDirection Direction, int Magnitude);
+
+/// <summary>
 /// One rotor slot's stepping rule: when any <see cref="StepRule.Triggers"/> condition holds,
-/// move the rotor by <see cref="Magnitude"/> positions in <see cref="StepRule.Direction"/>.
+/// move the rotor by the resolved step delta. The delta is uniform
+/// (<see cref="Direction"/>/<see cref="Magnitude"/>) unless a per-position profile
+/// (<see cref="PositionalSteps"/>) is set, in which case the entry for the rotor's current
+/// position wins — matching the owner's per-position EEPROM bits while staying fully
+/// backward-compatible with the historical single-step-forwards configuration.
 /// </summary>
 public sealed class StepRule
 {
     /// <summary>OR-combined step conditions.</summary>
     public IReadOnlyList<SteppingTrigger> Triggers { get; }
 
-    /// <summary>Step direction (Enigma-NG rotors may step backward).</summary>
+    /// <summary>Uniform step direction (used when no per-position profile applies).</summary>
     public StepDirection Direction { get; }
 
-    /// <summary>Number of positions stepped (Enigma-NG allows 0..PositionCount-1).</summary>
+    /// <summary>Uniform number of positions stepped (used when no per-position profile applies).</summary>
     public int Magnitude { get; }
 
-    public StepRule(IEnumerable<SteppingTrigger> triggers, StepDirection direction = StepDirection.Forward, int magnitude = 1)
+    /// <summary>
+    /// Optional per-position step directives, indexed by rotor position. When set and the
+    /// rotor's current position is in range, that entry overrides the uniform
+    /// <see cref="Direction"/>/<see cref="Magnitude"/>. Null = uniform stepping.
+    /// </summary>
+    public IReadOnlyList<PositionalStep>? PositionalSteps { get; }
+
+    public StepRule(
+        IEnumerable<SteppingTrigger> triggers,
+        StepDirection direction = StepDirection.Forward,
+        int magnitude = 1,
+        IReadOnlyList<PositionalStep>? positionalSteps = null)
     {
         ArgumentNullException.ThrowIfNull(triggers);
         var list = triggers.Distinct().ToList();
         if (list.Count == 0) throw new ArgumentException("A step rule needs at least one trigger.", nameof(triggers));
         if (magnitude < 0) throw new ArgumentOutOfRangeException(nameof(magnitude), magnitude, "Magnitude must not be negative.");
+        if (positionalSteps is not null)
+        {
+            for (var i = 0; i < positionalSteps.Count; i++)
+            {
+                if (positionalSteps[i].Magnitude < 0)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(positionalSteps), $"Positional step at index {i} has a negative magnitude.");
+                }
+            }
+        }
+
         Triggers = list;
         Direction = direction;
         Magnitude = magnitude;
+        PositionalSteps = positionalSteps;
+    }
+
+    /// <summary>
+    /// Resolves the step directive for a rotor currently at <paramref name="position"/>: the
+    /// per-position entry when a profile is set and the position is in range, otherwise the
+    /// uniform <see cref="Direction"/>/<see cref="Magnitude"/>.
+    /// </summary>
+    public PositionalStep StepDelta(int position)
+    {
+        if (PositionalSteps is { Count: > 0 } && position >= 0 && position < PositionalSteps.Count)
+        {
+            return PositionalSteps[position];
+        }
+
+        return new PositionalStep(Direction, Magnitude);
     }
 }
 
@@ -124,7 +175,13 @@ public sealed class SteppingEngine
                 if (shouldStep) break;
             }
 
-            if (shouldStep) steps[slot] = (rule.Magnitude, rule.Direction);
+            if (shouldStep)
+            {
+                // Per-position profile (owner's EEPROM bits) wins over the uniform direction/
+                // magnitude; resolved against the PRE-STEP position.
+                var delta = rule.StepDelta(rotor.Position);
+                steps[slot] = (delta.Magnitude, delta.Direction);
+            }
         }
 
         // 2. Apply all directives.
