@@ -31,13 +31,15 @@ variant plugins in `EnigmaNG.Models`, never in the REST API or configuration doc
 From the repository root:
 
 ```powershell
-# Build the solution
-dotnet build .\src\Software\GUI_App\EnigmaNG.sln
+# Build the solution (modern .slnx format)
+dotnet build .\src\Software\GUI_App\Enigmatic.slnx
 
 # Run the desktop app
 dotnet run --project .\src\Software\GUI_App\GUI_App\GUI_App.csproj
 
-# Publish the CM5-targeted Linux build
+# Publish a desktop build (Windows / Linux / macOS profiles under
+# GUI_App\Properties\PublishProfiles: win-x64, win-arm64, linux-x64,
+# linux-arm64, osx-x64, osx-arm64) — e.g. the CM5-targeted Linux build:
 dotnet publish .\src\Software\GUI_App\GUI_App\GUI_App.csproj /p:PublishProfile=Properties\PublishProfiles\linux-arm64.pubxml
 ```
 
