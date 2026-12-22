@@ -3,7 +3,9 @@
              xmlns:vm="using:ThePinkMile.Enigmatic.Slices.LiveModel"
              xmlns:controls="using:ThePinkMile.Enigmatic.Controls"
              x:Class="ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelView"
-             x:DataType="vm:LiveModelViewModel">
+             x:DataType="vm:LiveModelViewModel"
+             Focusable="True"
+             KeyDown="OnKeyDown">
 
     <UserControl.Styles>
         <Style Selector="Border.panel">

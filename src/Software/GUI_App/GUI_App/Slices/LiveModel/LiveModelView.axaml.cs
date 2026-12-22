@@ -35,15 +35,35 @@ public partial class LiveModelView : UserControl
     {
         if (sender is Button { Content: char c } && DataContext is LiveModelViewModel vm)
         {
-            vm.PressKey(c);
-            Machine3D?.PressKey(c);
-            if (Machine3D is not null && vm.LitLamp.Length == 1)
-            {
-                Machine3D.LightLamp(vm.LitLamp[0]);
-            }
-
-            StartSignalAnimation();
+            Press(c);
         }
+    }
+
+    /// <summary>Physical keyboard support: A–Z keys encode like the on-screen keyboard.</summary>
+    private void OnKeyDown(object? sender, Avalonia.Input.KeyEventArgs e)
+    {
+        if (e.Key is >= Avalonia.Input.Key.A and <= Avalonia.Input.Key.Z)
+        {
+            Press(char.ToUpperInvariant((char)('A' + (e.Key - Avalonia.Input.Key.A))));
+            e.Handled = true;
+        }
+    }
+
+    private void Press(char c)
+    {
+        if (DataContext is not LiveModelViewModel vm)
+        {
+            return;
+        }
+
+        vm.PressKey(c);
+        Machine3D?.PressKey(c);
+        if (Machine3D is not null && vm.LitLamp.Length == 1)
+        {
+            Machine3D.LightLamp(vm.LitLamp[0]);
+        }
+
+        StartSignalAnimation();
     }
 
     private void OnClear(object? sender, RoutedEventArgs e)
