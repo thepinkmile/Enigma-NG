@@ -18,7 +18,9 @@ public sealed record CipherProfile(
 /// <summary>
 /// Educational Profiles slice (wireframe 07): the people and operators behind the machines,
 /// with a profile detail pane. Portraits are the PD / CC / CC0 assets in <c>src\Data\images</c>
-/// (see manifest.md); the content-library research pass will expand the biographies.
+/// (see manifest.md); biographies are drawn from the <c>src\Data</c> content library. This list
+/// covers every individual with a licence-clear portrait — the full runtime-integration plan for
+/// loading all 30 library profiles is in <c>TASK_LOG/CONTENT_INTEGRATION.md</c>.
 /// </summary>
 public sealed partial class ProfilesViewModel : ObservableObject
 {
@@ -26,6 +28,15 @@ public sealed partial class ProfilesViewModel : ObservableObject
 
     public IReadOnlyList<CipherProfile> Profiles { get; } =
     [
+        new("Julius Caesar", "Rome — General & Statesman",
+            "Roman leader whose shifted-letter cipher (c. 50 BC) was the first systematic military encryption.",
+            "julius-caesar.jpg", "Marble bust photo: Ricardo André Frantz / CC BY"),
+        new("Leon Battista Alberti", "Renaissance Italy — Polymath",
+            "Invented the polyalphabetic cipher disc (c. 1467) — the first cipher device and a leap beyond paper ciphers.",
+            "leon-battista-alberti.jpg"),
+        new("Johannes Trithemius", "Germany — Abbot & Scholar",
+            "Introduced the tabula recta in Polygraphia (1508), the key-array foundation of the Vigenère cipher.",
+            "trithemius.jpg"),
         new("Arthur Scherbius", "Germany — Engineer",
             "Patented the Enigma cipher machine in 1918; his Chiffriermaschinen AG brought the rotor machine to market.",
             "arthur-scherbius.jpg"),
@@ -50,6 +61,9 @@ public sealed partial class ProfilesViewModel : ObservableObject
         new("Winston Churchill", "United Kingdom — Prime Minister",
             "Championed ultra intelligence and its secrecy during the Second World War.",
             "winston-churchill.jpg", "Library of Congress Prints & Photographs Division"),
+        new("Colin Grazier", "United Kingdom — Royal Navy",
+            "With Francis Fasson, drowned boarding U-559 in October 1942 recovering Enigma material; posthumous George Cross.",
+            "colin-grazier-memorial.jpg", "Memorial relief: Chris Buet / Geograph Britain and Ireland / CC BY-SA 2.0"),
         new("Charles Babbage", "United Kingdom — Polymath",
             "Victorian computing pioneer whose design lineage runs through to the rotor machines.",
             "charles-babbage.jpg"),
