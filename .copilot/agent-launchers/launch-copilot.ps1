@@ -9,6 +9,9 @@
       strata   - delegates server lifecycle to launch-strata.ps1 (start-or-reuse,
                  readiness, perf capture), consumes its JSON handoff, writes a per-PID
                  providers config file, and launches copilot.
+      basalt   - delegates server lifecycle to launch-basalt.ps1 (doctor check,
+                 start-or-reuse, readiness, JSON handoff), same consumption path as
+                 strata.
       llamacpp - PLANNED (phase 2): not implemented yet; use start-qwen-llama.ps1.
 
     The tuned start-qwen-*.ps1 scripts remain the working launchers until this path
@@ -27,7 +30,11 @@
 .PARAMETER Agent
     Agent to run (default "squad"; pass '' for none).
 .PARAMETER SessionId / -ContinueLast
-    Resume a session (--resume=<id>) or the most recent one (--continue).
+    Resume a session (--resume=<id>) or the most recent one (--continue). The ID is
+    never persisted anywhere by these scripts. For -Provider online, passing
+    -SessionId additionally swaps the startup default prompt for a variant that
+    calls out reviewing offline progress since the latest checkpoint (owner
+    decision 2026-12-22); local providers keep their current resume behaviour.
 .PARAMETER SkipCopilotLaunch
     Debug switch: run the provider, write the providers config and env vars, print
     the copilot command line that WOULD run, then clean up without launching.
@@ -44,7 +51,7 @@
 $ErrorActionPreference = "Stop"
 
 # --- Parser: launcher options bind here; everything else is forwarded to the provider ---
-$ValidProviders   = @('online', 'llamacpp', 'strata')
+$ValidProviders   = @('online', 'llamacpp', 'strata', 'basalt')
 $Provider         = $null
 $ContextSize      = 524288
 $KeepServerAlive  = $false
@@ -117,6 +124,11 @@ Get-ChildItem $WorkDir -Filter '*.json' -ErrorAction SilentlyContinue |
     Remove-Item -Force -ErrorAction SilentlyContinue
 
 $DefaultPrompt = "Hi Squad, This is a new session so please start by loading my session state starting with .copilot/SESSION_START.md, .copilot/plan.md and .copilot/handoff.md, then review the latest checkpoint and provide me with the current list of tasks we need to work on in order of priority."
+# Owner decision 2026-12-22: for the ONLINE provider only, a passed -SessionId swaps the
+# startup prompt for this variant (a slight change: a callout to review offline progress
+# since the latest checkpoint). The session ID itself is supplied at run time and never
+# persisted by these scripts.
+$ResumePrompt = $DefaultPrompt + " Note: this session has been resumed with a previous session ID, so please review the offline progress recorded since the latest checkpoint before continuing with the task list."
 
 function Write-ProvidersConfig {
     param($Handoff)
@@ -168,7 +180,7 @@ function Set-CopilotEnv {
 }
 
 function Build-CopilotArgs {
-    param($ExtraArgs, $ModelId, [switch]$NoModel)
+    param($ExtraArgs, $ModelId, [switch]$NoModel, [switch]$Online)
     $CopilotArgs = New-Object System.Collections.Generic.List[string]
     if (-not $NoModel) { $CopilotArgs.Add("--model"); $CopilotArgs.Add($ModelId) }
     if (-not ($ExtraArgs -contains '--yolo')) { $CopilotArgs.Add("--yolo") }
@@ -177,8 +189,16 @@ function Build-CopilotArgs {
     elseif ($ContinueLast) { $CopilotArgs.Add("--continue") }
     $UserSuppliedPrompt = ($ExtraArgs -contains '-i') -or ($ExtraArgs -contains '--interactive') -or
                           ($ExtraArgs -contains '-p') -or ($ExtraArgs -contains '--prompt')
-    if (-not $NoDefaultPrompt -and -not $SessionId -and -not $ContinueLast -and -not $UserSuppliedPrompt) {
-        $CopilotArgs.Add("-i"); $CopilotArgs.Add($DefaultPrompt)
+    if (-not $NoDefaultPrompt -and -not $UserSuppliedPrompt) {
+        if (-not $SessionId -and -not $ContinueLast) {
+            # Fresh session: the standard SESSION_START prompt.
+            $CopilotArgs.Add("-i"); $CopilotArgs.Add($DefaultPrompt)
+        } elseif ($SessionId -and $Online) {
+            # Resumed ONLINE session: same prompt plus the offline-progress callout
+            # (owner decision 2026-12-22). Local providers keep the old behaviour of
+            # no startup prompt on resume.
+            $CopilotArgs.Add("-i"); $CopilotArgs.Add($ResumePrompt)
+        }
     }
     foreach ($a in $ExtraArgs) { $CopilotArgs.Add($a) }
     return $CopilotArgs
@@ -202,7 +222,7 @@ try {
         # Explicitly unset any lingering providers-config pointer so a stale per-PID
         # file from another tab cannot shadow this session.
         Remove-Item Env:COPILOT_PROVIDERS_CONFIG -ErrorAction SilentlyContinue
-        $OnlineArgs = Build-CopilotArgs -ExtraArgs $ForwardedArgs.ToArray() -NoModel
+        $OnlineArgs = Build-CopilotArgs -ExtraArgs $ForwardedArgs.ToArray() -NoModel -Online
         if ($SkipCopilotLaunch) {
             Write-Host "WOULD RUN: copilot $($OnlineArgs -join ' ')" -ForegroundColor Yellow
             return
@@ -215,8 +235,9 @@ try {
         throw "Provider 'llamacpp' is not implemented yet (consolidation phase 2). Use .copilot\agent-launchers\start-qwen-llama.ps1 for now."
     }
 
-    # --- strata: delegate server lifecycle to the provider script ---
-    $ProviderScript = Join-Path $PSScriptRoot 'launch-strata.ps1'
+    # --- strata / basalt: delegate server lifecycle to the provider script ---
+    $ProviderScriptName = if ($Provider -eq 'basalt') { 'launch-basalt.ps1' } else { 'launch-strata.ps1' }
+    $ProviderScript = Join-Path $PSScriptRoot $ProviderScriptName
     & $ProviderScript -ContextSize $ContextSize -HandoffPath $HandoffPath @ForwardedArgs
     if (-not (Test-Path $HandoffPath)) { throw "Provider script finished without writing the handoff file." }
 

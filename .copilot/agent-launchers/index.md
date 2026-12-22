@@ -34,7 +34,8 @@ and launches copilot identically for every provider.
 
 | Script | Role |
 | :--- | :--- |
-| `launch-copilot.ps1` | Main launcher. `-Provider online\|strata\|llamacpp`. Owns: copilot arg assembly (agent/resume/default prompt), providers-config writer (adds `maxOutputTokens`; selects the model by its provider-qualified ID, e.g. `--model strata-local/qwen4-35b-a3b-ud-iq4_xs`, which Copilot CLI requires for providers-file models), session env vars (incl. `COPILOT_PROVIDER_VISION`), stale per-PID temp sweep (>1 day), online branch (no config, explicit unset of `COPILOT_PROVIDERS_CONFIG`), post-session cleanup (env, handoff/config files, and -- only when the provider started the server -- `& lifecycle.stopScript @lifecycle.stopArgs` from the handoff). `-SkipCopilotLaunch` debug switch prints the command without launching. |
+| `launch-copilot.ps1` | Main launcher. `-Provider online\|strata\|llamacpp\|basalt`. Owns: copilot arg assembly (agent/resume/default prompt), providers-config writer (adds `maxOutputTokens`; selects the model by its provider-qualified ID, e.g. `--model strata-local/qwen4-35b-a3b-ud-iq4_xs`, which Copilot CLI requires for providers-file models), session env vars (incl. `COPILOT_PROVIDER_VISION`), stale per-PID temp sweep (>1 day), online branch (no config, explicit unset of `COPILOT_PROVIDERS_CONFIG`), post-session cleanup (env, handoff/config files, and -- only when the provider started the server -- `& lifecycle.stopScript @lifecycle.stopArgs` from the handoff). `-SkipCopilotLaunch` debug switch prints the command without launching. **Online resume prompt (owner decision 2026-12-22):** with `-Provider online -SessionId <id>`, copilot gets `--resume=<id>` AND the startup default prompt in a variant that adds one callout -- review the offline progress recorded since the latest checkpoint. The ID is supplied at run time and never persisted; local providers keep the old behaviour (no startup prompt on resume). |
+| `launch-basalt.ps1` | Basalt provider script: `basalt doctor` machine check (skippable with `-SkipDoctor`), start-or-reuse (reuses only a Basalt-owned listener; any other process on the port is named and the script exits 1), readiness wait via `/health` with `--health-loading 503` (200 means loaded; up to ~15 min for the 34 GB NVFP4 pack), model-ID read-back from `/v1/models`, JSON handoff in the same schema as `launch-strata.ps1` (empty `perf` section -- no poller yet, follow-up). Never launches copilot; never stops a reused server. Options: `-BasaltDir` (default `D:\basalt-v0.9.0`), `-ModelFile` (default `<BasaltDir>\models\Qwen4-35B-A3B-NVFP4.basalt`), `-ListenerPort` (8080), `-ContextSize` (524288; basalt accepts up to 1048576), `-KvFormat` (`int8` default -- the format recommended for Qwen4-35B-A3B; `fp16`/`nvfp4` also accepted), `-PleIo` (`direct` default or `ram`), `-StopServer` (stop-only mode). Server serve flags: `--host 127.0.0.1 --port N --max-context N --kv <kv> --ple-io <mode> --vision dynamic --health-loading 503`; the server runs in a hidden powershell wrapper from `-BasaltDir` with all output to `temp\agent-launcher-perf\basalt-server.log`. Shutdown stops the whole recorded process tree (wrapper, `basalt.exe`, the server `python.exe`, and the `basalt-vision.exe` sidecar). |
 | `launch-strata.ps1` | Strata provider script (moved from `start-qwen-strata.ps1` guts): start-or-reuse (reuses a server only when the port's listener is a Strata process; anything else is refused with exit code 1), 120-poll readiness, model-ID read-back, the same launch flags as `start-qwen-strata.ps1` (`--tune skip`, or `--tune quick` with `-Tune`, which `launch-copilot.ps1 -Provider strata -Tune` forwards here; `--set vram-reserve-mib=650 kv-resident=16384 prefill=4096 STRATA_PIN_BY_NEED=1 STRATA_PREFILL_LAYER_MAJOR=0`, plus the launch-time engine-download guard `--feed <empty folder>`), detached perf poller, JSON handoff (providerType/baseUrl/modelId/wireModel/token limits/vision/wireApi/auth/lifecycle `{startedByScript, port, stopScript, stopArgs}`/perf `{csv, pollerStarted}`/extraCopilotArgs). The handoff is written before the poller starts (the poller exits as soon as the handoff is missing) and rewritten with `pollerStarted=true` once it runs. `-StopServer` stop-only mode performs the full Strata shutdown described under `start-qwen-strata.ps1` notes. Never launches copilot; never stops a reused server. |
 | `launch-strata-perf.ps1` | Detached 30 s `/metrics` poller (JSON-first, Prometheus fallback -- the 2026-12-20 fix). Exits when the handoff file is removed, after 1440 samples (12 h cap), or after 120 consecutive unreachable samples. Writes the documented `strata-perf.csv` schema. |
 
@@ -62,10 +63,33 @@ it running. After tuning became opt-in (`-Tune`), both Strata launchers were re-
 no tuning ran, each finished its single-prompt session in 97-99 s end to end (2,130.5 and
 2,122.1 tok/s prompt reads), with the same clean exit.
 
-**PLANNED -- basalt provider (after consolidation is proven):** owner has basalt at
-`D:\basalt-v0.9.0` with model `D:\basalt-v0.9.0\models\Qwen4-35B-A3B-NVFP4.basalt` (NVFP4 --
-should use GPU hardware acceleration). To be added as `launch-basalt.ps1` + a `basalt` value for
-`-Provider`, once the strata path has a proven full session. Not implemented.
+**Basalt provider (implemented 2026-12-22, live verification pending):** basalt v0.9.0 at
+`D:\basalt-v0.9.0` -- a local inference engine (a fork of Strata) serving the same
+Qwen4-35B-A3B family through an OpenAI-compatible `/v1` endpoint; native support for this
+machine's RTX 5070 (sm_120 Blackwell), with experts that do not fit in 8 GB VRAM kept in
+system RAM. Model pack: `models\Qwen4-35B-A3B-NVFP4.basalt` (34.3 GB, NVFP4 experts + int8
+dense + DFlash 2 drafter + MTP + vision tower in one file). Added as `launch-basalt.ps1` +
+the `basalt` value for `-Provider` (table row above).
+
+Machine setup performed 2026-12-22 (outside the repo):
+
+- `cublas64_13.dll` and `cublasLt64_13.dll` copied from the Strata 0.1.89 engine folder
+  (`%LOCALAPPDATA%\Strata\components\shapes\q4_lite\engine\0.1.89-windows-x86_64-cuda-cuda13\`)
+  into `D:\basalt-v0.9.0\bin\` -- basalt loads cuBLAS 13 at run time and the doctor names a
+  missing DLL.
+- `uv sync` run in `D:\basalt-v0.9.0`: Python 3.14 `.venv` with the packages `uv.lock` pins
+  (the system Python 3.11 is too old for the server).
+- `basalt doctor` then reports everything clean except a busy port 8080 (the Strata server of
+  the running session).
+
+Verification status: both scripts pass a PowerShell syntax parse; the online resume-prompt
+behaviour was dry-run verified (`-SkipCopilotLaunch`: fresh, resumed, and user-prompt cases
+all assemble correctly); the basalt port guard was verified against the live Strata server
+(refused with exit code 1, nothing started). **First live basalt session is pending** -- it
+needs port 8080 free, so run it after the Strata-served session ends (or with
+`-ListenerPort` on another port); the ~15-minute readiness allowance covers the cold 34 GB
+pack load. No perf poller for basalt yet (the handoff's `perf` section is empty); wiring one
+is a follow-up, like the llama.cpp log-parse hook.
 
 ## Prerequisites (both scripts)
 
