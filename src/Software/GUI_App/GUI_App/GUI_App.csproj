@@ -33,6 +33,7 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
     <PackageReference Include="Egodystonic.TinyFFR.Avalonia" Version="1.0.0" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
     <!-- NOTE: Avalonia.Diagnostics has no 12.x release (latest 11.3.24), so the
          DevTools conditional reference from the placeholder project is dropped. -->
   </ItemGroup>

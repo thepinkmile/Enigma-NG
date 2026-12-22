@@ -239,8 +239,21 @@ PrintWindow harness (no extra tooling needed):
 - **Doxygen code documentation** — generated and committed under `docs\api\html\`
   (open `index.html`). Regenerate with a portable Doxygen run from `src\Software\GUI_App`:
   `doxygen.exe Doxyfile`.
-- **Installer** — the Velopack win-x64 installer packaging is a follow-up (tooling not
-  installed in the build environment).
-- **Stryker mutation testing** — mutation testing is configured but the Stryker global tool
-  is not installed in the build environment; run `dotnet tool install -g dotnet-stryker`
-  locally, then `stryker run`.
+- **Installer** — Velopack packaging is wired up: the app calls `VelopackApp.Build().Run()`
+  in `Program.Main` (Velopack NuGet, owner-waived). To build a release, publish
+  self-contained and pack with the portable `vpk` CLI (installed to `%TEMP%\vpk`):
+
+  ```powershell
+  dotnet publish .\src\Software\GUI_App\GUI_App\GUI_App.csproj -c Release -r win-x64 `
+    --self-contained true -o $env:TEMP\enigmatic-publish
+  vpk pack --packId Enigmatic --packVersion 1.0.0 --packDir $env:TEMP\enigmatic-publish `
+    --mainExe Enigmatic.exe --packTitle Enigmatic --packAuthors ThePinkMile `
+    --runtime win-x64 --outputDir $env:TEMP\enigmatic-releases
+  ```
+
+  This produces `Enigmatic-win-Setup.exe` (installer), `Enigmatic-win-Portable.zip` and
+  `Enigmatic-<version>-full.nupkg` (unsigned — add a signing cert for distribution).
+  The current 1.0.0 win-x64 release is in `%TEMP%\enigmatic-releases`.
+- **Stryker mutation testing** — baseline recorded in `docs\MUTATION_TESTING.md`:
+  config + VSTest-compatible Models runner are in place, but the 5.2.0 run reports an
+  implausible 0% (all mutants "survive") pending a net11.0/xunit.v3 harness fix.

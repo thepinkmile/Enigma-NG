@@ -1,4 +1,5 @@
 using Avalonia;
+using Velopack;
 
 namespace ThePinkMile.Enigmatic;
 
@@ -12,5 +13,10 @@ internal sealed class Program
             .LogToTrace();
 
     [STAThread]
-    public static void Main(string[] args) => BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+    public static int Main(string[] args)
+    {
+        // Velopack auto-update hook (no-op when the app is not Velopack-installed).
+        VelopackApp.Build().Run();
+        return BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+    }
 }
