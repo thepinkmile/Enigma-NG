@@ -1,0 +1,72 @@
+namespace EnigmaNG.Models.Tests;
+
+/// <summary>
+/// Covers the M6 variant-owned rotor data: the curated Base64-64 slice loaded into
+/// <see cref="Base6464Variant"/> and the pre-canned <see cref="ConfigurationCatalog"/>.
+/// </summary>
+public class VariantCatalogTests
+{
+    [Fact]
+    public void Base6464Variant_Loads_Curated_Slice()
+    {
+        var variant = new Base6464Variant();
+
+        // The embedded slice (128 top-scored rotors + 1 curated selection) must load — not
+        // fall back to the single identity rotor.
+        Assert.True(variant.Rotors.Count >= 128, $"Expected the curated slice, got {variant.Rotors.Count} rotors.");
+        Assert.All(variant.Rotors, r => Assert.Equal(64, r.Wiring.Size));
+        Assert.Contains(variant.Rotors, r => r.Id == "b64-000");
+    }
+
+    [Fact]
+    public void Base6464Variant_Reflectors_Are_FixedPointFree_Involutions()
+    {
+        var variant = new Base6464Variant();
+
+        Assert.NotEmpty(variant.Reflectors);
+        foreach (var reflector in variant.Reflectors)
+        {
+            Assert.True(reflector.Wiring.IsInvolution, $"{reflector.Id} must be an involution.");
+            for (var i = 0; i < MachineAlphabet.Base64_64.Size; i++)
+            {
+                Assert.NotEqual(i, reflector.Wiring[i]); // no fixed points (the Enigma weakness)
+            }
+        }
+    }
+
+    [Fact]
+    public void ConfigurationCatalog_Builds_Historical_And_Custom_Definitions()
+    {
+        var all = ConfigurationCatalog.All;
+
+        // 1 historical replica (Enigma I) + 10 custom Base64-64 configurations.
+        Assert.Equal(11, all.Count);
+
+        var historical = all.Single(d => d.SourceVariantId == ConfigurationCatalog.HistoricalVariantId);
+        Assert.Equal(3, historical.Stages.Count(s => s.Kind == MachineStageKind.Rotor));
+
+        var customs = all.Where(d => d.SourceVariantId == ConfigurationCatalog.CustomVariantId).ToList();
+        Assert.Equal(10, customs.Count);
+        Assert.Contains(customs, c => c.Stages.Count(s => s.Kind == MachineStageKind.Rotor) == 30);
+        Assert.Contains(customs, c => c.Stages.Count(s => s.Kind == MachineStageKind.Plugboard) == 2);
+    }
+
+    [Fact]
+    public void Custom_Configuration_Wiring_References_Resolve_In_Variant()
+    {
+        var variant = new Base6464Variant();
+        var wiringIds = variant.Rotors.Select(r => r.Id).ToHashSet();
+        var reflectorIds = variant.Reflectors.Select(r => r.Id).ToHashSet();
+
+        foreach (var def in ConfigurationCatalog.All.Where(d => d.SourceVariantId == ConfigurationCatalog.CustomVariantId))
+        {
+            foreach (var stage in def.Stages.Where(s => s.Kind == MachineStageKind.Rotor))
+            {
+                Assert.Contains(stage.RotorWiringId!, wiringIds);
+            }
+
+            var reflector = def.Stages.Single(s => s.Kind == MachineStageKind.Reflector);
+            Assert.Contains(reflector.ReflectorWiringId!, reflectorIds);
+        }
+    }
+}

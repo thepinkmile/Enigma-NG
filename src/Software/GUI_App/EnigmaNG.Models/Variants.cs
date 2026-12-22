@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Runtime.Loader;
+using System.Text.Json;
 
 namespace EnigmaNG.Models;
 
@@ -170,25 +171,103 @@ public sealed class Numeric10Variant : IRotorVariant
 }
 
 /// <summary>
-/// 64-character base64 variant for the owner's custom machine. The wiring catalogue is
-/// identity-only in M1; the curated slice of the rotor-configuration database (33.7M
-/// 64-char permutations, selected/top-scored subset) lands here in M6 as variant-owned data.
+/// 64-character base64 variant for the owner's custom machine. The rotor catalogue is the
+/// curated, top-scored slice of the owner's rotor-configuration database (33.7M 64-char
+/// permutations), embedded as <c>Data\base64-rotor-slice.json</c> — variant-owned data, never
+/// carried over the REST API. Reflectors are constructed 64-position involutions (no fixed
+/// points). Falls back to an identity rotor if the embedded slice cannot be read.
 /// </summary>
 public sealed class Base6464Variant : IRotorVariant
 {
+    private static readonly Lazy<(IReadOnlyList<RotorWiringInfo> Rotors, IReadOnlyList<ReflectorWiringInfo> Reflectors)>
+        Catalog = new(LoadCatalog);
+
     public string Id => "enigma-ng-base64-64";
     public string Name => "Enigma-NG (Base64 64, custom)";
     public MachineAlphabet Alphabet => MachineAlphabet.Base64_64;
 
-    public IReadOnlyList<RotorWiringInfo> Rotors { get; } =
-    [
-        new("identity", "Identity", Wiring.Identity(MachineAlphabet.Base64_64.Size), 0)
-    ];
-
-    public IReadOnlyList<ReflectorWiringInfo> Reflectors { get; } =
-    [
-        new("identity", "Identity", Wiring.Identity(MachineAlphabet.Base64_64.Size))
-    ];
+    public IReadOnlyList<RotorWiringInfo> Rotors => Catalog.Value.Rotors;
+    public IReadOnlyList<ReflectorWiringInfo> Reflectors => Catalog.Value.Reflectors;
 
     public SteppingRuleSet DefaultStepping(int rotorCount) => SteppingRuleSet.HistoricalClassic(rotorCount);
+
+    private static (IReadOnlyList<RotorWiringInfo> Rotors, IReadOnlyList<ReflectorWiringInfo> Reflectors) LoadCatalog()
+    {
+        var size = MachineAlphabet.Base64_64.Size;
+        var rotors = new List<RotorWiringInfo>();
+
+        try
+        {
+            var assembly = typeof(Base6464Variant).Assembly;
+            var resourceName = assembly.GetManifestResourceNames()
+                .FirstOrDefault(n => n.EndsWith("base64-rotor-slice.json", StringComparison.OrdinalIgnoreCase));
+
+            if (resourceName is not null)
+            {
+                using var stream = assembly.GetManifestResourceStream(resourceName);
+                if (stream is not null)
+                {
+                    using var doc = JsonDocument.Parse(stream);
+                    var index = 0;
+                    foreach (var rotor in doc.RootElement.GetProperty("rotors").EnumerateArray())
+                    {
+                        var map = rotor.GetProperty("map").EnumerateArray().Select(e => e.GetInt32()).ToArray();
+                        if (map.Length != size)
+                        {
+                            continue;
+                        }
+
+                        Wiring wiring;
+                        try
+                        {
+                            wiring = new Wiring(map);
+                        }
+                        catch (ArgumentException)
+                        {
+                            // Not a valid permutation over the 64-position domain — skip.
+                            continue;
+                        }
+
+                        rotors.Add(new RotorWiringInfo($"b64-{index:D3}", $"Rotor {index}", wiring, 0));
+                        index++;
+                    }
+                }
+            }
+        }
+        catch
+        {
+            rotors.Clear();
+        }
+
+        if (rotors.Count == 0)
+        {
+            rotors.Add(new RotorWiringInfo("identity", "Identity", Wiring.Identity(size), 0));
+        }
+
+        var reflectors = new List<ReflectorWiringInfo>
+        {
+            new("ukw-64-a", "UKW-64-A", BuildReflector((i, n) => (i + n / 2) % n)),
+            new("ukw-64-b", "UKW-64-B", BuildReflector((i, n) => n - 1 - i)),
+            new("ukw-64-c", "UKW-64-C", BuildReflector((i, n) => i % 2 == 0 ? i + 1 : i - 1)),
+        };
+
+        return (rotors, reflectors);
+    }
+
+    /// <summary>Builds a fixed-point-free involution by pairing each position with its partner.</summary>
+    private static Wiring BuildReflector(Func<int, int, int> partner)
+    {
+        var size = MachineAlphabet.Base64_64.Size;
+        var pairs = new List<(int A, int B)>();
+        for (var i = 0; i < size; i++)
+        {
+            var p = partner(i, size);
+            if (p > i)
+            {
+                pairs.Add((i, p));
+            }
+        }
+
+        return Wiring.FromPairs(size, pairs.ToArray());
+    }
 }

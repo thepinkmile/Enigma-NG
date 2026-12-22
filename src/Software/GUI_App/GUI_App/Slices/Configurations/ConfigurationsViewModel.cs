@@ -1,34 +1,88 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using EnigmaNG.Models;
 
 namespace GUI_App.Slices.Configurations;
 
-/// <summary>A pre-canned machine configuration available to explore.</summary>
+/// <summary>
+/// A pre-canned machine configuration available to explore. <see cref="Definition"/> is the
+/// underlying <see cref="MachineDefinition"/> pipeline for loadable configurations (historical
+/// replica + custom Base64-64); descriptive-only historical entries leave it null.
+/// </summary>
 /// <param name="Name">Machine / configuration name.</param>
 /// <param name="Era">Era / operator label.</param>
-/// <param name="Description">Representative detail (content-library research pass will expand).</param>
-public sealed record MachineConfiguration(string Name, string Era, string Description);
+/// <param name="Description">Representative detail.</param>
+/// <param name="RotorCount">Number of rotor stages (0 for descriptive-only entries).</param>
+/// <param name="VariantName">Owning machine-component variant.</param>
+/// <param name="Definition">The loadable pipeline, or null for descriptive-only entries.</param>
+public sealed record MachineConfiguration(
+    string Name,
+    string Era,
+    string Description,
+    int RotorCount,
+    string VariantName,
+    MachineDefinition? Definition);
 
 /// <summary>
 /// Educational Configurations slice (wireframe 08): pre-canned configurations of the known
-/// historical models, with a configuration detail pane. These mirror the owner's M6 plan
-/// (historical replicas + custom 64-char configurations); the content-library research pass
-/// will expand each from <c>src\Data\configurations</c>.
+/// historical models plus the owner's custom Base64-64 configurations (3–30 rotors), sourced
+/// from <see cref="ConfigurationCatalog"/>. Wiring data is variant-owned; the slice references
+/// configurations by id and shows the stage pipeline for the selected machine.
 /// </summary>
 public sealed partial class ConfigurationsViewModel : ObservableObject
 {
+    [NotifyPropertyChangedFor(nameof(SelectedStages), nameof(HasStages))]
     [ObservableProperty] private MachineConfiguration? _selected;
 
-    public IReadOnlyList<MachineConfiguration> Configurations { get; } =
-    [
-        new("Enigma I — Wehrmacht", "German Army / Luftwaffe, 1930", "Three rotors (I–V), UKW-A/B reflector, plugboard. The standard military machine."),
-        new("Enigma M4 — Kriegsmarine", "German Navy, 1942", "Four rotors with a thin 'Greek wheel' (IV/VII/VIII) and a doubled reflector (UKW-C thin B)."),
-        new("Enigma G — Abwehr", "German Intelligence, 1940s", "Short-rotor variant used by German military intelligence."),
-        new("Enigma K — Railway", "German Railways, 1940s", "Commercial-based machine for the railways, with a fixed reflector and thin rotors."),
-        new("TypeX", "RAF / POWs, 1940s", "British-designed 'Shark' blackhousing captured from U-559's Enigma M4."),
-        new("SIGABA", "US Army / Navy, WWII", "The heavier American CSPM800 / CM96 rotor machine — never broken."),
-        new("NEMA", "Spanish Navy, 1940s", "The Spanish Navy Enigma variant, broken by Bletchley Park's 'Ailbe' effort."),
-        new("Enigma Zählwerk A28", "Commercial, 1930s", "Counter-equipped commercial Enigma for business traffic."),
-    ];
+    public IReadOnlyList<MachineConfiguration> Configurations { get; } = Build();
+
+    /// <summary>Stage pipeline of the selected configuration (empty for descriptive-only entries).</summary>
+    public IReadOnlyList<MachineStageDefinition> SelectedStages => Selected?.Definition?.Stages ?? [];
+
+    /// <summary>True when the selected configuration has a loadable component pipeline.</summary>
+    public bool HasStages => Selected?.Definition is { Stages.Count: > 0 };
 
     public ConfigurationsViewModel() => Selected = Configurations[0];
+
+    private static IReadOnlyList<MachineConfiguration> Build()
+    {
+        var list = new List<MachineConfiguration>();
+
+        // Loadable definitions: the historical Enigma I replica + the 10 custom Base64-64 configs.
+        foreach (var def in ConfigurationCatalog.All)
+        {
+            var isHistorical = def.SourceVariantId == ConfigurationCatalog.HistoricalVariantId;
+            var rotorCount = def.Stages.Count(s => s.Kind == MachineStageKind.Rotor);
+            list.Add(new MachineConfiguration(
+                def.Name,
+                isHistorical ? "German Military, 1930" : "Enigma-NG Custom",
+                def.Description,
+                rotorCount,
+                isHistorical ? "Enigma (Latin 26)" : "Enigma-NG (Base64 64)",
+                def));
+        }
+
+        // Further historical machines — descriptive until their pipelines land.
+        list.Add(new("Enigma M4 — Kriegsmarine", "German Navy, 1942",
+            "Four rotors with a thin 'Greek wheel' (IV/VII/VIII) and a doubled reflector (UKW-C thin B).",
+            4, "Enigma (Latin 26)", null));
+        list.Add(new("Enigma G — Abwehr", "German Intelligence, 1940s",
+            "Short-rotor variant used by German military intelligence.", 4, "Enigma (Latin 26)", null));
+        list.Add(new("Enigma K — Railway", "German Railways, 1940s",
+            "Commercial-based machine for the railways, with a fixed reflector and thin rotors.",
+            4, "Enigma (Latin 26)", null));
+        list.Add(new("TypeX", "RAF / POWs, 1940s",
+            "British-designed 'Shark' blackhousing captured from U-559's Enigma M4.",
+            8, "Enigma (Latin 26)", null));
+        list.Add(new("SIGABA", "US Army / Navy, WWII",
+            "The heavier American CSPM800 / CM96 rotor machine — never broken.",
+            0, "SIGABA (future plugin)", null));
+        list.Add(new("NEMA", "Spanish Navy, 1940s",
+            "The Spanish Navy Enigma variant, broken by Bletchley Park's 'Ailbe' effort.",
+            4, "Enigma (Latin 26)", null));
+        list.Add(new("Enigma Zählwerk A28", "Commercial, 1930s",
+            "Counter-equipped commercial Enigma for business traffic.",
+            5, "Enigma (Latin 26)", null));
+
+        return list;
+    }
 }
