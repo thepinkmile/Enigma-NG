@@ -173,25 +173,29 @@
                             </StackPanel>
                         </Border>
 
-                        <!-- CPU usage gauge -->
-                        <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,8">
-                            <TextBlock Grid.Column="0" Text="CPU" FontSize="11" Foreground="{StaticResource NavText}"
-                                       VerticalAlignment="Center" Width="36" />
-                            <ProgressBar Grid.Column="1" Value="{Binding CpuUsagePercent}" Maximum="100" Height="10" />
-                            <TextBlock Grid.Column="2" Text="{Binding CpuUsageText}" FontSize="11"
-                                       Foreground="{StaticResource Accent}" VerticalAlignment="Center"
-                                       Margin="8,0,0,0" Width="42" HorizontalAlignment="Right" />
-                        </Grid>
-
-                        <!-- RAM usage gauge -->
-                        <Grid ColumnDefinitions="Auto,*,Auto">
-                            <TextBlock Grid.Column="0" Text="RAM" FontSize="11" Foreground="{StaticResource NavText}"
-                                       VerticalAlignment="Center" Width="36" />
-                            <ProgressBar Grid.Column="1" Value="{Binding RamUsagePercent}" Maximum="100" Height="10" />
-                            <TextBlock Grid.Column="2" Text="{Binding RamUsageText}" FontSize="11"
-                                       Foreground="{StaticResource Accent}" VerticalAlignment="Center"
-                                       Margin="8,0,0,0" Width="92" HorizontalAlignment="Right" />
-                        </Grid>
+                        <!-- CPU / RAM usage ring gauges -->
+                        <UniformGrid Columns="2" Rows="1" Margin="0,4,0,0">
+                            <StackPanel Spacing="4" Margin="0,0,8,0">
+                                <Grid Width="92" Height="92" HorizontalAlignment="Center">
+                                    <controls:RingGauge Value="{Binding CpuUsagePercent}" Maximum="100"
+                                                        RingBrush="#FFB300" StrokeThickness="9" />
+                                    <TextBlock Text="{Binding CpuUsageText}" FontSize="16" FontWeight="Bold"
+                                               Foreground="#FFB300" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Grid>
+                                <TextBlock Text="CPU usage" FontSize="10" Foreground="{StaticResource NavText}"
+                                           HorizontalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Spacing="4">
+                                <Grid Width="92" Height="92" HorizontalAlignment="Center">
+                                    <controls:RingGauge Value="{Binding RamUsagePercent}" Maximum="100"
+                                                        RingBrush="#4FC3F7" StrokeThickness="9" />
+                                    <TextBlock Text="{Binding RamUsagePercentText}" FontSize="16" FontWeight="Bold"
+                                               Foreground="#4FC3F7" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Grid>
+                                <TextBlock Text="RAM usage" FontSize="10" Foreground="{StaticResource NavText}"
+                                           HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </UniformGrid>
                     </StackPanel>
                 </Border>
 

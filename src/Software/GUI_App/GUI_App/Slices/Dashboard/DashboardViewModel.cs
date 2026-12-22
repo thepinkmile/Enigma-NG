@@ -30,6 +30,7 @@ public sealed partial class DashboardViewModel : ObservableObject
     [ObservableProperty] private string _cpuUsageText = "—";
     [ObservableProperty] private double _ramUsagePercent;
     [ObservableProperty] private string _ramUsageText = "—";
+    [ObservableProperty] private string _ramUsagePercentText = "—";
     [ObservableProperty] private string _activeConfiguration = "No active configuration";
 
     // Circular dial gauges (wireframe 01 "Live Telemetry").
@@ -122,6 +123,7 @@ public sealed partial class DashboardViewModel : ObservableObject
                 CpuUsageText = $"{stats.CpuUsagePercent:0.#}%";
                 RamUsagePercent = stats.RamTotalMb > 0 ? stats.RamUsedMb / stats.RamTotalMb * 100 : 0;
                 RamUsageText = $"{stats.RamUsedMb / 1024.0:0.0} GB / {stats.RamTotalMb / 1024.0:0.0} GB";
+                RamUsagePercentText = $"{RamUsagePercent:0.#}%";
             }
         }
         catch
