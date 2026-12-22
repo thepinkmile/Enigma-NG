@@ -43,14 +43,12 @@ public sealed class EmbeddedImageConverter : IValueConverter
 
         try
         {
-            // Existence probe: AssetLoader.Open throws synchronously for a missing resource.
-            // (The Bitmap(string) constructor cannot be used for this — it decodes lazily
-            // and silently yields a 1×1 placeholder bitmap when the asset is absent.)
-            using (AssetLoader.Open(new Uri(AvaresPrefix + fileName)))
-            {
-            }
-
-            var bitmap = new Bitmap(AvaresPrefix + fileName);
+            // Load via AssetLoader: the Bitmap(string) constructor treats the value as a
+            // FILESYSTEM path and silently yields nothing for avares:// URIs. Open the
+            // embedded stream and decode from it (also serves as the existence probe —
+            // AssetLoader.Open throws synchronously for a missing resource).
+            using var stream = AssetLoader.Open(new Uri(AvaresPrefix + fileName));
+            var bitmap = new Bitmap(stream);
             Cache[fileName] = bitmap;
             return bitmap;
         }
