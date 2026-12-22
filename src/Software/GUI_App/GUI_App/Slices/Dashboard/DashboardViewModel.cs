@@ -32,6 +32,21 @@ public sealed partial class DashboardViewModel : ObservableObject
     [ObservableProperty] private string _ramUsageText = "—";
     [ObservableProperty] private string _activeConfiguration = "No active configuration";
 
+    // Circular dial gauges (wireframe 01 "Live Telemetry").
+    [ObservableProperty] private double _rotorStackPowerValue;
+    [ObservableProperty] private double _rotorStackPowerMax = 10.0;
+    [ObservableProperty] private double _powerModulePercent;
+    [ObservableProperty] private string _powerModuleValueText = "—";
+
+    // Thermal history for the line graph (newest sample at the end; ~5 min at 1 s polling).
+    [ObservableProperty] private IReadOnlyList<double> _cpuHistory = Array.Empty<double>();
+    [ObservableProperty] private IReadOnlyList<double> _efuseHistory = Array.Empty<double>();
+
+    private readonly List<double> _cpuTemps = new();
+    private readonly List<double> _efuseTemps = new();
+    private const int ThermalHistoryCapacity = 300;
+    private const double PowerModuleFullScaleAmps = 1.0;
+
     /// <summary>Recent-activity feed (stand-in entries; the real feed comes from the device event log).</summary>
     public ObservableCollection<string> ActivityEntries { get; } = new()
     {
@@ -78,12 +93,15 @@ public sealed partial class DashboardViewModel : ObservableObject
             {
                 RotorStackPower = $"{rotor.PowerWatts:0.00}W";
                 RotorStackDetail = $"{rotor.VoltageVolts:0.00}V / {rotor.CurrentAmps:0.00}A";
+                RotorStackPowerValue = rotor.PowerWatts;
             }
 
             var powerModule = telemetry.FirstOrDefault(t => t.SensorId == "ina219-power-module");
             if (powerModule is not null)
             {
                 PowerModuleDetail = $"{powerModule.VoltageVolts:0.00}V — 5V_MAIN Rail";
+                PowerModulePercent = Math.Clamp(powerModule.CurrentAmps / PowerModuleFullScaleAmps * 100, 0, 100);
+                PowerModuleValueText = $"{PowerModulePercent:0}%";
             }
         }
         catch
@@ -99,6 +117,7 @@ public sealed partial class DashboardViewModel : ObservableObject
                 CpuTempText = $"{stats.CpuTempC:0.0} °C";
                 EfuseTempText = $"{stats.EfuseTempC:0.0} °C";
                 ThermalSummary = $"CPU {stats.CpuTempC:0.0} °C  ·  eFuse {stats.EfuseTempC:0.0} °C";
+                AppendThermalSample(stats.CpuTempC, stats.EfuseTempC);
                 CpuUsagePercent = stats.CpuUsagePercent;
                 CpuUsageText = $"{stats.CpuUsagePercent:0.#}%";
                 RamUsagePercent = stats.RamTotalMb > 0 ? stats.RamUsedMb / stats.RamTotalMb * 100 : 0;
@@ -109,5 +128,25 @@ public sealed partial class DashboardViewModel : ObservableObject
         {
             // System stats unavailable: keep last-known values.
         }
+    }
+
+    /// <summary>Appends a thermal sample, trims to the rolling window, and republishes the
+    /// history as fresh immutable snapshots so the graph control re-renders each poll.</summary>
+    private void AppendThermalSample(double cpuTemp, double efuseTemp)
+    {
+        _cpuTemps.Add(cpuTemp);
+        _efuseTemps.Add(efuseTemp);
+        if (_cpuTemps.Count > ThermalHistoryCapacity)
+        {
+            _cpuTemps.RemoveAt(0);
+        }
+
+        if (_efuseTemps.Count > ThermalHistoryCapacity)
+        {
+            _efuseTemps.RemoveAt(0);
+        }
+
+        CpuHistory = _cpuTemps.ToArray();
+        EfuseHistory = _efuseTemps.ToArray();
     }
 }
