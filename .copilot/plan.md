@@ -10,6 +10,7 @@
 
 A parallel online session is executing the owner's GUI rebuild brief on branch
 `feature/ai-app-gen` (local commits only, deadline 2026-12-30 09:00 UTC). Read
+`.copilot\checkpoints\212-wireframe-fidelity-passes-history-config-icon.md` (latest) and
 `.copilot\checkpoints\211-enigmatic-rebuild-3d-model-docs-packaging.md` for the full state:
 Enigmatic rebrand + namespaces + .slnx + six-OS publish profiles, all owner-feedback UI fixes,
 software-rendered 3D Live Model, real screenshots in `docs/USAGE.md`, Doxygen API docs,
