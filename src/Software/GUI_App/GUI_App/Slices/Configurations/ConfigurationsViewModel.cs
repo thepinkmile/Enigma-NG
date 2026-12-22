@@ -85,15 +85,15 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
         list.Add(new("Enigma K — Railway", "German Railways, 1940s",
             "Commercial-based machine for the railways, with a fixed reflector and thin rotors.",
             4, "Enigma (Latin 26)", null));
-        list.Add(new("TypeX", "RAF / POWs, 1940s",
-            "British-designed 'Shark' blackhousing captured from U-559's Enigma M4.",
-            8, "Enigma (Latin 26)", null));
+        list.Add(new("TypeX", "RAF / Commonwealth, 1937–1950s",
+            "British 5-rotor Enigma-derived machine; typewriter keyboard with paper-tape output; never broken by Axis forces.",
+            5, "Enigma (Latin 26)", null));
         list.Add(new("SIGABA", "US Army / Navy, WWII",
-            "The heavier American CSPM800 / CM96 rotor machine — never broken.",
-            0, "SIGABA (future plugin)", null));
-        list.Add(new("NEMA", "Spanish Navy, 1940s",
-            "The Spanish Navy Enigma variant, broken by Bletchley Park's 'Ailbe' effort.",
-            4, "Enigma (Latin 26)", null));
+            "American 15-rotor rotor machine (M-134 / CSPM800 family); never broken during the war.",
+            15, "SIGABA (future plugin)", null));
+        list.Add(new("NEMA", "Swiss Army, 1947–1992",
+            "Swiss 10-rotor 'Neue Maschine' (TD-4), Enigma-K Swiss successor; dedicated stepping rotors; never broken.",
+            10, "Enigma (Latin 26)", null));
         list.Add(new("Enigma Zählwerk A28", "Commercial, 1930s",
             "Counter-equipped commercial Enigma for business traffic.",
             5, "Enigma (Latin 26)", null));
