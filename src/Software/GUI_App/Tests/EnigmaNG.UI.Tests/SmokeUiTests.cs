@@ -142,4 +142,24 @@ public class SmokeUiTests
         // The VM builds a MachineDefinition, serialises it, and the (stub) device accepts it.
         Assert.Contains("accepted", vm.StatusMessage);
     }
+
+    [AvaloniaFact]
+    public void LiveModelView_Constructs_Binds_And_Toggles_Exploded()
+    {
+        // Exercises the M5 SignalPathVisual control: instantiate the slice view, bind it,
+        // show it headless, drive a key stroke and the exploded toggle without error.
+        var vm = new LiveModelViewModel();
+        var view = new LiveModelView { DataContext = vm };
+        var window = new Avalonia.Controls.Window { Content = view, Width = 1200, Height = 800 };
+        window.Show();
+
+        vm.PressKey('A');
+        vm.ToggleExploded();
+
+        Assert.True(vm.IsExploded);
+        Assert.NotEmpty(vm.CiphertextLog);
+        Assert.Equal(1, vm.CiphertextLog.Length);
+
+        window.Close();
+    }
 }

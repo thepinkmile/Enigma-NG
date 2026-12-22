@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:GUI_App.Slices.LiveModel"
+             xmlns:controls="using:GUI_App.Controls"
              x:Class="GUI_App.Slices.LiveModel.LiveModelView"
              x:DataType="vm:LiveModelViewModel">
 
@@ -32,12 +33,11 @@
 
         <!-- ============ Toolbar ============ -->
         <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
-            <Button Content="3D MODEL" ToolTip.Tip="TinyFFR 3D visualisation lands in M5" Click="OnToggleExploded" />
-            <Button Content="◉ SIGNAL TRACE" Click="OnToggleTrace"
-                    ToolTip.Tip="Toggle the live signal-path trace" />
-            <Button Content="◈ EXPLODED" Click="OnToggleExploded"
+            <Button Content="◈ EXPLODED VIEW" Click="OnToggleExploded"
                     ToolTip.Tip="Explode / collapse the component view" />
-            <TextBlock Text="Press a key below to encode — the signal runs keyboard → plugboard → rotors → reflector → lampboard."
+            <Button Content="◉ SIGNAL TRACE" Click="OnToggleTrace"
+                    ToolTip.Tip="Toggle the text signal trace" />
+            <TextBlock Text="Press a key below to encode — the pulse traces keyboard → plugboard → rotors → reflector → lampboard."
                        FontSize="11" Foreground="#3D6B60" VerticalAlignment="Center" Margin="8,0,0,0" />
         </StackPanel>
 
@@ -49,22 +49,12 @@
         <Border Grid.Row="2" Classes="panel">
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="SIGNAL PATH" FontSize="12" FontWeight="Bold" Foreground="#80CBC4"
-                           HorizontalAlignment="Center" Margin="0,0,0,14" />
-                <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
-                    <Border Classes="component"><TextBlock Classes="componentLabel" Text="KEYBOARD" /></Border>
-                    <TextBlock Text="→" FontSize="16" Foreground="#005D4F" VerticalAlignment="Center" />
-                    <Border Classes="component"><TextBlock Classes="componentLabel" Text="PLUGBOARD" /></Border>
-                    <TextBlock Text="→" FontSize="16" Foreground="#005D4F" VerticalAlignment="Center" />
-                    <Border Classes="component"><TextBlock Classes="componentLabel" Text="ROTOR III" /></Border>
-                    <TextBlock Text="→" FontSize="16" Foreground="#005D4F" VerticalAlignment="Center" />
-                    <Border Classes="component"><TextBlock Classes="componentLabel" Text="ROTOR II" /></Border>
-                    <TextBlock Text="→" FontSize="16" Foreground="#005D4F" VerticalAlignment="Center" />
-                    <Border Classes="component"><TextBlock Classes="componentLabel" Text="ROTOR I" /></Border>
-                    <TextBlock Text="→" FontSize="16" Foreground="#005D4F" VerticalAlignment="Center" />
-                    <Border Classes="component" BorderBrush="#FFB300"><TextBlock Classes="componentLabel" Text="UKW-B" Foreground="#FFB300" /></Border>
-                    <TextBlock Text="→" FontSize="16" Foreground="#005D4F" VerticalAlignment="Center" />
-                    <Border Classes="component"><TextBlock Classes="componentLabel" Text="LAMPBOARD" /></Border>
-                </StackPanel>
+                           HorizontalAlignment="Center" Margin="0,0,0,6" />
+                <TextBlock Text="{Binding IsExploded, Converter={x:Static vm:ExplodedHintConverter.Instance}}"
+                           FontSize="10" Foreground="#3D6B60" HorizontalAlignment="Center" Margin="0,0,0,8" />
+                <controls:SignalPathVisual x:Name="SignalPath" Height="140"
+                                           IsExploded="{Binding IsExploded}"
+                                           HorizontalAlignment="Stretch" />
 
                 <StackPanel Orientation="Horizontal" Spacing="40" HorizontalAlignment="Center" Margin="0,20,0,0">
                     <StackPanel Spacing="4">
