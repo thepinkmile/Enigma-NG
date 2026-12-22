@@ -52,6 +52,40 @@ public class VariantCatalogTests
     }
 
     [Fact]
+    public void EnigmaI_Definition_Loads_To_The_Golden_Vector()
+    {
+        var def = ConfigurationCatalog.All.Single(d => d.Id == "enigma-i-wehrmacht");
+        var sim = ConfigurationLoader.BuildSimulator(def, VariantRegistry.CreateWithBuiltIns());
+
+        // Same rotors / turnovers / UKW-B / identity plugboard as the oracle-verified replica.
+        Assert.Equal("BDZGO", sim.ExecuteText("AAAAA"));
+    }
+
+    [Fact]
+    public void Every_Catalog_Configuration_Builds_A_Pipeline_With_The_Declared_Rotor_Count()
+    {
+        var registry = VariantRegistry.CreateWithBuiltIns();
+        foreach (var def in ConfigurationCatalog.All)
+        {
+            var expected = def.Stages.Count(s => s.Kind == MachineStageKind.Rotor);
+            var pipeline = ConfigurationLoader.BuildPipeline(def, registry);
+            Assert.Equal(expected, pipeline.RotorCount);
+        }
+    }
+
+    [Fact]
+    public void Custom_Configurations_Encode_Deterministically()
+    {
+        var registry = VariantRegistry.CreateWithBuiltIns();
+        foreach (var def in ConfigurationCatalog.All.Where(d => d.SourceVariantId == ConfigurationCatalog.CustomVariantId))
+        {
+            var a = ConfigurationLoader.BuildSimulator(def, registry);
+            var b = ConfigurationLoader.BuildSimulator(def, registry);
+            Assert.Equal(a.ExecuteText("AAAAAAAA"), b.ExecuteText("AAAAAAAA"));
+        }
+    }
+
+    [Fact]
     public void Custom_Configuration_Wiring_References_Resolve_In_Variant()
     {
         var variant = new Base6464Variant();
