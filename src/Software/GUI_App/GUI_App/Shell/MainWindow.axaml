@@ -107,10 +107,6 @@
                                         Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Configuration}">
                                     <TextBlock Text="&#9671;  Configuration" />
                                 </Button>
-                                <Button Classes="railSubNav" Click="OnNavLiveModel"
-                                        Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=LiveModel}">
-                                    <TextBlock Text="&#9671;  Live Model" />
-                                </Button>
                                 <Button Classes="railSubNav" Click="OnNavCustom">
                                     <TextBlock Text="&#9670;  Custom..." Foreground="{StaticResource Accent}" />
                                 </Button>
@@ -144,6 +140,10 @@
                                 <Button Classes="railSubNav" Click="OnNavConfigurations"
                                         Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Configurations}">
                                     <TextBlock Text="&#9675;  Configurations" />
+                                </Button>
+                                <Button Classes="railSubNav" Click="OnNavLiveModel"
+                                        Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=LiveModel}">
+                                    <TextBlock Text="&#9673;  Live Model" />
                                 </Button>
                             </StackPanel>
                         </Border>

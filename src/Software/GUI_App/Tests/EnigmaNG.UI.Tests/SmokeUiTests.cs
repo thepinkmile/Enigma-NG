@@ -103,11 +103,16 @@ public class SmokeUiTests
         var shell = CreateShell(hardwareDetected: false);
         shell.InitializeAsync().GetAwaiter().GetResult();
 
+        // History + Configuration require the physical machine.
         shell.Navigate(SliceId.History);
         shell.Navigate(SliceId.Configuration);
-        shell.Navigate(SliceId.LiveModel);
-
         Assert.Equal(SliceId.Dashboard, shell.ActiveSlice);
+
+        // Live Model runs the pure software model in No-Hardware mode (the owner's
+        // exploded-view / signal-path visualisation target), so it stays available.
+        shell.Navigate(SliceId.LiveModel);
+        Assert.Equal(SliceId.LiveModel, shell.ActiveSlice);
+        Assert.Equal("Live Model", shell.HeaderTitle);
 
         // Educational slices stay available in No-Hardware mode.
         shell.Navigate(SliceId.Timeline);

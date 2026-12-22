@@ -116,10 +116,15 @@ public sealed partial class ShellViewModel : ObservableObject
         _clockTimer.Start();
     }
 
-    /// <summary>Routes to a screen; hardware slices are refused in No-Hardware mode.</summary>
+    /// <summary>
+    /// Routes to a screen. History and Configuration require the physical machine; Live Model
+    /// is available in both modes — it mirrors the machine when connected and runs the pure
+    /// software model (the owner's exploded-view / signal-path visualisation) in No-Hardware
+    /// mode, per the owner's request and the LiveModelViewModel design note.
+    /// </summary>
     public void Navigate(SliceId slice)
     {
-        if (!IsHardwareNavEnabled && slice is SliceId.History or SliceId.Configuration or SliceId.LiveModel)
+        if (!IsHardwareNavEnabled && slice is SliceId.History or SliceId.Configuration)
         {
             return;
         }
@@ -131,7 +136,7 @@ public sealed partial class ShellViewModel : ObservableObject
             SliceId.Dashboard => ("Dashboard", "System power, telemetry and hardware status"),
             SliceId.History => ("Hardware — History", "Power events, rotor programming history and diagnostics"),
             SliceId.Configuration => ("Hardware — Configuration", "Configure rotors, plugboard and reflector for your Enigma-NG build"),
-            SliceId.LiveModel => ("Hardware — Live Model", "Real-time visualisation of the physical machine"),
+            SliceId.LiveModel => ("Live Model", "Interactive Enigma simulator — mirrors the machine when connected"),
             SliceId.Timeline => ("Educational — Timeline", "The history of cipher machines, era by era"),
             SliceId.Map => ("Educational — Map", "Where the machines were built, used and broken"),
             SliceId.Profiles => ("Educational — Profiles", "The people and operators behind the machines"),
@@ -140,12 +145,12 @@ public sealed partial class ShellViewModel : ObservableObject
             _ => (slice.ToString(), string.Empty),
         };
 
-        if (slice is SliceId.History or SliceId.Configuration or SliceId.LiveModel)
+        if (slice is SliceId.History or SliceId.Configuration)
         {
             HardwareSectionOpen = true;
         }
 
-        if (slice is SliceId.Timeline or SliceId.Map or SliceId.Profiles or SliceId.Configurations)
+        if (slice is SliceId.Timeline or SliceId.Map or SliceId.Profiles or SliceId.Configurations or SliceId.LiveModel)
         {
             EducationalSectionOpen = true;
         }
