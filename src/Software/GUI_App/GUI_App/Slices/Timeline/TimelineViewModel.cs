@@ -27,8 +27,9 @@ public sealed record RulerTick(int Year, double LeftOffset);
 /// <summary>
 /// Educational Timeline slice (wireframe 05): three horizontal, left-to-right ruler-style
 /// timelines (top = German, middle = Asian/Pacific, bottom = Allied) over a shared 1918–1952
-/// year axis, with theatre filters and an event detail pane. Representative milestones are
-/// included; the content-library research pass will expand them from <c>src\Data</c>.
+/// year axis, with theatre filters and an event detail pane. Milestones are curated from the
+/// <c>src\Data</c> content library; the full runtime-integration plan is in
+/// <c>TASK_LOG/CONTENT_INTEGRATION.md</c>.
 /// </summary>
 public sealed partial class TimelineViewModel : ObservableObject
 {
@@ -49,6 +50,8 @@ public sealed partial class TimelineViewModel : ObservableObject
 
     public IReadOnlyList<TimelineEvent> German { get; } =
     [
+        new(1918, "Scherbius patent", "Arthur Scherbius files the founding Enigma patent (DE416219) on 23 February 1918.", Theater.German),
+        new(1923, "ChiMaAG founded", "Chiffriermaschinen AG is founded on 9 July 1923 to build and sell the Enigma.", Theater.German),
         new(1925, "Military adoption", "German military services begin adopting modified Enigma machines; the Wehrmacht standard follows in 1930.", Theater.German),
         new(1930, "Enigma I in service", "The three-rotor Enigma I (Wehrmacht / Luftwaffe) becomes the standard German military cipher machine.", Theater.German),
         new(1942, "Enigma M4 Kriegsmarine", "The four-rotor M4 with a thin 'Greek wheel' enters U-boat service, prompting Allied re-attack.", Theater.German),
@@ -67,8 +70,10 @@ public sealed partial class TimelineViewModel : ObservableObject
     [
         new(1918, "Hebern rotor patents", "Edward Hebern files US patents for a rotor cipher machine, seeding electromechanical cryptography.", Theater.Allied),
         new(1932, "Polish breakthrough", "Rejewski, Różycki and Zygalski reconstruct the Enigma wiring using permutation theory.", Theater.Allied),
+        new(1939, "Pyry conference", "Poland hands the full Enigma secret to Britain and France at Pyry, near Warsaw, on 25 July 1939.", Theater.Allied),
         new(1940, "Bletchley Park Bombe", "Turing and Welchman deploy the Bombe against Enigma traffic using cribs.", Theater.Allied),
         new(1942, "U-boat captures", "U-110 and U-559 seizures of Enigma materials ease Allied cryptanalysis.", Theater.Allied),
+        new(1944, "D-Day / Fortitude", "Ultra decrypts confirm Operation Fortitude deception, aiding Normandy on 6 June 1944.", Theater.Allied),
         new(1945, "VE-Day", "Allied ultra intelligence from cipher machines proves decisive across the European theatre.", Theater.Allied),
     ];
 
