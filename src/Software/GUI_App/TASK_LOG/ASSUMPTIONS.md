@@ -190,3 +190,41 @@
 - **Why:** QUATERNARY directive (never permanently delete) + owner approval to recreate from
   scratch.
 - **Commit:** `1881ba3` (before = parent `59fb4c3`)
+
+## A-012 — Live Model available in No-Hardware mode
+
+- **What:** `SliceId.LiveModel` is no longer refused in No-Hardware mode. The Live Model nav
+  entry moved from the (hardware-gated) Hardware sub-nav to the always-available Educational
+  sub-nav, and the header changed from "Hardware — Live Model" to the mode-neutral "Live
+  Model". History and Configuration remain hardware-gated.
+- **Why:** the owner explicitly asked that "the visualization when in No-Hardware mode … allow
+  the exploded view with the signal path animations like in the codebreakers app." The Live
+  Model slice (M5: `SignalPathVisual` exploded view + animated signal path) IS that
+  visualisation, and `LiveModelViewModel`'s own doc calls it "the pure software model (the
+  owner's exploded-view / signal-path visualisation target)" in No-Hardware mode — yet the
+  shell gated LiveModel behind hardware detection, making it unreachable in exactly the mode
+  the owner requested. This resolves the conflict: Live Model mirrors the physical machine
+  when connected and runs the pure software simulator otherwise.
+- **Before/After:** Before = `6988728~1` (LiveModel hardware-gated); After = `6988728`.
+- **Status:** implemented — reversible if the owner prefers Live Model to stay hardware-only.
+
+## A-013 — M6 rotor-slice selection, reflectors and custom configuration set
+
+- **What:**
+  - **Slice:** extracted the **top 128 rows by `score_total`** plus the single `selected=1`
+    row from `rotor_configurations.db` (33,763,177 × 64-char permutations), read-only, into
+    `EnigmaNG.Models\Data\base64-rotor-slice.json` (embedded). The original DB was NOT
+    modified (owner: "copy this and only modify the copy"; "take a smaller slice").
+  - **Reflectors:** the DB rows are rotor permutations, not reflectors, so three 64-position
+    **fixed-point-free involutions** were constructed (`ukw-64-a/b/c`) rather than sourced.
+  - **Custom set:** 10 configurations spanning 3/5/10/15/20/25/30 rotors, varying reflector,
+    one **dual-plugboard-pass** variant (owner's dual-traversal plugboard), each drawing a
+    different offset window of the rotor catalogue for variety. Plus a historical **Enigma I**
+    replica definition. Sigaba-style coupled stepping is deferred (owner said "maybe").
+- **Why:** owner wants a good selection without the 7.5 GB DB, variant-owned wiring (never
+  over the REST API), and configurations that replicate historical models + the custom
+  64-char machine. Top-scored rotors (fixed_point_count = 0) are the highest-quality wirings
+  by the DB's own metrics.
+- **Before/After:** Before = `9611e6e~1` (identity-only variant); After = `9611e6e` (slice +
+  catalog) and `6737df1` (loader).
+- **Status:** implemented — slice size / reflector scheme / configuration mix all adjustable.
