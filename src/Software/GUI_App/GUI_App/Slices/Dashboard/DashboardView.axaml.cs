@@ -2,7 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 
-namespace GUI_App.Slices.Dashboard;
+namespace ThePinkMile.Enigmatic.Slices.Dashboard;
 
 /// <summary>Dashboard slice view. Owns its telemetry polling lifecycle: refresh on load,
 /// poll every second while visible, stop when navigated away (vertical slice self-containment).</summary>

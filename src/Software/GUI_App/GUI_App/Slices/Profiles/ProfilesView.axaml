@@ -1,8 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:GUI_App.Slices.Profiles"
-             xmlns:controls="using:GUI_App.Controls"
-             x:Class="GUI_App.Slices.Profiles.ProfilesView"
+             xmlns:vm="using:ThePinkMile.Enigmatic.Slices.Profiles"
+             xmlns:controls="using:ThePinkMile.Enigmatic.Controls"
+             x:Class="ThePinkMile.Enigmatic.Slices.Profiles.ProfilesView"
              x:DataType="vm:ProfilesViewModel">
 
     <UserControl.Styles>
@@ -38,19 +38,21 @@
 
         <!-- Profile detail -->
         <Border Grid.Column="1" Classes="panel">
-            <StackPanel Orientation="Horizontal" Spacing="16">
-                <Border Width="160" Height="200" Background="#002B22" CornerRadius="8" VerticalAlignment="Top">
-                    <Image Source="{Binding Selected.Image, Converter={x:Static controls:EmbeddedImageConverter.Instance}}"
-                           Stretch="UniformToFill" />
-                </Border>
-                <StackPanel Spacing="4" VerticalAlignment="Top">
-                    <TextBlock Text="{Binding Selected.Name}" FontSize="20" FontWeight="Bold" Foreground="White" />
-                    <TextBlock Text="{Binding Selected.Role}" FontSize="12" Foreground="#FFB300" Margin="0,0,0,8" />
-                    <TextBlock Text="{Binding Selected.Description}" FontSize="12" Foreground="#AAAAAA" TextWrapping="Wrap" />
-                    <TextBlock Text="{Binding Selected.Attribution}" FontSize="9" FontStyle="Italic"
-                               Foreground="#3D6B60" Margin="0,16,0,0" TextWrapping="Wrap" />
-                </StackPanel>
-            </StackPanel>
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                <Grid ColumnDefinitions="160,*">
+                    <Border Grid.Column="0" Width="160" Height="200" Background="#002B22" CornerRadius="8" VerticalAlignment="Top">
+                        <Image Source="{Binding Selected.Image, Converter={x:Static controls:EmbeddedImageConverter.Instance}}"
+                               Stretch="UniformToFill" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Spacing="4" Margin="16,0,0,0" VerticalAlignment="Top">
+                        <TextBlock Text="{Binding Selected.Name}" FontSize="20" FontWeight="Bold" Foreground="White" />
+                        <TextBlock Text="{Binding Selected.Role}" FontSize="12" Foreground="#FFB300" Margin="0,0,0,8" />
+                        <TextBlock Text="{Binding Selected.Description}" FontSize="12" Foreground="#AAAAAA" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding Selected.Attribution}" FontSize="9" FontStyle="Italic"
+                                   Foreground="#3D6B60" Margin="0,16,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
         </Border>
     </Grid>
 </UserControl>

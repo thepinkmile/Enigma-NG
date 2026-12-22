@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using Avalonia.Data.Converters;
 
-namespace GUI_App.Controls;
+namespace ThePinkMile.Enigmatic.Controls;
 
 /// <summary>
 /// Converts a string to a bool: true when the value is a non-null, non-blank string.

@@ -3,7 +3,7 @@ using System.Globalization;
 using Avalonia.Data.Converters;
 using Avalonia.Media;
 
-namespace GUI_App.Slices.Map;
+namespace ThePinkMile.Enigmatic.Slices.Map;
 
 /// <summary>
 /// Maps an <see cref="Alliance"/> to its pin/list-dot colour (wireframe 06):

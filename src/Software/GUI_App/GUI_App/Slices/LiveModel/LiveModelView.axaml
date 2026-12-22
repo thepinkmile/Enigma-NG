@@ -1,8 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:GUI_App.Slices.LiveModel"
-             xmlns:controls="using:GUI_App.Controls"
-             x:Class="GUI_App.Slices.LiveModel.LiveModelView"
+             xmlns:vm="using:ThePinkMile.Enigmatic.Slices.LiveModel"
+             xmlns:controls="using:ThePinkMile.Enigmatic.Controls"
+             x:Class="ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelView"
              x:DataType="vm:LiveModelViewModel">
 
     <UserControl.Styles>

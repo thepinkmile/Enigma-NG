@@ -5,6 +5,10 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <Description>Shared wire-format DTOs for the Enigma-NG hardware REST API, referenced by both EnigmaNG.HardwareApi (server) and GUI_App (client).</Description>
+  
+    <RootNamespace>ThePinkMile.Enigmatic.HardwareContracts</RootNamespace>
+    <Product>Enigmatic</Product>
+    <Company>ThePinkMile</Company>
   </PropertyGroup>
 
 </Project>

@@ -1,11 +1,11 @@
 using System.Text;
 using CommunityToolkit.Mvvm.ComponentModel;
-using EnigmaNG.Models;
+using ThePinkMile.Enigmatic.Models;
 
-namespace GUI_App.Slices.LiveModel;
+namespace ThePinkMile.Enigmatic.Slices.LiveModel;
 
 /// <summary>
-/// Live Model slice: an interactive Enigma simulator running on <c>EnigmaNG.Models</c>.
+/// Live Model slice: an interactive Enigma simulator running on <c>ThePinkMile.Enigmatic.Models</c>.
 /// Key presses drive the <see cref="MachineSimulator"/> (stepping + signal path with trace),
 /// surfacing the lampboard output, the active signal trace and plaintext/ciphertext logs.
 /// In No-Hardware mode this is the pure software model (the owner's exploded-view /

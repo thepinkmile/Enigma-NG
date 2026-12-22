@@ -1,4 +1,4 @@
-namespace EnigmaNG.Models;
+namespace ThePinkMile.Enigmatic.Models;
 
 /// <summary>Direction a rotor step moves the rotor.</summary>
 public enum StepDirection

@@ -1,11 +1,11 @@
 using Avalonia.Headless.XUnit;
-using GUI_App.Slices.LiveModel;
+using ThePinkMile.Enigmatic.Slices.LiveModel;
 using Xunit;
 
-namespace EnigmaNG.UI.Tests;
+namespace ThePinkMile.Enigmatic.UI.Tests;
 
 /// <summary>
-/// Live Model slice tests: proves the <c>EnigmaNG.Models</c> simulator is wired correctly to
+/// Live Model slice tests: proves the <c>ThePinkMile.Enigmatic.Models</c> simulator is wired correctly to
 /// the UI view-model (golden vector, clear/reset, view instantiation).
 /// </summary>
 public class LiveModelUiTests

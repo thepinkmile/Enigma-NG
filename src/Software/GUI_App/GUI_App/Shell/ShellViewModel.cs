@@ -1,18 +1,18 @@
 using System.Reflection;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
-using GUI_App.Slices.Configuration;
-using GUI_App.Slices.Configurations;
-using GUI_App.Slices.Dashboard;
-using GUI_App.Slices.Hardware;
-using GUI_App.Slices.History;
-using GUI_App.Slices.LiveModel;
-using GUI_App.Slices.Map;
-using GUI_App.Slices.Profiles;
-using GUI_App.Slices.Settings;
-using GUI_App.Slices.Timeline;
+using ThePinkMile.Enigmatic.Slices.Configuration;
+using ThePinkMile.Enigmatic.Slices.Configurations;
+using ThePinkMile.Enigmatic.Slices.Dashboard;
+using ThePinkMile.Enigmatic.Slices.Hardware;
+using ThePinkMile.Enigmatic.Slices.History;
+using ThePinkMile.Enigmatic.Slices.LiveModel;
+using ThePinkMile.Enigmatic.Slices.Map;
+using ThePinkMile.Enigmatic.Slices.Profiles;
+using ThePinkMile.Enigmatic.Slices.Settings;
+using ThePinkMile.Enigmatic.Slices.Timeline;
 
-namespace GUI_App.Shell;
+namespace ThePinkMile.Enigmatic.Shell;
 
 /// <summary>Top-level navigation areas of the app (one per screen / vertical slice).</summary>
 public enum SliceId
@@ -146,7 +146,7 @@ public sealed partial class ShellViewModel : ObservableObject
         {
             SliceId.Dashboard => ("Dashboard", "System power, telemetry and hardware status"),
             SliceId.History => ("Hardware — History", "Power events, rotor programming history and diagnostics"),
-            SliceId.Configuration => ("Hardware — Configuration", "Configure rotors, plugboard and reflector for your Enigma-NG build"),
+            SliceId.Configuration => ("Hardware — Configuration", "Configure rotors, plugboard and reflector for your Enigmatic build"),
             SliceId.LiveModel => ("Live Model", "Interactive Enigma simulator — mirrors the machine when connected"),
             SliceId.Timeline => ("Educational — Timeline", "The history of cipher machines, era by era"),
             SliceId.Map => ("Educational — Map", "Where the machines were built, used and broken"),
@@ -169,7 +169,7 @@ public sealed partial class ShellViewModel : ObservableObject
 
     /// <summary>
     /// Splash → hardware detection → dashboard (or No-Hardware educational-only mode),
-    /// per design/Software/GUI_App/Wireframes/00-app-navigation-flow.drawio.
+    /// per design/Software/ThePinkMile.Enigmatic/Wireframes/00-app-navigation-flow.drawio.
     /// </summary>
     public async Task InitializeAsync()
     {

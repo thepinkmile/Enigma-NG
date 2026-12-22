@@ -1,4 +1,4 @@
-namespace EnigmaNG.Models;
+namespace ThePinkMile.Enigmatic.Models;
 
 /// <summary>Kinds of stage a configurable signal pipeline can contain.</summary>
 public enum MachineStageKind

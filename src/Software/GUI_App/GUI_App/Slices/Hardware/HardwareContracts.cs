@@ -1,13 +1,13 @@
-using EnigmaNG.HardwareContracts;
+using ThePinkMile.Enigmatic.HardwareContracts;
 
-namespace GUI_App.Slices.Hardware;
+namespace ThePinkMile.Enigmatic.Slices.Hardware;
 
 /// <summary>
 /// GUI-side client contract for the Enigma-NG hardware REST API (stand-in now, real
 /// Raspberry Pi service later). Wire DTOs are shared with the server via
-/// <c>EnigmaNG.HardwareContracts</c> so both sides serialise/deserialise the identical
+/// <c>ThePinkMile.Enigmatic.HardwareContracts</c> so both sides serialise/deserialise the identical
 /// camelCase format (including the `i2CAddress` quirk). Rotor wiring definitions are NEVER
-/// carried by this API — they belong to the rotor variant plugins in EnigmaNG.Models.
+/// carried by this API — they belong to the rotor variant plugins in ThePinkMile.Enigmatic.Models.
 /// </summary>
 public interface IHardwareClient
 {

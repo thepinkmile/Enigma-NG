@@ -1,11 +1,11 @@
 using Avalonia;
 using Avalonia.Headless;
-using GUI_App;
+using ThePinkMile.Enigmatic;
 
-namespace EnigmaNG.UI.Tests;
+namespace ThePinkMile.Enigmatic.UI.Tests;
 
 /// <summary>
-/// Headless test bootstrap: builds the real GUI_App application without a window.
+/// Headless test bootstrap: builds the real ThePinkMile.Enigmatic application without a window.
 /// Mirrors the Avalonia official headless testing pattern (the Avalonia equivalent
 /// of the WinUI-style UI tests used in the Material Design In XAML library).
 /// </summary>

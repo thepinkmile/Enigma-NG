@@ -1,4 +1,4 @@
-namespace EnigmaNG.Models;
+namespace ThePinkMile.Enigmatic.Models;
 
 /// <summary>
 /// Condition that can make a rotor step on a key press. Multiple triggers per rule are

@@ -1,7 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using EnigmaNG.Models;
+using ThePinkMile.Enigmatic.Models;
 
-namespace GUI_App.Slices.Configurations;
+namespace ThePinkMile.Enigmatic.Slices.Configurations;
 
 /// <summary>
 /// A pre-canned machine configuration available to explore. <see cref="Definition"/> is the
@@ -69,10 +69,10 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
             var rotorCount = def.Stages.Count(s => s.Kind == MachineStageKind.Rotor);
             list.Add(new MachineConfiguration(
                 def.Name,
-                isHistorical ? "German Military, 1930" : "Enigma-NG Custom",
+                isHistorical ? "German Military, 1930" : "Enigmatic Custom",
                 def.Description,
                 rotorCount,
-                isHistorical ? "Enigma (Latin 26)" : "Enigma-NG (Base64 64)",
+                isHistorical ? "Enigma (Latin 26)" : "Enigmatic (Base64 64)",
                 def));
         }
 

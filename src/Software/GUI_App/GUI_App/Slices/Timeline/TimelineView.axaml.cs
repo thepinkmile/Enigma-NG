@@ -4,7 +4,7 @@ using Avalonia.Controls.Shapes;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 
-namespace GUI_App.Slices.Timeline;
+namespace ThePinkMile.Enigmatic.Slices.Timeline;
 
 /// <summary>
 /// Educational Timeline slice view (wireframe 05). The year ruler and the three theatre tracks

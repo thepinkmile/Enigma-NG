@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace GUI_App.Slices.Map;
+namespace ThePinkMile.Enigmatic.Slices.Map;
 
 /// <summary>Which side a location belonged to (drives pin colour).</summary>
 public enum Alliance

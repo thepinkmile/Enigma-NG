@@ -5,6 +5,10 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>preview</LangVersion>
+  
+    <RootNamespace>ThePinkMile.Enigmatic.HardwareApi</RootNamespace>
+    <Product>Enigmatic</Product>
+    <Company>ThePinkMile</Company>
   </PropertyGroup>
 
   <ItemGroup>

@@ -1,4 +1,4 @@
-namespace EnigmaNG.Models;
+namespace ThePinkMile.Enigmatic.Models;
 
 /// <summary>
 /// The value domain a machine variant operates over: an ordered character set whose

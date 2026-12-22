@@ -1,8 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:GUI_App.Slices.Dashboard"
-             xmlns:controls="using:GUI_App.Controls"
-             x:Class="GUI_App.Slices.Dashboard.DashboardView"
+             xmlns:vm="using:ThePinkMile.Enigmatic.Slices.Dashboard"
+             xmlns:controls="using:ThePinkMile.Enigmatic.Controls"
+             x:Class="ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView"
              x:DataType="vm:DashboardViewModel"
              Loaded="OnLoaded"
              Unloaded="OnUnloaded">

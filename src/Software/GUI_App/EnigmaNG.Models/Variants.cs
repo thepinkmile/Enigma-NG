@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.Loader;
 using System.Text.Json;
 
-namespace EnigmaNG.Models;
+namespace ThePinkMile.Enigmatic.Models;
 
 /// <summary>A rotor wiring offered by a variant: identity, display name, permutation and turnover.</summary>
 /// <param name="Id">Stable wiring id within the variant (used by machine definitions).</param>
@@ -154,7 +154,7 @@ public sealed class Alpha26HistoricalVariant : IRotorVariant
 public sealed class Numeric10Variant : IRotorVariant
 {
     public string Id => "enigma-numeric10";
-    public string Name => "Enigma-NG (Numeric 10)";
+    public string Name => "Enigmatic (Numeric 10)";
     public MachineAlphabet Alphabet => MachineAlphabet.Numeric10;
 
     public IReadOnlyList<RotorWiringInfo> Rotors { get; } =
@@ -183,7 +183,7 @@ public sealed class Base6464Variant : IRotorVariant
         Catalog = new(LoadCatalog);
 
     public string Id => "enigma-ng-base64-64";
-    public string Name => "Enigma-NG (Base64 64, custom)";
+    public string Name => "Enigmatic (Base64 64, custom)";
     public MachineAlphabet Alphabet => MachineAlphabet.Base64_64;
 
     public IReadOnlyList<RotorWiringInfo> Rotors => Catalog.Value.Rotors;

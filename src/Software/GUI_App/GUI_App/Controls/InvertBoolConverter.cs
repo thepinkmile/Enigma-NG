@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using Avalonia.Data.Converters;
 
-namespace GUI_App.Controls;
+namespace ThePinkMile.Enigmatic.Controls;
 
 /// <summary>Inverts a boolean (true → false, false → true).</summary>
 public sealed class InvertBoolConverter : IValueConverter

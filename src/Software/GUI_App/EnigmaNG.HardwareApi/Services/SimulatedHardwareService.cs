@@ -1,8 +1,8 @@
 using System.Text.Json;
-using EnigmaNG.HardwareContracts;
-using EnigmaNG.Models;
+using ThePinkMile.Enigmatic.HardwareContracts;
+using ThePinkMile.Enigmatic.Models;
 
-namespace EnigmaNG.HardwareApi.Services;
+namespace ThePinkMile.Enigmatic.HardwareApi.Services;
 
 /// <summary>
 /// Stand-in hardware service: simulates a connected Enigma-NG machine entirely in memory so

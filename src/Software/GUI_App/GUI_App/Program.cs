@@ -1,6 +1,6 @@
 using Avalonia;
 
-namespace GUI_App;
+namespace ThePinkMile.Enigmatic;
 
 internal sealed class Program
 {

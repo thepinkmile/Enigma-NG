@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace GUI_App.Slices.Profiles;
+namespace ThePinkMile.Enigmatic.Slices.Profiles;
 
 /// <summary>Educational Profiles slice view.</summary>
 public partial class ProfilesView : UserControl

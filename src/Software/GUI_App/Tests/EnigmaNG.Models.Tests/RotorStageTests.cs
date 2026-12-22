@@ -1,4 +1,4 @@
-namespace EnigmaNG.Models.Tests;
+namespace ThePinkMile.Enigmatic.Models.Tests;
 
 public class RotorStageTests
 {

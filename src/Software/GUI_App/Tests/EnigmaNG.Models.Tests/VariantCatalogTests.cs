@@ -1,4 +1,4 @@
-namespace EnigmaNG.Models.Tests;
+namespace ThePinkMile.Enigmatic.Models.Tests;
 
 /// <summary>
 /// Covers the M6 variant-owned rotor data: the curated Base64-64 slice loaded into

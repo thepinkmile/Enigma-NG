@@ -1,7 +1,7 @@
 using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace GUI_App.Slices.Settings;
+namespace ThePinkMile.Enigmatic.Slices.Settings;
 
 /// <summary>
 /// Settings slice: application, display and hardware-connection preferences. The hardware
@@ -12,16 +12,30 @@ public sealed partial class SettingsViewModel : ObservableObject
 {
     [ObservableProperty] private string _apiBaseUrl = "http://127.0.0.1:5219";
     [ObservableProperty] private int _telemetryPollMs = 1000;
-    [ObservableProperty] private string _themeMode = "Dark — Enigma-NG wireframe palette";
-    [ObservableProperty] private bool _reduceMotion;
+    [ObservableProperty] private string _themeMode = "Dark — Enigmatic wireframe palette";
+
+    /// <summary>Proxies the app-wide <see cref="MotionPreference.ReducedMotion"/> flag so the
+    /// Live Model signal-path animation can honour it.</summary>
+    public bool ReduceMotion
+    {
+        get => MotionPreference.ReducedMotion;
+        set
+        {
+            if (MotionPreference.ReducedMotion != value)
+            {
+                MotionPreference.ReducedMotion = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     public string AppVersion { get; } = FormatVersion();
 
     public IReadOnlyList<string> AboutLinks { get; } =
     [
-        "Enigma-NG — a museum-grade electronic Enigma machine",
+        "Enigmatic — a museum-grade electronic Enigma machine",
         "Design-first repository: design/ is the source of truth",
-        "Model layer: EnigmaNG.Models · API: EnigmaNG.HardwareApi",
+        "Model layer: ThePinkMile.Enigmatic.Models · API: ThePinkMile.Enigmatic.HardwareApi",
     ];
 
     private static string FormatVersion()

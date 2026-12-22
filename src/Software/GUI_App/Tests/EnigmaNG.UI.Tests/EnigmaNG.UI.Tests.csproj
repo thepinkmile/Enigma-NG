@@ -6,6 +6,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>preview</LangVersion>
     <IsPackable>false</IsPackable>
+  
+    <RootNamespace>ThePinkMile.Enigmatic.UI.Tests</RootNamespace>
+    <Product>Enigmatic</Product>
+    <Company>ThePinkMile</Company>
   </PropertyGroup>
 
   <ItemGroup>

@@ -1,4 +1,4 @@
-namespace EnigmaNG.Models;
+namespace ThePinkMile.Enigmatic.Models;
 
 /// <summary>
 /// Serializable machine configuration: the source-of-truth document for saved components,

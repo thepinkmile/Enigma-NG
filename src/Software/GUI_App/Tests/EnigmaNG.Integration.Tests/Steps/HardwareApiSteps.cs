@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Reqnroll;
 using Xunit;
 
-namespace EnigmaNG.Integration.Tests.Steps;
+namespace ThePinkMile.Enigmatic.Integration.Tests.Steps;
 
 [Binding]
 public sealed class HardwareApiSteps : IDisposable

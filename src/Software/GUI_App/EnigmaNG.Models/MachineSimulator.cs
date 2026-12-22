@@ -1,4 +1,4 @@
-namespace EnigmaNG.Models;
+namespace ThePinkMile.Enigmatic.Models;
 
 /// <summary>One hop of the signal path, for trace visualisation (light-trail animation).</summary>
 /// <param name="Stage">Stage kind the signal passed through.</param>

@@ -1,9 +1,9 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
-using EnigmaNG.HardwareContracts;
-using GUI_App.Slices.Hardware;
+using ThePinkMile.Enigmatic.HardwareContracts;
+using ThePinkMile.Enigmatic.Slices.Hardware;
 
-namespace GUI_App.Slices.Dashboard;
+namespace ThePinkMile.Enigmatic.Slices.Dashboard;
 
 /// <summary>
 /// Dashboard slice: power sources, live INA219 telemetry dials, system-health gauges

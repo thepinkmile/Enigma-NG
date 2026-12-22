@@ -1,13 +1,13 @@
-using EnigmaNG.HardwareContracts;
+using ThePinkMile.Enigmatic.HardwareContracts;
 
-namespace EnigmaNG.HardwareApi.Services;
+namespace ThePinkMile.Enigmatic.HardwareApi.Services;
 
 /// <summary>
 /// Device/runtime hardware abstraction. The stand-in implementation simulates a connected
 /// machine; the future Raspberry Pi Linux implementation will read the physical components
 /// (INA219 telemetry, JTAG/CPLD state, rotor position feeds) through custom drivers.
 /// Per the task boundary this service carries DEVICE/RUNTIME data only — rotor wiring
-/// definitions live in the variant plugins (EnigmaNG.Models), never here.
+/// definitions live in the variant plugins (ThePinkMile.Enigmatic.Models), never here.
 /// </summary>
 public interface IHardwareService
 {
@@ -21,7 +21,7 @@ public interface IHardwareService
     SystemStats GetSystemStats();
 
     /// <summary>
-    /// The active machine configuration as a serialised EnigmaNG.Models.MachineDefinition
+    /// The active machine configuration as a serialised ThePinkMile.Enigmatic.Models.MachineDefinition
     /// JSON document, or null when none has been set.
     /// </summary>
     string? GetConfiguration();

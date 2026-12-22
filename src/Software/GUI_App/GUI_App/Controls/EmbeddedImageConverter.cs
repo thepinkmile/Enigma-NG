@@ -3,8 +3,9 @@ using System.Collections.Concurrent;
 using System.Globalization;
 using Avalonia.Data.Converters;
 using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 
-namespace GUI_App.Controls;
+namespace ThePinkMile.Enigmatic.Controls;
 
 /// <summary>
 /// Converts an embedded image filename (e.g. "alan-turing.jpg") into a <see cref="Bitmap"/>
@@ -16,8 +17,12 @@ public sealed class EmbeddedImageConverter : IValueConverter
 {
     public static readonly EmbeddedImageConverter Instance = new();
 
-    private const string AvaresPrefix = "avares://GUI_App/Assets/Images/";
-    private static readonly ConcurrentDictionary<string, Bitmap?> Cache = new();
+    private const string AvaresPrefix = "avares://Enigmatic/Assets/Images/";
+    private static readonly ConcurrentDictionary<string, Bitmap> Cache = new();
+
+    /// <summary>Filenames whose asset could not be loaded. ConcurrentDictionary cannot store
+    /// null values, so misses are tracked separately (and never retried per virtualisation).</summary>
+    private static readonly ConcurrentDictionary<string, byte> Misses = new();
 
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
@@ -26,22 +31,37 @@ public sealed class EmbeddedImageConverter : IValueConverter
             return null;
         }
 
-        return Cache.GetOrAdd(fileName, Load);
+        if (Misses.ContainsKey(fileName))
+        {
+            return null;
+        }
+
+        if (Cache.TryGetValue(fileName, out var cached))
+        {
+            return cached;
+        }
+
+        try
+        {
+            // Existence probe: AssetLoader.Open throws synchronously for a missing resource.
+            // (The Bitmap(string) constructor cannot be used for this — it decodes lazily
+            // and silently yields a 1×1 placeholder bitmap when the asset is absent.)
+            using (AssetLoader.Open(new Uri(AvaresPrefix + fileName)))
+            {
+            }
+
+            var bitmap = new Bitmap(AvaresPrefix + fileName);
+            Cache[fileName] = bitmap;
+            return bitmap;
+        }
+        catch
+        {
+            // Missing or corrupt asset: remember the miss so the view shows its placeholder.
+            Misses[fileName] = 0;
+            return null;
+        }
     }
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         throw new NotSupportedException();
-
-    private static Bitmap? Load(string fileName)
-    {
-        try
-        {
-            return new Bitmap(AvaresPrefix + fileName);
-        }
-        catch
-        {
-            // Missing or corrupt asset: cache null so the view shows its placeholder.
-            return null;
-        }
-    }
 }

@@ -1,7 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:GUI_App.Slices.Settings"
-             x:Class="GUI_App.Slices.Settings.SettingsView"
+             xmlns:vm="using:ThePinkMile.Enigmatic.Slices.Settings"
+             x:Class="ThePinkMile.Enigmatic.Slices.Settings.SettingsView"
              x:DataType="vm:SettingsViewModel">
 
     <UserControl.Styles>
@@ -48,7 +48,8 @@
                         <TextBlock Grid.Column="0" Text="Theme" FontSize="11" Foreground="#80CBC4" VerticalAlignment="Center" />
                         <TextBlock Grid.Column="1" Text="{Binding ThemeMode}" FontSize="11" Foreground="#E0E0E0" VerticalAlignment="Center" />
                     </Grid>
-                    <CheckBox Content="Reduce motion (signal-path animations)" IsChecked="{Binding ReduceMotion}" />
+                    <CheckBox Content="Reduce motion — suppress the Live Model signal-path pulse animation"
+                              IsChecked="{Binding ReduceMotion}" />
                 </StackPanel>
             </Border>
 

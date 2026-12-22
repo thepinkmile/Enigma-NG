@@ -1,7 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 
-namespace GUI_App.Shell;
+namespace ThePinkMile.Enigmatic.Shell;
 
 /// <summary>Application shell: collapsible nav rail, header, content host and status bar.
 /// Screens are stand-alone vertical slices resolved via DataTemplates.</summary>

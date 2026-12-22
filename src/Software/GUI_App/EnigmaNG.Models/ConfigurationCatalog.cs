@@ -1,4 +1,4 @@
-namespace EnigmaNG.Models;
+namespace ThePinkMile.Enigmatic.Models;
 
 /// <summary>
 /// Pre-canned machine configurations (M6): a historical replica plus the owner's custom

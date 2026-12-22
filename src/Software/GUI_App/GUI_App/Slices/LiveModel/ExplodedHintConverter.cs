@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using Avalonia.Data.Converters;
 
-namespace GUI_App.Slices.LiveModel;
+namespace ThePinkMile.Enigmatic.Slices.LiveModel;
 
 /// <summary>
 /// Maps the exploded-view toggle to a short hint caption under the signal-path visual.

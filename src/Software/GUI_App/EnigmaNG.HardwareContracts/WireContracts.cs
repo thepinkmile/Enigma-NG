@@ -1,12 +1,12 @@
 using System.Text.Json.Serialization;
 
-namespace EnigmaNG.HardwareContracts;
+namespace ThePinkMile.Enigmatic.HardwareContracts;
 
 // Wire-format DTOs for the Enigma-NG hardware REST API. Defined ONCE here and referenced by
-// both the stand-in/real API (EnigmaNG.HardwareApi) and the GUI client (GUI_App), so the
+// both the stand-in/real API (ThePinkMile.Enigmatic.HardwareApi) and the GUI client (ThePinkMile.Enigmatic), so the
 // camelCase wire contract — including the `I2CAddress` -> `i2CAddress` camelCase quirk — is
 // authoritative in a single place (TASK_LOG A-008 / A-011). Rotor wiring definitions are NEVER
-// carried over this contract; they belong to the rotor variant plugins in EnigmaNG.Models.
+// carried over this contract; they belong to the rotor variant plugins in ThePinkMile.Enigmatic.Models.
 
 /// <summary>Hardware presence and power-source status.</summary>
 public sealed record HardwareStatus(

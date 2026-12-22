@@ -1,6 +1,6 @@
-using EnigmaNG.Models;
+using ThePinkMile.Enigmatic.Models;
 
-namespace GUI_App.Slices.History;
+namespace ThePinkMile.Enigmatic.Slices.History;
 
 /// <summary>One row of the rotor/reflector specifications table.</summary>
 /// <param name="Name">Rotor or reflector name (e.g. "Rotor I", "UKW-B").</param>

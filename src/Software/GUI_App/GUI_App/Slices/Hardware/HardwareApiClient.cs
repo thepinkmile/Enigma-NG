@@ -1,9 +1,9 @@
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
-using EnigmaNG.HardwareContracts;
+using ThePinkMile.Enigmatic.HardwareContracts;
 
-namespace GUI_App.Slices.Hardware;
+namespace ThePinkMile.Enigmatic.Slices.Hardware;
 
 /// <summary>HttpClient-backed implementation of <see cref="IHardwareClient"/> against
 /// the stand-in (or real) Enigma-NG hardware REST API.</summary>

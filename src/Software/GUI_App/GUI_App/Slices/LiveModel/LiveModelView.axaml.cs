@@ -3,11 +3,11 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 
-namespace GUI_App.Slices.LiveModel;
+namespace ThePinkMile.Enigmatic.Slices.LiveModel;
 
 /// <summary>
 /// Live Model slice view. Forwards on-screen key presses / toolbar actions to the view-model
-/// (which drives the <c>EnigmaNG.Models</c> simulator) and runs the M5 signal-path animation:
+/// (which drives the <c>ThePinkMile.Enigmatic.Models</c> simulator) and runs the M5 signal-path animation:
 /// on each stroke a pulse travels the component chain along the canonical Enigma forward/return
 /// path while the <see cref="Controls.SignalPathVisual"/> highlights the stage in flight.
 /// </summary>
@@ -58,6 +58,18 @@ public partial class LiveModelView : UserControl
 
     private void StartSignalAnimation()
     {
+        if (MotionPreference.ReducedMotion)
+        {
+            // Reduced motion: light the final stage directly, no travelling pulse.
+            if (SignalPath is not null)
+            {
+                SignalPath.PulsePosition = -1;
+                SignalPath.ActiveNode = SignalSequence[^1];
+            }
+
+            return;
+        }
+
         _animStep = 0;
         _animT = 0;
         _animTimer.Start();

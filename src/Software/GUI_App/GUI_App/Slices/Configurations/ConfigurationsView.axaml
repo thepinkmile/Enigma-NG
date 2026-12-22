@@ -1,9 +1,9 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:GUI_App.Slices.Configurations"
-             xmlns:models="using:EnigmaNG.Models"
-             xmlns:controls="using:GUI_App.Controls"
-             x:Class="GUI_App.Slices.Configurations.ConfigurationsView"
+             xmlns:vm="using:ThePinkMile.Enigmatic.Slices.Configurations"
+             xmlns:models="using:ThePinkMile.Enigmatic.Models"
+             xmlns:controls="using:ThePinkMile.Enigmatic.Controls"
+             x:Class="ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsView"
              x:DataType="vm:ConfigurationsViewModel">
 
     <UserControl.Styles>

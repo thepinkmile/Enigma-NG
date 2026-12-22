@@ -2,11 +2,11 @@ using System.Collections.ObjectModel;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using CommunityToolkit.Mvvm.ComponentModel;
-using EnigmaNG.HardwareContracts;
-using EnigmaNG.Models;
-using GUI_App.Slices.Hardware;
+using ThePinkMile.Enigmatic.HardwareContracts;
+using ThePinkMile.Enigmatic.Models;
+using ThePinkMile.Enigmatic.Slices.Hardware;
 
-namespace GUI_App.Slices.Configuration;
+namespace ThePinkMile.Enigmatic.Slices.Configuration;
 
 /// <summary>One rotor slot's editable configuration (type wiring id, ring, start position).</summary>
 public sealed partial class RotorSlotViewModel : ObservableObject

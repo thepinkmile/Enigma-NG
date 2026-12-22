@@ -2,7 +2,7 @@ using System.Globalization;
 using Avalonia.Data.Converters;
 using Avalonia.Media;
 
-namespace GUI_App.Shell;
+namespace ThePinkMile.Enigmatic.Shell;
 
 /// <summary>
 /// Colours a nav icon/label amber when the bound <see cref="SliceId"/> equals the

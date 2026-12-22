@@ -1,4 +1,4 @@
-namespace EnigmaNG.Models.Tests;
+namespace ThePinkMile.Enigmatic.Models.Tests;
 
 /// <summary>
 /// Enigma I replica tests. Golden vectors were verified against the CodeBreakers

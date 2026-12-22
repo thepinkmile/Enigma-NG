@@ -1,4 +1,4 @@
-namespace EnigmaNG.Models;
+namespace ThePinkMile.Enigmatic.Models;
 
 /// <summary>
 /// A validated permutation over a domain of <see cref="Size"/> positions. Rotor wirings,

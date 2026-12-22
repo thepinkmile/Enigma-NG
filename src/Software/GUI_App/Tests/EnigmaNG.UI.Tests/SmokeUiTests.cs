@@ -1,16 +1,16 @@
 using Avalonia.Headless.XUnit;
-using EnigmaNG.HardwareContracts;
-using GUI_App.Shell;
-using GUI_App.Slices.Configuration;
-using GUI_App.Slices.Configurations;
-using GUI_App.Slices.Dashboard;
-using GUI_App.Slices.Hardware;
-using GUI_App.Slices.History;
-using GUI_App.Slices.LiveModel;
-using GUI_App.Slices.Map;
-using GUI_App.Slices.Profiles;
-using GUI_App.Slices.Settings;
-using GUI_App.Slices.Timeline;
+using ThePinkMile.Enigmatic.HardwareContracts;
+using ThePinkMile.Enigmatic.Shell;
+using ThePinkMile.Enigmatic.Slices.Configuration;
+using ThePinkMile.Enigmatic.Slices.Configurations;
+using ThePinkMile.Enigmatic.Slices.Dashboard;
+using ThePinkMile.Enigmatic.Slices.Hardware;
+using ThePinkMile.Enigmatic.Slices.History;
+using ThePinkMile.Enigmatic.Slices.LiveModel;
+using ThePinkMile.Enigmatic.Slices.Map;
+using ThePinkMile.Enigmatic.Slices.Profiles;
+using ThePinkMile.Enigmatic.Slices.Settings;
+using ThePinkMile.Enigmatic.Slices.Timeline;
 using Xunit;
 
 // xunit.v3 extensibility pattern used by Avalonia.Headless.XUnit 12.x:
@@ -18,7 +18,7 @@ using Xunit;
 // from UiTestBootstrap.BuildAvaloniaApp() in the test assembly.
 [assembly: AvaloniaTestFramework]
 
-namespace EnigmaNG.UI.Tests;
+namespace ThePinkMile.Enigmatic.UI.Tests;
 
 /// <summary>In-memory hardware client so shell tests never touch a real port.</summary>
 file sealed class StubHardwareClient : IHardwareClient
@@ -78,7 +78,7 @@ public class SmokeUiTests
         };
         window.Show();
 
-        Assert.Equal("Enigma-NG", window.Title);
+        Assert.Equal("Enigmatic", window.Title);
         Assert.NotNull(window.Content);
 
         window.Close();

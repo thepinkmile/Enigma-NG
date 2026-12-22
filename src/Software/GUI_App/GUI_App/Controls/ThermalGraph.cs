@@ -5,7 +5,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 
-namespace GUI_App.Controls;
+namespace ThePinkMile.Enigmatic.Controls;
 
 /// <summary>
 /// Thermal history line graph (wireframe 01 "Thermal Monitor"): plots CPU and eFuse

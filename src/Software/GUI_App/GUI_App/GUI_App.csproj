@@ -3,6 +3,12 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net11.0</TargetFramework>
+    <!-- App branding: the desktop app is "Enigmatic" (Windows / Linux / macOS via the RIDs
+         below; WinExe simply suppresses the console window on all platforms under Avalonia). -->
+    <AssemblyName>Enigmatic</AssemblyName>
+    <RootNamespace>ThePinkMile.Enigmatic</RootNamespace>
+    <Product>Enigmatic</Product>
+    <Company>ThePinkMile</Company>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
@@ -11,7 +17,7 @@
          never through the avares runtime XAML loader, so the missing parameterless
          constructor is intentional. -->
     <NoWarn>$(NoWarn);AVLN3001</NoWarn>
-    <RuntimeIdentifiers>win-x64;linux-arm64</RuntimeIdentifiers>
+    <RuntimeIdentifiers>win-x64;win-arm64;linux-x64;linux-arm64;osx-x64;osx-arm64</RuntimeIdentifiers>
   </PropertyGroup>
 
   <ItemGroup>
@@ -38,8 +44,8 @@
        copied) so the app can show them via avares:// without a runtime file dependency.
        Only PD / CC / CC0 / OGL licensed files are present (see src\Data\images\manifest.md). -->
   <ItemGroup>
-    <AvaloniaResource Include="..\..\..\Data\images\*.jpg" Link="Assets\Images\%(Filename)%(Extension)" />
-    <AvaloniaResource Include="..\..\..\Data\images\*.png" Link="Assets\Images\%(Filename)%(Extension)" />
+    <AvaloniaResource Include="..\..\..\Data\images\*.jpg" Link="Assets/Images/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="..\..\..\Data\images\*.png" Link="Assets/Images/%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

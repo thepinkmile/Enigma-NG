@@ -1,14 +1,14 @@
 using System.Text.Json;
-using EnigmaNG.HardwareApi.Services;
+using ThePinkMile.Enigmatic.HardwareApi.Services;
 
 // Enigma-NG stand-in hardware REST API.
 //
 // Stands in for the real Raspberry Pi Linux REST API that will expose the physical
 // hardware (INA219 telemetry, JTAG/CPLD configuration, rotor position feeds) over HTTP.
 // Per the task specification the API carries DEVICE/RUNTIME data ONLY: rotor wiring
-// definitions belong to the rotor variant plugins in EnigmaNG.Models, never to this
+// definitions belong to the rotor variant plugins in ThePinkMile.Enigmatic.Models, never to this
 // service. The stand-in is fully mockable for automated tests (see
-// Tests/EnigmaNG.Integration.Tests); the real Pi implementation slots in behind
+// Tests/ThePinkMile.Enigmatic.Integration.Tests); the real Pi implementation slots in behind
 // IHardwareService when the hardware exists.
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,7 +23,7 @@ app.MapGet("/health", () => Results.Ok(new
 {
     status = "ok",
     mode = "stand-in",
-    service = "EnigmaNG.HardwareApi"
+    service = "ThePinkMile.Enigmatic.HardwareApi"
 }));
 
 app.MapGet("/api/hardware/status", (IHardwareService hw) => Results.Ok(hw.GetStatus()));

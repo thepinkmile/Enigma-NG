@@ -2,7 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 
-namespace GUI_App.Controls;
+namespace ThePinkMile.Enigmatic.Controls;
 
 /// <summary>
 /// Circular ring gauge (wireframe 01 "Live Telemetry" dials): a muted track ring with a

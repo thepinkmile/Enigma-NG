@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace GUI_App.Slices.Timeline;
+namespace ThePinkMile.Enigmatic.Slices.Timeline;
 
 /// <summary>Theatre a timeline event belongs to (drives track + colour).</summary>
 public enum Theater

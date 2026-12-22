@@ -4,7 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 
-namespace GUI_App.Slices.Map;
+namespace ThePinkMile.Enigmatic.Slices.Map;
 
 /// <summary>
 /// Educational Map slice view (wireframe 06). The centre pane draws an equirectangular

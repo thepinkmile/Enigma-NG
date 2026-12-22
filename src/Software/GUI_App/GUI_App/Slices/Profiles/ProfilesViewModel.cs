@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace GUI_App.Slices.Profiles;
+namespace ThePinkMile.Enigmatic.Slices.Profiles;
 
 /// <summary>A person associated with Enigma / cipher-machine history.</summary>
 /// <param name="Name">Full name.</param>
