@@ -2,32 +2,100 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace GUI_App.Slices.Timeline;
 
-/// <summary>One event on the cipher-machine timeline.</summary>
-/// <param name="Year">Era year (negative = BCE, not used here).</param>
+/// <summary>Theatre a timeline event belongs to (drives track + colour).</summary>
+public enum Theater
+{
+    German,
+    AsiaPacific,
+    Allied,
+}
+
+/// <summary>One event on the timeline.</summary>
+/// <param name="Year">Era year (1918–1952).</param>
 /// <param name="Title">Short event title.</param>
 /// <param name="Description">Representative detail (content-library research pass will expand).</param>
-public sealed record TimelineEvent(int Year, string Title, string Description);
+/// <param name="Theater">Track / colour grouping.</param>
+public sealed record TimelineEvent(int Year, string Title, string Description, Theater Theater)
+{
+    /// <summary>Horizontal offset in pixels for year-proportional ruler placement.</summary>
+    public double LeftOffset => (Year - 1918) * 30.0;
+}
+
+/// <summary>A year tick on the shared ruler.</summary>
+public sealed record RulerTick(int Year, double LeftOffset);
 
 /// <summary>
-/// Educational Timeline slice (wireframe 05): the history of cipher machines era by era,
-/// with an event detail pane. Representative historical milestones are included; the
-/// content-library research pass will expand these from <c>src\Data</c>.
+/// Educational Timeline slice (wireframe 05): three horizontal, left-to-right ruler-style
+/// timelines (top = German, middle = Asian/Pacific, bottom = Allied) over a shared 1918–1952
+/// year axis, with theatre filters and an event detail pane. Representative milestones are
+/// included; the content-library research pass will expand them from <c>src\Data</c>.
 /// </summary>
 public sealed partial class TimelineViewModel : ObservableObject
 {
-    [ObservableProperty] private TimelineEvent? _selected;
+    public const int StartYear = 1918;
+    public const int EndYear = 1952;
+    public const double PixelsPerYear = 30.0;
 
-    public IReadOnlyList<TimelineEvent> Events { get; } =
+    /// <summary>Fixed track width so the ruler scrolls horizontally.</summary>
+    public double TrackWidth => (EndYear - StartYear) * PixelsPerYear + 60;
+
+    /// <summary>Bindable "Full range: 1918—1952" caption (const years are not bindable).</summary>
+    public string RangeLabel => $"Full range: {StartYear}—{EndYear}";
+
+    [ObservableProperty] private TimelineEvent? _selected;
+    [ObservableProperty] private bool _showGerman = true;
+    [ObservableProperty] private bool _showAsiaPacific = true;
+    [ObservableProperty] private bool _showAllied = true;
+
+    public IReadOnlyList<TimelineEvent> German { get; } =
     [
-        new(1918, "Hebern rotor machine", "Edward Hebern files US patents for a rotor-based cipher machine, planting the seed of electromechanical cryptography."),
-        new(1919, "Damm's Enigma", "Arvid Damm founds Enigma AB and conceives the rotor cipher machine that bears his collaborator's name."),
-        new(1923, "Commercial Enigma", "The Enigma machine is launched commercially in Germany, adapted for business and diplomatic use."),
-        new(1925, "Military adoption", "German military services begin adopting modified Enigma machines; the Wehrmacht version follows in 1930."),
-        new(1932, "Polish breakthrough", "The Polish Cipher Bureau — Marian Rejewski, Jerzy Różycki and Henryk Zygalski — reconstructs the Enigma's wiring using permutation theory."),
-        new(1940, "Bletchley Park", "Alan Turing and Gordon Welchman develop the Bombe, electromechanically attacking Enigma traffic with cribs."),
-        new(1942, "U-110 and U-559", "Royal Navy commandos seize Enigma materials and key documents from U-boats, easing Allied cryptanalysis."),
-        new(1945, "War's end", "Allied ultra intelligence from Enigma and cipher machines proves decisive across every theatre."),
+        new(1925, "Military adoption", "German military services begin adopting modified Enigma machines; the Wehrmacht standard follows in 1930.", Theater.German),
+        new(1930, "Enigma I in service", "The three-rotor Enigma I (Wehrmacht / Luftwaffe) becomes the standard German military cipher machine.", Theater.German),
+        new(1942, "Enigma M4 Kriegsmarine", "The four-rotor M4 with a thin 'Greek wheel' enters U-boat service, prompting Allied re-attack.", Theater.German),
+        new(1944, "Procedure tightening", "German operators shrink the key space through procedural changes; the structural reflector weakness remains.", Theater.German),
     ];
 
-    public TimelineViewModel() => Selected = Events[0];
+    public IReadOnlyList<TimelineEvent> AsiaPacific { get; } =
+    [
+        new(1941, "Pacific War begins", "Japanese diplomatic and naval cipher systems see heavy wartime use across the Pacific theatre.", Theater.AsiaPacific),
+        new(1942, "JNA-60 'Carmine'", "The Japanese naval machine used for inter-base traffic; later broken by US Navy cryptanalysts.", Theater.AsiaPacific),
+        new(1943, "US Navy cryptanalysis", "Station Cast and Fleet Radio units read Japanese naval communications, shaping Pacific operations.", Theater.AsiaPacific),
+        new(1945, "Pacific closure", "Broken Japanese communications contribute to the final stages of the war in the Pacific.", Theater.AsiaPacific),
+    ];
+
+    public IReadOnlyList<TimelineEvent> Allied { get; } =
+    [
+        new(1918, "Hebern rotor patents", "Edward Hebern files US patents for a rotor cipher machine, seeding electromechanical cryptography.", Theater.Allied),
+        new(1932, "Polish breakthrough", "Rejewski, Różycki and Zygalski reconstruct the Enigma wiring using permutation theory.", Theater.Allied),
+        new(1940, "Bletchley Park Bombe", "Turing and Welchman deploy the Bombe against Enigma traffic using cribs.", Theater.Allied),
+        new(1942, "U-boat captures", "U-110 and U-559 seizures of Enigma materials ease Allied cryptanalysis.", Theater.Allied),
+        new(1945, "VE-Day", "Allied ultra intelligence from cipher machines proves decisive across the European theatre.", Theater.Allied),
+    ];
+
+    /// <summary>Shared year ruler ticks every 2 years.</summary>
+    public IReadOnlyList<RulerTick> Ticks { get; } = BuildTicks();
+
+    public TimelineViewModel()
+    {
+        Selected = German[0];
+    }
+
+    public IEnumerable<TimelineEvent> VisibleEvents(Theater theater) => theater switch
+    {
+        Theater.German when ShowGerman => German,
+        Theater.AsiaPacific when ShowAsiaPacific => AsiaPacific,
+        Theater.Allied when ShowAllied => Allied,
+        _ => Array.Empty<TimelineEvent>(),
+    };
+
+    private static IReadOnlyList<RulerTick> BuildTicks()
+    {
+        var ticks = new List<RulerTick>();
+        for (var year = StartYear; year <= EndYear; year += 2)
+        {
+            ticks.Add(new RulerTick(year, (year - StartYear) * PixelsPerYear));
+        }
+
+        return ticks;
+    }
 }

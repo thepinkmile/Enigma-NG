@@ -1,44 +1,68 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:GUI_App.Slices.Timeline"
-             x:Class="GUI_App.Slices.Timeline.TimelineView"
-             x:DataType="vm:TimelineViewModel">
+             x:DataType="vm:TimelineViewModel"
+             x:Class="GUI_App.Slices.Timeline.TimelineView">
 
-    <UserControl.Styles>
-        <Style Selector="Border.panel">
-            <Setter Property="Background" Value="#003D33" />
-            <Setter Property="BorderBrush" Value="#004D40" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="8" />
-            <Setter Property="Padding" Value="16" />
-        </Style>
-    </UserControl.Styles>
+  <Design.DataContext>
+    <vm:TimelineViewModel />
+  </Design.DataContext>
 
-    <Grid ColumnDefinitions="380,*" Margin="20,16">
-        <!-- Event list -->
-        <ListBox Grid.Column="0" ItemsSource="{Binding Events}" SelectedItem="{Binding Selected}"
-                 Margin="0,0,12,0" Background="Transparent" BorderBrush="#004D40">
-            <ListBox.ItemTemplate>
-                <DataTemplate DataType="{x:Type vm:TimelineEvent}">
-                    <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,4">
-                        <TextBlock Text="{Binding Year}" FontSize="13" FontWeight="Bold" Foreground="#FFB300" Width="44" />
-                        <TextBlock Text="{Binding Title}" FontSize="12" Foreground="#80CBC4" TextWrapping="Wrap" />
-                    </StackPanel>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
+  <Grid RowDefinitions="Auto,*,Auto" Margin="0,0,0,0">
 
-        <!-- Event detail pane -->
-        <Border Grid.Column="1" Classes="panel">
-            <StackPanel>
-                <StackPanel Orientation="Horizontal" Spacing="12">
-                    <TextBlock Text="{Binding Selected.Year}" FontSize="28" FontWeight="Bold" Foreground="#FFB300" />
-                    <TextBlock Text="{Binding Selected.Title}" FontSize="18" FontWeight="Bold" Foreground="White"
-                               VerticalAlignment="Center" TextWrapping="Wrap" />
-                </StackPanel>
-                <TextBlock Text="{Binding Selected.Description}" FontSize="12" Foreground="#AAAAAA"
-                           TextWrapping="Wrap" Margin="0,12,0,0" />
-            </StackPanel>
+    <!-- Filter bar -->
+    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="6" Margin="0,0,0,8">
+      <TextBlock Text="Theatres:" VerticalAlignment="Center" Opacity="0.7" Margin="0,0,4,0" />
+      <CheckBox IsChecked="{Binding ShowGerman}" Content="German" />
+      <CheckBox IsChecked="{Binding ShowAsiaPacific}" Content="Asian / Pacific" />
+      <CheckBox IsChecked="{Binding ShowAllied}" Content="Allied" />
+      <TextBlock Text="{Binding RangeLabel}" Opacity="0.6" VerticalAlignment="Center" Margin="16,0,0,0" />
+    </StackPanel>
+
+    <!-- Scrollable ruler + tracks -->
+    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+      <StackPanel Width="{Binding TrackWidth}">
+
+        <!-- Year ruler -->
+        <Border Height="26" Background="{StaticResource ContentBorder}" CornerRadius="4,4,0,0">
+          <Canvas x:Name="RulerCanvas" />
         </Border>
-    </Grid>
+
+        <!-- German track -->
+        <Border Height="84" IsVisible="{Binding ShowGerman}" Background="#14C62828" Padding="0,4">
+          <Grid>
+            <TextBlock Text="GERMAN" FontSize="9" Opacity="0.6" Margin="6,0,0,0" VerticalAlignment="Top" />
+            <Canvas x:Name="GermanTrack" />
+          </Grid>
+        </Border>
+
+        <!-- Asian / Pacific track -->
+        <Border Height="84" IsVisible="{Binding ShowAsiaPacific}" Background="#14E65100" Padding="0,4">
+          <Grid>
+            <TextBlock Text="ASIAN / PACIFIC" FontSize="9" Opacity="0.6" Margin="6,0,0,0" VerticalAlignment="Top" />
+            <Canvas x:Name="AsiaTrack" />
+          </Grid>
+        </Border>
+
+        <!-- Allied track -->
+        <Border Height="84" IsVisible="{Binding ShowAllied}" Background="#141565C0" Padding="0,4">
+          <Grid>
+            <TextBlock Text="ALLIED" FontSize="9" Opacity="0.6" Margin="6,0,0,0" VerticalAlignment="Top" />
+            <Canvas x:Name="AlliedTrack" />
+          </Grid>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- Detail pane -->
+    <Border Grid.Row="2" Background="{StaticResource ContentBorder}" CornerRadius="8" Padding="12" Margin="0,8,0,0">
+      <StackPanel Spacing="4">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBlock Text="{Binding Selected.Year}" FontSize="18" FontWeight="Bold" Foreground="{StaticResource Accent}" />
+          <TextBlock Text="{Binding Selected.Title}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Text="{Binding Selected.Description}" Opacity="0.85" TextWrapping="Wrap" />
+      </StackPanel>
+    </Border>
+  </Grid>
 </UserControl>
