@@ -62,6 +62,7 @@ it from a relative path. Two viable options:
 ### 3.2 Content service
 
 Add a `IContentLibrary` service (GUI_App) that:
+
 - enumerates the embedded content,
 - parses the `| Field | Value |` metadata table + prose (the format is uniform),
 - exposes typed records (`TimelineEntry`, `ProfileEntry`, `ConfigurationEntry`) with
