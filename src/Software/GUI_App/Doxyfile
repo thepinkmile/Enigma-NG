@@ -1,0 +1,36 @@
+# Doxygen configuration for the Enigma-NG GUI App solution.
+#
+# Doxygen is not installed in the autonomous build environment (installing it would modify
+# the environment outside the repo), so the HTML/XML API docs are generated locally by the
+# owner with:
+#
+#     doxygen Doxyfile
+#
+# which writes docs into `docs/api/` (HTML) and `docs/api/xml/` (XML, for Doxygen XML
+# consumers). Only the project-specific settings are listed here; everything else uses
+# Doxygen defaults.
+
+PROJECT_NAME           = "Enigma-NG GUI App"
+PROJECT_BRIEF          = "Avalonia/.NET desktop application for the Enigma-NG cipher machine"
+PROJECT_NUMBER         = 0.1.0
+
+# Source to document (the solution's projects), recursively.
+INPUT                  = EnigmaNG.Models GUI_App EnigmaNG.HardwareContracts EnigmaNG.HardwareApi
+FILE_PATTERNS          = *.cs
+EXCLUDE_PATTERNS       = */bin/* */obj/* *.g.cs
+
+# Output.
+OUTPUT_DIRECTORY       = docs/api
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_XML           = YES
+XML_OUTPUT             = xml
+GENERATE_LATEX         = NO
+
+# Extraction quality.
+EXTRACT_ALL            = NO
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = YES
+WARN_IF_UNDOCUMENTED   = NO
+WARN_AS_ERROR          = NO
+QUIET                  = YES
