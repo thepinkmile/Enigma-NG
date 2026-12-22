@@ -54,9 +54,9 @@
                         </Border>
                     </StackPanel>
 
-                    <Button Content="LOAD INTO LIVE MODEL" Click="OnLoadIntoLiveModel"
-                            IsVisible="{Binding CanLoad}" HorizontalAlignment="Left" Margin="0,0,0,12"
-                            ToolTip.Tip="Run this configuration in the Live Model simulator" />
+                    <Button Content="SET AS CURRENT CONFIGURATION" Click="OnSetCurrent"
+                            IsVisible="{Binding CanSetCurrent}" HorizontalAlignment="Left" Margin="0,0,0,12"
+                            ToolTip.Tip="Hand this configuration to the Hardware Configuration page, ready to apply" />
 
                     <TextBlock Text="{Binding Selected.Description}" FontSize="12" Foreground="#AAAAAA" TextWrapping="Wrap" />
 

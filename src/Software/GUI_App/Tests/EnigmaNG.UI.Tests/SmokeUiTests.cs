@@ -1,5 +1,6 @@
 using Avalonia.Headless.XUnit;
 using ThePinkMile.Enigmatic.HardwareContracts;
+using ThePinkMile.Enigmatic.Models;
 using ThePinkMile.Enigmatic.Shell;
 using ThePinkMile.Enigmatic.Slices.Configuration;
 using ThePinkMile.Enigmatic.Slices.Configurations;
@@ -169,24 +170,46 @@ public class SmokeUiTests
     }
 
     [AvaloniaFact]
-    public void Configurations_Load_Into_Live_Model_And_Navigate()
+    public void Configurations_Set_Current_Hands_Off_To_Hardware_Configuration()
     {
-        // No-Hardware mode: Configurations (educational) and Live Model are both available.
-        var shell = CreateShell(hardwareDetected: false);
+        // Hardware mode: the handoff target (Hardware — Configuration) is available.
+        var shell = CreateShell(hardwareDetected: true);
         shell.InitializeAsync().GetAwaiter().GetResult();
 
         shell.Navigate(SliceId.Configurations);
         Assert.Equal(SliceId.Configurations, shell.ActiveSlice);
 
         var configurations = Assert.IsType<ConfigurationsViewModel>(shell.CurrentSlice);
-        var config = configurations.Configurations.First(c => c.Definition is not null);
-        configurations.Selected = config;
+        var m4 = configurations.Configurations.First(c => c.Name.Contains("M4"));
+        configurations.Selected = m4;
+        Assert.True(configurations.CanSetCurrent);
 
-        configurations.LoadSelected();
+        configurations.SetCurrentSelected();
 
-        // The shell wires LoadAction: the config loads into the Live Model and navigates there.
-        Assert.Equal(SliceId.LiveModel, shell.ActiveSlice);
-        var liveModel = Assert.IsType<LiveModelViewModel>(shell.CurrentSlice);
-        Assert.Equal(config.Name, liveModel.ConfigurationName);
+        // The shell wires SetCurrentAction: the definition is adopted by the hardware
+        // Configuration page and navigation happens there, ready to apply.
+        Assert.Equal(SliceId.Configuration, shell.ActiveSlice);
+        var hardwareConfig = Assert.IsType<ConfigurationViewModel>(shell.CurrentSlice);
+        Assert.True(hardwareConfig.HasCatalogBase);
+        Assert.Equal(m4.Name, hardwareConfig.ConfigName);
+    }
+
+    [AvaloniaFact]
+    public void Hardware_Configuration_Catalog_Load_Prefills_And_Locks_Rotor_Types()
+    {
+        var vm = new ConfigurationViewModel(new StubHardwareClient { Detected = true });
+        var m4 = ConfigurationCatalog.All.Single(d => d.Id == "enigma-m4-naval");
+
+        vm.LoadDefinition(m4);
+
+        Assert.True(vm.HasCatalogBase);
+        Assert.Equal(m4.Name, vm.ConfigName);
+        Assert.Equal("VIII", vm.FastRotor.WiringId);
+        Assert.Equal("UKW-C-thin", vm.SelectedReflector);
+
+        // Rotor types lock while a catalog base is selected (even in Custom mode).
+        Assert.False(vm.IsRotorTypeEditable);
+        vm.IsCustomMode = true;
+        Assert.False(vm.IsRotorTypeEditable);
     }
 }

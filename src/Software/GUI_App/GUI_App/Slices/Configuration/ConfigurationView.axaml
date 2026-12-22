@@ -28,14 +28,32 @@
     <Grid RowDefinitions="Auto,*,Auto" Margin="20,16">
 
         <!-- ============ Toolbar ============ -->
-        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,0,0,12">
-            <CheckBox Grid.Column="0" Content="Custom mode" IsChecked="{Binding IsCustomMode}"
-                      VerticalAlignment="Center" Margin="0,0,16,0" />
-            <TextBox Grid.Column="1" Text="{Binding ConfigName}" PlaceholderText="Configuration name"
-                     VerticalAlignment="Center" Margin="0,0,12,0" />
-            <Button Grid.Column="2" Content="Save Config" Click="OnSave" Margin="0,0,8,0" />
-            <Button Grid.Column="3" Content="Apply to Machine" Click="OnApply"
-                    Background="#FFB300" Foreground="#001208" FontWeight="Bold" />
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Catalog selector: base the configuration on any defined / replica pipeline -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+                <TextBlock Text="Based on configuration:" FontSize="11" Foreground="#80CBC4"
+                           VerticalAlignment="Center" />
+                <ComboBox ItemsSource="{Binding CatalogOptions}" SelectedItem="{Binding SelectedCatalogOption}"
+                          MinWidth="300" HorizontalAlignment="Left" />
+                <TextBlock Text="Full catalog pipeline is applied; ring / position / plugboard edits layer on top. Rotor types lock while a catalog base is selected."
+                           FontSize="10" Foreground="#3D6B60" VerticalAlignment="Center" MaxWidth="560"
+                           TextWrapping="Wrap" IsVisible="{Binding HasCatalogBase}" />
+            </StackPanel>
+
+            <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto,Auto">
+                <CheckBox Grid.Column="0" Content="Custom mode" IsChecked="{Binding IsCustomMode}"
+                          VerticalAlignment="Center" Margin="0,0,16,0" />
+                <TextBox Grid.Column="1" Text="{Binding ConfigName}" PlaceholderText="Configuration name"
+                         VerticalAlignment="Center" Margin="0,0,12,0" />
+                <Button Grid.Column="2" Content="Save Config" Click="OnSave" Margin="0,0,8,0" />
+                <Button Grid.Column="3" Content="Apply to Machine" Click="OnApply"
+                        Background="#FFB300" Foreground="#001208" FontWeight="Bold" />
+            </Grid>
         </Grid>
 
         <!-- ============ Main content ============ -->

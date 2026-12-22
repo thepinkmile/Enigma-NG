@@ -8,11 +8,11 @@ public partial class ConfigurationsView : UserControl
 {
     public ConfigurationsView() => InitializeComponent();
 
-    private void OnLoadIntoLiveModel(object? sender, RoutedEventArgs e)
+    private void OnSetCurrent(object? sender, RoutedEventArgs e)
     {
         if (DataContext is ConfigurationsViewModel vm)
         {
-            vm.LoadSelected();
+            vm.SetCurrentSelected();
         }
     }
 }

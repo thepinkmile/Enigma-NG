@@ -110,14 +110,15 @@ public sealed partial class ShellViewModel : ObservableObject
         };
         CurrentSlice = dashboard;
 
-        // Wire "Load into Live Model" from the Configurations slice: load the chosen
-        // configuration into the Live Model simulator and navigate there.
-        configurations.LoadAction = config =>
+        // Wire "Set as Current Configuration" from the educational Configurations slice:
+        // hand the chosen definition to the hardware Configuration page and navigate there
+        // (owner-specified flow — the configuration arrives ready to apply).
+        configurations.SetCurrentAction = config =>
         {
             if (config.Definition is not null)
             {
-                liveModel.LoadConfiguration(config.Definition);
-                Navigate(SliceId.LiveModel);
+                configuration.LoadDefinition(config.Definition);
+                Navigate(SliceId.Configuration);
             }
         };
 
