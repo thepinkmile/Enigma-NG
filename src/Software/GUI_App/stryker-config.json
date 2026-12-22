@@ -1,0 +1,5 @@
+{
+  "stryker-config": {
+    "project": "Tests/EnigmaNG.Models.Tests/EnigmaNG.Models.Tests.csproj"
+  }
+}
