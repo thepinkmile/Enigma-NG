@@ -117,7 +117,7 @@
 - **Why:** matches the framework; one less converter and one less failure mode.
 - **Effect if changed:** none expected; if a future Avalonia reintroduces tri-state visibility,
   these bindings keep working (bool → visible).
-- **Commit:** M3 commit (see TIMELOG).
+- **Commit:** M3 commit `78c22e7`.
 
 ## A-010 — Wireframe palette is window-scoped, not application-scoped
 
@@ -129,7 +129,7 @@
   (all slices render inside the shell window).
 - **Effect if changed:** a slice rendered outside the shell window would lose palette access —
   not a supported scenario.
-- **Commit:** M3 commit (see TIMELOG).
+- **Commit:** M3 commit `78c22e7`.
 
 ## A-011 — GUI duplicates the REST DTOs instead of referencing EnigmaNG.HardwareApi
 
@@ -141,7 +141,7 @@
   explicit attributes make the wire contract self-documenting on the GUI side.
 - **Effect if changed:** if the API's wire format changes, the GUI DTOs must be updated too
   (the integration tests pin the API side; a contract test could be added later).
-- **Commit:** M3 commit (see TIMELOG).
+- **Commit:** M3 commit `78c22e7`.
 
 ## OPEN QUESTION — traversal semantics for stages placed AFTER the reflector
 
