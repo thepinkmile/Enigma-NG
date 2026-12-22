@@ -60,9 +60,17 @@
 
                     <TextBlock Text="{Binding Selected.Description}" FontSize="12" Foreground="#AAAAAA" TextWrapping="Wrap" />
 
+                    <!-- Visual pipeline representation -->
+                    <TextBlock Text="SETUP" FontSize="11" FontWeight="Bold" Foreground="#80CBC4"
+                               Margin="0,16,0,8" IsVisible="{Binding HasStages}" />
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
+                                  IsVisible="{Binding HasStages}" Margin="0,0,0,4">
+                        <controls:StageChain Stages="{Binding SelectedStages}" HorizontalAlignment="Left" />
+                    </ScrollViewer>
+
                     <!-- Component pipeline -->
                     <TextBlock Text="COMPONENT PIPELINE" FontSize="11" FontWeight="Bold" Foreground="#80CBC4"
-                               Margin="0,16,0,8" IsVisible="{Binding HasStages}" />
+                               Margin="0,12,0,8" IsVisible="{Binding HasStages}" />
                     <ItemsControl ItemsSource="{Binding SelectedStages}" IsVisible="{Binding HasStages}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type models:MachineStageDefinition}">
