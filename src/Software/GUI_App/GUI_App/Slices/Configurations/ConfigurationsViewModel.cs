@@ -32,7 +32,16 @@ public sealed record MachineConfiguration(
 /// </summary>
 public sealed partial class ConfigurationsViewModel : ObservableObject
 {
-    [NotifyPropertyChangedFor(nameof(SelectedStages), nameof(HasStages), nameof(CanSetCurrent))]
+    /// <summary>One row of the wireframe-08 rotor/reflector specification table.</summary>
+    /// <param name="Component">Stage label (e.g. "Rotor I (slow)").</param>
+    /// <param name="Wiring">Wiring id (e.g. "EVLPKUDJ..." short id like "I").</param>
+    /// <param name="Turnover">Turnover letter, or "—" for fixed/no-notch stages.</param>
+    /// <param name="Notes">Human-readable caveat (fixed rotor, override, plugboard cable count).</param>
+    public sealed record RotorSpecRow(string Component, string Wiring, string Turnover, string Notes);
+
+    private static readonly VariantRegistry s_registry = VariantRegistry.CreateWithBuiltIns();
+
+    [NotifyPropertyChangedFor(nameof(SelectedStages), nameof(HasStages), nameof(CanSetCurrent), nameof(SelectedRotorSpecs))]
     [ObservableProperty] private MachineConfiguration? _selected;
 
     public IReadOnlyList<MachineConfiguration> Configurations { get; } = Build();
@@ -45,6 +54,72 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
 
     /// <summary>True when the selected configuration can be set as the current machine configuration.</summary>
     public bool CanSetCurrent => Selected?.Definition is not null;
+
+    /// <summary>Wireframe-08 rotor/reflector specification table: wiring ids plus turnover
+    /// letters resolved from the owning variants (fixed rotors and plugboards annotated).</summary>
+    public IReadOnlyList<RotorSpecRow> SelectedRotorSpecs
+    {
+        get
+        {
+            if (Selected?.Definition is not { } definition)
+            {
+                return [];
+            }
+
+            var rows = new List<RotorSpecRow>();
+            foreach (var stage in definition.Stages)
+            {
+                switch (stage.Kind)
+                {
+                    case MachineStageKind.Rotor:
+                    {
+                        var variant = stage.RotorVariantId is null ? null : s_registry.Find(stage.RotorVariantId);
+                        var wiring = variant?.Rotors.FirstOrDefault(r => r.Id == stage.RotorWiringId);
+                        var turnover = "—";
+                        var notes = "Fixed — no turnover notch";
+                        if (wiring is not null)
+                        {
+                            var turnoverIndex = stage.TurnoverOverride ?? wiring.TurnoverIndex;
+                            if (turnoverIndex < wiring.Wiring.Size)
+                            {
+                                turnover = ((char)('A' + turnoverIndex)).ToString();
+                                notes = stage.TurnoverOverride is not null
+                                    ? "Turnover overridden by this configuration"
+                                    : "Steps the next rotor at its notch";
+                            }
+                        }
+
+                        rows.Add(new RotorSpecRow(
+                            stage.Label ?? "Rotor",
+                            stage.RotorWiringId ?? "?",
+                            turnover,
+                            notes));
+                        break;
+                    }
+
+                    case MachineStageKind.Reflector:
+                        rows.Add(new RotorSpecRow(
+                            stage.Label ?? "Reflector",
+                            stage.ReflectorWiringId ?? "?",
+                            "—",
+                            "Fixed involution — never steps"));
+                        break;
+
+                    case MachineStageKind.Plugboard:
+                        rows.Add(new RotorSpecRow(
+                            stage.Label ?? "Plugboard",
+                            stage.PlugboardPairs is { Count: > 0 }
+                                ? $"{stage.PlugboardPairs.Count} cables"
+                                : "No cables",
+                            "—",
+                            "Swaps letter pairs before the rotors"));
+                        break;
+                }
+            }
+
+            return rows;
+        }
+    }
 
     /// <summary>Set by the shell: hands the selected definition to the hardware Configuration
     /// slice and navigates there (owner-specified handoff flow).</summary>

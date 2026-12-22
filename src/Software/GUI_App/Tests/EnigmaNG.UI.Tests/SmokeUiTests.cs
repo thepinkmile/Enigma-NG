@@ -212,4 +212,23 @@ public class SmokeUiTests
         vm.IsCustomMode = true;
         Assert.False(vm.IsRotorTypeEditable);
     }
+
+    [AvaloniaFact]
+    public void Configurations_Rotor_Spec_Table_Resolves_Turnovers_From_Variants()
+    {
+        var vm = new ConfigurationsViewModel();
+        var m4 = vm.Configurations.First(c => c.Name.Contains("M4"));
+        vm.Selected = m4;
+
+        var rows = vm.SelectedRotorSpecs;
+
+        // Rotor rows resolve turnover letters from the M4 variant; VI and the Greek wheel have no notch.
+        var rotorRows = rows.Where(r => r.Component.Contains("Rotor")).ToList();
+        Assert.Contains(rotorRows, r => r.Wiring == "VI" && r.Turnover == "—" && r.Notes.Contains("no turnover"));
+        Assert.Contains(rotorRows, r => r.Wiring == "VII" && r.Turnover == "Z");
+        Assert.Contains(rotorRows, r => r.Wiring == "VIII" && r.Turnover == "Z");
+        Assert.Contains(rows, r => r.Component.Contains("Greek") && r.Turnover == "—");
+        Assert.Contains(rows, r => r.Component.Contains("UKW") && r.Turnover == "—" && r.Notes.Contains("involution"));
+        Assert.Contains(rows, r => r.Component.Contains("Plugboard"));
+    }
 }

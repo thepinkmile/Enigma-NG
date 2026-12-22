@@ -88,6 +88,26 @@
                     <TextBlock Text="Descriptive entry — loadable pipeline lands with further historical work."
                                FontSize="10" FontStyle="Italic" Foreground="#2A5040" Margin="0,16,0,0"
                                IsVisible="{Binding HasStages, Converter={x:Static controls:InvertBoolConverter.Instance}}" />
+
+                    <!-- Rotor specifications (wireframe 08) -->
+                    <TextBlock Text="ROTOR SPECIFICATIONS" FontSize="11" FontWeight="Bold" Foreground="#80CBC4"
+                               Margin="0,16,0,8" IsVisible="{Binding HasStages}" />
+                    <Border Background="#002B22" CornerRadius="4" IsVisible="{Binding HasStages}">
+                        <ItemsControl ItemsSource="{Binding SelectedRotorSpecs}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:ConfigurationsViewModel+RotorSpecRow}">
+                                    <Border BorderBrush="#004D40" BorderThickness="0,0,0,1" Margin="10,5">
+                                        <Grid ColumnDefinitions="150,90,70,*">
+                                            <TextBlock Grid.Column="0" Text="{Binding Component}" FontSize="10" FontWeight="Bold" Foreground="#E0E0E0" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Wiring}" FontSize="10" Foreground="#80CBC4" FontFamily="Consolas, monospace" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Turnover}" FontSize="10" Foreground="#FFB300" HorizontalAlignment="Center" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Notes}" FontSize="9" Foreground="#3D6B60" TextWrapping="Wrap" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Border>
                 </StackPanel>
             </ScrollViewer>
         </Border>
