@@ -15,11 +15,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="GUI_App/Program.cs" line="8" column="30" bodyfile="GUI_App/Program.cs" bodystart="8" bodyend="12"/>
+        <location file="GUI_App/Program.cs" line="9" column="30" bodyfile="GUI_App/Program.cs" bodystart="9" bodyend="13"/>
       </memberdef>
-      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_program_1ae2c9d8ff98cb54ba011bdf883ea241f6" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>void</type>
-        <definition>static void ThePinkMile.Enigmatic.Program.Main</definition>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_program_1ad36c005c4639958431dc82391674f992" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static int ThePinkMile.Enigmatic.Program.Main</definition>
         <argsstring>(string[] args)</argsstring>
         <name>Main</name>
         <qualifiedname>ThePinkMile.Enigmatic.Program.Main</qualifiedname>
@@ -33,17 +33,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="GUI_App/Program.cs" line="15" column="24" bodyfile="GUI_App/Program.cs" bodystart="15" bodyend="15"/>
+        <location file="GUI_App/Program.cs" line="16" column="23" bodyfile="GUI_App/Program.cs" bodystart="16" bodyend="21"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="GUI_App/Program.cs" line="5" column="9" bodyfile="GUI_App/Program.cs" bodystart="6" bodyend="16"/>
+    <location file="GUI_App/Program.cs" line="6" column="9" bodyfile="GUI_App/Program.cs" bodystart="7" bodyend="22"/>
     <listofallmembers>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_program_1af54a4669861a6ea2751d66a79dd8977d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Program</scope><name>BuildAvaloniaApp</name></member>
-      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_program_1ae2c9d8ff98cb54ba011bdf883ea241f6" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Program</scope><name>Main</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_program_1ad36c005c4639958431dc82391674f992" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Program</scope><name>Main</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

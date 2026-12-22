@@ -162,7 +162,7 @@
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_program" kind="class"><name>ThePinkMile::Enigmatic::Program</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_program_1af54a4669861a6ea2751d66a79dd8977d" kind="function"><name>BuildAvaloniaApp</name></member>
-    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_program_1ae2c9d8ff98cb54ba011bdf883ea241f6" kind="function"><name>Main</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_program_1ad36c005c4639958431dc82391674f992" kind="function"><name>Main</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage" kind="class"><name>ThePinkMile::Enigmatic::Models::RotorStage</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a7f9b45eaca7191dc7b998275cba9b4a1" kind="property"><name>Wiring</name></member>
@@ -296,6 +296,8 @@
   <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings" kind="namespace"><name>ThePinkMile::Enigmatic::Slices::Settings</name>
   </compound>
   <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline" kind="namespace"><name>ThePinkMile::Enigmatic::Slices::Timeline</name>
+  </compound>
+  <compound refid="namespace_velopack" kind="namespace"><name>Velopack</name>
   </compound>
   <compound refid="_enigma_n_g_8_hardware_api_2_program_8cs" kind="file"><name>Program.cs</name>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a2f78352277081c620fd4cf92a5ce15e5" kind="variable"><name>builder</name></member>
