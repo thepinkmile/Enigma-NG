@@ -17,12 +17,14 @@ Read in this order (see also `.copilot/SESSION_START.md`):
 
 ## Checkpoint Completeness
 
-A checkpoint is not complete until all four are updated and consistent:
+A checkpoint is not complete until all five are updated and consistent:
 
 - New checkpoint file in `.copilot/checkpoints/`
 - `.copilot/checkpoints/index.md`
 - `.copilot/plan.md`
 - `.copilot/handoff.md`
+- The `Current highest` line in this file (`.copilot/directives/repo-state.md`) set to the new
+  checkpoint number
 
 ## Checkpoint Numbering
 
@@ -32,7 +34,7 @@ check `.copilot/checkpoints/index.md` or list the folder and use `max_existing_n
 ⛔ The session-state folder (`%USERPROFILE%/.copilot/session-state/<id>/checkpoints/`) uses its own
 independent numbering. **NEVER** use the session-state number as the repo-local number.
 
-**Current highest: 198. Next: 199.**
+**Current highest: 210. Next: 211.**
 
 ## Path Sanitisation
 

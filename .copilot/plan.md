@@ -47,19 +47,33 @@ Rules while a session is served by this local Strata engine:
   state until he re-creates the todo list: do NOT fix it; expect the sql tool's syntax error.
 - `repo-state.md` "Current highest: 198" is stale; list `.copilot/checkpoints/` (next: 211).
 
-### Next-session priorities (owner-stated order, from checkpoint 209)
+### Next-session priorities (revised by owner 2026-12-22, local proof session)
 
-1. Owner review of the consolidated launcher path: the first full local session on these scripts
-   is the proof session; record anything that misbehaves.
-2. If proven: discuss and apply the online-provider changes (default resume of the owner's online
-   session, ID supplied by the owner at apply time and not persisted; default prompt telling the
-   online session to review offline progress since its last checkpoint), then the llama.cpp
-   consolidation (phase 2, `launch-llama.ps1`).
-3. Research and implement the basalt variant (NVFP4 model; paths in `agent-launchers/index.md`).
-4. Re-present the PoC parts sourcing table (12 rows) for the owner's sourcing feedback.
-5. Owner's full backlog tree review (todo changes frozen).
-6. Capture go-decision and instrument inventory: owner-triggered only, do not push.
-7. Launcher follow-ups 1 and 2 below.
+1. ~~Owner review of the consolidated launcher path~~ **DONE 2026-12-22** — the local session on
+   the consolidated scripts is the proof session; owner considers it proven. Standing item: record
+   any launcher misbehaviour observed during this or later local sessions.
+2. Online-provider changes — **scope revised by owner 2026-12-22**: modify the startup default
+   prompt ONLY when a previous-session ID is passed for the online provider. The ID is supplied at
+   apply time, never persisted (sanitisation), and its mere presence triggers the slight startup
+   prompt change (review offline progress since the last checkpoint). No default resume of the ID
+   itself. **IMPLEMENTED 2026-12-22** in `launch-copilot.ps1` (`-Online` resume-prompt variant,
+   dry-run verified); live check pending with the owner's online session.
+3. Research and implement the basalt variant (NVFP4 model; paths in `agent-launchers/index.md`) —
+   action once task 2 is complete. **IMPLEMENTED 2026-12-22**: `launch-basalt.ps1` provider script
+   + `-Provider basalt`; machine setup done (cuBLAS 13 DLLs copied into `D:\basalt-v0.9.0\bin\`,
+   `uv sync` run, doctor clean except busy port 8080). **First live session pending — owner to
+   test with the online copilot configuration; the squad must not launch or test basalt from a
+   local session (it would end the session's own model).** No perf poller yet (follow-up).
+4. **NEW TASK (owner holiday programme, details pending)** — after task 3, the owner injects a new
+   task unrelated to current work: the squad builds and refines it autonomously for ~1 week while
+   the owner is away over the Christmas holidays. Work happens on a dedicated branch; the owner
+   grants minor git privileges for that branch only while he is away. Full details to be provided
+   by the owner at kickoff.
+5. Re-present the PoC parts sourcing table (12 rows) for the owner's sourcing feedback — resumes
+   when the owner is back (after the new task).
+6. Owner's full backlog tree review (todo changes frozen).
+7. Capture go-decision and instrument inventory: owner-triggered only, do not push.
+8. Launcher follow-ups 1 and 2 below.
 
 ### Launcher follow-up 1 - Strata engine 0.1.89 crash: upstream evidence and fix tracking
 
