@@ -1,13 +1,42 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="GUI_App.Slices.Configurations.ConfigurationsView">
-    <Grid RowDefinitions="Auto,*" Margin="24,20">
-        <TextBlock Grid.Row="0" Text="Educational — Configurations" FontSize="20" FontWeight="Bold"
-                   Foreground="{StaticResource Accent}" />
-        <StackPanel Grid.Row="1" Margin="0,10,0,0" Spacing="6">
-            <TextBlock Text="Pre-canned machine configurations to explore" FontSize="13" Foreground="{StaticResource NavText}" />
-            <TextBlock Text="Screen layout lands in M4 — this slice proves vertical-slice routing."
-                       FontSize="12" Foreground="{StaticResource MutedText}" />
-        </StackPanel>
+             xmlns:vm="using:GUI_App.Slices.Configurations"
+             x:Class="GUI_App.Slices.Configurations.ConfigurationsView"
+             x:DataType="vm:ConfigurationsViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Border.panel">
+            <Setter Property="Background" Value="#003D33" />
+            <Setter Property="BorderBrush" Value="#004D40" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid ColumnDefinitions="420,*" Margin="20,16">
+        <!-- Configuration list -->
+        <ListBox Grid.Column="0" ItemsSource="{Binding Configurations}" SelectedItem="{Binding Selected}"
+                 Margin="0,0,12,0" Background="Transparent" BorderBrush="#004D40">
+            <ListBox.ItemTemplate>
+                <DataTemplate DataType="{x:Type vm:MachineConfiguration}">
+                    <StackPanel Margin="0,4">
+                        <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="Bold" Foreground="#80CBC4" />
+                        <TextBlock Text="{Binding Era}" FontSize="10" Foreground="#3D6B60" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Configuration detail -->
+        <Border Grid.Column="1" Classes="panel">
+            <StackPanel>
+                <TextBlock Text="{Binding Selected.Name}" FontSize="20" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Selected.Era}" FontSize="12" Foreground="#FFB300" Margin="0,4,0,12" />
+                <TextBlock Text="{Binding Selected.Description}" FontSize="12" Foreground="#AAAAAA" TextWrapping="Wrap" />
+                <TextBlock Text="Load into the Live Model / Configuration screens in a later pass."
+                           FontSize="10" FontStyle="Italic" Foreground="#2A5040" Margin="0,16,0,0" />
+            </StackPanel>
+        </Border>
     </Grid>
 </UserControl>
