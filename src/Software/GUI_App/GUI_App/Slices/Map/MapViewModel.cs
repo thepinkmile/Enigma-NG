@@ -86,11 +86,16 @@ public sealed partial class MapViewModel : ObservableObject
 
     public MapViewModel() => Selected = Locations[0];
 
-    /// <summary>Equirectangular projection: longitude → x pixel within the map width.</summary>
-    public double ProjectX(double longitude, double width) =>
-        (longitude - MinLon) / (MaxLon - MinLon) * width;
+    /// <summary>World base-map canvas size (the embedded equirectangular image is exactly 2:1,
+    /// covering −180..180 longitude and 90..−90 latitude, so world-pixel projection is exact).</summary>
+    public const double WorldWidth = 2048, WorldHeight = 1024;
 
-    /// <summary>Equirectangular projection: latitude → y pixel within the map height.</summary>
-    public double ProjectY(double latitude, double height) =>
-        (MaxLat - latitude) / (MaxLat - MinLat) * height;
+    /// <summary>Licence attribution for the world base map (shown in the info bar).</summary>
+    public string MapAttribution { get; } = "Map: Gundan / CC BY-SA 4.0, via Wikimedia Commons";
+
+    /// <summary>Equirectangular projection: longitude → world-pixel x (0 = 180°W).</summary>
+    public double WorldX(double longitude) => (longitude + 180) / 360 * WorldWidth;
+
+    /// <summary>Equirectangular projection: latitude → world-pixel y (0 = 90°N).</summary>
+    public double WorldY(double latitude) => (90 - latitude) / 180 * WorldHeight;
 }

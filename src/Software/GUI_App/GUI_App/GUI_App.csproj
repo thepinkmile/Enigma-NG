@@ -15,8 +15,11 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <!-- AVLN3001: shell windows are constructed via DI (constructor-injected view-models),
          never through the avares runtime XAML loader, so the missing parameterless
-         constructor is intentional. -->
-    <NoWarn>$(NoWarn);AVLN3001</NoWarn>
+         constructor is intentional.
+         AVA2002: the analyzer flags Bitmap("avares://...") initialisation, but the runtime
+         resolves avares through AssetLoader (proven by EmbeddedImageTests); the warning is
+         a false positive for embedded resources. -->
+    <NoWarn>$(NoWarn);AVLN3001;AVA2002</NoWarn>
     <RuntimeIdentifiers>win-x64;win-arm64;linux-x64;linux-arm64;osx-x64;osx-arm64</RuntimeIdentifiers>
   </PropertyGroup>
 

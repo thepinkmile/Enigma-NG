@@ -23,7 +23,9 @@
                 <Canvas x:Name="MapCanvas" ClipToBounds="True" />
             </Border>
             <TextBlock Grid.Row="1" FontSize="11" Foreground="#80CBC4" Margin="4,6,0,0"
-                       Text="Showing: European Theater  |  28°N – 67°N, 15°W – 45°E" />
+                       Text="Drag to pan  ·  Scroll to zoom  —  European Theater" />
+            <TextBlock Grid.Row="1" FontSize="9" Foreground="#3D6B60" Margin="4,6,0,0"
+                       HorizontalAlignment="Right" Text="{Binding MapAttribution}" />
         </Grid>
 
         <!-- Location list + detail -->
