@@ -233,6 +233,25 @@ public class SmokeUiTests
     }
 
     [AvaloniaFact]
+    public void Configuration_Key_Space_Reflects_Plugboard_And_Selection()
+    {
+        var vm = new ConfigurationViewModel(new StubHardwareClient { Detected = true });
+
+        var manual = vm.KeySpaceText;
+        Assert.StartsWith("≈", manual);
+
+        // Fitting cables multiplies the key space.
+        vm.PlugboardPairs.Add("A-B");
+        var cabled = vm.KeySpaceText;
+        Assert.NotEqual(manual, cabled);
+
+        // A catalog base with more rotors widens the space further.
+        vm.LoadDefinition(ConfigurationCatalog.All.Single(d => d.Id == "enigma-m4-naval"));
+        Assert.StartsWith("≈", vm.KeySpaceText);
+        Assert.NotEqual(cabled, vm.KeySpaceText);
+    }
+
+    [AvaloniaFact]
     public void History_Machine_Selector_Regenerates_Spec_Table()
     {
         var vm = new HistoryViewModel();
