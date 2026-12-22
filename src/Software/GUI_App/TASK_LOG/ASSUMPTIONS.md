@@ -66,7 +66,7 @@
   Standard base64 was the obvious default for a "64-base64chars" variant.
 - **Effect if changed:** only display strings change — wirings, definitions and tests are
   position-based and unaffected.
-- **Commit:** M1 commit (see TIMELOG for the hash).
+- **Commit:** `82d5fdb` (before = parent `2123240`).
 
 ## A-006 — CodeBreakers' plugboard is ASYMMETRIC; this model uses the historical symmetric involution
 
@@ -82,7 +82,7 @@
 - **Owner decision point:** if the intent was ever to mirror the reference's asymmetric
   behaviour (unlikely — it contradicts the historical machines this task must replicate),
   say so and the involution enforcement can be relaxed.
-- **Commit:** M1 commit (see TIMELOG for the hash).
+- **Commit:** `82d5fdb` (before = parent `2123240`).
 
 ## A-007 — Stepping: classic carry formula as the historical default, rules as data
 
@@ -95,7 +95,7 @@
 - **Why:** the owner's machine defines stepping per configuration (multi-bidirectional,
   multi-position, externally coupled); the historical behaviour is one DATA configuration of
   the generic `SteppingEngine`, not hardwired logic — per the task brief.
-- **Commit:** M1 commit (see TIMELOG for the hash).
+- **Commit:** `82d5fdb` (before = parent `2123240`).
 
 ## OPEN QUESTION — traversal semantics for stages placed AFTER the reflector
 

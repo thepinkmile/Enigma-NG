@@ -1,0 +1,99 @@
+using System.Text.Json;
+using EnigmaNG.Models;
+
+namespace EnigmaNG.HardwareApi.Services;
+
+/// <summary>
+/// Stand-in hardware service: simulates a connected Enigma-NG machine entirely in memory so
+/// the app can be built and fully automated-tested before the physical hardware exists.
+/// Telemetry magnitudes follow the design spec (rotor-stack INA219 at 0x45, 10 mΩ shunt,
+/// 0-3 A range typical 1-2.05 A; power-module INA219 at 0x40 on 5V_MAIN). Values carry a
+/// seeded, reproducible jitter so UI/test behaviour is stable per seed.
+/// </summary>
+public sealed class SimulatedHardwareService : IHardwareService
+{
+    private readonly Random _jitter;
+    private readonly object _gate = new();
+    private string? _configurationJson;
+    private string? _programmingTarget;
+
+    /// <summary>Creates the service with a fixed jitter seed (reproducible readings).</summary>
+    public SimulatedHardwareService(int jitterSeed = 20261222)
+    {
+        _jitter = new Random(jitterSeed);
+    }
+
+    public HardwareStatus GetStatus() => new(
+        HardwareDetected: true,
+        PowerSources: ["PoE+", "USB-C"],
+        FirmwareVersion: "stand-in-0.1.0",
+        IsSimulated: true);
+
+    public IReadOnlyList<TelemetryReading> GetTelemetry()
+    {
+        var now = DateTime.UtcNow;
+        lock (_gate)
+        {
+            // Rotor stack (0x45): shunt-side measurement, typical 1-2.05 A at ~5 V rail side.
+            var rotorCurrent = 1.5 + (_jitter.NextDouble() - 0.5) * 0.4;   // 1.3-1.7 A
+            var rotorVoltage = 5.0 + (_jitter.NextDouble() - 0.5) * 0.1;
+            // Power module (0x40): 5V_MAIN rail monitor.
+            var mainVoltage = 5.05 + (_jitter.NextDouble() - 0.5) * 0.06;
+            var mainCurrent = 0.8 + (_jitter.NextDouble() - 0.5) * 0.2;
+
+            return
+            [
+                new TelemetryReading("ina219-rotor-stack", "0x45", "Rotor stack supply",
+                    Math.Round(rotorVoltage, 3), Math.Round(rotorCurrent, 3),
+                    Math.Round(rotorVoltage * rotorCurrent, 3), now),
+                new TelemetryReading("ina219-power-module", "0x40", "5V_MAIN",
+                    Math.Round(mainVoltage, 3), Math.Round(mainCurrent, 3),
+                    Math.Round(mainVoltage * mainCurrent, 3), now)
+            ];
+        }
+    }
+
+    public string? GetConfiguration()
+    {
+        lock (_gate) return _configurationJson;
+    }
+
+    /// <summary>
+    /// Machine definitions serialise stage kinds as strings ("Keyboard", "Rotor", ...),
+    /// so validation must use the string-enum converter (the API default is numeric).
+    /// </summary>
+    private static readonly JsonSerializerOptions DefinitionOptions = new(JsonSerializerDefaults.Web)
+    {
+        Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() }
+    };
+
+    public void SetConfiguration(string definitionJson)
+    {
+        ArgumentNullException.ThrowIfNull(definitionJson);
+        // Validate against the real schema before accepting (400 on bad JSON/schema).
+        var definition = JsonSerializer.Deserialize<MachineDefinition>(definitionJson, DefinitionOptions)
+            ?? throw new JsonException("Configuration document is empty.");
+        // Store the canonically re-serialised document (Web defaults: camelCase property
+        // names, string enums) so GET always returns the same canonical shape regardless
+        // of how the client spelled the payload.
+        lock (_gate) _configurationJson = JsonSerializer.Serialize(definition, DefinitionOptions);
+    }
+
+    public ProgrammingStatus GetProgrammingStatus()
+    {
+        lock (_gate)
+        {
+            return _programmingTarget is null
+                ? new ProgrammingStatus(false, 0, null)
+                : new ProgrammingStatus(false, 0, _programmingTarget);
+        }
+    }
+
+    public ProgrammingStatus StartProgramming(string target)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(target);
+        // Stand-in: programming is not supported; the real API will drive the JTAG chain.
+        lock (_gate) _programmingTarget = null;
+        return new ProgrammingStatus(false, 0, null);
+    }
+}
