@@ -1,0 +1,2698 @@
+{
+ "profiles": [
+  {
+   "id": "al-kindi",
+   "name": "Al-Kindi",
+   "role": "Arab polymath",
+   "when": "c. 801 AD – c. 873 AD",
+   "where": "Born: Kufa, Iraq (32.0327°N, 44.4029°E); primary work: Baghdad, Iraq — House of Wisdom (Bayt al-Ḥikma) (33.3152°N, 44.3661°E)",
+   "image": "al-kindi-manuscript.png",
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Al-Kindi was born around 801 AD in Kufa (present-day Iraq) into an aristocratic family from the tribe of Kinda. He was educated in Basra and then Baghdad, where he became the leading philosopher at the House of Wisdom (Bayt al-Ḥikma) — the great Abbasid translation and research centre under the patronage of the caliphs Al-Mamun and Al-Mu'tasim. He is known as \"the philosopher of the Arabs\" and wrote treatises covering philosophy, mathematics, astronomy, medicine, music theory, optics, and cryptography.",
+     "heading": false
+    },
+    {
+     "text": "Risalah fī Istikhraj al-Mu'amma (c. 850 AD)",
+     "heading": true
+    },
+    {
+     "text": "Around 850 AD, Al-Kindi wrote a short treatise entitled Risalah fī Istikhraj al-Mu'amma — \"A Manuscript on Deciphering Cryptographic Messages\". The manuscript was lost to Western scholarship until it was rediscovered in the Sulaymaniyah Ottoman Archive in Istanbul in 1987, though Arab scholars had referenced it for centuries.",
+     "heading": false
+    },
+    {
+     "text": "Frequency Analysis",
+     "heading": true
+    },
+    {
+     "text": "The treatise's revolutionary contribution was the systematic description of frequency analysis:",
+     "heading": false
+    },
+    {
+     "text": "> \"One way to solve an encrypted message, if we know its underlying language, is to find a different plaintext of the same language long enough to fill one sheet or so, and then we count the occurrences of each letter… We look at the ciphertext we want to solve and we also classify its symbols. We find the most occurring symbol and assign the most frequent letter in the plaintext language to it.\" > — Al-Kindi, trans. Ibrahim Al-Kadi (1992)",
+     "heading": false
+    },
+    {
+     "text": "The insight is simple but profound: every language has a characteristic letter frequency. In Arabic, alif (ا) appears far more often than tha (ث). In English, e appears ~13% of the time and z less than 0.1%. A monoalphabetic cipher (like Caesar's) preserves these frequencies exactly — only the symbols change. By counting symbol frequencies in the ciphertext and matching them to known plaintext frequencies, the substitution can be deduced.",
+     "heading": false
+    },
+    {
+     "text": "Polyalphabetic Ciphers as a Response",
+     "heading": true
+    },
+    {
+     "text": "Al-Kindi's technique was so powerful that it immediately motivated the search for ciphers it could not defeat. Leon Battista Alberti (1467) explicitly proposed the cipher disc as a response to frequency analysis. The Vigenère cipher (1553/1586) used multiple cipher alphabets to flatten frequencies. The entire history of cryptography from 850 to 1920 is, in large part, the struggle between frequency analysis (in ever more sophisticated forms) and polyalphabetic substitution (in ever more complex implementations). The Enigma machine's rotating rotors are, at their deepest level, a mechanical answer to the same problem Al-Kindi posed.",
+     "heading": false
+    },
+    {
+     "text": "Legacy",
+     "heading": true
+    },
+    {
+     "text": "• Al-Kindi's frequency analysis remained the dominant cryptanalytic technique for over 700 years",
+     "heading": false
+    },
+    {
+     "text": "• Charles Babbage's 1854 attack on Vigenère and Friedrich Kasiski's published 1863 version used its generalisation (index of coincidence)",
+     "heading": false
+    },
+    {
+     "text": "• The technique culminates in the Kasiski test and Index of Coincidence analysis — both used against Enigma indicator keys in WWII",
+     "heading": false
+    },
+    {
+     "text": "• His manuscript directly inspired cryptology as a formal discipline",
+     "heading": false
+    },
+    {
+     "text": "Note on Imagery",
+     "heading": true
+    },
+    {
+     "text": "> ℹ️ No portrait of Al-Kindi survives. A modern imaginary drawing is used in some references — this is labelled clearly as a modern artistic representation, not a historical likeness.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "alan-turing",
+   "name": "Alan Turing",
+   "role": "Mathematician, logician, computer scientist",
+   "when": "23 June 1912 – 7 June 1954",
+   "where": "Born: Maida Vale, London, UK (51.5230°N, 0.1919°W); primary work: Bletchley Park, Buckinghamshire, UK (51.9981°N, 0.7411°W); died: Wilmslow, Cheshire, UK (53.3270°N, 2.2300°W)",
+   "image": "alan-turing.jpg",
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Alan Mathison Turing was born on 23 June 1912 at Warrington Lodge, Maida Vale, London, to Julius Mathison Turing (Indian Civil Service) and Ethel Sara Stoney. He was educated at Sherborne School, Dorset, then won a scholarship to King's College, Cambridge (BA 1934, first class, mathematics). His 1936 paper \"On Computable Numbers, with an Application to the Entscheidungsproblem\" (Proceedings of the London Mathematical Society) established the theoretical foundation for the modern computer — introducing the concept of the Universal Turing Machine.",
+     "heading": false
+    },
+    {
+     "text": "In 1938 he completed a PhD at Princeton University under Alonzo Church, and returned to England just in time to be recruited by GC&CS before the outbreak of war.",
+     "heading": false
+    },
+    {
+     "text": "Wartime Codebreaking",
+     "heading": true
+    },
+    {
+     "text": "Turing reported to Bletchley Park on 4 September 1939 — the day after Britain declared war on Germany. He was assigned to Hut 8, the section tasked with breaking German naval Enigma.",
+     "heading": false
+    },
+    {
+     "text": "The Bombe",
+     "heading": true
+    },
+    {
+     "text": "Turing's principal contribution was designing the Bombe — an electromechanical device for finding the daily Enigma settings. He adapted the concept from Marian Rejewski's earlier Polish Bomba (1938), extending it to work against the more sophisticated plugboard Enigma. His key innovation was the \"contradictions\" method: rather than testing all possible settings directly, the Bombe used known or guessed plaintext (cribs) to eliminate impossible settings.",
+     "heading": false
+    },
+    {
+     "text": "The first Bombe, named \"Victory\", became operational at Bletchley in March 1940. Gordon Welchman then proposed the Diagonal Board improvement (1940) — dramatically reducing false stops and making the Bombe far more practical. By war's end, over 200 Bombes were operational.",
+     "heading": false
+    },
+    {
+     "text": "Naval Enigma (Hut 8, 1940–1942)",
+     "heading": true
+    },
+    {
+     "text": "Turing developed Banburismus — a statistical technique using Hollerith punched cards and Banbury sheets to find depth (two messages in the same key) in naval traffic, allowing deduction of rotor positions without a crib. This technique, combined with the capture of naval Enigma materials from weather ships and U-110 (May 1941), enabled continuous reading of U-boat Home Waters traffic from June 1941.",
+     "heading": false
+    },
+    {
+     "text": "Turing headed Hut 8 until late 1942, when he was succeeded by Hugh Alexander.",
+     "heading": false
+    },
+    {
+     "text": "Visit to Bell Labs (1942–1943)",
+     "heading": true
+    },
+    {
+     "text": "In November 1942, Turing was sent to the USA to liaise with the US Navy and Bell Labs on advanced cryptanalytic techniques and to work on SIGSALY — a speech encipherment system. He met Claude Shannon at Bell Labs, where they discussed information theory (Shannon's paper was classified at the time). On his return, he helped design the Delilah voice-scrambling device.",
+     "heading": false
+    },
+    {
+     "text": "Post-War",
+     "heading": true
+    },
+    {
+     "text": "• 1945: Awarded OBE for wartime service (citation deliberately vague)",
+     "heading": false
+    },
+    {
+     "text": "• 1945–1948: Designed the Automatic Computing Engine (ACE) at the National Physical Laboratory, Teddington",
+     "heading": false
+    },
+    {
+     "text": "• 1948: Joined Max Newman's Computing Machine Laboratory, University of Manchester",
+     "heading": false
+    },
+    {
+     "text": "• 1950: Published \"Computing Machinery and Intelligence\" (Mind, Vol. 59, No. 236) — proposing what became known as the Turing Test",
+     "heading": false
+    },
+    {
+     "text": "• 1951: Elected Fellow of the Royal Society (FRS)",
+     "heading": false
+    },
+    {
+     "text": "• 1952: Convicted of \"gross indecency\" under Section 11, Criminal Law Amendment Act 1885 for his relationship with Arnold Murray; sentenced to 12 months' probation + compulsory hormone injections",
+     "heading": false
+    },
+    {
+     "text": "(stilboestrol)",
+     "heading": false
+    },
+    {
+     "text": "• 7 June 1954: Found dead at 43 Adlington Road, Wilmslow. Inquest verdict: suicide by cyanide poisoning. A half-eaten apple lay beside him. He was 41.",
+     "heading": false
+    },
+    {
+     "text": "Posthumous Recognition",
+     "heading": true
+    },
+    {
+     "text": "Key Locations",
+     "heading": true
+    }
+   ]
+  },
+  {
+   "id": "alastair-denniston",
+   "name": "Alastair Denniston",
+   "role": "Head of the British Government Code and Cypher School (GC&CS) 1919–1942",
+   "when": "1 December 1881 – 1 January 1961",
+   "where": "Born: Greenock, Scotland (55.9440°N, 4.7570°W); GC&CS London HQ: Broadway Buildings, Westminster (51.4975°N, 0.1333°W); Bletchley Park: Milton Keynes, England (52.0015°N, 0.7404°W); transferred to Berkeley Street London from 1942",
+   "image": "denniston-office-bletchley.jpg",
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Alastair Denniston was born in Greenock, Scotland on 1 December 1881. He was educated at the University of Bonn and the Sorbonne in Paris, giving him German and French fluency that would define his career. He played field hockey for Britain at the 1908 London Olympics (the GB team finished fourth).",
+     "heading": false
+    },
+    {
+     "text": "During WWI he joined Room 40 — the Admiralty's naval intelligence section that broke German naval codes. He was one of the very few Room 40 veterans retained in peacetime, and when the Government Code and Cypher School (GC&CS) was established in 1919 as the successor to both Room 40 and the War Office's MI1(b), Denniston became its first operational head.",
+     "heading": false
+    },
+    {
+     "text": "Building Bletchley Park",
+     "heading": true
+    },
+    {
+     "text": "In August 1939, recognising that war was imminent, Denniston took the defining action of his career: he moved GC&CS out of London to Bletchley Park — the Victorian country house in Milton Keynes that would become Station X, the central Allied codebreaking establishment. He had acquired the property partly as a location outside the range of Luftwaffe bombers, and partly because it sat astride the rail and phone links between Oxford and Cambridge — allowing rapid mobilisation of academic talent.",
+     "heading": false
+    },
+    {
+     "text": "Denniston's greatest contribution to the war effort was arguably his talent recruitment. Breaking with the tradition of employing only retired military officers, he actively recruited:",
+     "heading": false
+    },
+    {
+     "text": "• Alan Turing (Cambridge mathematician, recruited 1938 while still a fellow)",
+     "heading": false
+    },
+    {
+     "text": "• Gordon Welchman (Cambridge algebraic geometry lecturer)",
+     "heading": false
+    },
+    {
+     "text": "• Hugh Alexander (British chess champion)",
+     "heading": false
+    },
+    {
+     "text": "• Dilly Knox (retained from Room 40)",
+     "heading": false
+    },
+    {
+     "text": "• Dozens of crossword competition winners, classicists, and linguists",
+     "heading": false
+    },
+    {
+     "text": "His famous August 1939 letter to likely recruits used the phrase \"a certain type of work\" as cover — yet enough understood to arrive at Bletchley when summoned.",
+     "heading": false
+    },
+    {
+     "text": "The Pyry Conference (25 July 1939)",
+     "heading": true
+    },
+    {
+     "text": "Denniston personally led the British delegation to the Pyry conference in the Kabaty Woods near Warsaw, where the Polish Cipher Bureau handed over their Enigma research, Bombe designs, and two working replica Enigma machines. He brought Dilly Knox and Humphrey Sandwith. This was one of the most significant intelligence transfers in history.",
+     "heading": false
+    },
+    {
+     "text": "Displacement and Legacy",
+     "heading": true
+    },
+    {
+     "text": "By late 1941 Bletchley Park had grown far beyond its pre-war plans. The operation required management at a scale that exceeded Denniston's civilian administrative style. In February 1942, on Churchill's insistence following the \"Geese who laid the golden eggs\" letter from Turing, Welchman, Alexander, and Milner-Barry, Denniston was moved sideways to head a new diplomatic section (Berkeley Street, London) dealing with diplomatic ciphers — essentially a demotion. Edward Travis replaced him as head of BP.",
+     "heading": false
+    },
+    {
+     "text": "Denniston's role in founding Bletchley and assembling its staff was not acknowledged in his lifetime. The Ultra secret was not declassified until 1974, thirteen years after his death on 1 January 1961.",
+     "heading": false
+    },
+    {
+     "text": "> ⚠️ No free portrait image is available — the only Denniston image used by Wikipedia is tagged non-free/fair-use and cannot be used here.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "arthur-scherbius",
+   "name": "Arthur Scherbius",
+   "role": "German electrical engineer",
+   "when": "30 October 1878 – 13 May 1929",
+   "where": "Born: Frankfurt am Main, Germany (50.1109°N, 8.6821°E); primary work: Berlin, Germany (52.5200°N, 13.4050°E); died: Berlin (Schloss Charlottenburg vicinity — horse-drawn carriage accident)",
+   "image": "arthur-scherbius.jpg",
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Arthur Scherbius was born on 30 October 1878 in Frankfurt am Main. He studied electrical engineering in Munich and Hanover, earning his doctorate from the Technical University of Munich. He worked briefly at the electrical firm Brown Boveri & Cie and later set up his own engineering consultancy in Berlin, where he filed numerous patents across diverse areas including turbines, electric motors, and ceramic heating elements.",
+     "heading": false
+    },
+    {
+     "text": "The Enigma Invention",
+     "heading": true
+    },
+    {
+     "text": "Scherbius's most consequential patent was filed on 23 February 1918 with the German Patent Office: German Patent DE416219 — the first description of a rotor-based cipher machine. This predates all other Enigma patents, including Hugo Koch's Netherlands patent of October 1919, which is sometimes erroneously called \"the original.\" Scherbius independently developed the same rotor concept Koch filed, but Scherbius filed first and is the unambiguous inventor of record.",
+     "heading": false
+    },
+    {
+     "text": "Scherbius marketed his machine commercially under the name \"Enigma\" (from Greek: ainigma, \"riddle\"), first exhibiting it at the International Postal Congress, Berne, 1923. Early commercial models (Enigma A and B) used 28-contact rotors; the later Enigma C and D settled on the standard 26-contact design.",
+     "heading": false
+    },
+    {
+     "text": "Chiffriermaschinen AG (ChiMaAG)",
+     "heading": true
+    },
+    {
+     "text": "On 9 July 1923, Scherbius and his business partner Richard Ritter co-founded Chiffriermaschinen Aktiengesellschaft (ChiMaAG) in Berlin, the company that manufactured and sold commercial Enigma machines. The company's manufacturing was subcontracted to Konski und Krüger (K&K) in Berlin-Tempelhof. ChiMaAG was later renamed Heimsoeth und Rinke (H&R) in 1935 when new investors took over following the company's financial difficulties after Scherbius's death.",
+     "heading": false
+    },
+    {
+     "text": "Despite exhibiting at major international exhibitions and publishing technical papers, Scherbius failed to attract large commercial orders before his death. The German military did not adopt the Enigma until 1926–1929 — after Scherbius had already died.",
+     "heading": false
+    },
+    {
+     "text": "Death",
+     "heading": true
+    },
+    {
+     "text": "Arthur Scherbius died on 13 May 1929 in Berlin, aged 50, from injuries sustained when the horses drawing his carriage bolted and he was thrown from the vehicle. He did not live to see the Enigma machine become one of the most widely used cipher devices in history.",
+     "heading": false
+    },
+    {
+     "text": "Key Inventions / Patents",
+     "heading": true
+    }
+   ]
+  },
+  {
+   "id": "blaise-de-vigenere",
+   "name": "Blaise de Vigenère",
+   "role": "French diplomat and cryptographer",
+   "when": "5 April 1523 – 19 February 1596",
+   "where": "Born: Saint-Pourçain-sur-Sioule, France (46.3082°N, 3.2870°E); primary work: Paris, France — French court (48.8566°N, 2.3522°E); Rome, Italy (41.9028°N, 12.4964°E)",
+   "image": "blaise-de-vigenere.jpg",
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Blaise de Vigenère was born in 1523 in Saint-Pourçain-sur-Sioule in the Auvergne region of France. He entered the service of the French crown as a diplomat and spent over two decades on missions to Rome and other European courts. It was during a two-year residence in Rome (beginning 1549) that he encountered Italian cryptographic literature — including the works of Trithemius and Bellaso — and became deeply interested in ciphers.",
+     "heading": false
+    },
+    {
+     "text": "He retired from diplomacy at age 47 and spent the remaining decades of his life as a prolific author on topics ranging from alchemy and occultism to history and linguistics. He was also one of the first Europeans to study ancient runes systematically.",
+     "heading": false
+    },
+    {
+     "text": "Traicté des Chiffres (1586)",
+     "heading": true
+    },
+    {
+     "text": "In 1586 Vigenère published Traicté des Chiffres ou Secrètes Manières d'Escrire (Treatise on Ciphers or Secret Methods of Writing) — a comprehensive survey of then-known ciphers. Among the methods he described was the repeating-key polyalphabetic cipher that Bellaso had first published in 1553.",
+     "heading": false
+    },
+    {
+     "text": "Vigenère's version had one genuine innovation: the autokey cipher, where the plaintext itself (rather than a repeated keyword) serves as the subsequent key — making the key as long as the message. This is theoretically stronger than the simple Vigenère, though it too was eventually broken. However, the Traicté was widely read by later generations of cryptographers who conflated Vigenère's description with invention, and the cipher bears his name.",
+     "heading": false
+    },
+    {
+     "text": "\"Le Chiffre Indéchiffrable\"",
+     "heading": true
+    },
+    {
+     "text": "The Vigenère cipher earned the nickname le chiffre indéchiffrable (\"the indecipherable cipher\") — and for nearly three centuries it lived up to that reputation. Multiple serious attempts to break it failed, and it was used in various forms by diplomats, generals, and conspirators across Europe and America.",
+     "heading": false
+    },
+    {
+     "text": "The Confederate States of America used a variant for high-level military dispatches during the Civil War (1861–1865) — with the keyword MANCHESTER BLUFF at one point. Union cryptanalysts repeatedly broke Confederate Vigenère messages, often because the Confederacy reused keywords.",
+     "heading": false
+    },
+    {
+     "text": "Breaking the \"Indecipherable\"",
+     "heading": true
+    },
+    {
+     "text": "The cipher's weakness was finally exposed by:",
+     "heading": false
+    },
+    {
+     "text": "• Charles Babbage (c. 1854) — identified the method of finding the key length by looking for repeated sequences in the ciphertext (Kasiski test), then solved each monoalphabetic segment by",
+     "heading": false
+    },
+    {
+     "text": "frequency analysis. He did not publish his result.",
+     "heading": false
+    },
+    {
+     "text": "• Friedrich Kasiski (1863) — independently published the same technique in Die Geheimschriften und die Dechiffrirkunst",
+     "heading": false
+    },
+    {
+     "text": "The key insight: if the keyword is n letters long, every nth cipher letter was produced by the same key letter — meaning every nth letter formed a Caesar cipher that frequency analysis could defeat independently.",
+     "heading": false
+    },
+    {
+     "text": "Cryptographic Legacy",
+     "heading": true
+    },
+    {
+     "text": "The Vigenère cipher's 300-year career as the \"indecipherable\" standard demonstrates the historical pattern: a cipher is invented, declared unbreakable, and eventually broken — each break motivating a more complex successor. The Enigma machine's rotors represent the fully mechanised endpoint of this progression: automatically advancing polyalphabetic substitution with a period of billions, making naive frequency analysis completely impractical.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "charles-babbage",
+   "name": "Charles Babbage",
+   "role": "British mathematician, inventor, and polymath",
+   "when": "26 December 1791 – 18 October 1871",
+   "where": "Born: London, England (51.5074°N, 0.1278°W); primary work: London — Marylebone and Cambridge University (52.2053°N, 0.1218°E)",
+   "image": "charles-babbage.jpg",
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Charles Babbage was born in London on 26 December 1791. He studied mathematics at Cambridge (Peterhouse and Trinity College), where he co-founded the Analytical Society to reform English mathematics by introducing Leibniz's superior continental notation over Newton's fluxions. He was appointed Lucasian Professor of Mathematics at Cambridge in 1828 — the same chair later held by Paul Dirac and Stephen Hawking — though he never gave a single lecture.",
+     "heading": false
+    },
+    {
+     "text": "Babbage's life was dominated by his efforts to build mechanical computing engines: the Difference Engine (1822, designed to tabulate polynomial functions) and the vastly more ambitious Analytical Engine (1837 onwards — a general-purpose programmable computer with a mill, store, and punched-card input, a full century before electronic computers). Neither was completed in his lifetime due to funding problems, engineering tolerances of the era, and disputes with his chief engineer Joseph Clement.",
+     "heading": false
+    },
+    {
+     "text": "Breaking the Vigenère (c. 1854)",
+     "heading": true
+    },
+    {
+     "text": "Around 1854, Babbage was challenged by a correspondent — the amateur cryptographer John Hall Brock Thwaites — who claimed to have invented an unbreakable cipher. The cipher was, in essence, a standard Vigenère. Babbage demolished it in correspondence and in doing so developed the general technique for breaking any repeating-key polyalphabetic cipher.",
+     "heading": false
+    },
+    {
+     "text": "The Method",
+     "heading": true
+    },
+    {
+     "text": "Babbage identified that if a ciphertext contained repeated sequences of letters, those repetitions were almost certainly caused by the same segment of plaintext being encrypted by the same segment of the keyword at different positions. The distances between repeated sequences would therefore be multiples of the keyword length. By:",
+     "heading": false
+    },
+    {
+     "text": "1. Finding all repeated trigrams and longer sequences in the ciphertext 2. Calculating the distances between repetitions 3. Finding the greatest common divisor of those distances (= likely keyword length) 4. Splitting the ciphertext into n interleaved streams (each encrypted by one letter of the keyword) 5. Applying frequency analysis to each stream independently",
+     "heading": false
+    },
+    {
+     "text": "...the keyword and hence the entire message could be recovered.",
+     "heading": false
+    },
+    {
+     "text": "This technique — now called the Kasiski test or Kasiski examination — was simultaneously and independently discovered by German officer Friedrich Kasiski, who published it in 1863. Babbage never published his solution; it was found in his unpublished papers after his death.",
+     "heading": false
+    },
+    {
+     "text": "Why Babbage Matters to Enigma",
+     "heading": true
+    },
+    {
+     "text": "The Kasiski test is the direct ancestor of several Bletchley Park techniques:",
+     "heading": false
+    },
+    {
+     "text": "• Banburismus (Jack Good and Alan Turing): a Bayesian probabilistic test for aligning M3 Naval Enigma messages encrypted on the same day key — functionally analogous to Kasiski, adapted for a",
+     "heading": false
+    },
+    {
+     "text": "machine with no repeating period in the classical sense",
+     "heading": false
+    },
+    {
+     "text": "• Index of Coincidence: developed by William Friedman (1922), directly extending Kasiski's idea to produce a statistical measure of language periodicity — used at BP to analyse traffic depths and",
+     "heading": false
+    },
+    {
+     "text": "find cribs",
+     "heading": false
+    },
+    {
+     "text": "Other Contributions",
+     "heading": true
+    },
+    {
+     "text": "• Ophthalmoscope (invented, but credit went to Helmholtz who published first)",
+     "heading": false
+    },
+    {
+     "text": "• Cow-catcher (the railway locomotive safety device)",
+     "heading": false
+    },
+    {
+     "text": "• Heliograph (secret signalling by reflected light — ironically used for military communications before radio)",
+     "heading": false
+    },
+    {
+     "text": "• Actuarial tables for life insurance",
+     "heading": false
+    },
+    {
+     "text": "• First rigorous analysis of postal rates leading to the Penny Post (1840)",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "charles-wheatstone",
+   "name": "Charles Wheatstone",
+   "role": "British physicist and inventor",
+   "when": "6 February 1802 – 19 October 1875",
+   "where": "Born: Gloucester, England (51.8642°N, 2.2382°W); primary work: London — King's College, Strand (51.5115°N, 0.1160°W)",
+   "image": "charles-wheatstone.jpg",
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Charles Wheatstone was born in Gloucester in 1802. He showed extraordinary mechanical aptitude from childhood and was apprenticed to a musical instrument maker in London. He taught himself science and conducted experiments on acoustics that brought him to the attention of the scientific establishment.",
+     "heading": false
+    },
+    {
+     "text": "In 1834 he was appointed Professor of Experimental Philosophy at King's College London — a post he held for over forty years. He was knighted in 1868 and elected a Fellow of the Royal Society. His breadth of practical invention was remarkable even by Victorian standards.",
+     "heading": false
+    },
+    {
+     "text": "The Playfair Cipher (1854)",
+     "heading": true
+    },
+    {
+     "text": "In 1854, Wheatstone invented a digraphic cipher — a substitution cipher that operates on pairs of letters rather than individual letters, defeating the simple frequency analysis used against monoalphabetic ciphers.",
+     "heading": false
+    },
+    {
+     "text": "The cipher uses a 5×5 key square constructed from a keyword (omitting duplicate letters and usually treating I and J as the same):",
+     "heading": false
+    },
+    {
+     "text": "``text Example key: PLAYFAIR K E Y S Q U A R E B C D F G H I/J L M N O T V W X Z ``",
+     "heading": false
+    },
+    {
+     "text": "To encipher: split the plaintext into digraphs, then apply three rules based on whether the two letters are in the same row, same column, or form a rectangle in the grid.",
+     "heading": false
+    },
+    {
+     "text": "Why \"Playfair\"?",
+     "heading": true
+    },
+    {
+     "text": "Wheatstone invented the cipher, but his friend Lyon Playfair, 1st Baron Playfair enthusiastically promoted it to the British government and military. The cipher is named after him — one of history's most successful rebranding exercises. Wheatstone was reportedly amused rather than annoyed by this.",
+     "heading": false
+    },
+    {
+     "text": "The cipher was adopted by the British Army and used extensively in the Second Boer War (1899–1902), WWI, and into WWII. It was the standard British Army field cipher for much of this period.",
+     "heading": false
+    },
+    {
+     "text": "Telegraph and Electrical Inventions",
+     "heading": true
+    },
+    {
+     "text": "• Wheatstone bridge (1843): a circuit for precise electrical resistance measurement — despite being named after him, it was actually invented by Samuel Christie in 1833 and popularised by",
+     "heading": false
+    },
+    {
+     "text": "Wheatstone",
+     "heading": false
+    },
+    {
+     "text": "• Electric telegraph (1837): co-invented with William Fothergill Cooke; their five-needle telegraph was the first practical electrical telegraph deployed commercially on railways in Britain",
+     "heading": false
+    },
+    {
+     "text": "• ABC telegraph (1858): simplified pointing telegraph widely used in Victorian Britain",
+     "heading": false
+    },
+    {
+     "text": "• Stereoscope (1838): demonstrated the principle of binocular 3D vision; the Victorian parlour stereoscope is his direct invention",
+     "heading": false
+    },
+    {
+     "text": "• Concertina (1829): Wheatstone invented and manufactured the free-reed instrument",
+     "heading": false
+    },
+    {
+     "text": "Connection to Enigma",
+     "heading": true
+    },
+    {
+     "text": "Wheatstone's significance in the Enigma lineage is indirect but real:",
+     "heading": false
+    },
+    {
+     "text": "1. His telegraph work helped establish electrical communications as the backbone of military command and control — creating the need for automated encryption that the Enigma eventually filled 2. The Playfair cipher demonstrates that even pre-war British military cryptography recognised the inadequacy of monoalphabetic substitution and needed digraphic (and eventually polyalphabetic machine) solutions 3. King's College London, where he worked, would later be central to WWII British scientific mobilisation",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "dilly-knox",
+   "name": "Dilly Knox",
+   "role": "British classical scholar and cryptanalyst",
+   "when": "23 July 1884 – 27 February 1943",
+   "where": "Born: Oxford, England, UK (51.7520°N, 1.2577°W); primary work: GC&CS Bletchley Park (51.9981°N, 0.7411°W) and Elmers School annexe; died: Courns Wood, Hughenden, Buckinghamshire, UK",
+   "image": null,
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Portrait",
+     "heading": true
+    },
+    {
+     "text": "No portrait photograph is known to exist in any accessible digital archive:",
+     "heading": false
+    },
+    {
+     "text": "• King's College Archive Centre, Cambridge — Knox was a Fellow from 1909; the Archive Centre holds personal papers of many Fellows",
+     "heading": false
+    },
+    {
+     "text": "• Bletchley Park Trust — may hold photographs from pre-war GC&CS materials or commemorative collections",
+     "heading": false
+    },
+    {
+     "text": "• Mavis Batey's biography Dilly: The Man Who Broke Enigmas (Biteback Publishing, 2009) almost certainly reproduced photographs —",
+     "heading": false
+    },
+    {
+     "text": "contact Biteback Publishing for the source and copyright holder",
+     "heading": false
+    },
+    {
+     "text": "• National Archives, Kew — HW-series wartime files may contain staff photographs",
+     "heading": false
+    },
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Alfred Dillwyn Knox was born on 23 July 1884 in Oxford, the son of the Bishop of Manchester. He won a scholarship to Eton and then to King's College, Cambridge (BA Classics 1907), where he became a Fellow in 1909, specialising in papyrology — the study of ancient manuscripts. He was considered one of the finest classical scholars of his generation and was completing a major edition of Herodas's Mimes when WWI interrupted his academic career.",
+     "heading": false
+    },
+    {
+     "text": "Room 40 and WWI",
+     "heading": true
+    },
+    {
+     "text": "Knox joined the Admiralty's Room 40 codebreaking section in 1914 and rapidly proved an exceptional cryptanalyst. He was instrumental in breaking the German naval flag codes and contributed to the analysis of the Zimmermann Telegram (1917), the interception that brought the United States into WWI. He remained with what became GC&CS after the war.",
+     "heading": false
+    },
+    {
+     "text": "Breaking Enigma — Commercial and Italian Naval",
+     "heading": true
+    },
+    {
+     "text": "In 1927, GC&CS purchased a commercial Enigma D. Knox was the first to attempt to understand its wiring and wrote an analysis noting the machine's vulnerabilities — particularly the \"no letter encrypts to itself\" reflector property. However, the German military's addition of a plugboard made his analysis insufficient for breaking military traffic.",
+     "heading": false
+    },
+    {
+     "text": "By the 1930s Knox was working on the Italian naval Enigma — a commercial variant without a plugboard. During the Spanish Civil War (1936–1939), German Condor Legion used a commercial Enigma variant, and Knox's team broke some traffic. The Italian Navy used a similar no-plugboard Enigma.",
+     "heading": false
+    },
+    {
+     "text": "Battle of Cape Matapan (March 1941)",
+     "heading": true
+    },
+    {
+     "text": "Working with his team at Elmers School (an annexe to Bletchley Park, in Bletchley town), Knox directed Mavis Lever and Margaret Rock on Italian Naval Enigma. In March 1941, Lever recovered the Italian machine settings by exploiting an operator who had tested the machine by pressing the same key repeatedly. The cribs PERX → PERSONALE confirmed the machine type and enabled daily setting recovery.",
+     "heading": false
+    },
+    {
+     "text": "The resulting intelligence — a detailed signal about Italian fleet movements signed SUPERMARINA — allowed Admiral Cunningham to ambush the Italian fleet at Cape Matapan (28 March 1941), sinking three heavy cruisers and two destroyers. It was Italy's greatest naval defeat. Cunningham visited Bletchley personally to thank Knox and his team. Knox wrote a poem: \"When Cunningham won at Matapan / By the grace of God and Mavis.\"",
+     "heading": false
+    },
+    {
+     "text": "Abwehr Enigma — Broken 8 December 1941",
+     "heading": true
+    },
+    {
+     "text": "The Abwehr used a different Enigma variant — the Enigma G — with no plugboard, a stepping reflector, and rotors that moved irregularly. Knox and his team (including Mavis Lever and Margaret Rock) broke it on 8 December 1941 — the day after Pearl Harbor. In December 1941, Lever broke a critical Belgrade–Berlin Abwehr message, enabling recovery of rotor wiring.",
+     "heading": false
+    },
+    {
+     "text": "This break was transformative. Reading Abwehr traffic enabled the Double-Cross System to verify that turned German agents were trusted by Berlin. The ISK (Illicit Services Knox) section produced 140,800 decrypts by war's end. Knox's Abwehr break directly enabled Operation Fortitude and D-Day's success — but Knox did not live to see it.",
+     "heading": false
+    },
+    {
+     "text": "Death",
+     "heading": true
+    },
+    {
+     "text": "Knox was diagnosed with lymphoma in 1941. He continued working from his bed at Courns Wood, Hughenden, Buckinghamshire. He died on 27 February 1943, aged 58, having broken the Abwehr Enigma from his deathbed. Mavis Lever later wrote: \"He was like a father to us all. We would have done anything for him.\" She published his biography, Dilly: The Man Who Broke Enigmas (2009), 66 years later.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "edward-travis",
+   "name": "Edward Travis",
+   "role": "Head of the Government Code and Cypher School (GC&CS) / GCHQ from February 1942 to 1952",
+   "when": "21 September 1888 – 23 April 1956",
+   "where": "Born: London, England; Bletchley Park operational HQ: Milton Keynes, England (52.0015°N, 0.7404°W); post-war GCHQ: Eastcote, then Cheltenham (51.9008°N, 2.0927°W)",
+   "image": "ukusa-washington-1945.jpg",
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Edward Travis joined the Admiralty code-breaking operation during WWI and was one of the officials who transferred to the newly formed Government Code and Cypher School in 1919. He served under Alastair Denniston as the administrative and operational deputy throughout the inter-war years, managing the distribution of cipher machines, key materials, and the day-to-day logistics of a growing intelligence organisation.",
+     "heading": false
+    },
+    {
+     "text": "Taking Command of Bletchley Park (February 1942)",
+     "heading": true
+    },
+    {
+     "text": "By late 1941, Bletchley Park had grown from a small pre-war organisation into a facility of several thousand staff — mathematicians, linguists, chess players, clerical workers — spread across purpose-built huts in what had become a major industrial intelligence operation. The management demands had outgrown Denniston's pre-war administrative style.",
+     "heading": false
+    },
+    {
+     "text": "The immediate trigger for the change was the famous \"Geese who laid the golden eggs\" letter of 21 October 1941, in which Alan Turing, Gordon Welchman, Hugh Alexander, and Stuart Milner-Barry wrote directly to Winston Churchill complaining about administrative bottlenecks — insufficient staff, materials, and resources. Churchill's terse response directed that \"action this day\" be taken.",
+     "heading": false
+    },
+    {
+     "text": "In February 1942, Denniston was moved sideways to head a diplomatic section in London, and Travis replaced him as head of GC&CS at Bletchley Park. Travis proved to be an effective manager at scale:",
+     "heading": false
+    },
+    {
+     "text": "• He pressed Churchill and the service chiefs for additional Bombe machines and WRNS operators",
+     "heading": false
+    },
+    {
+     "text": "• He restructured BP's administrative hierarchy to handle thousands of staff across dozens of huts",
+     "heading": false
+    },
+    {
+     "text": "• He managed the delicate security question of what to share with the Americans after Pearl Harbor, and on what terms",
+     "heading": false
+    },
+    {
+     "text": "• He oversaw the establishment of shared procedures with the US Army and Navy SIGINT organisations (including the BRUSA Agreement of 17 May 1943 — the forerunner of the modern UKUSA/Five Eyes",
+     "heading": false
+    },
+    {
+     "text": "signals intelligence agreement)",
+     "heading": false
+    },
+    {
+     "text": "BRUSA Agreement (1943)",
+     "heading": true
+    },
+    {
+     "text": "One of Travis's most historically significant acts was negotiating the BRUSA Agreement with General George Strong (US Army) and Rear Admiral Joseph Redman (US Navy) in May 1943. This agreement:",
+     "heading": false
+    },
+    {
+     "text": "• Formalised British–American SIGINT sharing arrangements",
+     "heading": false
+    },
+    {
+     "text": "• Divided cryptanalytic responsibilities (broadly: UK led on German/Italian; US led on Japanese)",
+     "heading": false
+    },
+    {
+     "text": "• Established the framework for what became the post-war UKUSA Agreement (1946) and eventually the Five Eyes intelligence alliance",
+     "heading": false
+    },
+    {
+     "text": "Post-War GCHQ",
+     "heading": true
+    },
+    {
+     "text": "After the war Travis oversaw the transformation of GC&CS into GCHQ (Government Communications Headquarters), which relocated from Bletchley Park to Eastcote in 1946 and then to its permanent home at Cheltenham in 1952. Travis served as its first director until his retirement in 1952.",
+     "heading": false
+    },
+    {
+     "text": "He was knighted (KCMG) in 1944 in recognition of his wartime service.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "fasson-and-grazier",
+   "name": "Francis Fasson and Colin Grazier",
+   "role": "Royal Navy officer and rating who boarded the sinking U-559 on 30 October 1942, retrieving Enigma codebooks that enabled Bletchley Park to break the 4-rotor Naval Enigma (Shark) — ending a 10-month Atlantic communications blackout",
+   "when": "Fasson: 29 March 1913 – 30 October 1942; Grazier: 22 January 1920 – 30 October 1942",
+   "where": "Born: Fasson — Jedburgh, Scotland (55.4775°N, 2.5537°W); Grazier — Tamworth, England (52.6343°N, 1.6960°W); died: Mediterranean Sea, north of Port Said, Egypt — approx. 32.5°N, 32.5°E",
+   "image": "colin-grazier-memorial.jpg",
+   "attribution": "Memorial relief: Chris Buet / Geograph Britain and Ireland / CC BY-SA 2.0",
+   "bio": [
+    {
+     "text": "Background — The Shark Blackout",
+     "heading": true
+    },
+    {
+     "text": "On 1 February 1942, the German Navy (Kriegsmarine) upgraded its Atlantic U-boat communications from the 3-rotor Enigma M3 to the 4-rotor Enigma M4 (codenamed \"Shark\" at Bletchley Park). Hut 8, which had been breaking Naval Enigma daily under Alan Turing and Hugh Alexander, was immediately blinded. The existing Bombes could not handle 4-rotor traffic; no cribs, no captures, nothing worked.",
+     "heading": false
+    },
+    {
+     "text": "For ten months — from February to December 1942 — the Royal Navy and Merchant Marine had no Ultra intelligence on U-boat positions. The consequences were catastrophic:",
+     "heading": false
+    },
+    {
+     "text": "• The Battle of the Atlantic reached its most dangerous phase",
+     "heading": false
+    },
+    {
+     "text": "• U-boat \"wolfpacks\" ravaged convoys with near-impunity",
+     "heading": false
+    },
+    {
+     "text": "• Over 3.3 million tons of Allied shipping were sunk in the first six months of 1942 alone",
+     "heading": false
+    },
+    {
+     "text": "Breaking back into Shark required actual physical cryptographic material from a captured U-boat — specifically the short weather codebooks and current key lists that would allow Hut 8 to reconstruct the 4-rotor settings.",
+     "heading": false
+    },
+    {
+     "text": "The Capture of U-559",
+     "heading": true
+    },
+    {
+     "text": "On 30 October 1942, HMS Petard (destroyer, Commander Mark Thornton, RN) was part of a surface hunting group that had detected and depth-charged U-559 (Kapitänleutnant Hans Heidtmann) in the eastern Mediterranean, north of Port Said, Egypt.",
+     "heading": false
+    },
+    {
+     "text": "By the evening, U-559 was critically damaged and surfacing. The crew began abandoning ship and scuttling the vessel — but it was sinking slowly enough that there was a brief window to board her.",
+     "heading": false
+    },
+    {
+     "text": "The Boarding",
+     "heading": true
+    },
+    {
+     "text": "Lieutenant Francis Fasson (First Lieutenant of Petard, aged 29) and Able Seaman Colin Grazier (aged 22) stripped off their clothes and swam to the U-boat without being ordered to. They were joined by Canteen Assistant Tommy Brown (aged 16 — the youngest person on the destroyer, and technically below the minimum age for a war zone).",
+     "heading": false
+    },
+    {
+     "text": "The three men entered the sinking submarine. In the darkness, with seawater rising, Fasson and Grazier:",
+     "heading": false
+    },
+    {
+     "text": "• Located the cipher office (the captain's cabin and radio room)",
+     "heading": false
+    },
+    {
+     "text": "• Recovered Short Weather Codebooks (Wetterkurzschlüssel)",
+     "heading": false
+    },
+    {
+     "text": "• Recovered the Short Signal Codebooks (Kurzsignalheft)",
+     "heading": false
+    },
+    {
+     "text": "• Possibly recovered an Enigma M4 key list for the current period",
+     "heading": false
+    },
+    {
+     "text": "They passed the materials up to Tommy Brown on the conning tower.",
+     "heading": false
+    },
+    {
+     "text": "The submarine then sank suddenly. Fasson and Grazier did not get out in time. Both drowned. Tommy Brown survived.",
+     "heading": false
+    },
+    {
+     "text": "Impact on Bletchley Park",
+     "heading": true
+    },
+    {
+     "text": "The codebooks recovered from U-559 reached Bletchley Park within days. They were exactly what Hut 8 needed:",
+     "heading": false
+    },
+    {
+     "text": "• The short weather codes revealed the format of weather report messages — providing cribs for Banburismus",
+     "heading": false
+    },
+    {
+     "text": "• Combined with new 4-rotor Bombes (the first of which became operational in late 1942) and American cryptanalytic support, Hut 8 broke back into Shark in December 1942",
+     "heading": false
+    },
+    {
+     "text": "The Atlantic intelligence blackout — which had lasted 10 months and contributed to some of the worst Allied shipping losses of the war — was over.",
+     "heading": false
+    },
+    {
+     "text": "Recognition",
+     "heading": true
+    },
+    {
+     "text": "Francis Fasson and Colin Grazier were both awarded the George Cross posthumously — Britain's highest civilian gallantry decoration, equivalent in status to the Victoria Cross.",
+     "heading": false
+    },
+    {
+     "text": "Tommy Brown was awarded the George Medal. He was later killed in a house fire in 1945 while trying to rescue his sister.",
+     "heading": false
+    },
+    {
+     "text": "Memorials",
+     "heading": true
+    },
+    {
+     "text": "• Tamworth, Staffordshire: A memorial bronze plaque to Colin Grazier is in St Editha's Church, Tamworth; a second memorial at the town's Ankerside shopping centre. An annual Grazier Day is held.",
+     "heading": false
+    },
+    {
+     "text": "• HMS Petard Memorial: A memorial stone near Port Said commemorates the action.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "friedrich-kasiski",
+   "name": "Friedrich Kasiski",
+   "role": "Prussian military officer and cryptanalyst",
+   "when": "29 November 1805 – 22 May 1881",
+   "where": "Born: Schlochau, Prussia (now Człuchów, Poland) (53.6566°N, 17.3599°E); military service: Neustettin (now Szczecinek, Poland) (53.7120°N, 16.6980°E); later: Brandenburg an der Havel, Germany (52.4124°N, 12.5316°E)",
+   "image": null,
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Portrait",
+     "heading": true
+    },
+    {
+     "text": "No portrait photograph is accessible in any digital archive (photography existed in Kasiski's lifetime from the 1850s onward, but no image has been digitised):",
+     "heading": false
+    },
+    {
+     "text": "• Bundesarchiv-Militärarchiv, Freiburg — holds Prussian military records; may contain a formal military portrait or daguerreotype",
+     "heading": false
+    },
+    {
+     "text": "• Geheimes Staatsarchiv (Prussian State Archives), Berlin — Prussian civil and military records",
+     "heading": false
+    },
+    {
+     "text": "• Muzeum Szczecinek (Neustettin, now Szczecinek, Poland) — local museum of his home town; may hold regional historical materials",
+     "heading": false
+    },
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Friedrich Kasiski was born in 1805 in the Prussian town of Schlochau (present-day Człuchów, Poland). He had a long career as an infantry officer in the Prussian army, rising to the rank of Major. He served in the 33rd Infantry Regiment, stationed primarily at Neustettin. He retired from the military in 1863 — the same year he published his cryptanalytic breakthrough.",
+     "heading": false
+    },
+    {
+     "text": "In retirement he pursued anthropology and archaeology as serious hobbies, publishing papers on prehistoric finds in Pomerania and becoming a corresponding member of the Berlin Anthropological Society. He died at Brandenburg an der Havel in 1881.",
+     "heading": false
+    },
+    {
+     "text": "Die Geheimschriften und die Dechiffrirkunst (1863)",
+     "heading": true
+    },
+    {
+     "text": "In 1863 Kasiski published Die Geheimschriften und die Dechiffrirkunst (Secret Writing and the Art of Deciphering) — a thin volume of 95 pages that destroyed the reputation of the Vigenère cipher as indecipherable.",
+     "heading": false
+    },
+    {
+     "text": "The Kasiski Test",
+     "heading": true
+    },
+    {
+     "text": "The technique Kasiski published — which Charles Babbage had discovered independently around 1854 but never published — worked as follows:",
+     "heading": false
+    },
+    {
+     "text": "1. Find repeated sequences: Scan the ciphertext for repeated trigrams (and longer patterns). These repetitions indicate the same plaintext encrypted by the same portion of the keyword. 2. Measure the spacings: Record the distance (in letter positions) between each pair of repetitions. 3. Find the GCD: The greatest common divisor of these spacings is likely the keyword length (or a multiple of it). 4. Factoring confirms the period: Testing key lengths of n = 2, 3, 4, ... against the index of coincidence of each interleaved stream identifies the correct period. 5. Frequency-analyse each stream: Each of the n interleaved streams is now a Caesar cipher — solved by matching its character frequencies to expected language frequencies.",
+     "heading": false
+    },
+    {
+     "text": "Impact",
+     "heading": true
+    },
+    {
+     "text": "The Kasiski test's publication in 1863 was a watershed moment:",
+     "heading": false
+    },
+    {
+     "text": "• It immediately broke all known polyalphabetic ciphers in use for diplomatic and military communications",
+     "heading": false
+    },
+    {
+     "text": "• It forced cryptographers to develop entirely new approaches — eventually leading to the one-time pad (Vernam, 1917) and the rotor machine (Scherbius, 1918)",
+     "heading": false
+    },
+    {
+     "text": "• It established the concept of key period as the central vulnerability of repeating-key ciphers — a concept that Bletchley Park's cryptanalysts applied directly against Enigma indicator systems",
+     "heading": false
+    },
+    {
+     "text": "through techniques like the Kasiski-derived index of coincidence and Banburismus",
+     "heading": false
+    },
+    {
+     "text": "Connection to Breaking Enigma",
+     "heading": true
+    },
+    {
+     "text": "The Kasiski test did not directly break Enigma — the machine's rotor stepping made its effective period astronomically large. However, the concept of exploiting key reuse and message repetition was directly inherited:",
+     "heading": false
+    },
+    {
+     "text": "• Herivel tip: German operators choosing similar daily key settings created a statistical cluster — a modern Kasiski-like observation",
+     "heading": false
+    },
+    {
+     "text": "• Cillies: Lazy key choices (AAAA, QWERTY, operator's girlfriend's initials) were detected by searching for recurrence",
+     "heading": false
+    },
+    {
+     "text": "• Banburismus: Turing's technique for aligning Naval Enigma messages was probabilistically equivalent to finding the period of a repeating element",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "giovan-battista-bellaso",
+   "name": "Giovan Battista Bellaso",
+   "role": "Italian cryptographer",
+   "when": "c. 1505 – c. 1581 (exact dates unknown)",
+   "where": "Brescia, Lombardy, Italy (45.5416°N, 10.2118°E)",
+   "image": null,
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Portrait",
+     "heading": true
+    },
+    {
+     "text": "No portrait exists — Bellaso (c. 1505–1581) lived before photography. No contemporary painting or engraving has been identified. An image of his published cipher booklet La Cifra (1553) is freely available:",
+     "heading": false
+    },
+    {
+     "text": "• La Cifra (1553) title page — Wikimedia Commons (public domain)",
+     "heading": false
+    },
+    {
+     "text": "• Biblioteca Europea di Informazione e Cultura (BEIC), Milan — holds the digitised copy of La Cifra; may have additional biographical material",
+     "heading": false
+    },
+    {
+     "text": "• Archivio di Stato di Brescia — Brescia state archives for civic/family records",
+     "heading": false
+    },
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Giovan Battista Bellaso was an Italian cryptographer working in Brescia in northern Italy during the mid-sixteenth century. His life is poorly documented beyond his publications. He served in the court of Cardinal Duranti and was associated with the Italian Renaissance scholarly tradition.",
+     "heading": false
+    },
+    {
+     "text": "La cifra del. Sig. Giovan Battista Bellaso (1553)",
+     "heading": true
+    },
+    {
+     "text": "In 1553, Bellaso published a short pamphlet entitled La cifra del. Sig. Giovan Battista Bellaso — the first description of what is today called the Vigenère cipher. The key innovation over Trithemius's progressive cipher was the use of a secret passphrase (a contrasegno, or countersign) to select which row of the tabula recta to apply at each position:",
+     "heading": false
+    },
+    {
+     "text": "• Trithemius: use Row A for letter 1, Row B for letter 2, Row C for letter 3 (always the same cycle)",
+     "heading": false
+    },
+    {
+     "text": "• Bellaso: use the rows indicated by the letters of your passphrase — Row A for key letter A, Row M for key letter M, etc. — then repeat the passphrase",
+     "heading": false
+    },
+    {
+     "text": "This made the cipher length equal to the passphrase length, and if the passphrase was as long as the message and never reused (a one-time pad), theoretically unbreakable. In practice, passphrases were short and reused, introducing a periodicity that Charles Babbage and Friedrich Kasiski later exploited.",
+     "heading": false
+    },
+    {
+     "text": "The Attribution Controversy",
+     "heading": true
+    },
+    {
+     "text": "Blaise de Vigenère published a similar cipher in his Traicté des Chiffres in 1586 — 33 years after Bellaso. Vigenère knew of Bellaso's work (he cited Italian sources) but presented the cipher as his own development in a context that later historians conflated with invention. By the 19th century the repeating-key polyalphabetic cipher was universally attributed to Vigenère, and despite modern scholarship establishing Bellaso's priority, the name \"Vigenère cipher\" is now too embedded in the literature to change.",
+     "heading": false
+    },
+    {
+     "text": "Bellaso also invented a variant using reciprocal alphabets (a forerunner of the autokey cipher concept) in his later work Il vero modo di scrivere in cifra (1564).",
+     "heading": false
+    },
+    {
+     "text": "Cryptographic Significance",
+     "heading": true
+    },
+    {
+     "text": "The Bellaso/Vigenère cipher represented the state-of-the-art in encryption for nearly 300 years (1553–1854). Its strength — using multiple alphabets with a repeating key — defeated Al-Kindi's frequency analysis on individual symbols. Breaking it required the insight that if the key length was known, the ciphertext could be split into monoalphabetic sections — each of which was then vulnerable to standard frequency analysis. This insight — developed independently by Charles Babbage (1854) and published by Friedrich Kasiski (1863) — also underpinned the index of coincidence, used against Enigma indicator keys at Bletchley Park.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "gordon-welchman",
+   "name": "Gordon Welchman",
+   "role": "British mathematician",
+   "when": "15 June 1906 – 8 October 1985",
+   "where": "Born: Fishponds, Bristol, England (51.4779°N, 2.5232°W); primary work: Bletchley Park, Buckinghamshire (51.9981°N, 0.7411°W); later: USA (MIT Lincoln Laboratory, MITRE Corporation)",
+   "image": null,
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Portrait",
+     "heading": true
+    },
+    {
+     "text": "A photograph exists but is under copyright (non-free, fair-use only on English Wikipedia):",
+     "heading": false
+    },
+    {
+     "text": "• Gordon Welchman — Wikipedia (non-free) — rights unknown; originally sourced from Sidney Sussex College, Cambridge",
+     "heading": false
+    },
+    {
+     "text": "• Sidney Sussex College Archive Centre, Cambridge — recommended contact for educational use permission",
+     "heading": false
+    },
+    {
+     "text": "• MIT Archives (collection MC-0408) — Welchman's papers; may hold additional photographs",
+     "heading": false
+    },
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "William Gordon Welchman was born on 15 June 1906 in Fishponds, Bristol. He studied mathematics at Trinity College, Cambridge (BA 1929; MA 1933) and became a Fellow of Sidney Sussex College, teaching geometry and algebraic number theory. He was recruited to GC&CS in late 1938 as one of the first mathematicians selected for cryptanalysis training before war broke out.",
+     "heading": false
+    },
+    {
+     "text": "Bletchley Park — Hut 6",
+     "heading": true
+    },
+    {
+     "text": "Welchman was assigned to Hut 6, which handled Army and Air Force (Luftwaffe) Enigma traffic. He became head of Hut 6 in its early months and transformed it from a small experimental team into a large-scale factory for Enigma cryptanalysis. Under his leadership, Hut 6 handled the RED network (Luftwaffe main network, broken regularly from 22 May 1940) and later Army networks.",
+     "heading": false
+    },
+    {
+     "text": "His contributions extended beyond cryptanalysis to the organisation of the entire Bletchley production line — developing the systematic Hollerith card indexing of messages, the shift-work rotas, and the traffic analysis methodology that made Hut 6 so productive.",
+     "heading": false
+    },
+    {
+     "text": "The Diagonal Board",
+     "heading": true
+    },
+    {
+     "text": "Welchman's most technically significant contribution was the Diagonal Board (1940), an addition to Turing's Bombe design. Turing's original Bombe had a high false-stop rate — it would frequently halt on incorrect settings, requiring manual checking. Welchman realised that the plugboard's symmetry (if A is connected to B, then B is connected to A) could be exploited to propagate additional constraints through the Bombe's checking mechanism.",
+     "heading": false
+    },
+    {
+     "text": "The Diagonal Board reduced false stops dramatically and made the Bombe practically viable at scale. Turing's biographer Andrew Hodges wrote that Turing told Welchman: \"I wouldn't have thought of that.\" The combined Turing-Welchman Bombe is the design that actually broke Enigma throughout the war.",
+     "heading": false
+    },
+    {
+     "text": "Post-War Career",
+     "heading": true
+    },
+    {
+     "text": "After the war, Welchman moved to the United States and worked at:",
+     "heading": false
+    },
+    {
+     "text": "• MIT Lincoln Laboratory — contributing to SAGE (Semi-Automatic Ground Environment), the first large-scale command-and-control system",
+     "heading": false
+    },
+    {
+     "text": "• MITRE Corporation — senior analyst",
+     "heading": false
+    },
+    {
+     "text": "In 1982, he published The Hut Six Story: Breaking the Enigma Codes (McGraw-Hill), giving a detailed technical account of Hut 6's methods. The NSA responded by withdrawing his US government security clearances and his MITRE consultancy was terminated. GCHQ also withdrew his UK clearances. The effect was described by his friends as \"devastating\" — isolating him from the community he had worked in for decades.",
+     "heading": false
+    },
+    {
+     "text": "Welchman wrote to the NSA protesting the decision; the correspondence was eventually declassified. He died of cancer on 8 October 1985, aged 79, having seen the controversy over his book but not its resolution.",
+     "heading": false
+    },
+    {
+     "text": "A working replica of the Turing-Welchman Bombe was completed by John Harper and volunteers in 2008 and is now located at TNMOC, Block H, Bletchley Park — the most fitting possible memorial.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "gustave-bertrand",
+   "name": "Gustave Bertrand",
+   "role": "Head of French intelligence cryptology section (SR)",
+   "when": "4 January 1896 – 14 January 1976",
+   "where": "Born: Lens, France (50.4311°N, 2.8314°E); primary work: Paris, France (48.8566°N, 2.3522°E); wartime: PC Bruno near Paris, then Cadix near Uzès, southern France (44.0100°N, 4.4200°E)",
+   "image": null,
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Gustave Bertrand was a career French Army intelligence officer who rose to head the Section d'Examen (cryptological section) of the Deuxième Bureau (French military intelligence). He was fluent in German and ran operations against German communications from the mid-1920s onward.",
+     "heading": false
+    },
+    {
+     "text": "Hans-Thilo Schmidt and the Enigma Materials",
+     "heading": true
+    },
+    {
+     "text": "In late 1931, Bertrand made contact with a source within the German cipher establishment: Hans-Thilo Schmidt, a German Foreign Office cipher clerk and brother of a Wehrmacht general. Schmidt, motivated primarily by money (and partly by bitterness at his inferior career position), agreed to sell French intelligence classified German cipher materials.",
+     "heading": false
+    },
+    {
+     "text": "The materials Schmidt provided (between 1931 and 1941) included:",
+     "heading": false
+    },
+    {
+     "text": "• Operating instructions for the Enigma machine (September 1931)",
+     "heading": false
+    },
+    {
+     "text": "• Daily key settings for specific months",
+     "heading": false
+    },
+    {
+     "text": "• Spare parts and circuit diagrams",
+     "heading": false
+    },
+    {
+     "text": "French intelligence at the time did not consider the Enigma breakable and passed the materials to Britain — who also declined to pursue them seriously. Bertrand, however, recognised their potential value and passed the complete package to the Polish Cipher Bureau through a meeting in Paris, November 1931.",
+     "heading": false
+    },
+    {
+     "text": "The Polish mathematicians — Marian Rejewski, Jerzy Różycki, and Henryk Zygalski — used Schmidt's materials as the starting values for Rejewski's permutation group equations, enabling the reconstruction of the complete Enigma rotor wirings by December 1932.",
+     "heading": false
+    },
+    {
+     "text": "Bertrand thus served as the essential link between Schmidt's espionage and the Polish cryptanalytic breakthrough — and by extension, the foundation of Ultra and the entire Allied codebreaking effort.",
+     "heading": false
+    },
+    {
+     "text": "PC Bruno and Cadix",
+     "heading": true
+    },
+    {
+     "text": "When war broke out, Bertrand organised:",
+     "heading": false
+    },
+    {
+     "text": "• PC Bruno (September 1939): A joint French–Polish–Spanish codebreaking station at the Château de Vignolles, near Gretz-Armainvilliers, east of Paris. Rejewski, Różycki, and Zygalski worked here",
+     "heading": false
+    },
+    {
+     "text": "until France's fall.",
+     "heading": false
+    },
+    {
+     "text": "• Cadix (October 1940 – November 1942): A secret station in the Château des Fouzes near Uzès in the Vichy free zone. Polish cryptanalysts continued working here on German hand ciphers after the",
+     "heading": false
+    },
+    {
+     "text": "Enigma machine itself was beyond their reach.",
+     "heading": false
+    },
+    {
+     "text": "After German occupation of Vichy France in November 1942, Bertrand helped the Polish mathematicians escape over the Pyrenees.",
+     "heading": false
+    },
+    {
+     "text": "Post-War",
+     "heading": true
+    },
+    {
+     "text": "Bertrand retired with the rank of General and published his memoir Enigma in 1973 — one of the first public accounts of the intelligence behind the Enigma break, predating Winterbotham's The Ultra Secret (1974). His account credited the Poles' contribution and his own role in facilitating it.",
+     "heading": false
+    },
+    {
+     "text": "He died on 14 January 1976 in France.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "hans-thilo-schmidt",
+   "name": "Hans-Thilo Schmidt (Asché)",
+   "role": "German Foreign Office cipher clerk who sold Enigma operating materials to French intelligence (1931–1941)",
+   "when": "13 May 1888 – 19 September 1943",
+   "where": "Born: Berlin, Germany (52.5200°N, 13.4050°E); espionage meetings: Paris, France (48.8566°N, 2.3522°E) and Brussels, Belgium (50.8503°N, 4.3517°E); arrested and died: Berlin",
+   "image": null,
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Portrait",
+     "heading": true
+    },
+    {
+     "text": "A photograph exists but is under copyright (non-free, fair-use only on English Wikipedia; circa 1930s):",
+     "heading": false
+    },
+    {
+     "text": "• Hans-Thilo Schmidt — Wikipedia (non-free) — rights unknown; sourced from an obscure website; original publication circa 1930s",
+     "heading": false
+    },
+    {
+     "text": "• Bundesarchiv (German Federal Archives) — military/security service records may hold official photographs",
+     "heading": false
+    },
+    {
+     "text": "• Service Historique de la Défense, France — French military archives; French intelligence (\"Asché\" files) may contain materials",
+     "heading": false
+    },
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Hans-Thilo Schmidt was born in Berlin on 13 May 1888, the son of a philosophy professor. His elder brother Rudolf became a highly decorated Wehrmacht general (General der Panzertruppe). This contrast in their fortunes — Rudolf's distinguished military career against Hans-Thilo's marginal civilian role — was a source of bitterness that contributed to his decision to commit espionage.",
+     "heading": false
+    },
+    {
+     "text": "After WWI, Schmidt worked in various commercial and government roles. In the late 1920s he obtained a position in the Cipher Centre of the German Foreign Office (Chiffrierstelle) in Berlin — the office responsible for distributing Enigma key materials to German military and diplomatic units.",
+     "heading": false
+    },
+    {
+     "text": "Espionage — \"Asché\"",
+     "heading": true
+    },
+    {
+     "text": "In late 1931, Schmidt made contact with French military intelligence (the Deuxième Bureau) and offered to sell classified documents. He was given the codename \"Asché\" (German pronunciation of the French word H.E. — initials) by Gustave Bertrand, his French handler.",
+     "heading": false
+    },
+    {
+     "text": "Between 1931 and 1941, Schmidt met with Bertrand approximately 19 times — in Paris, Brussels, and elsewhere in Europe — selling:",
+     "heading": false
+    },
+    {
+     "text": "• Enigma operating instructions (September 1931 meeting in Verviers, Belgium) — procedures for setting up and operating the machine",
+     "heading": false
+    },
+    {
+     "text": "• Daily key settings for specific months — including plugboard connections, rotor selections, and ring settings",
+     "heading": false
+    },
+    {
+     "text": "• Cipher circuit diagrams and spare equipment documentation",
+     "heading": false
+    },
+    {
+     "text": "Why His Espionage Mattered",
+     "heading": true
+    },
+    {
+     "text": "Schmidt's materials did not directly reveal the Enigma rotor wiring — that required Rejewski's mathematics. However, they provided:",
+     "heading": false
+    },
+    {
+     "text": "1. Confirmation of the machine's operating procedure, specifically the double-encipherment indicator method used before September 1938 2. Daily key settings for specific dates — values that Rejewski could plug into his permutation equations as known quantities, making the system of equations solvable",
+     "heading": false
+    },
+    {
+     "text": "David Kahn (historian): \"No single spy contributed more to Allied victory in the Second World War than Hans-Thilo Schmidt.\"",
+     "heading": false
+    },
+    {
+     "text": "Without Schmidt, Rejewski's equations would have had too many unknowns. With Schmidt's key settings as initial values, Rejewski could solve for the rotor wirings. The mathematical break of December 1932 — seven years before WWII — was the direct result.",
+     "heading": false
+    },
+    {
+     "text": "Arrest and Death",
+     "heading": true
+    },
+    {
+     "text": "The Germans suspected a leak for years but could not identify its source. Schmidt was eventually arrested by the Gestapo in April 1943, reportedly betrayed by a French intelligence officer who had been captured. He was interrogated, tried by court-martial, and died in German custody on 19 September 1943 — the official cause given as suicide, though the circumstances remain disputed.",
+     "heading": false
+    },
+    {
+     "text": "His brother General Rudolf Schmidt, despite being a senior Wehrmacht commander, could not save him.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "harold-keen",
+   "name": "Harold Keen",
+   "role": "Chief Engineer, British Tabulating Machine Company (BTM)",
+   "when": "1894 – 1973",
+   "where": "Born and worked: Letchworth Garden City, Hertfordshire, England (51.978°N, 0.230°W); Bombe production: BTM factory, Letchworth",
+   "image": null,
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Portrait",
+     "heading": true
+    },
+    {
+     "text": "No free portrait available. A photograph may exist at:",
+     "heading": false
+    },
+    {
+     "text": "• National Portrait Gallery, London — reference mp167044 — rights held by NPG / estate; contact for educational use permission",
+     "heading": false
+    },
+    {
+     "text": "• Science Museum Group — holds BTM/ICL archival material",
+     "heading": false
+    },
+    {
+     "text": "• Letchworth Garden City Heritage Foundation — may hold local business or community photographs",
+     "heading": false
+    },
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Harold Hall Keen was born in 1894 and spent virtually his entire professional life at the British Tabulating Machine Company (BTM), the British licencee of Hollerith punched-card equipment. He joined BTM in 1912 — before the First World War — was appointed head of the Experimental Department in 1923, and rose to Chief Engineer by the 1930s. Over his career he accumulated more than 60 patents in electromechanical computing and tabulating machinery.",
+     "heading": false
+    },
+    {
+     "text": "Keen was known throughout BTM simply as \"Doc\" — a nickname earned because he habitually carried his tools in a doctor's black bag rather than in a toolbox.",
+     "heading": false
+    },
+    {
+     "text": "The Bombe Contract",
+     "heading": true
+    },
+    {
+     "text": "In early 1939, Alan Turing and GC&CS approached BTM to manufacture a new electromechanical codebreaking device based on Turing's theoretical design. The contract was classified under the codename CANTAB — a reference to Cambridge, where Turing had developed the theoretical framework. The total budget was approximately £100,000.",
+     "heading": false
+    },
+    {
+     "text": "Keen was assigned as BTM's lead engineer on the project. He translated Turing's abstract logic into a working engineering design, solving major practical challenges:",
+     "heading": false
+    },
+    {
+     "text": "• The drum assemblies needed to spin to exactly the right position and stop with mechanical precision; Keen's solution used a relay-based stopping mechanism that could arrest a drum mid-spin.",
+     "heading": false
+    },
+    {
+     "text": "• The machine needed to test all 17,576 possible rotor starting positions in sequence and signal a stop reliably whenever a contradiction was absent — without jamming.",
+     "heading": false
+    },
+    {
+     "text": "• The wiring of each drum had to perfectly simulate an Enigma rotor's scrambled internal connections and reverse-direction behaviour.",
+     "heading": false
+    },
+    {
+     "text": "Victory and Agnus Dei",
+     "heading": true
+    },
+    {
+     "text": "The first Bombe, named Victory, was installed at Bletchley Park on 18 March 1940 (sources differ: Hinsley's official history gives 18 March; the Jones Report HW3/146 in the National Archives gives 14 March 1940). It became operational shortly thereafter. Gordon Welchman's Diagonal Board enhancement — which dramatically reduced false stops — was incorporated into the second Bombe, named Agnus Dei, which came online in August 1940.",
+     "heading": false
+    },
+    {
+     "text": "Drum Colour Coding",
+     "heading": true
+    },
+    {
+     "text": "Keen introduced a colour-coded system for the Bombe drum assemblies to allow operators to identify rotor types quickly:",
+     "heading": false
+    },
+    {
+     "text": "The High-Speed Bombes",
+     "heading": true
+    },
+    {
+     "text": "From March 1943, BTM produced an improved design of Bombe with faster drum rotation, known informally as the \"Keen-type\" machine — named directly after their designer. These machines could test rotor positions significantly faster than the original Victory design, greatly increasing the throughput of the Bletchley operation.",
+     "heading": false
+    },
+    {
+     "text": "Scale of Production",
+     "heading": true
+    },
+    {
+     "text": "By the end of the war, BTM had manufactured 211 Bombe machines under Keen's engineering direction, according to the Jones Report (HW3/146) at the National Archives, Kew. These were distributed to Bletchley Park and several outstations including Wavendon, Adstock, and Gayhurst.",
+     "heading": false
+    },
+    {
+     "text": "Secrecy and Recognition",
+     "heading": true
+    },
+    {
+     "text": "The Ultra programme remained classified under the Official Secrets Act until 1974 — the year after Keen died. He was awarded the OBE for his wartime engineering work (the exact date of the award is not publicly documented), but he could never publicly explain what he had done. He died in 1973, almost certainly without knowing that the Bombe's role in the war would ever be publicly acknowledged.",
+     "heading": false
+    },
+    {
+     "text": "His son, John Keen, later wrote the definitive biographical account: Harold 'Doc' Keen and the Bletchley Park BOMBE, M. & M. Baldwin, 2012 (ISBN 978-0-947712-48-8).",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "harry-hinsley",
+   "name": "Harry Hinsley",
+   "role": "British naval historian and cryptanalyst",
+   "when": "26 November 1918 – 16 February 1998",
+   "where": "Born: Walsall, England (52.5860°N, 1.9820°W); Bletchley Park: Milton Keynes, England (52.0015°N, 0.7404°W); post-war: St John's College, Cambridge (52.2097°N, 0.1172°E)",
+   "image": "ukusa-washington-1945.jpg",
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Wartime Service",
+     "heading": true
+    },
+    {
+     "text": "Harry Hinsley arrived at Bletchley Park in 1939, fresh from his undergraduate studies at St John's College, Cambridge — a scholarship boy from a modest background who had excelled in history. He was assigned to the Naval Section, working on German naval traffic.",
+     "heading": false
+    },
+    {
+     "text": "The Bismarck Warning (May 1941)",
+     "heading": true
+    },
+    {
+     "text": "Hinsley's most celebrated individual contribution came in May 1941. Analysis of Enigma-derived traffic patterns and naval message volumes led him to conclude that the German battleship Bismarck and heavy cruiser Prinz Eugen were about to break out into the Atlantic. He sent a warning signal to the Admiralty Operational Intelligence Centre.",
+     "heading": false
+    },
+    {
+     "text": "The warning was initially dismissed by more senior Admiralty staff — partly because Hinsley was very junior (in his early twenties) and partly because the Naval Intelligence hierarchy was cautious about acting on Ultra intelligence. When the Bismarck did sail on 18–19 May 1941, its discovery and subsequent sinking by Royal Navy forces (27 May 1941) was delayed because the initial Ultra warning had not been fully acted upon. Hinsley's assessment had been correct.",
+     "heading": false
+    },
+    {
+     "text": "The episode became a key case study in the institutional difficulties of acting on SIGINT intelligence in a timely way — a theme he would later analyse extensively in his official history.",
+     "heading": false
+    },
+    {
+     "text": "Work at Bletchley",
+     "heading": true
+    },
+    {
+     "text": "Hinsley spent the war in the Naval Section and later as a liaison analyst, developing a deep understanding of how SIGINT was processed, assessed, and (or not) acted upon by operational commands. This experience — seeing both the raw intelligence and how it was used in decision-making — shaped his post-war historical work.",
+     "heading": false
+    },
+    {
+     "text": "Post-War Academic Career",
+     "heading": true
+    },
+    {
+     "text": "After the war Hinsley returned to St John's College, Cambridge, where he became a fellow, tutor, and eventually Regius Professor of Modern History (1983–1988) and Vice-Chancellor of the University (1981–1983).",
+     "heading": false
+    },
+    {
+     "text": "He maintained complete secrecy about his Bletchley work until the Ultra declassification of 1974, at which point he became one of the most authoritative voices on wartime SIGINT history.",
+     "heading": false
+    },
+    {
+     "text": "British Intelligence in the Second World War (1979–1990)",
+     "heading": true
+    },
+    {
+     "text": "Hinsley was commissioned to write the official history of British wartime intelligence. The result — a five-volume work co-authored with several colleagues — is the definitive academic account of Ultra and British SIGINT operations:",
+     "heading": false
+    },
+    {
+     "text": "• Volume 1 (1979) — Intelligence organisation and the early war",
+     "heading": false
+    },
+    {
+     "text": "• Volume 2 (1981) — 1941–1943, North Africa, Atlantic campaign",
+     "heading": false
+    },
+    {
+     "text": "• Volume 3, Parts I & II (1984, 1988) — 1943–1944, strategic deception, Overlord",
+     "heading": false
+    },
+    {
+     "text": "• Volume 4 (1990) — Counter-intelligence and security",
+     "heading": false
+    },
+    {
+     "text": "• Abridged single volume (1993) — accessible summary",
+     "heading": false
+    },
+    {
+     "text": "The \"Two to Four Years\" Estimate",
+     "heading": true
+    },
+    {
+     "text": "Hinsley's official history contains the most authoritative published estimate of Ultra's impact on the war's duration: he concluded that Ultra intelligence shortened the war in Europe by at least two years, and possibly as much as four years. This estimate — based on detailed analysis of specific operations, supply chain interdiction, and strategic decisions where Ultra was decisive — has been the baseline for all subsequent historical discussion.",
+     "heading": false
+    },
+    {
+     "text": "He was knighted (KCB) in 1985 for his services to historical scholarship and intelligence history.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "henryk-zygalski",
+   "name": "Henryk Zygalski",
+   "role": "Polish mathematician and cryptologist",
+   "when": "15 July 1908 – 30 August 1978",
+   "where": "Born: Poznań, Poland (52.4064°N, 16.9252°E); primary work: Warsaw, Poland — Cipher Bureau (52.2297°N, 21.0122°E); wartime exile: France, then UK; post-war: Guildford and Boxmoor, England",
+   "image": "henryk-zygalski.jpg",
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Henryk Zygalski was born on 15 July 1908 in Poznań (then in the German partition of Poland). He studied mathematics at the University of Poznań, joining the same cohort and secret cryptology course as Marian Rejewski and Jerzy Różycki. He joined the BS-4 section of the Polish Cipher Bureau in Warsaw from 1932.",
+     "heading": false
+    },
+    {
+     "text": "The Zygalski Sheets",
+     "heading": true
+    },
+    {
+     "text": "Zygalski's principal cryptanalytic contribution was the invention of the perforated sheets method (Polish: płachty Zygalskiego) in 1938. When the German military changed its Enigma indicator procedure in September 1938 — adding two more rotors to the available set (rotors IV and V) — the number of possible configurations increased dramatically and the existing cyclometer catalogue became insufficient.",
+     "heading": false
+    },
+    {
+     "text": "Zygalski's solution was an entirely manual but highly systematic technique:",
+     "heading": false
+    },
+    {
+     "text": "• A large set of perforated cardboard sheets (26 × 13 sheets per rotor position, with holes punched at positions corresponding to Enigma \"females\" — coincidences in the repeated indicator",
+     "heading": false
+    },
+    {
+     "text": "structure)",
+     "heading": false
+    },
+    {
+     "text": "• By overlaying multiple sheets aligned to specific rotor positions, a limited set of possible windows lit through — each window corresponding to a possible daily key",
+     "heading": false
+    },
+    {
+     "text": "• This reduced the daily key space sufficiently for the other methods to complete the break",
+     "heading": false
+    },
+    {
+     "text": "When Bletchley Park received the Polish research at the Pyry conference (25 July 1939), Gordon Welchman immediately recognised the Zygalski sheets as critical and had British versions manufactured. British sheets (nicknamed \"Netz\" sheets) were produced at Bletchley from late 1939, and the method contributed to early Bombe design.",
+     "heading": false
+    },
+    {
+     "text": "Wartime and Post-War Exile",
+     "heading": true
+    },
+    {
+     "text": "• September 1939: Evacuated from Warsaw with Rejewski and Różycki; through Romania to France",
+     "heading": false
+    },
+    {
+     "text": "• 1939–1942: PC Bruno, then Cadix stations with Bertrand's team",
+     "heading": false
+    },
+    {
+     "text": "• November 1942: After German occupation of Vichy France, Zygalski and Rejewski escaped over the Pyrenees into Spain; arrested and imprisoned in Miranda de Ebro for several months",
+     "heading": false
+    },
+    {
+     "text": "• July 1943: Arrived in the UK; worked with the Polish Army cipher bureau in London — Bletchley Park refused to share current work with the Polish team, citing security concerns",
+     "heading": false
+    },
+    {
+     "text": "• Post-war: Zygalski chose not to return to Communist Poland. He taught mathematics at the Polish University College in London, then at Battersea Polytechnic and **Guildford College of",
+     "heading": false
+    },
+    {
+     "text": "Technology**. He became a British citizen.",
+     "heading": false
+    },
+    {
+     "text": "• 30 August 1978: Died in Liss, Hampshire, England",
+     "heading": false
+    },
+    {
+     "text": "Recognition",
+     "heading": true
+    },
+    {
+     "text": "Like Rejewski, Zygalski received minimal recognition during his lifetime despite having invented a critical technique that directly enabled Bletchley Park's early work. He died before the full story of the Polish contribution was widely acknowledged. Poland posthumously awarded him the Virtuti Militari in 2002.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "hugh-alexander",
+   "name": "Hugh Alexander",
+   "role": "British chess grandmaster and cryptanalyst",
+   "when": "19 April 1909 – 15 February 1974",
+   "where": "Born: Cork, Ireland (51.8985°N, 8.4756°W); Bletchley Park: Milton Keynes, England (52.0015°N, 0.7404°W); post-war GCHQ: Cheltenham, England (51.9008°N, 2.0927°W)",
+   "image": "hugh-alexander.jpg",
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Chess Career",
+     "heading": true
+    },
+    {
+     "text": "Hugh Alexander was the dominant figure in British chess for two decades. He won the British Chess Championship twice (1938 and 1956) and represented England in five Chess Olympiads. He was awarded the International Master title in 1950 and the Grandmaster title in 1990 (posthumously, for life achievement). He is considered one of the strongest players Britain has ever produced, though his wartime service interrupted what might otherwise have been a world championship contender's career.",
+     "heading": false
+    },
+    {
+     "text": "His chess ability — and more specifically the combination of tactical calculation, strategic pattern recognition, and probabilistic judgment required for top-level chess — made him ideally suited for cryptanalytic work.",
+     "heading": false
+    },
+    {
+     "text": "Bletchley Park — Hut 8",
+     "heading": true
+    },
+    {
+     "text": "Alexander arrived at Bletchley Park in February 1940 and was assigned to Hut 8 — the section responsible for breaking German Naval Enigma (the Kriegsmarine's Schlüssel M — enigma with naval key procedures). He worked under Alan Turing from the start.",
+     "heading": false
+    },
+    {
+     "text": "Banburismus",
+     "heading": true
+    },
+    {
+     "text": "The central technique of Hut 8 was Banburismus — a Bayesian probabilistic method developed by Turing and refined collaboratively by the Hut 8 team including Alexander. Banburismus worked by:",
+     "heading": false
+    },
+    {
+     "text": "1. Comparing intercepted Naval Enigma messages on the same day key, looking for positions at which the messages had an unusually high rate of coincident letters 2. Using the Index of Coincidence to score each alignment probabilistically 3. Building up a chain of overlapping alignments (a \"chain\" or \"crib\") from which the rotor settings could be deduced 4. Feeding confirmed settings to the Bombes for final key recovery",
+     "heading": false
+    },
+    {
+     "text": "The technique was named after Banbury — the town where the long paper worksheets used for the alignment process (called banburismus sheets) were printed.",
+     "heading": false
+    },
+    {
+     "text": "Head of Hut 8 (1942–1944)",
+     "heading": true
+    },
+    {
+     "text": "When Alan Turing moved to a wider advisory role in late 1942, Alexander succeeded him as head of Hut 8. Under his leadership:",
+     "heading": false
+    },
+    {
+     "text": "• The team broke the 4-rotor Naval Enigma (Shark/M4) in December 1942 after a 10-month blackout",
+     "heading": false
+    },
+    {
+     "text": "• Hut 8 sustained continuous near-real-time breaking of U-boat traffic for the remainder of the war",
+     "heading": false
+    },
+    {
+     "text": "• The section's work directly enabled routing Atlantic convoys around U-boat patrol lines, which historians credit with preventing Allied maritime defeat",
+     "heading": false
+    },
+    {
+     "text": "Alexander was known as an exceptional manager as well as cryptanalyst — technically rigorous, fair, and able to maintain morale through the intense pressure of U-boat warfare.",
+     "heading": false
+    },
+    {
+     "text": "The \"Geese\" Letter",
+     "heading": true
+    },
+    {
+     "text": "Alexander was one of the four signatories (with Turing, Welchman, and Milner-Barry) of the October 1941 letter to Churchill complaining about resource constraints at Bletchley Park — the letter that immediately unlocked additional Bombe machines and WRNS staff.",
+     "heading": false
+    },
+    {
+     "text": "Post-War GCHQ",
+     "heading": true
+    },
+    {
+     "text": "After the war, Alexander joined GCHQ and served as its Head of Cryptanalysis for over 20 years. In this role he contributed to Cold War-era signals intelligence and continued to represent Britain internationally in chess. He was appointed CBE in 1955 for his intelligence work.",
+     "heading": false
+    },
+    {
+     "text": "He wrote a widely admired book on chess (How to Play Chess Endings, 1973) and contributed chess columns to publications including the Sunday Times.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "hugo-koch",
+   "name": "Hugo Koch",
+   "role": "Dutch inventor who independently patented a rotor-based cipher machine in October 1919",
+   "when": "c. 1870 – 1928",
+   "where": "Born: Netherlands; worked: Delft and The Hague, Netherlands (52.0705°N, 4.3007°E); patent filed: Netherlands Patent Office, The Hague",
+   "image": null,
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Portrait",
+     "heading": true
+    },
+    {
+     "text": "No portrait photograph is known to exist in any accessible digital archive. Possible avenues for rights-holder contact:",
+     "heading": false
+    },
+    {
+     "text": "• Nationaal Archief, The Hague, Netherlands — may hold passport photos or business records (Koch was born in Delft and worked in Amsterdam)",
+     "heading": false
+    },
+    {
+     "text": "• Stadsarchief Amsterdam — Amsterdam municipal archives, civic registration records",
+     "heading": false
+    },
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Hugo Alexander Koch was a Dutch inventor working in the Netherlands in the early twentieth century. His background and early life are not well documented, but he was active as an inventor in the fields of mechanical and electromechanical apparatus in the 1910s.",
+     "heading": false
+    },
+    {
+     "text": "Dutch Patent NL10700 (7 October 1919)",
+     "heading": true
+    },
+    {
+     "text": "On 7 October 1919 — approximately twenty months after Arthur Scherbius had filed his first German patent (23 February 1918) — Hugo Koch filed Dutch patent NL10700 for a geheimschrijfmachine (secret writing machine) based on rotating electrical commutators (rotors).",
+     "heading": false
+    },
+    {
+     "text": "Koch's machine was conceptually similar to Scherbius's design: a sequence of wired rotor discs that substituted letters electrically, with the rotors stepping to change the substitution with each character encoded. Koch was apparently unaware of Scherbius's prior patent when he filed.",
+     "heading": false
+    },
+    {
+     "text": "The patent was published and registered. Koch made limited commercial efforts to sell the machine independently but lacked Scherbius's business infrastructure.",
+     "heading": false
+    },
+    {
+     "text": "Sale of Patent to Scherbius",
+     "heading": true
+    },
+    {
+     "text": "In 1927, Hugo Koch sold his patent rights to Arthur Scherbius and ChiMaAG. This purchase was commercially significant: it consolidated rotor machine intellectual property into a single entity and removed a potential competitor. After the sale, ChiMaAG (and later Heimsoeth und Rinke) could manufacture and sell Enigma machines without the risk of competing patent claims in the Netherlands or internationally.",
+     "heading": false
+    },
+    {
+     "text": "The precise sale price is not recorded in public sources, but the transfer is documented in patent records.",
+     "heading": false
+    },
+    {
+     "text": "Historical Significance",
+     "heading": true
+    },
+    {
+     "text": "Koch's independent invention demonstrates that the rotor machine concept was in the air among European cryptographic inventors immediately after WWI. Within a two-year window (1918–1920), at least four inventors in four countries independently arrived at similar designs:",
+     "heading": false
+    },
+    {
+     "text": "• Arthur Scherbius (Germany) — February 1918",
+     "heading": false
+    },
+    {
+     "text": "• Hugo Koch (Netherlands) — October 1919",
+     "heading": false
+    },
+    {
+     "text": "• Edward Hebern (USA) — patent 1921",
+     "heading": false
+    },
+    {
+     "text": "• Arvid Damm (Sweden) — patent 1919",
+     "heading": false
+    },
+    {
+     "text": "This convergence reflects the general recognition after WWI that the telegraph and radio had created urgent demand for mechanical encryption of high-volume military communications.",
+     "heading": false
+    },
+    {
+     "text": "Koch's specific contribution — the Dutch patent — gave Scherbius's commercial enterprise a cleaner legal foundation in international markets and may have contributed to early military sales.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "jerzy-rozycki",
+   "name": "Jerzy Różycki",
+   "role": "Polish mathematician and cryptologist",
+   "when": "24 July 1909 – 9 January 1942",
+   "where": "Born: Oleksandrivka, Ukraine (then Russian Empire) (48.9700°N, 32.2600°E); primary work: Warsaw, Poland — Cipher Bureau (52.2297°N, 21.0122°E); died: Mediterranean Sea (approx. 38°N, 5°E)",
+   "image": "jerzy-rozycki.jpg",
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Jerzy Różycki was born on 24 July 1909 in Oleksandrivka (then part of the Russian Empire, now Ukraine) and grew up in Poland after independence. He studied mathematics at the University of Poznań, where he joined the secret cryptology course run by the Polish Cipher Bureau alongside Marian Rejewski and Henryk Zygalski. He graduated in 1932 and joined the BS-4 section of the Cipher Bureau in Warsaw.",
+     "heading": false
+    },
+    {
+     "text": "Contributions to Breaking Enigma",
+     "heading": true
+    },
+    {
+     "text": "Różycki worked as part of the three-person BS-4 team under the direction of mathematician Gwido Langer throughout the 1930s. His specific contributions included:",
+     "heading": false
+    },
+    {
+     "text": "The \"Clock\" Method (Zegar)",
+     "heading": true
+    },
+    {
+     "text": "Różycki devised the clock method (metoda zegarowa) — a technique for identifying which rotor was in the right-hand (fast-moving) position on any given day, using the statistical properties of the 6-letter doubled indicators. By analysing the cycle lengths of repeated encrypted pairs, he could narrow the daily rotor selection.",
+     "heading": false
+    },
+    {
+     "text": "Collaboration with Rejewski and Zygalski",
+     "heading": true
+    },
+    {
+     "text": "The three mathematicians worked as a tightly integrated team. While Rejewski led the initial theoretical breakthrough (1932) and Zygalski developed the perforated sheet method (Zygalski sheets), Różycki contributed ongoing cryptanalytic techniques and collaborated on the daily breaking of Enigma traffic throughout the mid-1930s.",
+     "heading": false
+    },
+    {
+     "text": "Wartime and Death",
+     "heading": true
+    },
+    {
+     "text": "When German forces invaded Poland in September 1939, the Cipher Bureau was evacuated. Różycki, Rejewski, and Zygalski made their way through Romania to France, where they joined Gustave Bertrand's PC Bruno station at the Château de Vignolles, near Paris. After France fell in June 1940, they continued working at the Cadix station in the Vichy zone of southern France.",
+     "heading": false
+    },
+    {
+     "text": "On 9 January 1942, Różycki was returning from an assignment in Algiers aboard the French passenger ship Lamoricière. The ship sank in a storm in the Mediterranean Sea, approximately between Algeria and the Balearic Islands. Jerzy Różycki drowned; he was 32 years old.",
+     "heading": false
+    },
+    {
+     "text": "Of the three mathematicians who broke Enigma, Różycki was the only one who did not survive the war.",
+     "heading": false
+    },
+    {
+     "text": "Legacy",
+     "heading": true
+    },
+    {
+     "text": "A statue of the three Polish codebreakers — Rejewski, Różycki, and Zygalski — stands in Bydgoszcz, the hometown of Rejewski. A second monument at the Poznań Enigma cipher bureau reconstruction site also commemorates all three. In 2002, Poland posthumously awarded Różycki the Virtuti Militari (Poland's highest military decoration).",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "johannes-trithemius",
+   "name": "Johannes Trithemius",
+   "role": "German Benedictine abbot and cryptographer",
+   "when": "1 February 1462 – 13 December 1516",
+   "where": "Born: Trittenheim, Rhineland (49.8290°N, 6.9097°E); primary work: Sponheim Abbey, Germany (49.8833°N, 7.5500°E); later: Würzburg, Germany (49.7950°N, 9.9300°E)",
+   "image": "trithemius.jpg",
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Johannes Trithemius was born Johann Heidenberg in 1462 in the town of Trittenheim on the Moselle River (he took his Latin surname from his birthplace). After an unhappy childhood he wandered to the Benedictine monastery at Sponheim in 1482, initially seeking shelter from a snowstorm, and never left — becoming its abbot two years later at the age of 21.",
+     "heading": false
+    },
+    {
+     "text": "Under his leadership Sponheim Abbey grew from poverty to become one of the great libraries of Germany, with over 1,600 volumes — a remarkable collection in the manuscript age. Trithemius was a prolific scholar of theology, history, and magic (his Steganographia caused significant controversy), but his lasting cryptographic contribution was the Polygraphia.",
+     "heading": false
+    },
+    {
+     "text": "Polygraphia (written c. 1508, published 1518)",
+     "heading": true
+    },
+    {
+     "text": "Polygraphia is the first printed book on cryptography, published posthumously in 1518 (Trithemius died in 1516). It introduced the concept of the tabula recta — a square table of shifted alphabet rows:",
+     "heading": false
+    },
+    {
+     "text": "``text Row 1 (key A): A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Row 2 (key B): B C D E F G H I J K L M N O P Q R S T U V W X Y Z A Row 3 (key C): C D E F G H I J K L M N O P Q R S T U V W X Y Z A B ... Row 26 (key Z): Z A B C D E F G H I J K L M N O P Q R S T U V W X Y ``",
+     "heading": false
+    },
+    {
+     "text": "Trithemius's original method used the rows progressively: the first letter of a message was enciphered using Row 1, the second using Row 2, and so on — cycling back to Row 1 after Row 26. This was a fixed, keyless polyalphabetic cipher: the key was always \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\" repeated.",
+     "heading": false
+    },
+    {
+     "text": "Significance",
+     "heading": true
+    },
+    {
+     "text": "While Trithemius's progressive method is easily broken once the cycle length is known (it is simply known-cycle polyalphabetic substitution), the tabula recta square itself became the canonical tool for all subsequent Vigenère-type ciphers. Vigenère's 1553 improvement was to let the keyword select which row of Trithemius's table to use for each position — turning the fixed progressive key into a variable secret key.",
+     "heading": false
+    },
+    {
+     "text": "The tabula recta is also the framework used to describe Enigma's rotor substitutions in cryptanalytic literature — each rotor's wiring defines one row of a tabula recta, and the stepping mechanism determines which row is applied at each character position.",
+     "heading": false
+    },
+    {
+     "text": "Steganographia (written c. 1499, published 1606)",
+     "heading": true
+    },
+    {
+     "text": "Trithemius also wrote Steganographia — ostensibly a book on summoning spirits, but the first two volumes are actually a disguised treatise on steganography (hiding messages inside other messages). The \"angel summons\" are actually instructions for embedding secret messages in ordinary Latin prayers. The third volume genuinely concerns magic and caused the book to be placed on the Index of Prohibited Books in 1609.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "julius-caesar",
+   "name": "Julius Caesar",
+   "role": "Roman general, statesman, and dictator",
+   "when": "12 July 100 BC – 15 March 44 BC",
+   "where": "Born: Rome, Italy (41.9028°N, 12.4964°E); military campaigns: Gaul (France), Britain, Egypt, Pontus (Turkey); assassinated: Rome, Italy",
+   "image": "julius-caesar.jpg",
+   "attribution": "Marble bust photo: Ricardo André Frantz / CC BY",
+   "bio": [
+    {
+     "text": "The Caesar Cipher",
+     "heading": true
+    },
+    {
+     "text": "The cipher named after Caesar is a substitution cipher in which each letter of the plaintext is replaced by a letter a fixed number of positions down the alphabet. With a shift of 3 (the shift Caesar reportedly used most often):",
+     "heading": false
+    },
+    {
+     "text": "``text Plain:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Cipher: D E F G H I J K L M N O P Q R S T U V W X Y Z A B C ``",
+     "heading": false
+    },
+    {
+     "text": "So the word ATTACK becomes DWWDFN.",
+     "heading": false
+    },
+    {
+     "text": "Suetonius records the cipher explicitly in The Twelve Caesars (c. AD 121): \"If he had anything confidential to say, he wrote it in cipher, that is, by so changing the order of the letters of the alphabet, that not a word could be made out.\" The same source states Caesar used a shift of three. Aulus Gellius (c. AD 150) confirms this.",
+     "heading": false
+    },
+    {
+     "text": "The cipher was used in Caesar's military dispatches to trusted officers. Its security rested entirely on the assumption that opponents would not recognise or think to apply a systematic alphabetic shift — a form of security through obscurity that proved adequate against opponents of the first century BC but is trivially broken today.",
+     "heading": false
+    },
+    {
+     "text": "Cryptographic Significance",
+     "heading": true
+    },
+    {
+     "text": "The Caesar cipher represents the conceptual seed from which all subsequent Western cryptography grew:",
+     "heading": false
+    },
+    {
+     "text": "1. Monoalphabetic substitution: The idea that a systematic transformation (shift) creates a cipher alphabet maps directly to the rotor wirings inside the Enigma machine — each rotor is, at its core, a monoalphabetic substitution. The key innovation of Enigma was making that substitution change with every keypress. 2. Key concept: The \"shift\" value is the key. This separation of algorithm (substitute alphabetically) from key (how many positions) is a foundational principle of all modern cryptography. 3. First documented break: Al-Kindi's 9th-century treatise on frequency analysis was written specifically to defeat monoalphabetic ciphers like Caesar's — the first recorded cryptanalysis.",
+     "heading": false
+    },
+    {
+     "text": "Historical Context",
+     "heading": true
+    },
+    {
+     "text": "Caesar likely adopted the cipher from Greek practice — the Spartans used the scytale (a transposition device) several centuries earlier. Caesar's innovation was to apply it to Roman legionary communications systematically, giving it military doctrinal status rather than ad hoc use.",
+     "heading": false
+    },
+    {
+     "text": "After Caesar's death, Augustus used a variant with a shift of one, and — according to Suetonius — never wrapped around the alphabet (Z became AA instead of A), showing that even in antiquity, cipher variations were made to prevent known-plaintext attacks.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "leon-battista-alberti",
+   "name": "Leon Battista Alberti",
+   "role": "Italian Renaissance humanist, architect, and cryptographer",
+   "when": "14 February 1404 – 25 April 1472",
+   "where": "Born: Genoa, Italy (44.4056°N, 8.9463°E); primary work: Florence and Rome, Italy — Vatican (41.9022°N, 12.4533°E)",
+   "image": "leon-battista-alberti.jpg",
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Leon Battista Alberti was one of the great polymaths of the Italian Renaissance. Born in Genoa in 1404, he was trained in law, mathematics, and philosophy at the University of Bologna. He worked at the Papal Chancery in Rome and is today best known as the architect of some of the finest Renaissance buildings in Italy — the Tempio Malatestiano in Rimini and the Palazzo Rucellai in Florence. He also wrote the first printed book on architecture (De re aedificatoria, 1452) and the first printed book on painting (Della Pittura, 1435).",
+     "heading": false
+    },
+    {
+     "text": "De Cifris (c. 1467)",
+     "heading": true
+    },
+    {
+     "text": "Around 1467, Alberti wrote De Cifris (On Ciphers) — the first systematic text on Western cryptography since classical antiquity. It was written for his friend Leonardo Dato, Pontifical Secretary to Pope Paul II, who had asked him to analyse the ciphers then in common use.",
+     "heading": false
+    },
+    {
+     "text": "The Cipher Disc",
+     "heading": true
+    },
+    {
+     "text": "Alberti's central invention was the cipher disc (formula): two concentric rotating discs, each bearing the letters of the alphabet arranged around the rim. The outer disc held the standard alphabet; the inner disc held a scrambled alphabet. By rotating the inner disc to a new starting position at intervals during encipherment, the cipher alphabet changed — making frequency analysis vastly more difficult.",
+     "heading": false
+    },
+    {
+     "text": "This was the world's first polyalphabetic cipher — using multiple substitution alphabets within the same message. Each position of the inner disc represented a different cipher alphabet, and by changing the disc position periodically (Alberti suggested after every few words), the sender could defeat simple frequency analysis.",
+     "heading": false
+    },
+    {
+     "text": "Connection to the Enigma Machine",
+     "heading": true
+    },
+    {
+     "text": "The conceptual chain from Alberti's cipher disc to the Enigma rotor is direct:",
+     "heading": false
+    },
+    {
+     "text": "1. Alberti disc: manually rotate a disc to change the substitution alphabet 2. Trithemius tableau: advance through a pre-set table of alphabets systematically 3. Vigenère cipher: use a keyword to index which alphabet to apply at each position 4. Scherbius/Koch rotor: replace the manual disc with an electrical wiring disc that automatically advances with each keypress",
+     "heading": false
+    },
+    {
+     "text": "The Enigma rotor is essentially an electromechanical cipher disc that rotates automatically — solving the operational problem of manually advancing an Alberti-style disc under wartime conditions.",
+     "heading": false
+    },
+    {
+     "text": "Other Contributions",
+     "heading": true
+    },
+    {
+     "text": "De Cifris also contains early discussion of:",
+     "heading": false
+    },
+    {
+     "text": "• Frequency analysis (referencing the Arab tradition) and how his disc defeats it",
+     "heading": false
+    },
+    {
+     "text": "• Codes vs. ciphers — the distinction between replacing whole words (codes) and replacing letters (ciphers)",
+     "heading": false
+    },
+    {
+     "text": "• Null characters — inserting meaningless characters to obscure message length",
+     "heading": false
+    },
+    {
+     "text": "Legacy",
+     "heading": true
+    },
+    {
+     "text": "Alberti's cipher disc concept was the foundation on which all subsequent polyalphabetic cipher systems were built. The Vigenère cipher (1553), which dominated European diplomacy and military communications until the mid-19th century, is essentially Alberti's disc extended to a systematic keyword method. The disc mechanism was reinvented physically in the American Civil War (the Confederate cipher disc), in WWI (the M-94 cylinder), and electronically in the Enigma rotors.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "marian-rejewski",
+   "name": "Marian Rejewski",
+   "role": "Polish mathematician and cryptologist",
+   "when": "16 August 1905 – 13 February 1980",
+   "where": "Born: Bydgoszcz, Poland (53.1235°N, 18.0084°E); primary work: Warsaw, Poland — Cipher Bureau (52.2297°N, 21.0122°E); wartime exile: France then UK; post-war: Bydgoszcz, Poland",
+   "image": "marian-rejewski.jpg",
+   "attribution": "Marian Rejewski's daughter / CC BY-SA 4.0",
+   "bio": [
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Marian Rejewski was born on 16 August 1905 in Bydgoszcz, then part of the German Empire (Province of Posen), to Józef Rejewski, a tobacco merchant. He studied mathematics at Poznań University, where he joined a secret cryptology course run by the Polish Cipher Bureau. He graduated in 1929 and continued with postgraduate studies in statistics at Göttingen (1929–1930), then returned to Warsaw to work full-time for the Cipher Bureau's BS-4 section (German affairs) from September 1932.",
+     "heading": false
+    },
+    {
+     "text": "Breaking Enigma",
+     "heading": true
+    },
+    {
+     "text": "The Problem",
+     "heading": true
+    },
+    {
+     "text": "When Rejewski began working on Enigma, the Polish Cipher Bureau had already been collecting intercepted German Enigma traffic since 1928. They had also purchased a commercial Enigma D from a German company — but the German military had modified the machine (different wiring, plugboard). No amount of classical frequency analysis could break the military Enigma.",
+     "heading": false
+    },
+    {
+     "text": "The Mathematical Breakthrough",
+     "heading": true
+    },
+    {
+     "text": "Rejewski's insight was to apply permutation group theory — a branch of abstract algebra — to the structure of the Enigma indicator system. German Enigma procedure at the time required operators to transmit the message key twice (e.g., if the key was ABD, the operator sent ABDABD, encrypted at the day's ground settings). This repeated 6-letter indicator created a mathematical structure: a set of six permutations whose cycle structure could be analysed statistically.",
+     "heading": false
+    },
+    {
+     "text": "By treating each letter position as a permutation on 26 elements and using the theory of characteristic cycles, Rejewski was able to reconstruct the complete wiring of all three Enigma rotors — without ever seeing the machine — using only the patterns of encrypted traffic.",
+     "heading": false
+    },
+    {
+     "text": "Hans-Thilo Schmidt's Contribution",
+     "heading": true
+    },
+    {
+     "text": "Critically, French intelligence had been receiving German Enigma operating materials from Hans-Thilo Schmidt (\"Asché\") — a German Foreign Office cipher clerk who sold key lists and operating documents to France. These materials were passed to Poland by Gustave Bertrand (French intelligence). Schmidt's documents gave Rejewski the daily key settings for specific dates — providing the starting values that made his permutation equations solvable. Without Schmidt's treachery, Rejewski's mathematical approach may not have succeeded in the timeframe it did.",
+     "heading": false
+    },
+    {
+     "text": "The Result — December 1932",
+     "heading": true
+    },
+    {
+     "text": "By December 1932, Rejewski had reconstructed the complete wiring of the three Enigma rotors (I, II, III). He subsequently deduced the reflector wiring and the entry wheel. This was one of the most remarkable achievements in the history of cryptanalysis: breaking a machine cipher using pure mathematics and statistical reasoning, without physical access to the target machine.",
+     "heading": false
+    },
+    {
+     "text": "He then built the \"cyclometer\" (1934) — a device to build a catalogue of Enigma wheel characteristics, enabling faster daily key recovery. From this, the concept of the Bomba (1938) was developed — a machine that tested multiple wheel orders simultaneously, reducing break time to minutes.",
+     "heading": false
+    },
+    {
+     "text": "Wartime and Exile",
+     "heading": true
+    },
+    {
+     "text": "• 15 September 1939: As German forces advanced, the Cipher Bureau was evacuated east, then through Romania to France",
+     "heading": false
+    },
+    {
+     "text": "• October 1939: Rejewski, Różycki, and Zygalski joined Gustave Bertrand's PC Bruno station near Paris",
+     "heading": false
+    },
+    {
+     "text": "• June 1940: Following France's fall, evacuated to Algiers, then back to France (Vichy zone, Cadix station near Uzès)",
+     "heading": false
+    },
+    {
+     "text": "• January 1942: Jerzy Różycki drowned when the passenger ship Lamoricière sank in the Mediterranean",
+     "heading": false
+    },
+    {
+     "text": "• November 1942: After German occupation of Vichy France, Rejewski and Zygalski escaped over the Pyrenees into Spain — were arrested, imprisoned in Miranda de Ebro for several months",
+     "heading": false
+    },
+    {
+     "text": "• July 1943: Arrived in the UK; assigned to the Polish Army cipher bureau in London — but Bletchley Park refused to share its work with them, fearing a security breach; they spent the war",
+     "heading": false
+    },
+    {
+     "text": "breaking hand ciphers (double transposition SS traffic, Doppelkassettenverfahren)",
+     "heading": false
+    },
+    {
+     "text": "• 1946: Returned to Poland; lived in Bydgoszcz working as an accountant to avoid Communist-era attention",
+     "heading": false
+    },
+    {
+     "text": "• 1967: First published a paper revealing his cryptanalytic work (Polish mathematical journal); the West was largely unaware",
+     "heading": false
+    },
+    {
+     "text": "• 1973: Met with Bletchley Park historian Gordon Welchman (first direct contact with British codebreakers)",
+     "heading": false
+    },
+    {
+     "text": "• 13 February 1980: Died in Warsaw",
+     "heading": false
+    },
+    {
+     "text": "Recognition",
+     "heading": true
+    },
+    {
+     "text": "Rejewski received almost no recognition during his lifetime despite breaking Enigma seven years before Bletchley Park — and enabling the entire Ultra programme by demonstrating the machine was breakable. Post-war Communist Poland suppressed acknowledgement of intelligence cooperation with the West. His rehabilitation came largely posthumously.",
+     "heading": false
+    },
+    {
+     "text": "A statue of Rejewski (with Różycki and Zygalski) stands in Bydgoszcz; a second is at the Poznań Enigma cipher bureau reconstruction site.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "mavis-lever-batey",
+   "name": "Mavis Lever Batey",
+   "role": "British cryptanalyst at Bletchley Park",
+   "when": "5 May 1921 – 12 November 2013",
+   "where": "Born: Dulwich, London, England (51.4452°N, 0.0786°W); primary work: Bletchley Park / Elmers School, Buckinghamshire (51.9981°N, 0.7411°W)",
+   "image": null,
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Portrait",
+     "heading": true
+    },
+    {
+     "text": "No free portrait is available in any accessible digital archive. Possible avenues for rights-holder contact:",
+     "heading": false
+    },
+    {
+     "text": "• Bletchley Park Trust — likely holds photographs from commemorative events; Mavis Batey was a frequent public speaker there",
+     "heading": false
+    },
+    {
+     "text": "• Daily Telegraph Media Group — obituary (November 2013) almost certainly contains a photograph; contact Telegraph for educational use permission",
+     "heading": false
+    },
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Mavis Lever was born on 5 May 1921 in Dulwich, south London. She won a scholarship to University College London, where she was studying German literature when WWII interrupted her studies in 1939. Recruited to GC&CS at Bletchley Park, she was aged just 18 when she joined Dilly Knox's section at Elmers School — a small house in Bletchley used by Knox's team rather than the main Park.",
+     "heading": false
+    },
+    {
+     "text": "Breaking Italian Naval Enigma",
+     "heading": true
+    },
+    {
+     "text": "Knox's section worked on the Italian Navy's commercial-variant Enigma (no plugboard). Lever was assigned to this task alongside Margaret Rock. In early 1941, she was trying to break an Italian signal. Following Knox's method of \"rodding\" (a manual crib technique exploiting the reflector's self-encoding constraint), she tried the crib PERX (for Italian per, \"for\").",
+     "heading": false
+    },
+    {
+     "text": "Going beyond the four letters she had been assigned, she kept going and recovered PERSONALE (\"personal\") — the full Italian word. This confirmed the machine type and yielded the settings.",
+     "heading": false
+    },
+    {
+     "text": "The critical breakthrough came when Lever noticed that an Italian operator had clearly tested the machine by pressing the same key repeatedly — the encrypted sequence betrayed the all-same-letter input. The resulting Italian signals, including one signed SUPERMARINA reading \"Today 25 March 1941 is the day minus three\", gave the Royal Navy advance warning of a major Italian fleet operation.",
+     "heading": false
+    },
+    {
+     "text": "Battle of Cape Matapan (28 March 1941)",
+     "heading": true
+    },
+    {
+     "text": "Admiral Cunningham's Mediterranean Fleet, forewarned by Lever's decrypts, ambushed the Italian fleet. Three heavy cruisers (Zara, Pola, Fiume) and two destroyers were sunk. 2,300 Italian sailors were killed; 1,015 captured. Allied losses: 3 killed and 1 aircraft. Cunningham visited Bletchley personally to thank Knox's team. Knox dedicated a poem to her: \"When Cunningham won at Matapan / By the grace of God and Mavis.\"",
+     "heading": false
+    },
+    {
+     "text": "Mavis Lever was 19 years old when she achieved this.",
+     "heading": false
+    },
+    {
+     "text": "Breaking Abwehr Enigma",
+     "heading": true
+    },
+    {
+     "text": "In December 1941, Lever was working on the Abwehr Enigma (Enigma G — no plugboard, moveable reflector). She broke a critical Belgrade–Berlin Abwehr signal, recovering rotor wiring that Knox's team had been seeking. This enabled the full break of the Abwehr Enigma on 8 December 1941 (Knox's last great achievement). Reading Abwehr traffic was the foundation of the Double-Cross System and ultimately the D-Day deception.",
+     "heading": false
+    },
+    {
+     "text": "Later Life",
+     "heading": true
+    },
+    {
+     "text": "After the war, Mavis married Keith Batey (a fellow Bletchley mathematician) and took his name. She became a distinguished garden historian, publishing multiple books on historic British gardens, and worked extensively with the National Trust. She was awarded the MBE and received honorary doctorates.",
+     "heading": false
+    },
+    {
+     "text": "In 2009 she published Dilly: The Man Who Broke Enigmas — the biography of Dilly Knox, her mentor. It remains the primary published source on Knox's cryptanalytic work.",
+     "heading": false
+    },
+    {
+     "text": "She died on 12 November 2013, aged 92, in Oxford.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "stuart-milner-barry",
+   "name": "Stuart Milner-Barry",
+   "role": "British chess player and cryptanalyst",
+   "when": "20 September 1906 – 25 March 1995",
+   "where": "Born: Hendon, London, England (51.5917°N, 0.2271°W); Bletchley Park: Milton Keynes, England (52.0015°N, 0.7404°W); post-war: HM Treasury, London (51.4975°N, 0.1278°W)",
+   "image": null,
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Portrait",
+     "heading": true
+    },
+    {
+     "text": "A photograph exists but is under copyright (non-free, fair-use only on English Wikipedia; circa 1930):",
+     "heading": false
+    },
+    {
+     "text": "• Stuart Milner-Barry — Wikipedia (non-free) — published in British Chess Magazine, December 1980; copyright status unknown",
+     "heading": false
+    },
+    {
+     "text": "• British Chess Magazine (Chess & Bridge Ltd) — recommended contact for educational use permission",
+     "heading": false
+    },
+    {
+     "text": "• Imperial War Museum (IWM) — holds 1986 oral history interview (Object 9472) by Milner-Barry; may hold associated photographs",
+     "heading": false
+    },
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Philip Stuart Milner-Barry was born in 1906 in Hendon, London. He was educated at Cheltenham College and Trinity College, Cambridge, where he read Classics and then Moral Sciences (Philosophy). At Cambridge he became a strong chess player and formed a lasting friendship with Hugh Alexander, with whom he would later work at Bletchley Park.",
+     "heading": false
+    },
+    {
+     "text": "After Cambridge he worked as a stockbroker in the City of London, continuing to play chess at the highest level — he represented England in three Chess Olympiads alongside Alexander and was a British Championship contender throughout the 1930s.",
+     "heading": false
+    },
+    {
+     "text": "Bletchley Park — Hut 6",
+     "heading": true
+    },
+    {
+     "text": "Milner-Barry arrived at Bletchley Park in January 1940, recruited through his chess connections (like Alexander). He was assigned to Hut 6 — the section responsible for breaking German Army and Luftwaffe Enigma traffic (as distinct from Hut 8, which handled Naval Enigma).",
+     "heading": false
+    },
+    {
+     "text": "When Gordon Welchman was moved to administrative duties, Milner-Barry became head of Hut 6. Under his leadership the section broke and exploited:",
+     "heading": false
+    },
+    {
+     "text": "• Red (Luftwaffe main key — broken from 22 May 1940, the first major wartime Enigma break)",
+     "heading": false
+    },
+    {
+     "text": "• Chaffinch (Germany–North Africa Panzer communications — critical during the Western Desert Campaign)",
+     "heading": false
+    },
+    {
+     "text": "• Multiple Army keys supporting planning for D-Day and the Northwest Europe campaign",
+     "heading": false
+    },
+    {
+     "text": "The \"Geese\" Letter and Churchill's Visit",
+     "heading": true
+    },
+    {
+     "text": "On 21 October 1941, Milner-Barry was personally responsible for hand-delivering to Downing Street the famous letter from Turing, Welchman, Alexander, and himself to Winston Churchill — the letter that complained about resource bottlenecks and requested more Bombe machines and WRNS operators.",
+     "heading": false
+    },
+    {
+     "text": "The reason Milner-Barry carried the letter himself was pragmatic: Welchman had written it, but access to Churchill was uncertain. Milner-Barry simply turned up at 10 Downing Street, explained it was a matter of the highest national importance, and was eventually admitted to hand the letter to Churchill's secretary.",
+     "heading": false
+    },
+    {
+     "text": "Churchill's response — \"Action This Day\" — resulted in an immediate release of resources. The Bombe programme accelerated, and WRNS recruitment for Bletchley increased substantially. It was arguably the most consequential personal errand of the war.",
+     "heading": false
+    },
+    {
+     "text": "Post-War Career",
+     "heading": true
+    },
+    {
+     "text": "After the war Milner-Barry joined HM Treasury as a senior civil servant. He rose to be an Under-Secretary and was knighted (CB) in 1962. He did not return to chess professionally but continued to play and write about the game.",
+     "heading": false
+    },
+    {
+     "text": "Like most Bletchley veterans, he maintained absolute secrecy about his wartime work until the Ultra declassification in 1974. In his later years he wrote and spoke publicly about Hut 6 and advocated strongly for recognition of the Polish contribution to breaking Enigma, which he felt had been systematically under-acknowledged.",
+     "heading": false
+    },
+    {
+     "text": "He died in 1995, having lived long enough to see the full story of Bletchley Park enter the public record.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "willi-korn",
+   "name": "Willi Korn",
+   "role": "German engineer at Scherbius's Chiffriermaschinen-Aktiengesellschaft (ChiMaAG)",
+   "when": "c. 1884 – c. 1960 (exact dates uncertain)",
+   "where": "Berlin, Germany — ChiMaAG factory: Berlin-Tempelhof (52.4538°N, 13.4067°E)",
+   "image": null,
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Portrait",
+     "heading": true
+    },
+    {
+     "text": "No portrait photograph is known to exist in any accessible digital archive. Possible avenues for rights-holder contact:",
+     "heading": false
+    },
+    {
+     "text": "• Bundesarchiv (German Federal Archives) — records of the German Cipher Office (Chiffrierstelle) or Chiffriermaschinen AG corporate archives",
+     "heading": false
+    },
+    {
+     "text": "• Deutsches Technikmuseum Berlin — holds Enigma-related technical material",
+     "heading": false
+    },
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Willi Korn was a German engineer employed by Arthur Scherbius's Chiffriermaschinen-Aktiengesellschaft (ChiMaAG) in Berlin from the early 1920s. Very little is recorded about his personal life; he is known almost entirely through his patent work and his role in the technical development of the commercial Enigma.",
+     "heading": false
+    },
+    {
+     "text": "The Reflector — Patent DE460457",
+     "heading": true
+    },
+    {
+     "text": "In 1926, Korn filed German patent DE460457 for the Umkehrwalze — the reflector or reversing drum. This was a fixed (non-rotating) wired disc placed at the leftmost position in the Enigma rotor stack. Unlike the regular rotors, the reflector paired each of its 26 contacts into 13 mutual pairs, ensuring that the electrical signal entering the reflector on one contact always exited on a different contact.",
+     "heading": false
+    },
+    {
+     "text": "What the Reflector Did",
+     "heading": true
+    },
+    {
+     "text": "• Self-reciprocal encryption: Because the signal entered the rotor stack, bounced off the reflector, and returned through the same rotors in reverse, a message encrypted with a given key setting",
+     "heading": false
+    },
+    {
+     "text": "could be decrypted by using the exact same key setting. The machine was its own inverse. This was operationally critical — it meant receiving operators could use identical machines to decrypt without a separate decrypt table.",
+     "heading": false
+    },
+    {
+     "text": "• Eliminated the letter-to-itself case: No letter could ever encrypt to itself. This was operationally convenient (operators could verify machine setup by checking A → A was impossible) but",
+     "heading": false
+    },
+    {
+     "text": "cryptanalytically fatal. It gave Alan Turing, Gordon Welchman, and the Polish mathematicians their single most powerful constraint — every crib (known plaintext segment) could be immediately tested by checking that no letter in the crib matched its cipher equivalent.",
+     "heading": false
+    },
+    {
+     "text": "The Paradox",
+     "heading": true
+    },
+    {
+     "text": "The reflector was simultaneously the feature that made Enigma practical for mass military deployment and the single largest cryptanalytic weakness of the entire system. Every subsequent design decision — the plugboard, additional rotors, operating procedures — was in some sense an attempt to compensate for the information that the self-reciprocal constraint leaked.",
+     "heading": false
+    },
+    {
+     "text": "Legacy",
+     "heading": true
+    },
+    {
+     "text": "Korn's reflector invention shaped all subsequent Enigma variants. Even the Enigma M4 (naval 4-rotor machine) retained the reflector concept, using two thin half-width discs (thin reflector + Beta/Gamma wheel) to achieve the same self-reciprocal property in a four-rotor stack while remaining compatible with three-rotor traffic.",
+     "heading": false
+    },
+    {
+     "text": "The Lorenz SZ cipher machines, which used a different architecture entirely (no reflector, non-self-reciprocal), were consequently harder to break by the statistical methods developed against Enigma — requiring the full power of Colossus.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "william-friedman",
+   "name": "William Friedman",
+   "role": "Russian-born American cryptologist",
+   "when": "24 September 1891 – 2 November 1969",
+   "where": "Born: Kishinev, Russia (now Chișinău, Moldova) (47.0105°N, 28.8638°E); primary work: Arlington Hall, Virginia, USA (38.8799°N, 77.1142°W); later: National Security Agency, Fort Meade, Maryland (39.1075°N, 76.7702°W)",
+   "image": "william-friedman.jpg",
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Early Life and Career",
+     "heading": true
+    },
+    {
+     "text": "William Friedman was born Wolfe Fredrik Friedman in 1891 in Kishinev (then Russian Empire, now Moldova) into a Jewish family. His family emigrated to the United States when he was young and he grew up in Pittsburgh. He studied genetics at Cornell University and took a post-graduate position with George Fabyan's Riverbank Laboratories in Geneva, Illinois — a private research estate — to work on plant genetics.",
+     "heading": false
+    },
+    {
+     "text": "At Riverbank he met Elizebeth Smith (later Elizebeth Friedman), whom he married in 1917. Riverbank was conducting private research into alleged Baconian ciphers in Shakespeare's plays, and Friedman was drawn into cryptographic work — discovering a natural aptitude that would define the rest of his career.",
+     "heading": false
+    },
+    {
+     "text": "The Index of Coincidence (1920)",
+     "heading": true
+    },
+    {
+     "text": "In 1920 Friedman published the monograph \"The Index of Coincidence and Its Applications in Cryptanalysis\" — one of the most influential papers in the history of cryptology. The Index of Coincidence (IC) is a statistical measure of how close a text's letter frequency distribution is to random versus a natural-language distribution. It provided:",
+     "heading": false
+    },
+    {
+     "text": "• A rigorous method for determining whether a cipher is monoalphabetic or polyalphabetic",
+     "heading": false
+    },
+    {
+     "text": "• A way to estimate the key period of a repeating polyalphabetic cipher (generalising Kasiski's test)",
+     "heading": false
+    },
+    {
+     "text": "• A probabilistic framework for cryptanalysis that underpinned all subsequent statistical attacks",
+     "heading": false
+    },
+    {
+     "text": "The IC was used directly at Bletchley Park — Gordon Welchman and others applied it to Enigma traffic analysis.",
+     "heading": false
+    },
+    {
+     "text": "Friedman also coined the word \"cryptanalysis\" (the breaking of ciphers) to distinguish it from \"cryptography\" (the creation of ciphers).",
+     "heading": false
+    },
+    {
+     "text": "Breaking Purple (1940)",
+     "heading": true
+    },
+    {
+     "text": "The Purple machine (97-shiki O-bun In-ji-ki) was the Japanese Foreign Ministry's most secret cipher machine from 1939. It used telephone stepping switches (not rotors) to produce polyalphabetic substitution, and its traffic included the most sensitive Japanese diplomatic communications — including pre-war negotiations and Axis alliance correspondence.",
+     "heading": false
+    },
+    {
+     "text": "Friedman led the US Army Signal Intelligence Service team that broke Purple in September 1940 — without ever having seen the physical machine. The team deduced the logical structure of the stepping switches and the wiring from ciphertext alone, then built a replica. The operation, codenamed MAGIC, provided American intelligence with Japanese Foreign Ministry traffic throughout the war, including intelligence related to (though not explicit warning of) the Pearl Harbor attack.",
+     "heading": false
+    },
+    {
+     "text": "The mental strain of leading the Purple attack contributed to Friedman suffering a nervous breakdown in 1941, from which he took several months to recover.",
+     "heading": false
+    },
+    {
+     "text": "SIGABA",
+     "heading": true
+    },
+    {
+     "text": "Working with Frank Rowlett from the mid-1930s, Friedman contributed to the design of the SIGABA (ECM Mark II) — the American strategic cipher machine that was never broken during WWII. His theoretical grounding in cipher machine vulnerabilities directly informed the irregular stepping mechanism that made SIGABA vastly more secure than Enigma.",
+     "heading": false
+    },
+    {
+     "text": "Post-War Legacy",
+     "heading": true
+    },
+    {
+     "text": "After the war Friedman served as a senior cryptologist at the newly formed National Security Agency (NSA), helping to establish its theoretical and methodological foundations. He was awarded the National Security Medal in 1955 — the US intelligence community's highest honour.",
+     "heading": false
+    },
+    {
+     "text": "He and Elizebeth Friedman both wrote extensively on cryptologic history in their later years. He died in 1969; Elizebeth in 1980.",
+     "heading": false
+    },
+    {
+     "text": "> ℹ️ William Friedman's portrait is available via NSA historical archives but licence status for reproduction is uncertain. Not included in image set.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "winston-churchill",
+   "name": "Winston Churchill",
+   "role": "British Prime Minister 1940–1945 and 1951–1955",
+   "when": "30 November 1874 – 24 January 1965",
+   "where": "Born: Blenheim Palace, Oxfordshire, England (51.8414°N, 1.3617°W); 10 Downing Street, London (51.5034°N, 0.1276°W); visited Bletchley Park: September 1941",
+   "image": "winston-churchill.jpg",
+   "attribution": "Library of Congress Prints & Photographs Division",
+   "bio": [
+    {
+     "text": "Churchill and Ultra Intelligence",
+     "heading": true
+    },
+    {
+     "text": "Winston Churchill's relationship with Bletchley Park and Ultra intelligence was both deeply personal and operationally decisive. He had a lifelong fascination with intelligence — having himself been a war correspondent who was captured and escaped during the Boer War — and he grasped the significance of Ultra with unusual speed and clarity.",
+     "heading": false
+    },
+    {
+     "text": "Personal Briefing Arrangements",
+     "heading": true
+    },
+    {
+     "text": "From mid-1940 onwards, Churchill received a personal Ultra briefing every morning. His intelligence chief, Desmond Morton, delivered a daily summary of the most significant decrypts. Churchill insisted on seeing original Enigma transcripts, not just summaries — which sometimes caused concern among intelligence officers about the handling chain.",
+     "heading": false
+    },
+    {
+     "text": "He referred to Ultra intelligence as \"my golden eggs\" and to the Bletchley codebreakers as \"the geese that laid the golden eggs but never cackled\" — a phrase that became the Bletchley Park staff's unofficial motto.",
+     "heading": false
+    },
+    {
+     "text": "Bletchley Park Visit (6 September 1941)",
+     "heading": true
+    },
+    {
+     "text": "Churchill visited Bletchley Park in person on 6 September 1941 — one of very few such visits by a serving Prime Minister. He addressed the assembled staff, calling them \"the geese who laid the golden eggs and never cackled\", and was given a demonstration of the Bombes. His impression of the assembled eccentric academics, chess players, and crossword solvers was reportedly one of astonishment — he later told General Stewart Menzies (head of SIS): \"I know I told you to leave no stone unturned to get staff, but I had no idea you had taken me so literally.\"",
+     "heading": false
+    },
+    {
+     "text": "\"Action This Day\" — October 1941",
+     "heading": true
+    },
+    {
+     "text": "On 21 October 1941, four senior Bletchley cryptanalysts — Alan Turing, Gordon Welchman, Hugh Alexander, and Stuart Milner-Barry — bypassed their chain of command and wrote directly to Churchill complaining about resource shortages: insufficient Bombe machines, WRNS operators, and administrative support. Milner-Barry personally delivered the letter to Downing Street.",
+     "heading": false
+    },
+    {
+     "text": "Churchill's response was immediate and characteristic. He scrawled on the letter: \"ACTION THIS DAY. Make sure they have all they want on extreme priority and report to me that this has been done.\"",
+     "heading": false
+    },
+    {
+     "text": "The result was a rapid expansion of the Bombe programme — the number of machines doubled within months — and a substantial increase in WRNS staffing at Bletchley. This single directive arguably shortened the war's most dangerous phase.",
+     "heading": false
+    },
+    {
+     "text": "Ultra Security",
+     "heading": true
+    },
+    {
+     "text": "Churchill was obsessively security-conscious about Ultra. He insisted that no operational decision based on Ultra could be taken in a way that would reveal to Germany that Enigma had been broken. This led to the famous — and historically contested — claim that he allowed the Coventry bombing raid of 14 November 1940 to proceed without warning the city, in order to protect the Ultra secret. Historians now largely reject this specific claim (the intelligence available did not specify Coventry clearly), but it illustrates the extent to which Churchill took the cover-story requirement seriously.",
+     "heading": false
+    },
+    {
+     "text": "Post-War",
+     "heading": true
+    },
+    {
+     "text": "Churchill maintained absolute secrecy about Bletchley Park and Ultra throughout his post-war political career. The Ultra secret was not declassified until 1974 — nine years after his death. He never publicly acknowledged the contribution of the Bletchley codebreakers.",
+     "heading": false
+    },
+    {
+     "text": "> 📷 Image used: LOC LC-USZ62-49656 — public domain US Government photograph. The Karsh \"Roaring Lion\" portrait (1941) is under copyright until 2072 and must NOT be used.",
+     "heading": false
+    }
+   ]
+  }
+ ]
+}

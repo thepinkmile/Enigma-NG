@@ -46,6 +46,8 @@
   <ItemGroup>
     <AvaloniaResource Include="..\..\..\Data\images\*.jpg" Link="Assets/Images/%(Filename)%(Extension)" />
     <AvaloniaResource Include="..\..\..\Data\images\*.png" Link="Assets/Images/%(Filename)%(Extension)" />
+    <!-- Educational content extracted from the src\Data library (generate_profiles.py). -->
+    <AvaloniaResource Include="Content\profiles.json" />
   </ItemGroup>
 
 </Project>
