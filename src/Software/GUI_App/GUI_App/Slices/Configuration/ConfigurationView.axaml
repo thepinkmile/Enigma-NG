@@ -1,13 +1,151 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="GUI_App.Slices.Configuration.ConfigurationView">
-    <Grid RowDefinitions="Auto,*" Margin="24,20">
-        <TextBlock Grid.Row="0" Text="Hardware — Configuration" FontSize="20" FontWeight="Bold"
-                   Foreground="{StaticResource Accent}" />
-        <StackPanel Grid.Row="1" Margin="0,10,0,0" Spacing="6">
-            <TextBlock Text="Rotors, plugboard and reflector for your Enigma-NG build" FontSize="13" Foreground="{StaticResource NavText}" />
-            <TextBlock Text="Screen layout lands in M4 — this slice proves vertical-slice routing."
-                       FontSize="12" Foreground="{StaticResource MutedText}" />
-        </StackPanel>
+             xmlns:vm="using:GUI_App.Slices.Configuration"
+             x:Class="GUI_App.Slices.Configuration.ConfigurationView"
+             x:DataType="vm:ConfigurationViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Border.panel">
+            <Setter Property="Background" Value="#003D33" />
+            <Setter Property="BorderBrush" Value="#004D40" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16" />
+        </Style>
+        <Style Selector="TextBlock.sectionTitle">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="#80CBC4" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+        <Style Selector="TextBlock.fieldLabel">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Foreground" Value="#80CBC4" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="20,16">
+
+        <!-- ============ Toolbar ============ -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,0,0,12">
+            <CheckBox Grid.Column="0" Content="Custom mode" IsChecked="{Binding IsCustomMode}"
+                      VerticalAlignment="Center" Margin="0,0,16,0" />
+            <TextBox Grid.Column="1" Text="{Binding ConfigName}" PlaceholderText="Configuration name"
+                     VerticalAlignment="Center" Margin="0,0,12,0" />
+            <Button Grid.Column="2" Content="Save Config" Click="OnSave" Margin="0,0,8,0" />
+            <Button Grid.Column="3" Content="Apply to Machine" Click="OnApply"
+                    Background="#FFB300" Foreground="#001208" FontWeight="Bold" />
+        </Grid>
+
+        <!-- ============ Main content ============ -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0" Margin="0,0,12,0" Spacing="12">
+
+                <!-- Rotor & reflector configuration -->
+                <Border Classes="panel">
+                    <StackPanel>
+                        <TextBlock Classes="sectionTitle" Text="ROTOR &amp; REFLECTOR CONFIGURATION" />
+                        <TextBlock Text="🔒 Historical: rotor type fixed, ring &amp; start position configurable.   Custom: select any wiring from the variant plugins."
+                                   FontSize="10" Foreground="#3D6B60" Margin="0,0,0,12" />
+
+                        <!-- Fast rotor (III) -->
+                        <Grid ColumnDefinitions="1.2*,1*,1*" Margin="0,0,0,8">
+                            <ComboBox Grid.Column="0" ItemsSource="{Binding RotorTypeOptions}"
+                                      SelectedItem="{Binding FastRotor.WiringId}"
+                                      IsEnabled="{Binding IsRotorTypeEditable}" Margin="0,0,8,0" />
+                            <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                                <TextBlock Classes="fieldLabel" Text="Ring" />
+                                <NumericUpDown Minimum="0" Maximum="25" Value="{Binding FastRotor.RingSetting}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Classes="fieldLabel" Text="Start" />
+                                <NumericUpDown Minimum="0" Maximum="25" Value="{Binding FastRotor.Position}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Middle rotor (II) -->
+                        <Grid ColumnDefinitions="1.2*,1*,1*" Margin="0,0,0,8">
+                            <ComboBox Grid.Column="0" ItemsSource="{Binding RotorTypeOptions}"
+                                      SelectedItem="{Binding MiddleRotor.WiringId}"
+                                      IsEnabled="{Binding IsRotorTypeEditable}" Margin="0,0,8,0" />
+                            <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                                <TextBlock Classes="fieldLabel" Text="Ring" />
+                                <NumericUpDown Minimum="0" Maximum="25" Value="{Binding MiddleRotor.RingSetting}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Classes="fieldLabel" Text="Start" />
+                                <NumericUpDown Minimum="0" Maximum="25" Value="{Binding MiddleRotor.Position}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Slow rotor (I) -->
+                        <Grid ColumnDefinitions="1.2*,1*,1*" Margin="0,0,0,12">
+                            <ComboBox Grid.Column="0" ItemsSource="{Binding RotorTypeOptions}"
+                                      SelectedItem="{Binding SlowRotor.WiringId}"
+                                      IsEnabled="{Binding IsRotorTypeEditable}" Margin="0,0,8,0" />
+                            <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                                <TextBlock Classes="fieldLabel" Text="Ring" />
+                                <NumericUpDown Minimum="0" Maximum="25" Value="{Binding SlowRotor.RingSetting}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Classes="fieldLabel" Text="Start" />
+                                <NumericUpDown Minimum="0" Maximum="25" Value="{Binding SlowRotor.Position}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Reflector -->
+                        <Grid ColumnDefinitions="Auto,1*" Margin="0,4,0,0">
+                            <TextBlock Grid.Column="0" Classes="fieldLabel" Text="Reflector" Margin="0,0,12,0" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding ReflectorOptions}"
+                                      SelectedItem="{Binding SelectedReflector}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Plugboard -->
+                <Border Classes="panel">
+                    <StackPanel>
+                        <TextBlock Classes="sectionTitle" Text="PLUGBOARD CONFIGURATION — STECKERBRETT" />
+                        <TextBlock Text="Cable pairs (one entry per line, e.g. A-B). One-way passes; historical replicas use two opposing passes (M6)."
+                                   FontSize="10" Foreground="#3D6B60" Margin="0,0,0,8" />
+                        <ItemsControl ItemsSource="{Binding PlugboardPairs}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type x:String}">
+                                    <TextBlock Text="{Binding .}" FontSize="12" Foreground="#80CBC4" Margin="0,2" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="No cables fitted (identity plugboard)." FontSize="11"
+                                   Foreground="#3D6B60" IsVisible="{Binding IsPlugboardEmpty}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Saved Components drawer (Custom mode) -->
+            <Border Grid.Column="1" Classes="panel" Width="280"
+                    IsVisible="{Binding IsCustomMode}">
+                <StackPanel>
+                    <TextBlock Classes="sectionTitle" Text="SAVED COMPONENTS" />
+                    <ItemsControl ItemsSource="{Binding SavedComponents}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:SavedComponent}">
+                                <Grid ColumnDefinitions="Auto,*" Margin="0,3">
+                                    <Border Grid.Column="0" Background="#003D33" CornerRadius="3" Padding="5,2" Margin="0,0,8,0">
+                                        <TextBlock Text="{Binding Category}" FontSize="8" Foreground="#FFB300" />
+                                    </Border>
+                                    <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="11"
+                                               Foreground="#80CBC4" VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ============ Status ============ -->
+        <TextBlock Grid.Row="2" Text="{Binding StatusMessage}" FontSize="11" Foreground="#FFB300"
+                   Margin="0,10,0,0" TextWrapping="Wrap" MinHeight="18" />
     </Grid>
 </UserControl>

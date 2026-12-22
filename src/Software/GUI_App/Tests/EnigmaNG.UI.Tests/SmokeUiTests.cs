@@ -59,7 +59,7 @@ public class SmokeUiTests
             client,
             new DashboardViewModel(client),
             new HistoryViewModel(),
-            new ConfigurationViewModel(),
+            new ConfigurationViewModel(client),
             new LiveModelViewModel(),
             new TimelineViewModel(),
             new MapViewModel(),
@@ -131,5 +131,15 @@ public class SmokeUiTests
         shell.Navigate(SliceId.Settings);
         Assert.Equal(SliceId.Settings, shell.ActiveSlice);
         Assert.Equal("Settings", shell.HeaderTitle);
+    }
+
+    [AvaloniaFact]
+    public void Configuration_ApplyToMachine_Builds_Accepted_Definition()
+    {
+        var vm = new ConfigurationViewModel(new StubHardwareClient { Detected = true });
+        vm.ApplyToMachineAsync().GetAwaiter().GetResult();
+
+        // The VM builds a MachineDefinition, serialises it, and the (stub) device accepts it.
+        Assert.Contains("accepted", vm.StatusMessage);
     }
 }
