@@ -75,8 +75,10 @@ public sealed partial class TimelineViewModel : ObservableObject
         new(1918, "Scherbius patent", "Arthur Scherbius files the founding Enigma patent (DE416219) on 23 February 1918.", Theater.German),
         new(1923, "ChiMaAG founded", "Chiffriermaschinen AG is founded on 9 July 1923 to build and sell the Enigma.", Theater.German),
         new(1925, "Military adoption", "German military services begin adopting modified Enigma machines; the Wehrmacht standard follows in 1930.", Theater.German),
+        new(1926, "Navy adopts Enigma", "The German Navy fields the three-rotor Enigma C (1926); the Kriegsmarine later drives the M4 four-rotor development.", Theater.German),
         new(1930, "Enigma I in service", "The three-rotor Enigma I (Wehrmacht / Luftwaffe) becomes the standard German military cipher machine.", Theater.German),
-        new(1942, "Enigma M4 Kriegsmarine", "The four-rotor M4 with a thin 'Greek wheel' enters U-boat service, prompting Allied re-attack.", Theater.German),
+        new(1937, "TypeX enters RAF service", "The German Air Ministry receives TypeX Mark I batches (prototype April 1935; ~12,000 machines by 1945) — never broken by Bletchley.", Theater.German),
+        new(1942, "Enigma M4 Kriegsmarine", "The four-rotor M4 with a thin 'Greek wheel' enters U-boat service (blackout 1 February 1942), prompting Allied re-attack.", Theater.German),
         new(1944, "Procedure tightening", "German operators shrink the key space through procedural changes; the structural reflector weakness remains.", Theater.German),
     ];
 
@@ -91,12 +93,23 @@ public sealed partial class TimelineViewModel : ObservableObject
     public IReadOnlyList<TimelineEvent> Allied { get; } =
     [
         new(1918, "Hebern rotor patents", "Edward Hebern files US patents for a rotor cipher machine, seeding electromechanical cryptography.", Theater.Allied),
-        new(1932, "Polish breakthrough", "Rejewski, Różycki and Zygalski reconstruct the Enigma wiring using permutation theory.", Theater.Allied),
+        new(1932, "Polish breakthrough", "Rejewski, Różycki and Zygalski reconstruct the Enigma wiring using permutation theory (December 1932).", Theater.Allied),
+        new(1937, "Spanish Civil War break", "GC&CS breaks the table-only Enigma K on 24 April 1937 — Britain's first Enigma read, kept secret until 2000.", Theater.Allied),
         new(1939, "Pyry conference", "Poland hands the full Enigma secret to Britain and France at Pyry, near Warsaw, on 25 July 1939.", Theater.Allied),
-        new(1940, "Bletchley Park Bombe", "Turing and Welchman deploy the Bombe against Enigma traffic using cribs.", Theater.Allied),
-        new(1942, "U-boat captures", "U-110 and U-559 seizures of Enigma materials ease Allied cryptanalysis.", Theater.Allied),
+        new(1939, "Bletchley Park established", "GC&CS's Government Code and Cypher School moves to Bletchley Park in August 1939; wartime Enigma work starts that September.", Theater.Allied),
+        new(1940, "Bletchley Park Bombe", "Turing's 'Victory' bombe runs from March 1940; Welchman's diagonal-board 'Agnus Dei' follows in August 1940.", Theater.Allied),
+        new(1940, "Luftwaffe 'Red' read", "Herivel's crumb-through insight (10–11 May 1940) lets Bletchley read Luftwaffe 'Red' traffic regularly from 22 May 1940.", Theater.Allied),
+        new(1941, "U-110 captured", "HMS Bulldog's boarding party seizes Enigma keys and short-signals from U-110 on 9 May 1941.", Theater.Allied),
+        new(1941, "Cape Matapan decrypts", "Ultra decrypts forwarded ~26 March 1941 steer the RAF strike that sinks three Italian heavy cruisers (27–29 March 1941).", Theater.Allied),
+        new(1941, "Geese letter to Churchill", "Turing, Welchman, Alexander and Milner-Barry press Churchill for resources on 21 October 1941 — 'the geese that lay the golden eggs'.", Theater.Allied),
+        new(1941, "Abwehr Enigma broken", "Knox breaks the Abwehr/G-Enigma (4-rotor, no plugboard) on 8 December 1941 — read for the rest of the war.", Theater.Allied),
+        new(1942, "U-559 capture", "Fasson and Grazier seize the short Signalbuch and weather codes from U-559 on 30 October 1942; both later die for it.", Theater.Allied),
+        new(1943, "Operation Mincemeat", "The body-borne deception works because Hitler's reaction is confirmed from Enigma decrypts (April–May 1943).", Theater.Allied),
+        new(1943, "Kursk / Cairncross", "John Cairncross's Washington feed corroborates Doute's interrogations, confirming Ultra warned Stalin before July 1943.", Theater.Allied),
         new(1944, "D-Day / Fortitude", "Ultra decrypts confirm Operation Fortitude deception, aiding Normandy on 6 June 1944.", Theater.Allied),
         new(1945, "VE-Day", "Allied ultra intelligence from cipher machines proves decisive across the European theatre.", Theater.Allied),
+        new(1946, "GC&CS becomes GCHQ", "GC&CS moves to RAF Eastcote (April 1946), is renamed GCHQ (June 1946) and signs the UKUSA Agreement.", Theater.Allied),
+        new(1952, "Turing prosecution", "Turing is convicted of gross indecency on 31 March 1952; he dies two years later — pardoned only in 2013.", Theater.Allied),
     ];
 
     public TimelineViewModel()

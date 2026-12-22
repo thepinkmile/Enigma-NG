@@ -106,6 +106,9 @@ Until this is decided, the Timeline view keeps its curated milestone set.
 ## 5. Status
 
 - Library: **complete and rich** (no gaps found for WW2 / Enigma educational content).
-- In-app surfacing: **not yet wired** — recommended path above; Profiles first, Timeline
-  pending the §4 decision.
+- In-app surfacing: **Profiles done** (full biographies via `Content/profiles.json` +
+  `ProfileLibrary`, 30 profiles). **Timeline partially done** — the curated three-track set
+  was enriched with exact dates and facts drawn from the library's per-event metadata
+  (German 8, Asia/Pacific 4, Allied 18 events); full runtime library loading still awaits
+  the §4 theatre-tagging decision. **Map/Configurations prose** integration remains open.
 - No content was modified; the library is used read-only as the source of truth.
