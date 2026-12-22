@@ -103,12 +103,106 @@ public sealed partial class ConfigurationViewModel : ObservableObject
         _hardware = hardware;
         _rotorOptions.AddRange(_variant.Rotors.Select(r => r.Id));
         _reflectorOptions.AddRange(_variant.Reflectors.Select(r => r.Id));
-        PlugboardPairs.CollectionChanged += (_, _) => OnPropertyChanged(nameof(IsPlugboardEmpty));
+        PlugboardPairs.CollectionChanged += (_, _) =>
+        {
+            OnPropertyChanged(nameof(IsPlugboardEmpty));
+            RebuildPlugboardSockets();
+            OnPropertyChanged(nameof(KeySpaceText));
+        };
+        RebuildPlugboardSockets();
         _selectedCatalogOption = CatalogOptions[0];
     }
 
     /// <summary>True when no plugboard cables are fitted (identity plugboard).</summary>
     public bool IsPlugboardEmpty => PlugboardPairs.Count == 0;
+
+    /// <summary>One Steckerbrett socket for the visual grid (wireframe 03).</summary>
+    /// <param name="Letter">Socket letter A–Z.</param>
+    /// <param name="Paired">True when a cable is fitted to this socket.</param>
+    /// <param name="Partner">The paired letter, when cabled.</param>
+    public sealed record PlugboardSocket(string Letter, bool Paired, string? Partner);
+
+    /// <summary>The 26 plugboard sockets with current cable state (visual grid data).</summary>
+    public IReadOnlyList<PlugboardSocket> PlugboardSockets { get; private set; } = [];
+
+    private void RebuildPlugboardSockets()
+    {
+        var paired = new Dictionary<char, char>();
+        foreach (var label in PlugboardPairs)
+        {
+            if (label.Length == 3 && label[1] == '-')
+            {
+                var a = char.ToUpperInvariant(label[0]);
+                var b = char.ToUpperInvariant(label[2]);
+                if (a is >= 'A' and <= 'Z' && b is >= 'A' and <= 'Z' && a != b)
+                {
+                    paired[a] = b;
+                    paired[b] = a;
+                }
+            }
+        }
+
+        PlugboardSockets =
+        [
+            .. Enumerable.Range(0, 26).Select(i =>
+            {
+                var letter = (char)('A' + i);
+                return new PlugboardSocket(letter.ToString(), paired.ContainsKey(letter),
+                    paired.TryGetValue(letter, out var partner) ? partner.ToString() : null);
+            }),
+        ];
+    }
+
+    /// <summary>Wireframe-03 key-space estimate for the current selection: rotor order,
+    /// ring settings, start positions, reflector choice and plugboard cable combinations.</summary>
+    public string KeySpaceText
+    {
+        get
+        {
+            var n = _rotorOptions.Count;
+            if (n < 3)
+            {
+                return "—";
+            }
+
+            var total = (double)n * (n - 1) * (n - 2)      // ordered rotor choices
+                        * Math.Pow(26, 3)                  // ring settings
+                        * Math.Pow(26, 3)                  // start positions
+                        * Math.Max(1, _reflectorOptions.Count);
+            total *= PlugboardWays(Math.Min(PlugboardPairs.Count, 13));
+            return $"≈ {FormatScientific(total)}";
+        }
+    }
+
+    /// <summary>Number of ways to fit k plugboard cables across 26 sockets.</summary>
+    private static double PlugboardWays(int k)
+    {
+        var ways = 1.0;
+        for (var i = 0; i < k; i++)
+        {
+            var m = 26 - 2 * i;
+            ways *= (m * (m - 1) / 2.0) / (i + 1);
+        }
+
+        return ways;
+    }
+
+    private static string FormatScientific(double value)
+    {
+        if (value <= 0)
+        {
+            return "0";
+        }
+
+        var exponent = (int)Math.Floor(Math.Log10(value));
+        if (exponent < 6)
+        {
+            return value.ToString("N0");
+        }
+
+        var mantissa = value / Math.Pow(10, exponent);
+        return $"{mantissa:0.0} × 10^{exponent}";
+    }
 
     /// <summary>Rotor type selection is only editable in Custom mode AND without a catalog
     /// base (a catalogued pipeline owns its rotor wirings).</summary>
@@ -202,8 +296,11 @@ public sealed partial class ConfigurationViewModel : ObservableObject
         {
             _rotorOptions.Add(wiringId);
             OnPropertyChanged(nameof(RotorTypeOptions));
+            OnPropertyChanged(nameof(KeySpaceText));
         }
     }
+
+    partial void OnSelectedReflectorChanged(string value) => OnPropertyChanged(nameof(KeySpaceText));
 
     /// <summary>Builds (manual mode) or layers editor edits onto (catalog mode) the machine
     /// definition and applies it via the hardware REST API.</summary>

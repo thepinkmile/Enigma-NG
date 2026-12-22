@@ -1,7 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:ThePinkMile.Enigmatic.Slices.Configuration"
-             x:Class="ThePinkMile.Enigmatic.Slices.Configuration.ConfigurationView"
+                                 xmlns:vm="using:ThePinkMile.Enigmatic.Slices.Configuration"
+                                 xmlns:controls="using:ThePinkMile.Enigmatic.Controls"
+                                 x:Class="ThePinkMile.Enigmatic.Slices.Configuration.ConfigurationView"
              x:DataType="vm:ConfigurationViewModel">
 
     <UserControl.Styles>
@@ -136,6 +137,36 @@
                         </ItemsControl>
                         <TextBlock Text="No cables fitted (identity plugboard)." FontSize="11"
                                    Foreground="#3D6B60" IsVisible="{Binding IsPlugboardEmpty}" />
+
+                        <!-- Steckerbrett socket grid (wireframe 03) -->
+                        <ItemsControl ItemsSource="{Binding PlugboardSockets}" Margin="0,12,0,0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:ConfigurationViewModel+PlugboardSocket}">
+                                    <Border Width="26" Height="26" CornerRadius="13" Margin="2"
+                                            Background="{Binding Paired, Converter={x:Static controls:SocketPaletteConverter.Instance}, ConverterParameter=fill}"
+                                            BorderBrush="#005D4F" BorderThickness="1">
+                                        <TextBlock Text="{Binding Letter}" FontSize="10" FontWeight="Bold"
+                                                   Foreground="{Binding Paired, Converter={x:Static controls:SocketPaletteConverter.Instance}, ConverterParameter=text}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Key space calculation (wireframe 03) -->
+                <Border Classes="panel">
+                    <StackPanel>
+                        <TextBlock Classes="sectionTitle" Text="KEY SPACE CALCULATION" />
+                        <TextBlock Text="{Binding KeySpaceText}" FontSize="16" FontWeight="Bold" Foreground="#FFB300" />
+                        <TextBlock Text="Ordered rotor choices × ring settings × start positions × reflector choice × plugboard combinations for the current selection."
+                                   FontSize="10" Foreground="#3D6B60" Margin="0,6,0,0" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
             </StackPanel>
