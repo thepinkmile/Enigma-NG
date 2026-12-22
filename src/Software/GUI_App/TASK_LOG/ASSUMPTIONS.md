@@ -57,6 +57,59 @@
 - **Why:** owner instruction — self-contained, not mixed with existing decision/historical logs.
 - **Commit:** `1881ba3` (before = parent `59fb4c3`)
 
+## A-005 — Base64-64 alphabet presentation: standard base64 character set
+
+- **What:** the 64-character variant domain presents as the standard base64 alphabet
+  `A-Z a-z 0-9 + /` (`MachineAlphabet.Base64_64`).
+- **Why:** the rotor-configuration database stores permutations by POSITION (p0..p63), so
+  the wiring data is alphabet-independent; the character presentation is a UI choice.
+  Standard base64 was the obvious default for a "64-base64chars" variant.
+- **Effect if changed:** only display strings change — wirings, definitions and tests are
+  position-based and unaffected.
+- **Commit:** M1 commit (see TIMELOG for the hash).
+
+## A-006 — CodeBreakers' plugboard is ASYMMETRIC; this model uses the historical symmetric involution
+
+- **What:** the CodeBreakers reference `Plugboard` stores connections one-directionally
+  (`_connections[source] = destination`) — a pair (A,B) maps A→B in BOTH passes but never
+  B→A. A real Enigma plugboard swaps both ways (an involution). `EnigmaNG.Models` therefore
+  enforces `Wiring.IsInvolution` at plugboard/reflector stage construction.
+- **Consequence for test vectors:** golden vectors captured from the CodeBreakers oracle are
+  only reused where NO plugboard is involved (the no-plugboard vectors — e.g. the classic
+  `AAAAA → BDZGO` — exercise rotors/reflector/stepping only and remain valid). Plugboard
+  behaviour is instead covered by property tests (involution + encode/reset/decode
+  round-trip), which a correct plugboard machine must satisfy.
+- **Owner decision point:** if the intent was ever to mirror the reference's asymmetric
+  behaviour (unlikely — it contradicts the historical machines this task must replicate),
+  say so and the involution enforcement can be relaxed.
+- **Commit:** M1 commit (see TIMELOG for the hash).
+
+## A-007 — Stepping: classic carry formula as the historical default, rules as data
+
+- **What:** `SteppingRuleSet.HistoricalClassic(n)` reproduces the classic Enigma carry:
+  the fast rotor always steps; every other rotor steps when the next-faster rotor is at its
+  turnover OR when it is itself at its turnover (the middle-rotor anomaly). All directives
+  are computed from the PRE-STEP state and applied together. This matches the CodeBreakers
+  reference exactly for 3-rotor machines (verified against its oracle trace
+  `ADU → ADV → AEW → BFX → BFY → BFZ`, embedded as a test).
+- **Why:** the owner's machine defines stepping per configuration (multi-bidirectional,
+  multi-position, externally coupled); the historical behaviour is one DATA configuration of
+  the generic `SteppingEngine`, not hardwired logic — per the task brief.
+- **Commit:** M1 commit (see TIMELOG for the hash).
+
+## OPEN QUESTION — traversal semantics for stages placed AFTER the reflector
+
+- **Current behaviour (M1):** every non-reflector stage is traversed exactly twice — once
+  forward in list order, once backward in reverse list order — and the reflector once. This
+  reproduces classic Enigma exactly and gives every plugboard pass a forward+backward
+  traversal wherever it sits (consistent with "two passes through the plugboard").
+- **Alternative reading:** stages physically located after the reflector might be intended to
+  be traversed ONCE (return side only).
+- **Action for owner:** confirm which semantics matches the physical machine; the simulator's
+  traversal loop is the single place this would change. Flagged here so the decision is visible
+  at review time.
+- **Status:** open (no commit needed — current behaviour is the M1 default).
+
 ## A-004 — Placeholder removal via `.recycle-bin\`
 
 - **What:** the old placeholder `src\Software\GUI_App\` (greeting-template shell) was moved
