@@ -7,6 +7,28 @@ keep near the design docs but is **not** itself a source of design truth.
 
 ## ⏭️ Next Session — Start Here
 
+**2026-12-22 - checkpoint 210.** Follow `.copilot\SESSION_START.md`, then read the current section
+of `.copilot\plan.md` and `.copilot\checkpoints\210-strata-0189-launcher-fixes-local-session-ready.md`.
+The local AI launchers are FIXED and proven end to end (do NOT redo or re-test them from a local
+session): Strata engine 0.1.89 runs with the crash workaround `--set STRATA_PREFILL_LAYER_MAJOR=0`
+(~2,120-2,190 tok/s on the ~75K-token session-start prompt), launches cannot download engines
+(empty `--feed` guard), tuning is opt-in (`-Tune`), port-8080 reuse checks the engine identity, the
+whole Strata process tree stops on exit, and the llama.cpp script has no YaRN and working perf
+capture. Start a local session with `.\.copilot\agent-launchers\launch-copilot.ps1 -Provider strata`
+(or `start-qwen-strata.ps1`). While served by local Strata, never restart/stop/update/re-tune Strata
+or live-test launchers (the session's own model would die): those need an ONLINE session. Known,
+owner-acknowledged states: `deps.sql` stops loading at line 149 (temporary until the owner
+re-creates the todo list; do NOT fix) and `repo-state.md`'s "Current highest: 198" is stale (next
+checkpoint: 211). **Priorities are unchanged from checkpoint 209** (owner review of the consolidated
+path via this first local session; online-provider changes; llama.cpp phase 2; basalt; sourcing
+table feedback; backlog tree review frozen; capture go-decision/instrument inventory owner-triggered
+only), plus the two launcher follow-ups recorded in full in `plan.md`: (1) the owner posts the
+drafted 0.1.89 crash evidence on Niko1221/Strata#10724 and the team tracks the fix; (2) the
+`kv-resident` experiment (online session only; current evidence is against a change). All launcher
+and checkpoint changes are uncommitted for owner review (SECONDARY).
+
+### Prior handoff (2026-12-21 - checkpoint 209)
+
 **2026-12-21 - checkpoint 209.** Follow `.copilot\SESSION_START.md`, then read
 `.copilot\checkpoints\209-poc-closures-backlog-tree-launcher-consolidation.md`. All squad-side
 PoC pre-capture closures are DONE (T521 closed, library 159/159/136/136, Blaster pin map frozen,

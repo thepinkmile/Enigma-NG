@@ -32,22 +32,23 @@
     Debug switch: run the provider, write the providers config and env vars, print
     the copilot command line that WOULD run, then clean up without launching.
 .NOTES
-    Hybrid parsing: provider/context/lifecycle options bind here or in the provider
-    script; every other argument is forwarded to the provider script and, for local
+    Manual parsing only: every launcher option is matched by its exact name in the loop
+    below; every other argument is forwarded to the provider script and, for local
     providers, returned to copilot verbatim via the handoff's extraCopilotArgs.
+    There is deliberately NO param() block: with one, PowerShell binds unrecognised
+    values (e.g. --prompt, --yolo) positionally to the first parameter, and an advanced
+    param block ([Parameter()]) rejects unknown options and lets common parameters
+    (-PipelineVariable, -InformationAction, ...) swallow Copilot flags such as -p / -i.
 #>
-param(
-    [Parameter(Mandatory)]
-    [ValidateSet('online', 'llamacpp', 'strata')]
-    [string]$Provider,
-    [int]$ContextSize      = 524288,
-    [switch]$KeepServerAlive,
-    [switch]$SkipCopilotLaunch
-)
 
 $ErrorActionPreference = "Stop"
 
-# --- Parser: shared options bind here; everything else is forwarded to the provider ---
+# --- Parser: launcher options bind here; everything else is forwarded to the provider ---
+$ValidProviders   = @('online', 'llamacpp', 'strata')
+$Provider         = $null
+$ContextSize      = 524288
+$KeepServerAlive  = $false
+$SkipCopilotLaunch = $false
 $SessionId        = $null
 $ContinueLast     = $false
 $NoDefaultPrompt  = $false
@@ -62,23 +63,44 @@ for ($i = 0; $i -lt $args.Count; $i++) {
         $name = "-$($Matches[1])"
         $inline = $Matches[2]
     }
-    if ($name -in '-SessionId', '-Agent') {
+    if ($i -eq 0 -and $arg -in $ValidProviders) {
+        # Backward compatible with the former positional form: launch-copilot.ps1 strata
+        $Provider = $arg
+    } elseif ($name -in '-Provider', '-ContextSize', '-SessionId', '-Agent') {
         if (-not [string]::IsNullOrEmpty($inline)) { $value = $inline }
         elseif ($i + 1 -lt $args.Count) { $i++; $value = [string]$args[$i] }
         else { throw "$name needs a value." }
         switch ($name) {
+            '-Provider'  { $Provider = $value }
             '-SessionId' { $SessionId = $value }
             '-Agent'     { $Agent = $value }
+            '-ContextSize' {
+                $parsed = 0
+                if (-not [int]::TryParse($value, [ref]$parsed) -or $parsed -le 0) {
+                    throw "-ContextSize needs a positive whole number of tokens, not '$value'."
+                }
+                $ContextSize = $parsed
+            }
         }
-    } elseif ($name -in '-ContinueLast', '-NoDefaultPrompt') {
+    } elseif ($name -in '-ContinueLast', '-NoDefaultPrompt', '-KeepServerAlive', '-SkipCopilotLaunch') {
         switch ($name) {
-            '-ContinueLast'   { $ContinueLast = $true }
-            '-NoDefaultPrompt' { $NoDefaultPrompt = $true }
+            '-ContinueLast'      { $ContinueLast = $true }
+            '-NoDefaultPrompt'   { $NoDefaultPrompt = $true }
+            '-KeepServerAlive'   { $KeepServerAlive = $true }
+            '-SkipCopilotLaunch' { $SkipCopilotLaunch = $true }
         }
     } else {
         $ForwardedArgs.Add($arg)
     }
 }
+
+if (-not $Provider) {
+    throw "-Provider is required: one of $($ValidProviders -join ', ') (e.g. launch-copilot.ps1 -Provider strata)."
+}
+if ($Provider -notin $ValidProviders) {
+    throw "-Provider '$Provider' is not valid: use one of $($ValidProviders -join ', ')."
+}
+$Provider = $Provider.ToLowerInvariant()
 
 # --- Paths ---
 $RepoRoot   = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
@@ -113,6 +135,7 @@ function Write-ProvidersConfig {
                 id              = $Handoff.modelId
                 provider        = $ProviderName
                 maxPromptTokens = $Handoff.maxPromptTokens
+                maxOutputTokens = $Handoff.maxOutputTokens
                 capabilities    = [ordered]@{
                     supports = [ordered]@{ vision = [bool]$Handoff.vision }
                 }
@@ -121,7 +144,9 @@ function Write-ProvidersConfig {
     }
     $Json = $Config | ConvertTo-Json -Depth 6
     [System.IO.File]::WriteAllText($ConfigPath, $Json, (New-Object System.Text.UTF8Encoding($false)))
-    return $ProviderName
+    # Copilot selects providers-file models by the provider-qualified id "provider/id";
+    # a bare model id fails with 'Model "<id>" is not available'.
+    return "$ProviderName/$($Handoff.modelId)"
 }
 
 function Set-CopilotEnv {
@@ -196,15 +221,15 @@ try {
     if (-not (Test-Path $HandoffPath)) { throw "Provider script finished without writing the handoff file." }
 
     $HandoffObj = Get-Content $HandoffPath -Raw | ConvertFrom-Json
-    Write-ProvidersConfig -Handoff $HandoffObj | Out-Null
-    Write-Host "Providers config written -> $ConfigPath" -ForegroundColor DarkGray
+    $SelectionId = Write-ProvidersConfig -Handoff $HandoffObj
+    Write-Host "Providers config written -> $ConfigPath (model $SelectionId)" -ForegroundColor DarkGray
     Set-CopilotEnv -Handoff $HandoffObj
 
     # Copilot passthrough = exactly what the provider script did not recognise
     # (main's $ForwardedArgs minus the provider's own bound options, returned via the
     # handoff). Do NOT also append $ForwardedArgs here - that would double the args.
     $ExtraArgs = @($HandoffObj.extraCopilotArgs)
-    $CopilotArgs = Build-CopilotArgs -ExtraArgs $ExtraArgs -ModelId $HandoffObj.modelId
+    $CopilotArgs = Build-CopilotArgs -ExtraArgs $ExtraArgs -ModelId $SelectionId
 
     if ($SkipCopilotLaunch) {
         Write-Host "WOULD RUN: copilot $($CopilotArgs -join ' ')" -ForegroundColor Yellow
@@ -222,26 +247,17 @@ try {
     Remove-Item $ConfigPath -Force -ErrorAction SilentlyContinue
 
     # Stop the server only if THIS session's provider started it (never a reused one).
+    # The provider script owns shutdown: "& stopScript @stopArgs" stops the server's whole
+    # process tree (for Strata: supervisor, server, engine and picture reader), waits for it to
+    # exit and force-stops survivors, so the script exits with VRAM/RAM freed.
     if ($HandoffObj -and $HandoffObj.lifecycle.startedByScript -and -not $KeepServerAlive) {
         try {
-            Write-Host "`nStopping provider server (freeing VRAM/RAM)..." -ForegroundColor Cyan
-            & $HandoffObj.lifecycle.engineCmd @($HandoffObj.lifecycle.stopCommand | Select-Object -Skip 1) 2>$null
-        } catch {}
-        # Identity-checked port sweep (same rule as the tuned scripts): only processes
-        # matching the provider's name pattern are stopped.
-        try {
-            $PortOwners = Get-NetTCPConnection -LocalPort $HandoffObj.lifecycle.port -State Listen -ErrorAction SilentlyContinue |
-                Select-Object -ExpandProperty OwningProcess -Unique
-            foreach ($PidToKill in $PortOwners) {
-                if (-not $PidToKill -or $PidToKill -le 0) { continue }
-                $Proc = Get-Process -Id $PidToKill -ErrorAction SilentlyContinue
-                if (-not $Proc) { continue }
-                if ($Proc.ProcessName -like $HandoffObj.lifecycle.portKillNamePattern) {
-                    Stop-Process -Id $PidToKill -Force -ErrorAction SilentlyContinue
-                } else {
-                    Write-Warning ("Port $($HandoffObj.lifecycle.port) is held by PID $PidToKill ($($Proc.ProcessName)) which does not match the provider pattern; leaving it running.")
-                }
-            }
-        } catch {}
+            # Splat from a variable: "@(...)" at a call site is the array operator, not splatting,
+            # and would pass the whole list as ONE argument.
+            $StopArgs = @($HandoffObj.lifecycle.stopArgs)
+            & $HandoffObj.lifecycle.stopScript @StopArgs
+        } catch {
+            Write-Warning "Provider server cleanup failed: $_ (stop it manually, for Strata: strata launch --stop)"
+        }
     }
 }

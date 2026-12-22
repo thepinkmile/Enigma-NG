@@ -7,8 +7,8 @@
 .PARAMETER ContinueLast
     Optional switch to resume the most recent local session (passes --continue).
 .PARAMETER ContextSize
-    Context window in tokens (default: 524288 = 512k; use 262144 for native 256k or 1048576 for 1M).
-    Above 262144 static YaRN scaling is enabled automatically.
+    Context window in tokens (default: 524288 = 512k; the model is natively 1048576 = 1M).
+    No rope scaling is added at any size (Qwen4-35B-A3B's GGUF declares a 1M native context).
 .PARAMETER FastMode
     Optional switch to disable Qwen4 thinking mode for quick non-reasoning replies.
 .PARAMETER KeepServerAlive
@@ -31,20 +31,20 @@
 .PARAMETER ListenerPort
     Server port (default: 8080). Deliberately NOT named -Port so it cannot hijack Copilot's -p flag.
 .NOTES
-    Hybrid parsing: settings options (paths, port) bind through the param() block below; every other
-    argument (including Copilot flags such as -i, -p, -s, -C, and --yolo) still goes through the
-    manual parser and is forwarded to Copilot CLI. Param names deliberately avoid the i/p/s/c
-    prefixes so PowerShell prefix-matching cannot swallow a Copilot flag.
+    Manual parsing only: every launcher option (including the settings options above) is
+    matched by its exact name in the loop below; every other argument (including Copilot flags
+    such as -i, -p, -s, -C, --prompt and --yolo) is forwarded to Copilot CLI verbatim.
+    There is deliberately NO param() block: with one, PowerShell binds unrecognised values
+    positionally to its parameters (e.g. "--prompt 'text'" became -LlamaDir/-ModelsDir).
 #>
 
-param(
-    [string]$LlamaDir     = "D:\llama.cpp",            # NEW: was hardcoded in Paths & Config below
-    [string]$ModelsDir    = "D:\Strata-data\models",   # NEW: was hardcoded in Paths & Config below
-    [string]$ModelFile    = "",                        # NEW: empty = derive from $ModelsDir (same file as before)
-    [string]$MmprojFile   = "",                        # NEW: empty = derive from $ModelsDir (same file as before)
-    [int]$ListenerPort    = 8080                      # NEW: was hardcoded in Paths & Config below
-)
-
+$LlamaDir          = "D:\llama.cpp"
+$ModelsDir         = "D:\Strata-data\models"
+$ModelFile         = ""        # empty = derive from $ModelsDir
+$MmprojFile        = ""        # empty = derive from $ModelsDir
+$ListenerPort      = 8080
+$LlamaDirSpecified  = $false
+$ModelsDirSpecified = $false
 $SessionId        = $null
 $ContinueLast     = $false
 $ContextSize      = 524288
@@ -64,7 +64,7 @@ for ($i = 0; $i -lt $args.Count; $i++) {
         $inline = $Matches[2]
     }
 
-    if ($name -in '-SessionId', '-ContextSize', '-Agent') {
+    if ($name -in '-SessionId', '-ContextSize', '-Agent', '-LlamaDir', '-ModelsDir', '-ModelFile', '-MmprojFile', '-ListenerPort') {
         if (-not [string]::IsNullOrEmpty($inline)) {
             $value = $inline
         } elseif ($i + 1 -lt $args.Count) {
@@ -74,14 +74,19 @@ for ($i = 0; $i -lt $args.Count; $i++) {
             throw "$name needs a value."
         }
         switch ($name) {
-            '-SessionId' { $SessionId = $value }
-            '-Agent'     { $Agent = $value; $AgentSpecified = $true }
-            '-ContextSize' {
+            '-SessionId'  { $SessionId = $value }
+            '-Agent'      { $Agent = $value; $AgentSpecified = $true }
+            '-LlamaDir'   { $LlamaDir = $value; $LlamaDirSpecified = $true }
+            '-ModelsDir'  { $ModelsDir = $value; $ModelsDirSpecified = $true }
+            '-ModelFile'  { $ModelFile = $value }
+            '-MmprojFile' { $MmprojFile = $value }
+            default {
+                # -ContextSize / -ListenerPort: positive whole numbers only
                 $parsed = 0
                 if (-not [int]::TryParse($value, [ref]$parsed) -or $parsed -le 0) {
-                    throw "-ContextSize needs a positive whole number of tokens, not '$value'."
+                    throw "$name needs a positive whole number, not '$value'."
                 }
-                $ContextSize = $parsed
+                if ($name -eq '-ListenerPort') { $ListenerPort = $parsed } else { $ContextSize = $parsed }
             }
         }
     } elseif ($name -in '-ContinueLast', '-FastMode', '-KeepServerAlive', '-NoDefaultPrompt') {
@@ -98,9 +103,9 @@ for ($i = 0; $i -lt $args.Count; $i++) {
 
 $ErrorActionPreference = "Stop"
 
-# --- Paths & Config (LlamaDir/ModelsDir/ModelFile/MmprojFile/ListenerPort are script parameters) ---
-# NEW: auto-detect the engine dir only when -LlamaDir was NOT supplied and the default is missing
-if (-not $PSBoundParameters.ContainsKey('LlamaDir') -and -not (Test-Path (Join-Path $LlamaDir "llama-server.exe"))) {
+# --- Paths & Config (LlamaDir/ModelsDir/ModelFile/MmprojFile/ListenerPort are parsed launcher options) ---
+# Auto-detect the engine dir only when -LlamaDir was NOT supplied and the default is missing
+if (-not $LlamaDirSpecified -and -not (Test-Path (Join-Path $LlamaDir "llama-server.exe"))) {
     foreach ($Candidate in @("D:\llama.cpp", "C:\llama.cpp", (Join-Path $HOME "llama.cpp"), "C:\Program Files\llama.cpp")) {
         if (Test-Path (Join-Path $Candidate "llama-server.exe")) {
             $LlamaDir = $Candidate
@@ -116,8 +121,8 @@ if (-not $PSBoundParameters.ContainsKey('LlamaDir') -and -not (Test-Path (Join-P
         }
     }
 }
-# NEW: auto-detect the models dir the same way when -ModelsDir was NOT supplied and the default is missing
-if (-not $PSBoundParameters.ContainsKey('ModelsDir') -and -not (Test-Path $ModelsDir)) {
+# Auto-detect the models dir the same way when -ModelsDir was NOT supplied and the default is missing
+if (-not $ModelsDirSpecified -and -not (Test-Path $ModelsDir)) {
     foreach ($Candidate in @("D:\Strata-data\models", (Join-Path $HOME "Documents\Strata\models"), (Join-Path $HOME "Strata-data\models"))) {
         if (Test-Path $Candidate) {
             $ModelsDir = $Candidate
@@ -196,16 +201,10 @@ if (Test-Path $MmprojFile) {
     $ServerArgs += @("--mmproj", $MmprojFile, "--no-mmproj-offload")
 }
 
-# Extend beyond native 262144 window with static YaRN when running 512k or 1M
-$NativeContext = 262144
-if ($ContextSize -gt $NativeContext) {
-    $RopeScale = [math]::Round($ContextSize / $NativeContext, 4)
-    $ServerArgs += @(
-        "--rope-scaling", "yarn",
-        "--rope-scale", "$RopeScale",
-        "--yarn-orig-ctx", "$NativeContext"
-    )
-}
+# No rope scaling: Qwen4-35B-A3B is natively 1,048,576 tokens (its GGUF says
+# qwen4exp.context_length = 1048576, and Strata adds no YaRN for it either), so every -ContextSize
+# up to 1M runs unscaled. The static YaRN this script used to add above 262144
+# (--rope-scale ContextSize/262144) assumed a 256K-native model and compressed positions.
 
 if ($FastMode) {
     $ServerArgs += @(
@@ -228,12 +227,23 @@ if ($FastMode) {
 # --- Start llama-server in Background (if not already listening on $Port) ---
 $ServerProcess = $null
 
+$HealthOk = $false
 try {
     $resp = Invoke-WebRequest -Uri $HealthUrl -UseBasicParsing -TimeoutSec 1 -ErrorAction Stop
-    if ($resp.StatusCode -eq 200) {
-        Write-Host "Reusing existing llama-server on port $Port (token limits assume -ContextSize $ContextSize)..." -ForegroundColor Cyan
+    $HealthOk = ($resp.StatusCode -eq 200)
+} catch { }
+if ($HealthOk) {
+    # Reuse only a llama-server: a Strata server (or anything else) answering /health used to be
+    # treated as llama.cpp. Decided outside the health try/catch so this throw cannot start a server.
+    $ListenerPid = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue |
+        Select-Object -First 1 -ExpandProperty OwningProcess
+    $Listener = if ($ListenerPid) { Get-Process -Id $ListenerPid -ErrorAction SilentlyContinue }
+    if (-not $Listener -or $Listener.ProcessName -ne 'llama-server') {
+        $Who = if ($Listener) { "$($Listener.ProcessName) (PID $($Listener.Id))" } else { 'a process that could not be identified' }
+        throw "Port $Port answers but is held by $Who, not llama-server. Stop that server (Strata: strata launch --stop) or pass -ListenerPort, then run this again."
     }
-} catch {
+    Write-Host "Reusing existing llama-server on port $Port (token limits assume -ContextSize $ContextSize)..." -ForegroundColor Cyan
+} else {
     Write-Host "Starting llama-server in background (Context: $ContextSize | log: $LogFile)..." -ForegroundColor Cyan
     $ServerProcess = Start-Process -FilePath $ServerExe `
         -ArgumentList $ServerArgs `
@@ -328,13 +338,16 @@ try {
     }
 
     # NEW: semi-automatic perf capture (Izzy-approved). Parses the per-request "prompt eval time"
-    # / "eval time ... tokens per second" lines the server wrote to $LogFile and appends ONE CSV
+    # / "eval time ... tokens per second" lines the server logged and appends ONE CSV
     # row to <repo>\temp\agent-launcher-perf\llama-perf.csv (git-ignored; rates are token-weighted
     # session averages: total tokens / total ms). Best-effort only: any failure becomes a warning
     # and never affects the cleanup or exit path above/below.
+    # Current llama-server builds write their whole log (timings included) to stderr, i.e.
+    # "$LogFile.err", and leave $LogFile empty (Get-Content -Raw then returns $null), so both are read.
     try {
-        if (Test-Path $LogFile) {
-            $LogText = Get-Content $LogFile -Raw -ErrorAction Stop
+        $LogFiles = @($LogFile, "$LogFile.err") | Where-Object { Test-Path $_ }
+        if ($LogFiles) {
+            $LogText = @($LogFiles | ForEach-Object { Get-Content $_ -Raw -ErrorAction Stop }) -join "`n"
             # .NET regex supports variable-length lookbehind, so "(?<!prompt\s)" cleanly skips the
             # "prompt eval time" lines when matching plain "eval time" (decode) lines.
             $PromptHits = [regex]::Matches($LogText, 'prompt eval time\s*=\s*([\d.]+)\s*ms\s*/\s*(\d+)\s*tokens.*?([\d.]+)\s*tokens per second')
@@ -362,7 +375,7 @@ try {
                 } | Export-Csv -Path $PerfCsv -NoTypeInformation -Append
                 Write-Host "Perf capture: prefill $([math]::Round($PromptTokens / ($PromptMs / 1000.0), 1)) tok/s, decode $([math]::Round($EvalTokens / ($EvalMs / 1000.0), 1)) tok/s over $($PromptHits.Count) request(s) -> $PerfCsv" -ForegroundColor Green
             } else {
-                Write-Warning "Perf capture: no timing lines found in $LogFile (server produced no completed requests?); row skipped."
+                Write-Warning "Perf capture: no timing lines found in $($LogFiles -join ' / ') (server produced no completed requests?); row skipped."
             }
         }
     } catch {

@@ -6,9 +6,244 @@
 
 ---
 
-## Current Status (2026-12-21 - checkpoint 209; PoC pre-capture closures done, backlog re-ordered, launcher phase 1 built)
+## Current Status (2026-12-22 - checkpoint 210; Strata 0.1.89 adopted with crash workaround, launchers fixed and proven, local session ready)
 
 **Resume here first.** Read
+`.copilot\checkpoints\210-strata-0189-launcher-fixes-local-session-ready.md`.
+
+The local AI launchers work again and were proven end to end on 2026-12-22. Strata engine 0.1.89
+(arrived by automatic update; crashed on long prompts even with Strata's defaults) now runs with
+`--set STRATA_PREFILL_LAYER_MAJOR=0` and reads the ~75K-token session-start prompt at ~2,120-2,190
+tok/s (0.1.84: ~1,490). Launches can no longer download engines (empty `--feed` guard), speed tuning
+is opt-in (`-Tune`), servers on port 8080 are reused only if they belong to the same engine, the
+whole Strata process tree is shut down on exit, the llama.cpp script no longer adds wrong YaRN
+scaling and its perf capture works. Control 0.1.90 is active; engine 0.1.84 stays installed as the
+fallback. All launcher and checkpoint changes are uncommitted (git is owner-only). No design files
+changed. Next-session priorities are unchanged from checkpoint 209 (below), plus the two launcher
+follow-ups recorded in full here.
+
+### Starting a local session
+
+From the repo root in a VS Code terminal (agent `squad` and the SESSION_START prompt are defaults):
+
+```powershell
+.\.copilot\agent-launchers\launch-copilot.ps1 -Provider strata      # consolidated path
+.\.copilot\agent-launchers\start-qwen-strata.ps1                    # standalone Strata launcher
+.\.copilot\agent-launchers\start-qwen-llama.ps1                     # llama.cpp (~4.3 min session start)
+```
+
+Copilot flags pass through unchanged (e.g. `--yolo`, `--prompt "..."`). Expect the model ready in
+~55 s and the session-start prompt read in ~35 s on Strata. On exit the launcher stops the engine.
+
+Rules while a session is served by this local Strata engine:
+
+- Never restart, stop, re-tune or update Strata from inside it (`strata launch`, `strata update`,
+  `strata components use`, `-Tune`, any launcher live test on port 8080): the session's own model
+  would die. Launcher live tests, engine A/B tests, follow-up 2 and the llama.cpp phase-2 tests need
+  an ONLINE session.
+- Memory tools are unavailable on a custom provider; use SESSION_START's fallback. Omit model
+  parameters on spawns.
+- `deps.sql` stops loading at line 149 (`;` ends the INSERT early). Owner-acknowledged temporary
+  state until he re-creates the todo list: do NOT fix it; expect the sql tool's syntax error.
+- `repo-state.md` "Current highest: 198" is stale; list `.copilot/checkpoints/` (next: 211).
+
+### Next-session priorities (owner-stated order, from checkpoint 209)
+
+1. Owner review of the consolidated launcher path: the first full local session on these scripts
+   is the proof session; record anything that misbehaves.
+2. If proven: discuss and apply the online-provider changes (default resume of the owner's online
+   session, ID supplied by the owner at apply time and not persisted; default prompt telling the
+   online session to review offline progress since its last checkpoint), then the llama.cpp
+   consolidation (phase 2, `launch-llama.ps1`).
+3. Research and implement the basalt variant (NVFP4 model; paths in `agent-launchers/index.md`).
+4. Re-present the PoC parts sourcing table (12 rows) for the owner's sourcing feedback.
+5. Owner's full backlog tree review (todo changes frozen).
+6. Capture go-decision and instrument inventory: owner-triggered only, do not push.
+7. Launcher follow-ups 1 and 2 below.
+
+### Launcher follow-up 1 - Strata engine 0.1.89 crash: upstream evidence and fix tracking
+
+**Status:** open (owner direction 2026-12-22). Filing on GitHub is an external write: the owner
+posts (or explicitly approves a squad member posting).
+
+Goal: add this machine's evidence to the existing upstream issue (do NOT open a duplicate), track
+the upstream fix, then decide whether the launchers' workaround can be dropped.
+
+Upstream status (checked 2026-12-22 ~11:45 UTC with `gh issue list -R Niko1221/Strata`; all OPEN,
+no fix released; repository <https://github.com/Niko1221/Strata>):
+
+| Issue | Relevance |
+| --- | --- |
+| #10724 | **Root-cause thread**: "0.1.89 layer-major prefill: NULL expert-blob deref when the staging ring is full - root cause, determinism evidence, fix sketch". Several confirmations (RTX 4070 Ti SUPER, 4060 Ti, 4070, 4080), one with the same UD-IQ4_XS pack. Best place for our comment |
+| #10806 | Same symptom and workaround on Windows / RTX 4070 ("PLE rows' upload failed: illegal memory access"; `STRATA_PREFILL_LAYER_MAJOR=0` fixes it); maintainer comment links it to #10724 |
+| #10821 | Watch item: macOS report that 0.1.89 MTP drafting sometimes makes the model ignore the user message. Not seen here (every launcher test replied with the exact requested text), but our sessions use MTP drafting |
+| #10761, #10772, #10726, #10745, #10720 | Watch items: 0.1.89 decode regressions on other hardware (CPU expert miss pool). Not seen here (decode 80-107 tok/s) |
+
+Evidence from this machine:
+
+- Environment: Windows 11 Pro build 26300; Intel Core Ultra 9 275HX; 63.4 GiB RAM; NVIDIA GeForce
+  RTX 5070 Laptop GPU 8 GB (8151 MiB), compute capability 12.0 (sm_120, Blackwell), driver 610.91;
+  Strata PCIe probe 28.5 GB/s host->device. Strata `0.2.38 (build 0.1.90)`; engine
+  `strata-q4-lite` 0.1.89 (CUDA); 0.1.84 on the same machine and settings never crashed.
+- Model and settings: `qwen4-35b-a3b` UD-IQ4_XS pack, 512K context, `--kv q4_0`, `--vision cpu`,
+  MTP drafting on, `--set vram-reserve-mib=650 --set kv-resident=16384 --set prefill=4096
+  --set STRATA_PIN_BY_NEED=1`. Apparently the first sm_120 / 8 GB report (all others sm_89, 12-16 GB).
+- Engine log (`%LOCALAPPDATA%\Strata\launch\ud-iq4_xs-512k.engine.log`), the same sequence four
+  times (the fourth ended with `prefill moe_scatter_add: an illegal memory access was
+  encountered`). The NULL expert address matches #10724. Our log has no `staged_blobs_ok` line,
+  because that line comes from #10724's debug patch.
+
+```text
+strata prefill: layer-major pp-pool prefill auto-enabled for spilled experts (each layer's experts stream once per super-chunk of up to 32768 tokens; STRATA_PREFILL_LAYER_MAJOR=0 disables)
+prefill fused experts (native): expert blobs must be in device memory at 2-byte aligned addresses (expert 8: 0000000000000000, memory type 0); this launch and every later one in this process take the unstaged kernel (same results, slower)
+dequant launch: an illegal memory access was encountered
+```
+
+- Same morning: pure Strata defaults (no `--set`) failed with "prefill: the PLE rows' upload failed:
+  an illegal memory access was encountered" (as #10806); speed tuning failed with that error (HTTP
+  400 from the worker); Copilot then got "503 The engine stopped 3 times in 10 minutes".
+- Strata's post-update test start sends only short prompts, so it accepted 0.1.89.
+
+| A/B run (2026-12-22, prompts built from the repo's design docs) | Result |
+| --- | --- |
+| 0.1.89, launcher settings, no workaround | Crash on the ~60K-token prompt right after "layer-major ... auto-enabled" |
+| 0.1.89, pure Strata defaults | Crash ("PLE rows' upload failed") |
+| 0.1.89 + `STRATA_PREFILL_LAYER_MAJOR=0`, Control 0.1.84 | No faults: 4,228 tokens at 2,117 tok/s; 62,473 tokens at 2,254 tok/s |
+| 0.1.89 + `STRATA_PREFILL_LAYER_MAJOR=0`, Control 0.1.90 | No faults: 62K tokens at 2,233 tok/s |
+| 0.1.89 + workaround, full Copilot launches | ~75.5K-token prompts at 2,122-2,193 tok/s, decode 80-107 tok/s |
+| 0.1.84, same settings | No faults: 62K tokens at 1,516 tok/s; 75.5K at 1,492 tok/s |
+
+Draft comment for #10724 (owner to review and post; contains no user-name paths):
+
+```markdown
+Another confirmation, first one I've seen on Blackwell / 8 GB: RTX 5070 Laptop GPU 8 GB (sm_120),
+driver 610.91, Windows 11 (build 26300), Core Ultra 9 275HX, 64 GB RAM. Strata 0.2.38 (Control
+0.1.90), engine strata-q4-lite 0.1.89 CUDA. Qwen4-35B-A3B UD-IQ4_XS pack, 512K context, KV q4_0,
+vision on CPU, MTP on, `--set kv-resident=16384 prefill=4096 vram-reserve-mib=650 STRATA_PIN_BY_NEED=1`.
+
+Deterministic on a ~60K-token prompt, four times in a row, same signature:
+    layer-major pp-pool prefill auto-enabled for spilled experts ...
+    prefill fused experts (native): expert blobs must be in device memory at 2-byte aligned addresses (expert 8: 0000000000000000, memory type 0) ...
+    dequant launch: an illegal memory access was encountered
+(once `prefill moe_scatter_add: an illegal memory access`). Pure defaults (no --set) fail with
+"PLE rows' upload failed: an illegal memory access" as in #10806.
+
+`STRATA_PREFILL_LAYER_MAJOR=0` fixes it: 62K tokens at 2,233-2,254 tok/s, ~75.5K at 2,122-2,193
+tok/s, no faults, versus 1,492-1,516 tok/s on engine 0.1.84 with the same settings (0.1.84 never
+crashed). Happy to test a fixed build.
+```
+
+Next steps:
+
+1. Owner reviews the draft and posts it on #10724 (optionally a one-line link on #10806).
+2. Watch #10724 / #10806 for a fixed engine. When the feed offers a newer engine, update
+   deliberately (`strata update`; launches cannot download), then from an ONLINE session test it
+   with a 60K+ token prompt **with and without** the workaround before relying on it.
+3. If the fixed engine passes without the workaround, compare prompt-read speed both ways
+   (layer-major prefill is meant to be faster for spilled experts). Remove
+   `--set STRATA_PREFILL_LAYER_MAJOR=0` from `start-qwen-strata.ps1` and `launch-strata.ps1` only if
+   that is not slower, and update `agent-launchers/index.md` (Engine notes).
+4. If #10821 is confirmed on CUDA, or a local session shows the model ignoring messages, raise it
+   with the owner (`--drafting off` is Strata's switch).
+5. Fallback if 0.1.89 misbehaves: `strata components use 0.1.84` (pins it; not yet run with the new
+   `STRATA_PREFILL_LAYER_MAJOR=0` flag). The repro request is the measurement script in follow-up 2.
+
+### Launcher follow-up 2 - Strata kv-resident window experiment
+
+**Status:** open (owner direction 2026-12-22). Run from an ONLINE session only; change the
+launchers only with owner approval.
+
+Question: would raising the launchers' `--set kv-resident=16384` (the conversation-memory (KV)
+window kept in GPU memory; KV beyond it streams from system RAM) make real Copilot sessions faster
+on engine 0.1.89?
+
+Evidence so far: Strata's quick tuner tried "Keep more of the conversation in graphics memory"
+(`kv_resident_64k` = `--kv-resident 65536`, everything else equal) in both 2026-12-22 launcher tests
+(source `%APPDATA%\Strata\presets\history.jsonl`; peak host memory ~35.6 GB in every run):
+
+| Time | Run | Decode tok/s | Prompt read tok/s |
+| --- | --- | --- | --- |
+| Tune 1, 10:40 | base (16384) | 81.0 | 2,267.4 |
+| Tune 1, 10:42 | kv_resident_64k | 100.3 | 1,731.4 |
+| Tune 1, 10:44 | kv_resident_64k | 100.8 | 1,621.0 |
+| Tune 1, 10:46 | base r2 | 78.6 | 2,420.2 |
+| Tune 1, 10:47 | base end | 103.5 | 2,433.3 |
+| Tune 2, 10:52 | base (16384) | 98.2 | 2,474.0 |
+| Tune 2, 10:54 | kv_resident_64k | 94.4 | 1,833.5 |
+| Tune 2, 10:56 | kv_resident_64k | 103.6 | 1,738.0 |
+| Tune 2, 10:57 | base r2 | 104.7 | 2,403.8 |
+| Tune 2, 10:59 | base end | 107.1 | 2,381.1 |
+
+- Tune 1 reported +26.0% decode, but against two unusually low base readings (81.0, 78.6); it
+  needed +55.6% to count. Tune 2 reported **-2.5%** (needed +18.1%). (The 2026-12-22 session first
+  summarised this as "about 26% faster"; the full history does not support that.)
+- Every candidate run read prompts **25-33% slower** (1,621-1,834 vs 2,267-2,474 tok/s). Sessions
+  start with a ~75K-token prompt, so ~35 s would become ~45 s.
+- Current evidence points AGAINST 65536. Open question: the tuner's decode test may use a short
+  context, while the resident window should matter most when decoding deep into a long
+  conversation (75K+ tokens).
+
+Experiment:
+
+1. For each `kv-resident` value 16384 (current), 32768 and 65536, start Strata with the launcher's
+   exact settings except that value:
+   `strata launch --family qwen4-35b-a3b --model ud-iq4_xs --context 512k --kv q4_0 --vision cpu
+   --data-dir <data dir> --access local --port 8080 --no-tui --yes --tune skip
+   --set vram-reserve-mib=650 --set kv-resident=<N> --set prefill=4096 --set STRATA_PIN_BY_NEED=1
+   --set STRATA_PREFILL_LAYER_MAJOR=0 --feed %TEMP%\strata-launch-no-feed`.
+2. Run the script below three times with `-TargetTokens 4000,60000,75000 -MaxTokens 512` (long
+   prompt, then a long answer, so decode is measured deep in the context). Take exact rates from
+   the engine log lines `strata serve: prompt N tokens = ... read in X ms (Y tok/s), G generated in
+   Z ms (W tok/s)`. Record GPU memory in use once loaded (`nvidia-smi
+   --query-gpu=memory.used --format=csv,noheader`; 8 GB card, 650 MiB kept free).
+3. Stop with `strata launch --stop`; confirm port 8080 is free before the next value.
+4. Compare medians: 75K prompt read and decode after it. A useful value must win on the
+   session-start case and must not cut prompt reading noticeably. Report the table to the owner;
+   only on approval edit `kv-resident=` in both Strata launchers, update the `--set kv-resident`
+   row in `agent-launchers/index.md`, and re-run the launcher end-to-end tests.
+5. Do not add results to `performance-log.md` without the owner. Keep
+   `STRATA_PREFILL_LAYER_MAJOR=0` in every run. Alternative with no launcher edit: an occasional
+   `-Tune` launch (any saved result is applied on later starts; unlikely to save while baseline
+   decode varies 78.6-107.1 tok/s).
+
+Measurement script (used for the 2026-12-22 crash A/B with `max_tokens` 48; `-MaxTokens` added).
+Save it to a temp file and run it from the repo root. The nonce defeats prompt-cache reuse; small
+`-MaxTokens` values can give blank answers because Qwen4's thinking uses up the limit, which does
+not affect the rates.
+
+```powershell
+param(
+    [int[]]$TargetTokens = @(23, 4000, 60000),
+    [int]$MaxTokens = 48,
+    [string]$Base = 'http://127.0.0.1:8080/v1',
+    [string]$CorpusDir = (Join-Path (Get-Location) 'design')
+)
+$ErrorActionPreference = 'Stop'
+$model = (Invoke-RestMethod "$Base/models" -TimeoutSec 10).data[0].id
+$corpus = (Get-ChildItem $CorpusDir -Recurse -Filter *.md | Sort-Object FullName |
+    ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
+"model=$model corpusChars=$($corpus.Length)"
+foreach ($t in $TargetTokens) {
+    $nonce = [guid]::NewGuid().ToString('N')
+    $chars = [Math]::Min($corpus.Length, [int]($t * 3.2))
+    $content = if ($t -le 50) { "Test $nonce. Reply with the single word READY." }
+               else { "Test $nonce. Project documentation follows.`n$($corpus.Substring(0, $chars))`n`nIn one short sentence, what is this project?" }
+    $body = @{ model = $model; max_tokens = $MaxTokens; temperature = 0; stream = $false
+               messages = @(@{ role = 'user'; content = $content }) } | ConvertTo-Json -Depth 5
+    $sw = [Diagnostics.Stopwatch]::StartNew()
+    try {
+        $r = Invoke-RestMethod "$Base/chat/completions" -Method Post -ContentType 'application/json' `
+             -Body ([Text.Encoding]::UTF8.GetBytes($body)) -TimeoutSec 1800
+        "target=$t OK prompt_tokens=$($r.usage.prompt_tokens) completion_tokens=$($r.usage.completion_tokens) wall=$([Math]::Round($sw.Elapsed.TotalSeconds,1))s"
+    } catch {
+        "target=$t FAILED after $([Math]::Round($sw.Elapsed.TotalSeconds,1))s: $($_.Exception.Message) $($_.ErrorDetails.Message)"
+    }
+}
+```
+
+### Prior status (2026-12-21 - checkpoint 209; PoC pre-capture closures done, backlog re-ordered, launcher phase 1 built)
+
+Read
 `.copilot\checkpoints\209-poc-closures-backlog-tree-launcher-consolidation.md`.
 
 All squad-side pre-capture closures for the keyboard/LED PoC and encoder module are complete: T521

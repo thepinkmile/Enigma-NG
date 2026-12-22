@@ -214,3 +214,4 @@ Checkpoints are listed in chronological order. Checkpoint 1 is the oldest, highe
 | 207 | Library repaired, verified and current; decisions backlog merged; launcher tuning + perf capture | 207-library-repair-verification-launcher-tuning.md |
 | 208 | Library symbol restore, .mod rebuilds and store cleanup | 208-library-symbol-restore-mod-rebuilds-cleanup.md |
 | 209 | PoC pre-capture closures, backlog tree re-ordering, launcher consolidation phase 1 | 209-poc-closures-backlog-tree-launcher-consolidation.md |
+| 210 | Strata 0.1.89 adopted with crash workaround; launchers fixed and proven; local session ready | 210-strata-0189-launcher-fixes-local-session-ready.md |
