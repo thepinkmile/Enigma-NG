@@ -25,6 +25,15 @@ Scenario: Telemetry returns both INA219 sensors with spec-plausible values
 	And the power module sensor reports address "0x40"
 	And every rotor stack current is within 0 to 3 amps
 
+@system
+Scenario: System stats returns gauge values in plausible ranges
+	When I GET /api/system
+	Then the response status is 200
+	And the CPU temperature is between 15 and 100 degrees
+	And the eFuse temperature is between 15 and 100 degrees
+	And the CPU usage is between 0 and 100 percent
+	And the RAM usage is positive and below the total
+
 @configuration
 Scenario: A valid machine configuration round-trips
 	When I PUT a valid Enigma machine configuration

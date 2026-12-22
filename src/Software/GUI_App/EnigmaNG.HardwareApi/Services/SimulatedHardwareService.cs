@@ -1,4 +1,5 @@
 using System.Text.Json;
+using EnigmaNG.HardwareContracts;
 using EnigmaNG.Models;
 
 namespace EnigmaNG.HardwareApi.Services;
@@ -50,6 +51,36 @@ public sealed class SimulatedHardwareService : IHardwareService
                     Math.Round(mainVoltage, 3), Math.Round(mainCurrent, 3),
                     Math.Round(mainVoltage * mainCurrent, 3), now)
             ];
+        }
+    }
+
+    /// <summary>
+    /// Dynamic system health for the dashboard gauges. Values drift on slow (60 s) and fast
+    /// (7 s) sine waves plus seeded jitter so they look like genuine telemetry between polls,
+    /// clamped to plausible physical ranges (owner: nothing above 100 °C, realistically not
+    /// below ~15 °C; CPU% and RAM likewise believable for a Compute Module 5).
+    /// </summary>
+    public SystemStats GetSystemStats()
+    {
+        var now = DateTime.UtcNow;
+        var seconds = now.TimeOfDay.TotalSeconds;
+        var slow = Math.Sin(seconds / 60.0 * 2 * Math.PI);
+        var fast = Math.Sin(seconds / 7.0 * 2 * Math.PI);
+
+        lock (_gate)
+        {
+            var cpuTemp = Math.Clamp(52 + slow * 9 + (_jitter.NextDouble() - 0.5) * 4, 38, 74);
+            var efuseTemp = Math.Clamp(60 + slow * 7 + fast * 3 + (_jitter.NextDouble() - 0.5) * 4, 45, 82);
+            var cpuUsage = Math.Clamp(32 + slow * 18 + fast * 7 + (_jitter.NextDouble() - 0.5) * 8, 4, 82);
+            var ramUsed = Math.Clamp(2200 + slow * 600 + (_jitter.NextDouble() - 0.5) * 240, 1400, 3600);
+
+            return new SystemStats(
+                Math.Round(cpuTemp, 1),
+                Math.Round(efuseTemp, 1),
+                Math.Round(cpuUsage, 1),
+                Math.Round(ramUsed, 0),
+                RamTotalMb: 8192, // Compute Module 5, 8 GB
+                now);
         }
     }
 

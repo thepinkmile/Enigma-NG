@@ -1,30 +1,6 @@
+using EnigmaNG.HardwareContracts;
+
 namespace EnigmaNG.HardwareApi.Services;
-
-/// <summary>One telemetry reading from a monitored rail/sensor.</summary>
-/// <param name="SensorId">Logical sensor id (e.g. "ina219-rotor-stack" / "ina219-power-module").</param>
-/// <param name="I2CAddress">I2C address string as fitted on the board (e.g. "0x45").</param>
-/// <param name="Rail">Rail or measurement description.</param>
-/// <param name="VoltageVolts">Measured voltage.</param>
-/// <param name="CurrentAmps">Measured current (rotor-stack sensor).</param>
-/// <param name="PowerWatts">Derived power.</param>
-/// <param name="TimestampUtc">Reading time.</param>
-public sealed record TelemetryReading(
-    string SensorId, string I2CAddress, string Rail,
-    double VoltageVolts, double CurrentAmps, double PowerWatts, DateTime TimestampUtc);
-
-/// <summary>Hardware presence and power-source status.</summary>
-/// <param name="HardwareDetected">Whether a physical machine is attached (false = No-Hardware mode).</param>
-/// <param name="PowerSources">Active power sources (e.g. "PoE+", "USB-C", "Battery").</param>
-/// <param name="FirmwareVersion">Controller firmware version string.</param>
-/// <param name="IsSimulated">True for the stand-in service; false for the real Pi implementation.</param>
-public sealed record HardwareStatus(
-    bool HardwareDetected, IReadOnlyList<string> PowerSources, string FirmwareVersion, bool IsSimulated);
-
-/// <summary>JTAG/CPLD programming status (stub in the stand-in).</summary>
-/// <param name="IsProgramming">Whether a programming operation is in progress.</param>
-/// <param name="ProgressPercent">0-100 progress.</param>
-/// <param name="CurrentTarget">Target board currently being programmed, if any.</param>
-public sealed record ProgrammingStatus(bool IsProgramming, double ProgressPercent, string? CurrentTarget);
 
 /// <summary>
 /// Device/runtime hardware abstraction. The stand-in implementation simulates a connected
@@ -40,6 +16,9 @@ public interface IHardwareService
 
     /// <summary>Latest telemetry readings from all monitored sensors.</summary>
     IReadOnlyList<TelemetryReading> GetTelemetry();
+
+    /// <summary>Current system health (thermal, CPU, RAM) for dashboard gauges.</summary>
+    SystemStats GetSystemStats();
 
     /// <summary>
     /// The active machine configuration as a serialised EnigmaNG.Models.MachineDefinition

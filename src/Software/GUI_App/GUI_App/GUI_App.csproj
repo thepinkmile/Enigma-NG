@@ -30,6 +30,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\EnigmaNG.Models\EnigmaNG.Models.csproj" />
+    <ProjectReference Include="..\EnigmaNG.HardwareContracts\EnigmaNG.HardwareContracts.csproj" />
   </ItemGroup>
 
 </Project>

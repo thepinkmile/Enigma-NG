@@ -1,4 +1,5 @@
 using Avalonia.Headless.XUnit;
+using EnigmaNG.HardwareContracts;
 using GUI_App.Shell;
 using GUI_App.Slices.Configuration;
 using GUI_App.Slices.Configurations;
@@ -27,11 +28,14 @@ file sealed class StubHardwareClient : IHardwareClient
     public Task<bool> ProbeAsync(CancellationToken cancellationToken = default) =>
         Task.FromResult(Detected);
 
-    public Task<HardwareStatusDto?> GetStatusAsync(CancellationToken cancellationToken = default) =>
-        Task.FromResult<HardwareStatusDto?>(null);
+    public Task<HardwareStatus?> GetStatusAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<HardwareStatus?>(null);
 
-    public Task<IReadOnlyList<TelemetryDto>> GetTelemetryAsync(CancellationToken cancellationToken = default) =>
-        Task.FromResult<IReadOnlyList<TelemetryDto>>(Array.Empty<TelemetryDto>());
+    public Task<IReadOnlyList<TelemetryReading>> GetTelemetryAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<IReadOnlyList<TelemetryReading>>(Array.Empty<TelemetryReading>());
+
+    public Task<SystemStats?> GetSystemStatsAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<SystemStats?>(null);
 
     public Task<string?> GetConfigurationAsync(CancellationToken cancellationToken = default) =>
         Task.FromResult<string?>(null);
@@ -39,11 +43,11 @@ file sealed class StubHardwareClient : IHardwareClient
     public Task<bool> SetConfigurationAsync(string definitionJson, CancellationToken cancellationToken = default) =>
         Task.FromResult(true);
 
-    public Task<ProgrammingStatusDto> GetProgrammingStatusAsync(CancellationToken cancellationToken = default) =>
-        Task.FromResult(new ProgrammingStatusDto(false, 0, null));
+    public Task<ProgrammingStatus> GetProgrammingStatusAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult(new ProgrammingStatus(false, 0, null));
 
-    public Task<ProgrammingStatusDto> StartProgrammingAsync(string target, CancellationToken cancellationToken = default) =>
-        Task.FromResult(new ProgrammingStatusDto(false, 0, null));
+    public Task<ProgrammingStatus> StartProgrammingAsync(string target, CancellationToken cancellationToken = default) =>
+        Task.FromResult(new ProgrammingStatus(false, 0, null));
 }
 
 public class SmokeUiTests

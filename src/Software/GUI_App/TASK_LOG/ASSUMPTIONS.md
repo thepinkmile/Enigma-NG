@@ -79,10 +79,16 @@
   `AAAAA → BDZGO` — exercise rotors/reflector/stepping only and remain valid). Plugboard
   behaviour is instead covered by property tests (involution + encode/reset/decode
   round-trip), which a correct plugboard machine must satisfy.
-- **Owner decision point:** if the intent was ever to mirror the reference's asymmetric
-  behaviour (unlikely — it contradicts the historical machines this task must replicate),
-  say so and the involution enforcement can be relaxed.
-- **Commit:** `82d5fdb` (before = parent `2123240`).
+- **RESOLVED (owner, 2026-12-22):** the owner's plugboard is **one-way traversal** by design
+  (electrically, a self-crossing pair would short). Historical machines are mimicked by
+  configuring **two passes with opposing (inverse) wirings** and positioning them accordingly;
+  the passes may also sit at different points between keyboard and lampboard on custom builds.
+  So the reference's asymmetric behaviour was correct for this hardware. **Action:** relax the
+  involution enforcement at plugboard stage construction (plugboard = any permutation); keep
+  `IsInvolution` as a utility and as the reflector's requirement; historical presets become
+  two inverse plugboard stages (M6).
+- **Commit:** `82d5fdb` (before = parent `2123240`); involution relaxation lands with the
+  plugboard model change.
 
 ## A-007 — Stepping: classic carry formula as the historical default, rules as data
 
@@ -95,7 +101,15 @@
 - **Why:** the owner's machine defines stepping per configuration (multi-bidirectional,
   multi-position, externally coupled); the historical behaviour is one DATA configuration of
   the generic `SteppingEngine`, not hardwired logic — per the task brief.
-- **Commit:** `82d5fdb` (before = parent `2123240`).
+- **Owner hardware clarification (2026-12-22):** each rotor is an EEPROM whose 6-bit value is
+  the char index; the remaining bits (≥2) encode step **direction + magnitude**, and a
+  12-bit output with 16-bit address lets position + input data select the output bits. A
+  per-rotor config decides which positions trigger a step, redirectable to **any** rotor in the
+  stack (historically the adjacent one). Historical = single-step forwards only.
+- **Owner decision (2026-12-22):** model stepping **per-position** — direction/magnitude may
+  vary by rotor position, matching the EEPROM bits. `SteppingRule` gains an optional positional
+  profile; `HistoricalClassic` stays uniform forward-1.
+- **Commit:** `82d5fdb` (before = parent `2123240`); per-position extension lands next.
 
 ## A-008 — REST API wire contract: camelCase JSON, and `I2cAddress` serialises as `i2CAddress`
 
@@ -117,6 +131,8 @@
 - **Why:** matches the framework; one less converter and one less failure mode.
 - **Effect if changed:** none expected; if a future Avalonia reintroduces tri-state visibility,
   these bindings keep working (bool → visible).
+- **Owner confirmation (2026-12-22):** the tri-state expectation was a WPF hangover (the
+  CodeBreakers author is a WPF developer); standard Avalonia bool `IsVisible` is correct.
 - **Commit:** M3 commit `78c22e7`.
 
 ## A-010 — Palette lives at application level; Style setters use literal hex
@@ -135,17 +151,18 @@
   A future Avalonia that fixes setter resolution would let these revert to `{StaticResource}`.
 - **Commit:** M3 commit `78c22e7` (window-scoped attempt); final form lands with M4a.
 
-## A-011 — GUI duplicates the REST DTOs instead of referencing EnigmaNG.HardwareApi
+## A-011 — REST DTOs move to a shared `EnigmaNG.HardwareContracts` library
 
-- **What:** `Slices/Hardware/HardwareContracts.cs` declares GUI-side DTOs with explicit
-  `[JsonPropertyName]` attributes matching the stand-in API's camelCase wire format (including
-  the `i2CAddress` quirk, A-008), rather than referencing the HardwareApi project's records.
-- **Why:** EnigmaNG.HardwareApi is a web-app project (own entry point); referencing it from the
-  Avalonia app would drag the web stack into the GUI and couple the two release cycles. The
-  explicit attributes make the wire contract self-documenting on the GUI side.
-- **Effect if changed:** if the API's wire format changes, the GUI DTOs must be updated too
-  (the integration tests pin the API side; a contract test could be added later).
-- **Commit:** M3 commit `78c22e7`.
+- **Original (M3):** `Slices/Hardware/HardwareContracts.cs` duplicated the API's records on the
+  GUI side with explicit `[JsonPropertyName]` attributes, to avoid referencing the web-app
+  project.
+- **Owner decision (2026-12-22):** pull the DTOs into their own library referenced by **both**
+  `EnigmaNG.HardwareApi` and `GUI_App`. **Action:** create `EnigmaNG.HardwareContracts`
+  (net11.0 class library) holding the wire DTOs (`HardwareStatus`, `TelemetryReading`,
+  `ProgrammingStatus`, plus the new `SystemStats`) with explicit `[JsonPropertyName]` attributes
+  so the camelCase wire format (incl. the `i2CAddress` quirk, A-008) is defined once; both sides
+  reference it and the GUI-side duplicates are removed.
+- **Commit:** M3 commit `78c22e7` (duplication); shared library lands next.
 
 ## OPEN QUESTION — traversal semantics for stages placed AFTER the reflector
 
@@ -155,10 +172,15 @@
   traversal wherever it sits (consistent with "two passes through the plugboard").
 - **Alternative reading:** stages physically located after the reflector might be intended to
   be traversed ONCE (return side only).
-- **Action for owner:** confirm which semantics matches the physical machine; the simulator's
-  traversal loop is the single place this would change. Flagged here so the decision is visible
-  at review time.
-- **Status:** open (no commit needed — current behaviour is the M1 default).
+- **RESOLVED (owner, 2026-12-22):** the owner's plugboard is **one-way** by design; the two
+  available passes exist specifically to avoid the historical "can't encode the same letter
+  twice" short-circuit. Historical machines are mimicked by configuring both passes with
+  **opposing (inverse) wirings** and positioning them accordingly; custom builds may place the
+  passes at different points between keyboard and lampboard. This does not change the
+  simulator's traverse-everything-twice loop (each one-way pass is still traversed on both the
+  forward and return side); it changes the plugboard **wiring constraint** (see A-006: one-way
+  wirings allowed) and the historical **preset** (two inverse passes).
+- **Status:** resolved — fold into the plugboard model change (A-006).
 
 ## A-004 — Placeholder removal via `.recycle-bin\`
 

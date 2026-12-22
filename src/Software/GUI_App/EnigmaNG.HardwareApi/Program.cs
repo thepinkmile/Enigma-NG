@@ -30,6 +30,8 @@ app.MapGet("/api/hardware/status", (IHardwareService hw) => Results.Ok(hw.GetSta
 
 app.MapGet("/api/telemetry", (IHardwareService hw) => Results.Ok(hw.GetTelemetry()));
 
+app.MapGet("/api/system", (IHardwareService hw) => Results.Ok(hw.GetSystemStats()));
+
 app.MapGet("/api/configuration", (IHardwareService hw) =>
 {
     var config = hw.GetConfiguration();

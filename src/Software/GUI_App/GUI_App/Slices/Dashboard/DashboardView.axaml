@@ -133,15 +133,48 @@
                 <Border Grid.Column="0" Classes="panel" Margin="0,0,8,0">
                     <StackPanel>
                         <Grid ColumnDefinitions="*,Auto">
-                            <TextBlock Classes="panelTitle" Text="Thermal Monitor" />
+                            <TextBlock Classes="panelTitle" Text="System Health" />
                             <TextBlock Grid.Column="1" Text="{Binding ThermalSummary}" FontSize="11"
                                        Foreground="{StaticResource Accent}" HorizontalAlignment="Right" />
                         </Grid>
-                        <Border Background="{StaticResource CanvasBg}" CornerRadius="6" Height="120">
-                            <TextBlock Text="Temperature history chart lands with hardware telemetry (stand-in API has no thermal feed)."
-                                       FontSize="11" Foreground="{StaticResource MutedText}"
-                                       HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Margin="16" />
-                        </Border>
+
+                        <!-- Thermal readouts -->
+                        <UniformGrid Columns="2" Rows="1" Margin="0,0,0,12">
+                            <Border Background="{StaticResource CanvasBg}" CornerRadius="6" Padding="12" Margin="0,0,8,0">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="CPU" FontSize="11" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
+                                    <TextBlock Text="{Binding CpuTempText}" FontSize="22" FontWeight="Bold"
+                                               Foreground="{StaticResource Accent}" HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{StaticResource CanvasBg}" CornerRadius="6" Padding="12">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="eFuse" FontSize="11" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
+                                    <TextBlock Text="{Binding EfuseTempText}" FontSize="22" FontWeight="Bold"
+                                               Foreground="{StaticResource Accent}" HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <!-- CPU usage gauge -->
+                        <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,8">
+                            <TextBlock Grid.Column="0" Text="CPU" FontSize="11" Foreground="{StaticResource NavText}"
+                                       VerticalAlignment="Center" Width="36" />
+                            <ProgressBar Grid.Column="1" Value="{Binding CpuUsagePercent}" Maximum="100" Height="10" />
+                            <TextBlock Grid.Column="2" Text="{Binding CpuUsageText}" FontSize="11"
+                                       Foreground="{StaticResource Accent}" VerticalAlignment="Center"
+                                       Margin="8,0,0,0" Width="42" HorizontalAlignment="Right" />
+                        </Grid>
+
+                        <!-- RAM usage gauge -->
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <TextBlock Grid.Column="0" Text="RAM" FontSize="11" Foreground="{StaticResource NavText}"
+                                       VerticalAlignment="Center" Width="36" />
+                            <ProgressBar Grid.Column="1" Value="{Binding RamUsagePercent}" Maximum="100" Height="10" />
+                            <TextBlock Grid.Column="2" Text="{Binding RamUsageText}" FontSize="11"
+                                       Foreground="{StaticResource Accent}" VerticalAlignment="Center"
+                                       Margin="8,0,0,0" Width="92" HorizontalAlignment="Right" />
+                        </Grid>
                     </StackPanel>
                 </Border>
 

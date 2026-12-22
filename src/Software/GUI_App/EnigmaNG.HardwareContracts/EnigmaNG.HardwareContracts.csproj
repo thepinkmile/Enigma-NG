@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Description>Shared wire-format DTOs for the Enigma-NG hardware REST API, referenced by both EnigmaNG.HardwareApi (server) and GUI_App (client).</Description>
+  </PropertyGroup>
+
+</Project>

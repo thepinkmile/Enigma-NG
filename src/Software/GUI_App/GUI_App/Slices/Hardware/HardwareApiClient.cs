@@ -1,6 +1,7 @@
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
+using EnigmaNG.HardwareContracts;
 
 namespace GUI_App.Slices.Hardware;
 
@@ -37,12 +38,15 @@ public sealed class HardwareApiClient : IHardwareClient
         }
     }
 
-    public Task<HardwareStatusDto?> GetStatusAsync(CancellationToken cancellationToken = default) =>
-        _http.GetFromJsonAsync<HardwareStatusDto>("/api/hardware/status", Json, cancellationToken);
+    public Task<HardwareStatus?> GetStatusAsync(CancellationToken cancellationToken = default) =>
+        _http.GetFromJsonAsync<HardwareStatus>("/api/hardware/status", Json, cancellationToken);
 
-    public async Task<IReadOnlyList<TelemetryDto>> GetTelemetryAsync(CancellationToken cancellationToken = default) =>
-        await _http.GetFromJsonAsync<IReadOnlyList<TelemetryDto>>("/api/telemetry", Json, cancellationToken)
-        ?? Array.Empty<TelemetryDto>();
+    public async Task<IReadOnlyList<TelemetryReading>> GetTelemetryAsync(CancellationToken cancellationToken = default) =>
+        await _http.GetFromJsonAsync<IReadOnlyList<TelemetryReading>>("/api/telemetry", Json, cancellationToken)
+        ?? Array.Empty<TelemetryReading>();
+
+    public Task<SystemStats?> GetSystemStatsAsync(CancellationToken cancellationToken = default) =>
+        _http.GetFromJsonAsync<SystemStats>("/api/system", Json, cancellationToken);
 
     public async Task<string?> GetConfigurationAsync(CancellationToken cancellationToken = default)
     {
@@ -62,15 +66,15 @@ public sealed class HardwareApiClient : IHardwareClient
         return response.IsSuccessStatusCode;
     }
 
-    public Task<ProgrammingStatusDto> GetProgrammingStatusAsync(CancellationToken cancellationToken = default) =>
-        _http.GetFromJsonAsync<ProgrammingStatusDto>("/api/programming/status", Json, cancellationToken)
-            .ContinueWith(t => t.Result ?? new ProgrammingStatusDto(false, 0, null), cancellationToken);
+    public Task<ProgrammingStatus> GetProgrammingStatusAsync(CancellationToken cancellationToken = default) =>
+        _http.GetFromJsonAsync<ProgrammingStatus>("/api/programming/status", Json, cancellationToken)
+            .ContinueWith(t => t.Result ?? new ProgrammingStatus(false, 0, null), cancellationToken);
 
-    public async Task<ProgrammingStatusDto> StartProgrammingAsync(string target, CancellationToken cancellationToken = default)
+    public async Task<ProgrammingStatus> StartProgrammingAsync(string target, CancellationToken cancellationToken = default)
     {
         using var response = await _http.PostAsJsonAsync("/api/programming/start", new { target }, cancellationToken);
         response.EnsureSuccessStatusCode();
-        return await response.Content.ReadFromJsonAsync<ProgrammingStatusDto>(Json, cancellationToken)
-            ?? new ProgrammingStatusDto(false, 0, null);
+        return await response.Content.ReadFromJsonAsync<ProgrammingStatus>(Json, cancellationToken)
+            ?? new ProgrammingStatus(false, 0, null);
     }
 }

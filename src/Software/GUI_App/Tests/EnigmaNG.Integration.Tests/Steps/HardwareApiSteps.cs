@@ -179,4 +179,33 @@ public sealed class HardwareApiSteps : IDisposable
         Assert.False(_body!.RootElement.GetProperty("isProgramming").GetBoolean());
         Assert.Equal(0, _body.RootElement.GetProperty("progressPercent").GetDouble());
     }
+
+    private JsonElement SystemStats => _body!.RootElement;
+
+    [Then(@"the CPU temperature is between (.*) and (.*) degrees")]
+    public void ThenTheCpuTemperatureIsBetween(double min, double max)
+    {
+        Assert.InRange(SystemStats.GetProperty("cpuTempC").GetDouble(), min, max);
+    }
+
+    [Then(@"the eFuse temperature is between (.*) and (.*) degrees")]
+    public void ThenTheEfuseTemperatureIsBetween(double min, double max)
+    {
+        Assert.InRange(SystemStats.GetProperty("efuseTempC").GetDouble(), min, max);
+    }
+
+    [Then(@"the CPU usage is between (.*) and (.*) percent")]
+    public void ThenTheCpuUsageIsBetween(double min, double max)
+    {
+        Assert.InRange(SystemStats.GetProperty("cpuUsagePercent").GetDouble(), min, max);
+    }
+
+    [Then(@"the RAM usage is positive and below the total")]
+    public void ThenTheRamUsageIsPositiveAndBelowTheTotal()
+    {
+        var used = SystemStats.GetProperty("ramUsedMb").GetDouble();
+        var total = SystemStats.GetProperty("ramTotalMb").GetDouble();
+        Assert.True(used > 0, "RAM usage should be positive.");
+        Assert.True(used < total, "RAM usage should be below the total.");
+    }
 }
