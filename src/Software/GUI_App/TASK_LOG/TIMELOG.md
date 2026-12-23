@@ -55,3 +55,4 @@
 | 2026-12-23 | Round 36 (gate): Velopack repacked; Doxygen unchanged; **checkpoint 222** synced. Suite green: Models 70 / UI 29 / Integration 10. | This commit. |
 | 2026-12-23 | Punch-list round 37: **Steckerbrett socket grid is now interactive** — click two sockets to fit a cable (amber pending ring, burnt-orange cabled ring), click a cabled socket to remove it; text-pair editing retained; new UI test (30 UI green); hardware configuration screenshot recaptured. | This commit. |
 | 2026-12-23 | Round 40 (gate): **checkpoint 223** synced. Suite green: Models 70 / UI 30 / Integration 10. | This commit. |
+| 2026-12-23 | Punch-list round 41: **timeline marker selection highlight** — the selected event gets an amber ring + tinted backing and the tracks rebuild on selection; timeline screenshot recaptured. Suite green. | This commit. |

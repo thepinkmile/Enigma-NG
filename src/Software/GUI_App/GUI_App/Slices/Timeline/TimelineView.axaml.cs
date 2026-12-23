@@ -42,7 +42,7 @@ public partial class TimelineView : UserControl
         {
             vm.PropertyChanged += (_, args) =>
             {
-                if (args.PropertyName == nameof(TimelineViewModel.PixelsPerYear))
+                if (args.PropertyName is nameof(TimelineViewModel.PixelsPerYear) or nameof(TimelineViewModel.Selected))
                 {
                     Rebuild(vm);
                 }
@@ -229,11 +229,14 @@ public partial class TimelineView : UserControl
             stack.Children.Add(title);
         }
 
+        var isSelected = vm.Selected == evt;
         var marker = new Button
         {
             Content = stack,
-            Background = Brushes.Transparent,
-            BorderThickness = new Thickness(0),
+            Background = isSelected ? Brush.Parse("#3DFFB300") : Brushes.Transparent,
+            BorderBrush = isSelected ? Brush.Parse("#FFB300") : null,
+            BorderThickness = new Thickness(isSelected ? 1 : 0),
+            CornerRadius = new CornerRadius(10),
             Padding = new Thickness(4),
         };
         ToolTip.SetTip(marker, evt.Title);
