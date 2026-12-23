@@ -281,7 +281,10 @@ machine pipelines (Enigma I, M3/M4 naval, G, D, K, KD, Swiss-K, Tirpitz, Zählwe
 Railway K) plus the owner's custom Base64-64 set are loadable from the Configurations slice;
 the educational slices (History, Timeline, Map, Profiles, Configurations) are populated from
 the `src/Data` content library, and a **demo-telemetry** mode animates the dashboard gauges
-without hardware.
+without hardware. The 3D viewport supports drag-orbit, zoom, **tappable keys**, an
+**exploded view** with floating rotor drums and a slow idle drift; the educational screens
+add alliance filters (Map), zoomable ruler tracks (Timeline), a live profile search and
+wireframe-faithful list rails.
 
 * **Usage guide (with screenshots):** `src/Software/GUI_App/docs/USAGE.md`
 * **API documentation (Doxygen):** `src/Software/GUI_App/docs/api/html/index.html`
