@@ -6,18 +6,19 @@
 
 ---
 
-## Active workstream: Enigmatic app rebuild (autonomous week, checkpoint 214)
+## Active workstream: Enigmatic app rebuild (autonomous week, checkpoint 215)
 
 A parallel online session is executing the owner's GUI rebuild brief on branch
 `feature/ai-app-gen` (local commits only, deadline 2026-12-30 09:00 UTC). Read
-`.copilot\checkpoints\214-punchlist-round3-demo-telemetry-packaging-gate.md` (latest) and
-`.copilot\checkpoints\213-punchlist-profiles-history-ungate-3d-polish-dkm3-map.md` for the full
-state: Enigmatic rebrand + namespaces + .slnx + six-OS publish profiles, all owner-feedback UI
-fixes, software-rendered 3D Live Model, real screenshots in `docs/USAGE.md`, Doxygen API docs,
-Stryker baseline (harness anomaly documented) and Velopack packaging; punch-list rounds 1–3:
+`.copilot\checkpoints\215-pipelines-complete-kd-swissk-tirpitz-live-settings.md` (latest) and
+`.copilot\checkpoints\214-punchlist-round3-demo-telemetry-packaging-gate.md` for the full state:
+Enigmatic rebrand + namespaces + .slnx + six-OS publish profiles, all owner-feedback UI fixes,
+software-rendered 3D Live Model, real screenshots in `docs/USAGE.md`, Doxygen API docs,
+Stryker baseline (harness anomaly documented) and Velopack packaging; punch-list rounds 1–4:
 profiles repair/enrichment, History ungated to Educational, timeline/3D/settings polish,
-loadable D/K/M3 pipelines, library-rich map/timeline prose with period photos, demo-telemetry
-mode for visual demos. Session-specific logs live
+loadable pipelines for 11 historical machines (D/K/M3/KD/Swiss-K/Tirpitz included),
+library-rich map/timeline prose with period photos, demo-telemetry mode and live connection
+settings. Session-specific logs live
 in `src\Software\GUI_App\TASK_LOG\` (ASSUMPTIONS.md — next ID A-017; TIMELOG.md;
 CONTENT_INTEGRATION.md). Do not touch `feature/ai-app-gen` from launcher-lineage sessions; the
 rebuild session owns that branch until the deadline.
