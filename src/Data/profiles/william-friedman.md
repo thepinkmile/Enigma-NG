@@ -6,7 +6,7 @@
 | What | Russian-born American cryptologist; chief cryptanalyst of the US Army Signal Intelligence Service; broke the Japanese Purple cipher (1940); co-designed SIGABA with Frank Rowlett; coined the word "cryptanalysis"; considered the father of modern American cryptology |
 | When | 24 September 1891 – 2 November 1969 |
 | Where | Born: Kishinev, Russia (now Chișinău, Moldova) (47.0105°N, 28.8638°E); primary work: Arlington Hall, Virginia, USA (38.8799°N, 77.1142°W); later: National Security Agency, Fort Meade, Maryland (39.1075°N, 76.7702°W) |
-| Related | [SIGABA](../configurations/sigaba.md), [Purple cipher](../configurations/purple.md), [Frank Rowlett](frank-rowlett.md) |
+| Related | [SIGABA](../configurations/sigaba.md), [Purple cipher](../timeline/purple-cipher-1940.md), [Frank Rowlett](frank-rowlett.md) |
 
 ![William Friedman — official NSA portrait, public domain (US Government)](../images/william-friedman.jpg)
 

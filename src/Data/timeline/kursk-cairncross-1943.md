@@ -6,7 +6,7 @@
 | What | John Cairncross passes Bletchley Park Enigma decrypts of German operational plans for Operation Citadel (Battle of Kursk) to the Soviet Union — the Soviets use the intelligence to prepare the largest tank battle in history; the German offensive fails catastrophically, ceding strategic initiative in the East permanently to the USSR |
 | When | June–July 1943 |
 | Where | Kursk salient, USSR (approx. 51.7°N, 36.2°E); Bletchley Park, England (51.9975°N, 0.7406°W) |
-| Related | [Harry Hinsley](../profiles/harry-hinsley.md), [Ultra and battles](ultra-and-battles.md), [D-Day 1944](dday-1944.md) |
+| Related | [Harry Hinsley](../profiles/harry-hinsley.md), [Ultra and battles](../topics/bletchley-park-and-gccs.md), [D-Day 1944](dday-1944.md) |
 
 ## Background — Operation Citadel
 

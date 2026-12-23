@@ -6,7 +6,7 @@
 | What | British classical scholar and cryptanalyst; broke Italian Naval Enigma (Battle of Cape Matapan, 1941) and Abwehr Enigma (1941); GC&CS since WWI Room 40; last great cryptanalytic achievement completed while dying of lymphoma |
 | When | 23 July 1884 – 27 February 1943 |
 | Where | Born: Oxford, England, UK (51.7520°N, 1.2577°W); primary work: GC&CS Bletchley Park (51.9981°N, 0.7411°W) and Elmers School annexe; died: Courns Wood, Hughenden, Buckinghamshire, UK |
-| Related | [Alan Turing](alan-turing.md), [Mavis Lever Batey](mavis-lever-batey.md), [Marian Rejewski](marian-rejewski.md), [Battle of Cape Matapan](../timeline/battle-cape-matapan.md), [Abwehr Enigma broken](../timeline/abwehr-enigma-broken.md), [Spanish Civil War Enigma break 1937](../timeline/spanish-enigma-break-1937.md) |
+| Related | [Alan Turing](alan-turing.md), [Mavis Lever Batey](mavis-lever-batey.md), [Marian Rejewski](marian-rejewski.md), [Battle of Cape Matapan](../timeline/matapan-1941.md), [Abwehr Enigma broken](../timeline/abwehr-enigma-broken-1941.md), [Spanish Civil War Enigma break 1937](../timeline/spanish-enigma-break-1937.md) |
 
 ## Portrait
 

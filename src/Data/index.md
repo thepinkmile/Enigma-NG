@@ -6,7 +6,7 @@
 | What | Complete historical encryption dataset: pre-Enigma ciphers, Enigma variants, Allied equivalents, codebreakers, operators, and post-war legacy |
 | When | c. 700 BC — 2021 AD |
 | Where | Global — Ancient Judah, Sparta, Rome, Baghdad, Renaissance Italy, Napoleonic Europe, WWI, WWII, Cold War, and post-war Britain |
-| Related | All files in `profiles/`, `timeline/`, `configurations/`, `images/` |
+| Related | All files in `profiles/`, `timeline/`, `configurations/`, `topics/`, `images/` |
 
 ---
 
@@ -21,7 +21,7 @@
 
 ---
 
-## Profiles (35 files)
+## Profiles (36 files)
 
 ### Pre-Enigma Cipher Figures
 
@@ -59,6 +59,7 @@
 | ------ | ----- | ------ | ------- |
 | [Alan Turing](profiles/alan-turing.md) | Mathematician, Bombe designer, father of computer science | 1912–1954 | London/Bletchley/Manchester, England |
 | [Dilly Knox](profiles/dilly-knox.md) | Classical scholar; broke Abwehr Enigma; Knox's career spanned WWI Zimmermann to WWII Abwehr | 1884–1943 | London/Bletchley, England |
+| [Oliver Strachey](profiles/oliver-strachey.md) | Foreign Office cryptanalyst; headed Bletchley's ISOS section reading Double-Cross Abwehr traffic; co-broke Japanese naval attaché cipher (1934) | 1874–1960 | London/Bletchley/Ottawa |
 | [Mavis Lever Batey](profiles/mavis-lever-batey.md) | Classics student; broke Italian Enigma enabling Matapan | 1921–2013 | London/Bletchley, England |
 | [Gordon Welchman](profiles/gordon-welchman.md) | Mathematician; invented the diagonal board that made Bombes practical | 1906–1985 | Cambridge/Bletchley, England |
 | [Gustave Bertrand](profiles/gustave-bertrand.md) | French intelligence officer; bridge between Polish and British codebreakers | 1896–1976 | Paris, France |
@@ -217,6 +218,23 @@
 | File | Type |
 | ------ | ------ |
 | [Enigma-NG Custom](configurations/enigma-ng-custom.md) | Historical presets + novel educational configurations for this project |
+
+---
+
+## Topic Studies (6 files)
+
+Long-form thematic studies that connect events, machines and people across the
+library. Each follows the same metadata-table + prose + Sources format; every
+source lists its licence.
+
+| File | Topic | Period |
+| ---- | ----- | ------ |
+| [Bletchley Park and GC&CS](topics/bletchley-park-and-gccs.md) | The organisation behind British signals intelligence — Station X, the huts, the workforce, Ultra distribution, and the road to GCHQ | 1919–1946 |
+| [The Polish Cipher Bureau](topics/polish-cipher-bureau.md) | Where Enigma first fell — the 1932 break, the bomba and Zygalski sheets, the 1938 key changes, and the Pyry handover | 1919–1945 |
+| [Enigma in Operational Use](topics/enigma-in-operational-use.md) | Daily keys and shuffles, U-boat procedure and captures, the M4 blackout, and cipher security around D-Day deception | 1926–1945 |
+| [Typex and SIGABA](topics/allied-rotor-machines-typex-sigaba.md) | The Allied rotor machines never broken — British Typex, American SIGABA, and the Combined Cipher Machine | 1936–1950s |
+| [The Hebern Lineage](topics/hebern-lineage-and-esa.md) | Edward Hebern's rotor invention and the American machine tradition — ECVM, ESA, Secor and NL/SS | 1917–1960s |
+| [The Home Front](topics/home-front-and-civilian-context.md) | Women's services at Station X, recruitment and secrecy, and the blackout/rationing/conservation backdrop | 1939–1945 |
 
 ---
 

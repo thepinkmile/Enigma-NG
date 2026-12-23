@@ -6,7 +6,7 @@
 | What | British mathematician; head of Hut 6 (Army/Air Force Enigma); inventor of the Diagonal Board improvement to the Bombe; co-author of Enigma breaking with Turing; his 1982 book led to his security clearances being withdrawn |
 | When | 15 June 1906 – 8 October 1985 |
 | Where | Born: Fishponds, Bristol, England (51.4779°N, 2.5232°W); primary work: Bletchley Park, Buckinghamshire (51.9981°N, 0.7411°W); later: USA (MIT Lincoln Laboratory, MITRE Corporation) |
-| Related | [Alan Turing](alan-turing.md), [Dilly Knox](dilly-knox.md), [Bombe operational](../timeline/bombe-first-operational.md), [Bletchley Park establishment](../timeline/bletchley-park-establishment.md) |
+| Related | [Alan Turing](alan-turing.md), [Dilly Knox](dilly-knox.md), [Bombe operational](../timeline/bombe-operational-1940.md), [Bletchley Park establishment](../timeline/bletchley-park-1939.md) |
 
 ## Portrait
 

@@ -6,7 +6,7 @@
 | What | First major naval victory directly enabled by Enigma decrypts — British Mediterranean Fleet ambushes Italian cruisers and destroyers based on Bletchley Park intelligence, sinking three heavy cruisers and two destroyers; proof that signals intelligence could decide fleet engagements |
 | When | 27–29 March 1941 (battle); decrypts forwarded ~26 March 1941 |
 | Where | Cape Matapan, southern Greece (36.3933°N, 22.4883°E); Aegean/Mediterranean |
-| Related | [Alan Turing](../profiles/alan-turing.md), [Harry Hinsley](../profiles/harry-hinsley.md), [Enigma M3 Naval](../configurations/enigma-m3-naval.md), [Ultra and WWII battles](ultra-and-battles.md) |
+| Related | [Alan Turing](../profiles/alan-turing.md), [Harry Hinsley](../profiles/harry-hinsley.md), [Enigma M3 Naval](../configurations/enigma-m3-naval.md), [Ultra and WWII battles](../topics/bletchley-park-and-gccs.md) |
 
 ## The Intelligence
 

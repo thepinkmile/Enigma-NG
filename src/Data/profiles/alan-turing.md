@@ -6,7 +6,7 @@
 | What | Mathematician, logician, computer scientist; designed the Bombe to break Enigma; head of Hut 8 (Naval Enigma) 1940–1942; father of theoretical computer science and artificial intelligence |
 | When | 23 June 1912 – 7 June 1954 |
 | Where | Born: Maida Vale, London, UK (51.5230°N, 0.1919°W); primary work: Bletchley Park, Buckinghamshire, UK (51.9981°N, 0.7411°W); died: Wilmslow, Cheshire, UK (53.3270°N, 2.2300°W) |
-| Related | [Gordon Welchman](gordon-welchman.md), [Dilly Knox](dilly-knox.md), [Marian Rejewski](marian-rejewski.md), [Bletchley Park establishment](../timeline/bletchley-park-establishment.md), [Bombe operational](../timeline/bombe-first-operational.md), [M4 Naval Enigma broken](../timeline/m4-enigma-broken.md) |
+| Related | [Gordon Welchman](gordon-welchman.md), [Dilly Knox](dilly-knox.md), [Marian Rejewski](marian-rejewski.md), [Bletchley Park establishment](../timeline/bletchley-park-1939.md), [Bombe operational](../timeline/bombe-operational-1940.md), [M4 Naval Enigma broken](../timeline/m4-blackout-1942.md) |
 
 ![Alan Turing, c. 1951 — photo by Elliot & Fry (public domain)](../images/alan-turing.jpg)
 

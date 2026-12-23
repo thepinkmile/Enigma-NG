@@ -6,7 +6,7 @@
 | What | German electrical engineer; inventor of the Enigma machine; filed first Enigma patent February 1918; co-founded Chiffriermaschinen AG (ChiMaAG) 1923 |
 | When | 30 October 1878 – 13 May 1929 |
 | Where | Born: Frankfurt am Main, Germany (50.1109°N, 8.6821°E); primary work: Berlin, Germany (52.5200°N, 13.4050°E); died: Berlin (Schloss Charlottenburg vicinity — horse-drawn carriage accident) |
-| Related | [Hugo Koch](hugo-koch.md), [Willi Korn](willi-korn.md), [Enigma D Commercial](../configurations/enigma-d-commercial.md), [Enigma A and B](../configurations/enigma-a-and-b.md), [First Enigma Patent](../timeline/scherbius-enigma-patent.md) |
+| Related | [Hugo Koch](hugo-koch.md), [Willi Korn](willi-korn.md), [Enigma D Commercial](../configurations/enigma-d-commercial.md), [Enigma A and B](../configurations/enigma-a-and-b.md), [First Enigma Patent](../timeline/scherbius-patent-1918.md) |
 
 ![Arthur Scherbius, inventor of the Enigma machine (public domain)](../images/arthur-scherbius.jpg)
 

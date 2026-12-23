@@ -6,7 +6,7 @@
 | What | British cryptanalyst at Bletchley Park; broke Italian Naval Enigma leading to Battle of Cape Matapan (1941); broke critical Abwehr Enigma message (December 1941); later garden historian and author |
 | When | 5 May 1921 – 12 November 2013 |
 | Where | Born: Dulwich, London, England (51.4452°N, 0.0786°W); primary work: Bletchley Park / Elmers School, Buckinghamshire (51.9981°N, 0.7411°W) |
-| Related | [Dilly Knox](dilly-knox.md), [Alan Turing](alan-turing.md), [Battle of Cape Matapan](../timeline/battle-cape-matapan.md), [Abwehr Enigma broken](../timeline/abwehr-enigma-broken.md) |
+| Related | [Dilly Knox](dilly-knox.md), [Alan Turing](alan-turing.md), [Battle of Cape Matapan](../timeline/matapan-1941.md), [Abwehr Enigma broken](../timeline/abwehr-enigma-broken-1941.md) |
 
 ## Portrait
 
