@@ -102,10 +102,13 @@ The at-a-glance hardware state (wireframe 01):
 - **Live Telemetry** — two circular **ring gauges**: *Rotor Stack Power* (amber, INA219
   @ 0x45) and *Power Module* load (teal, INA219 @ 0x40). The arcs sweep with the live
   reading; the centre shows the value.
-- **Signal Encoder** — the KBD → CPLD → 30 Rotors → LAMP flow and encoder status.
+- **Signal Encoder** — the KBD → CPLD → 30 Rotors → LAMP flow, CPLD state, encoded-message
+  count and last-encode latency (demo-labelled while Demo telemetry is on; placeholders in
+  educational mode until the device API exposes encoder detail).
 - **System Health** — a **thermal history line graph** (CPU and eFuse temperatures over the
   last ~5 minutes, 35–85 °C) plus CPU and RAM usage gauges.
-- **Recent Activity** — the device event feed.
+- **Recent Activity** — the device event feed; with Demo telemetry on it fills with
+  timestamped synthetic entries (rotor tilt, CPLD heartbeat, key-event traces).
 
 Telemetry refreshes every second while the screen is visible.
 

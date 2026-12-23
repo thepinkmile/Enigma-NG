@@ -29,6 +29,11 @@ public sealed partial class DashboardViewModel : ObservableObject
     [ObservableProperty] private string _powerModuleDetail = "awaiting telemetry";
     [ObservableProperty] private string _encoderBadge = "Stand-in — encoder telemetry not wired";
 
+    // Signal-encoder detail (wireframe 01: CPLD state, message count, last encode).
+    [ObservableProperty] private string _cpldState = "○ Not polled";
+    [ObservableProperty] private string _encoderMessages = "— messages";
+    [ObservableProperty] private string _lastEncode = "—";
+
     // System-health gauges (thermal / CPU / RAM), driven by /api/system.
     [ObservableProperty] private string _thermalSummary = "No thermal data (stand-in API)";
     [ObservableProperty] private string _cpuTempText = "—";
@@ -198,6 +203,46 @@ public sealed partial class DashboardViewModel : ObservableObject
         RamUsagePercent = ramUsedMb / ramTotalMb * 100;
         RamUsageText = $"{ramUsedMb / 1024.0:0.0} GB / {ramTotalMb / 1024.0:0.0} GB (demo)";
         RamUsagePercentText = $"{RamUsagePercent:0.#}%";
+
+        SynthesiseDemoEncoder();
+        SynthesiseDemoActivity();
+    }
+
+    /// <summary>Demo signal-encoder detail: a steadily rising message count and a plausible
+    /// "last encode" latency, both labelled as demo.</summary>
+    private void SynthesiseDemoEncoder()
+    {
+        EncoderBadge = "Demo — All Systems Nominal";
+        CpldState = "● ON (demo)";
+        var messages = (long)(Environment.TickCount64 / 1000) % 100000;
+        EncoderMessages = $"{messages} messages (demo)";
+        var latencyMs = 9 + 5 * Math.Sin(Environment.TickCount64 / 3000.0);
+        LastEncode = $"{latencyMs:0}ms ago (demo)";
+    }
+
+    private readonly string[] _demoActivityTemplates =
+    [
+        "Rotor tilt position updated",
+        "Telemetry polling OK (200ms cycle)",
+        "RTC alarm set for next encode window",
+        "Plugboard pass A verified (64 contacts)",
+        "CPLD firmware heartbeat OK",
+        "Key event ENCODE 'R' -> lamp B",
+        "eFuse temperature within envelope",
+        "JTAG chain scan clean (3 devices)",
+    ];
+
+    /// <summary>Demo recent-activity feed: timestamped synthetic entries in the wireframe's
+    /// two-column feed, newest first and capped to the visible window.</summary>
+    private void SynthesiseDemoActivity()
+    {
+        var cycle = (int)(Environment.TickCount64 / 1000) % _demoActivityTemplates.Length;
+        var stamp = DateTime.Now.ToString("HH:mm:ss");
+        ActivityEntries.Insert(0, $"{stamp}  —  {_demoActivityTemplates[cycle]} (demo)");
+        while (ActivityEntries.Count > 6)
+        {
+            ActivityEntries.RemoveAt(ActivityEntries.Count - 1);
+        }
     }
 
     /// <summary>Appends a thermal sample, trims to the rolling window, and republishes the

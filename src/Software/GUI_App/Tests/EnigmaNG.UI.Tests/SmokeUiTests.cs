@@ -293,6 +293,12 @@ public class SmokeUiTests
             Assert.NotEmpty(vm.CpuHistory);
             Assert.InRange(vm.CpuUsagePercent, 0, 100);
             Assert.InRange(vm.RamUsagePercent, 0, 100);
+            Assert.Contains("Demo", vm.EncoderBadge);
+            Assert.Contains("demo", vm.CpldState);
+            Assert.Contains("messages", vm.EncoderMessages);
+            Assert.Contains("ago", vm.LastEncode);
+            Assert.NotEmpty(vm.ActivityEntries);
+            Assert.Contains(vm.ActivityEntries, e => e.Contains("(demo)"));
         }
         finally
         {
