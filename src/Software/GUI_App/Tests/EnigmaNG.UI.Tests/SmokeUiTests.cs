@@ -285,6 +285,29 @@ public class SmokeUiTests
     }
 
     [AvaloniaFact]
+    public void Configuration_SocketGrid_Toggles_Pairs()
+    {
+        var vm = new ConfigurationViewModel(new StubHardwareClient { Detected = false });
+
+        vm.ToggleSocket("A");
+        Assert.Equal("A", vm.PendingSocket);
+        vm.ToggleSocket("B");
+        Assert.Contains("A-B", vm.PlugboardPairs);
+        Assert.Null(vm.PendingSocket);
+
+        // Clicking a cabled socket removes its cable.
+        vm.ToggleSocket("A");
+        Assert.DoesNotContain("A-B", vm.PlugboardPairs);
+        Assert.Empty(vm.PlugboardPairs);
+
+        // Clicking the pending socket again cancels it.
+        vm.ToggleSocket("Z");
+        Assert.Equal("Z", vm.PendingSocket);
+        vm.ToggleSocket("Z");
+        Assert.Null(vm.PendingSocket);
+    }
+
+    [AvaloniaFact]
     public void Settings_ResetToDefaults_Restores_Documented_Values()
     {
         var previousUrl = HardwareConnectionSettings.Instance.BaseUrl;

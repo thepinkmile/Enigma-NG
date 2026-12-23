@@ -141,8 +141,8 @@
                 <Border Classes="panel">
                     <StackPanel>
                         <TextBlock Classes="sectionTitle" Text="PLUGBOARD CONFIGURATION — STECKERBRETT" />
-                        <TextBlock Text="Cable pairs (one entry per line, e.g. A-B). One-way passes; historical replicas use two opposing passes (M6)."
-                                   FontSize="10" Foreground="#3D6B60" Margin="0,0,0,8" />
+                        <TextBlock Text="Click two sockets to fit a cable, or click a cabled socket to remove it (pairs also editable as text, e.g. A-B). One-way passes; historical replicas use two opposing passes (M6)."
+                                   FontSize="10" Foreground="#3D6B60" Margin="0,0,0,8" TextWrapping="Wrap" />
                         <ItemsControl ItemsSource="{Binding PlugboardPairs}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate DataType="{x:Type x:String}">
@@ -162,13 +162,18 @@
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate DataType="{x:Type vm:ConfigurationViewModel+PlugboardSocket}">
-                                    <Border Width="26" Height="26" CornerRadius="13" Margin="2"
-                                            Background="{Binding Paired, Converter={x:Static controls:SocketPaletteConverter.Instance}, ConverterParameter=fill}"
-                                            BorderBrush="#005D4F" BorderThickness="1">
-                                        <TextBlock Text="{Binding Letter}" FontSize="10" FontWeight="Bold"
-                                                   Foreground="{Binding Paired, Converter={x:Static controls:SocketPaletteConverter.Instance}, ConverterParameter=text}"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                    </Border>
+                                    <Button Click="OnSocketClick" Tag="{Binding Letter}" Padding="0" Margin="2"
+                                            Width="26" Height="26" CornerRadius="13"
+                                            Background="Transparent" BorderThickness="0" Cursor="Hand"
+                                            ToolTip.Tip="{Binding Letter, StringFormat='Socket {0} — click to fit or remove a cable'}">
+                                        <Border Width="26" Height="26" CornerRadius="13"
+                                                Background="{Binding Paired, Converter={x:Static controls:SocketPaletteConverter.Instance}, ConverterParameter=fill}"
+                                                BorderBrush="{Binding Ring}" BorderThickness="1.5">
+                                            <TextBlock Text="{Binding Letter}" FontSize="10" FontWeight="Bold"
+                                                       Foreground="{Binding Paired, Converter={x:Static controls:SocketPaletteConverter.Instance}, ConverterParameter=text}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                    </Button>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>

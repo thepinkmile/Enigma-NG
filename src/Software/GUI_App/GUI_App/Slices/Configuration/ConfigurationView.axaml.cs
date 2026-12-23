@@ -10,6 +10,14 @@ public partial class ConfigurationView : UserControl
 {
     public ConfigurationView() => InitializeComponent();
 
+    private void OnSocketClick(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Avalonia.Controls.Button { Tag: string letter } && DataContext is ConfigurationViewModel vm)
+        {
+            vm.ToggleSocket(letter);
+        }
+    }
+
     private async void OnSave(object? sender, RoutedEventArgs e)
     {
         if (DataContext is ConfigurationViewModel vm)

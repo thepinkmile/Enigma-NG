@@ -120,10 +120,61 @@ public sealed partial class ConfigurationViewModel : ObservableObject
     /// <param name="Letter">Socket letter A–Z.</param>
     /// <param name="Paired">True when a cable is fitted to this socket.</param>
     /// <param name="Partner">The paired letter, when cabled.</param>
-    public sealed record PlugboardSocket(string Letter, bool Paired, string? Partner);
+    /// <param name="Pending">True when this socket is the first end of a cable being fitted.</param>
+    /// <param name="Ring">Socket ring brush (hex): amber while pending, burnt orange when cabled, teal when free.</param>
+    public sealed record PlugboardSocket(
+        string Letter, bool Paired, string? Partner, bool Pending = false, string Ring = "#005D4F");
 
     /// <summary>The 26 plugboard sockets with current cable state (visual grid data).</summary>
     public IReadOnlyList<PlugboardSocket> PlugboardSockets { get; private set; } = [];
+
+    /// <summary>First end of a cable being fitted via the socket grid (null when none).</summary>
+    [ObservableProperty] private string? _pendingSocket;
+
+    partial void OnPendingSocketChanged(string? value) => RebuildPlugboardSockets();
+
+    /// <summary>
+    /// Socket-grid editing: click a free socket to start a cable, click another free socket
+    /// to fit it, or click a cabled socket to remove its cable.
+    /// </summary>
+    public void ToggleSocket(string letter)
+    {
+        if (string.IsNullOrEmpty(letter) || letter.Length != 1)
+        {
+            return;
+        }
+
+        var ch = char.ToUpperInvariant(letter[0]);
+        if (ch is < 'A' or > 'Z')
+        {
+            return;
+        }
+
+        // A cabled socket removes its cable (and any pending end).
+        var fitted = PlugboardPairs.FirstOrDefault(p =>
+            p.Length == 3 && (char.ToUpperInvariant(p[0]) == ch || char.ToUpperInvariant(p[2]) == ch));
+        if (fitted is not null)
+        {
+            PlugboardPairs.Remove(fitted);
+            PendingSocket = null;
+            return;
+        }
+
+        if (PendingSocket is null)
+        {
+            PendingSocket = ch.ToString();
+            return;
+        }
+
+        if (PendingSocket[0] == ch)
+        {
+            PendingSocket = null; // re-clicking the pending socket cancels
+            return;
+        }
+
+        PlugboardPairs.Add($"{PendingSocket}-{ch}");
+        PendingSocket = null;
+    }
 
     private void RebuildPlugboardSockets()
     {
@@ -147,8 +198,12 @@ public sealed partial class ConfigurationViewModel : ObservableObject
             .. Enumerable.Range(0, 26).Select(i =>
             {
                 var letter = (char)('A' + i);
-                return new PlugboardSocket(letter.ToString(), paired.ContainsKey(letter),
-                    paired.TryGetValue(letter, out var partner) ? partner.ToString() : null);
+                var label = letter.ToString();
+                var pending = PendingSocket == label;
+                return new PlugboardSocket(label, paired.ContainsKey(letter),
+                    paired.TryGetValue(letter, out var partner) ? partner.ToString() : null,
+                    pending,
+                    pending ? "#FFB300" : paired.ContainsKey(letter) ? "#E65100" : "#005D4F");
             }),
         ];
     }
