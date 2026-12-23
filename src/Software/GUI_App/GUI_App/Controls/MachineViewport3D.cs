@@ -108,6 +108,18 @@ public sealed class MachineViewport3D : Control
     /// <summary>Raised when a tap (press without drag) lands on a 3D keyboard key.</summary>
     public event EventHandler<char>? KeyPressed;
 
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        _idleDrift.Start();
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnDetachedFromVisualTree(e);
+        _idleDrift.Stop();
+    }
+
     static MachineViewport3D()
     {
         AffectsRender<MachineViewport3D>(IsExplodedProperty);
@@ -122,9 +134,26 @@ public sealed class MachineViewport3D : Control
         InvalidateVisual();
     }
 
+    private readonly DispatcherTimer _idleDrift;
+
     public MachineViewport3D()
     {
         BuildEnigmaMesh();
+
+        // Slow idle drift so the machine reads as a live 3D object (suppressed by
+        // Settings → Reduce motion; paused while dragging).
+        _idleDrift = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(60) };
+        _idleDrift.Tick += (_, _) =>
+        {
+            if (_dragging || MotionPreference.ReducedMotion)
+            {
+                return;
+            }
+
+            _yaw += 0.0009;
+            InvalidateVisual();
+        };
+
         _releaseTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(180) };
         _releaseTimer.Tick += (_, _) =>
         {
