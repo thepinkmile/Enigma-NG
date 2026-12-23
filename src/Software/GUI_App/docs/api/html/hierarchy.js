@@ -9,9 +9,12 @@ var hierarchy =
     [ "ThePinkMile.Enigmatic.Models.IRotorVariant", "interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant.html", [
       [ "ThePinkMile.Enigmatic.Models.Alpha26HistoricalVariant", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant.html", null ],
       [ "ThePinkMile.Enigmatic.Models.Base6464Variant", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant.html", null ],
+      [ "ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26KdVariant", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_kd_variant.html", null ],
       [ "ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26M3NavalVariant", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m3_naval_variant.html", null ],
       [ "ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26M4NavalVariant", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_m4_naval_variant.html", null ],
       [ "ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26RailwayVariant", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_railway_variant.html", null ],
+      [ "ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26SwissKVariant", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_swiss_k_variant.html", null ],
+      [ "ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26TirpitzVariant", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_tirpitz_variant.html", null ],
       [ "ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26ZaehlwerkVariant", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant.html", null ],
       [ "ThePinkMile.Enigmatic.Models.Numeric10Variant", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant.html", null ]
     ] ],

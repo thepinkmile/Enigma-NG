@@ -236,6 +236,8 @@ PrintWindow harness (no extra tooling needed):
    `--demo-telemetry` additionally enables synthetic dashboard telemetry for visual demos.
 3. Capture the window with `PrintWindow` (`PW_RENDERFULLCONTENT`) and save the PNG under
    `docs\images\` with the filename used by the matching `![...](images/...)` reference.
+   **Configuration** is hardware-gated: start `EnigmaNG.HardwareApi.exe` first, otherwise the
+   deep-link falls back to the No-Hardware dashboard.
    The harness script used for the current captures is kept at
    `%TEMP%\enigmatic-capture.ps1` (PowerShell; loops the nine screens, ~7 s each).
 

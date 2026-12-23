@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/Variants.cs" line="131" column="19" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="131" bodyend="-1"/>
+        <location file="EnigmaNG.Models/Variants.cs" line="134" column="19" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="134" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1a6dbfe9fd746901636d0950ef5ec92ba6" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>string</type>
@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/Variants.cs" line="132" column="19" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="132" bodyend="-1"/>
+        <location file="EnigmaNG.Models/Variants.cs" line="135" column="19" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="135" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1ad91aa51cb106a698c0d0721bc8a90c28" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref></type>
@@ -50,7 +50,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/Variants.cs" line="133" column="28" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="133" bodyend="-1"/>
+        <location file="EnigmaNG.Models/Variants.cs" line="136" column="28" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="136" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1a9505e4b5ed89bb08b4eb39a4b27699ed" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5792625e158dc7792cbbdc5761f8a724" kindref="member">RotorWiringInfo</ref> &gt;</type>
@@ -74,7 +74,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/Variants.cs" line="135" column="26" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="135" bodyend="135"/>
+        <location file="EnigmaNG.Models/Variants.cs" line="138" column="26" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="138" bodyend="138"/>
       </memberdef>
       <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1af3bb1cceda144683f0f005d9217cf129" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a1bd9f64bbe721c20c4b3e4fe0cb26ed6" kindref="member">ReflectorWiringInfo</ref> &gt;</type>
@@ -96,7 +96,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/Variants.cs" line="144" column="26" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="144" bodyend="144"/>
+        <location file="EnigmaNG.Models/Variants.cs" line="147" column="26" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="147" bodyend="147"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -118,7 +118,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/Variants.cs" line="151" column="28" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="151" bodyend="151"/>
+        <location file="EnigmaNG.Models/Variants.cs" line="154" column="28" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="154" bodyend="154"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -150,7 +150,7 @@
         <link refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant"/>
       </node>
     </collaborationgraph>
-    <location file="EnigmaNG.Models/Variants.cs" line="129" column="7" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="130" bodyend="152"/>
+    <location file="EnigmaNG.Models/Variants.cs" line="132" column="7" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="133" bodyend="155"/>
     <listofallmembers>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1ad91aa51cb106a698c0d0721bc8a90c28" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Alpha26HistoricalVariant</scope><name>Alphabet</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1a0f609bc0507aabf0f1d5fce8ba990020" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Alpha26HistoricalVariant</scope><name>DefaultStepping</name></member>

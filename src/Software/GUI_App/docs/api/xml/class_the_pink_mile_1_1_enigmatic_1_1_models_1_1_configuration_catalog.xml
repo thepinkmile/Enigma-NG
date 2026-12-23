@@ -63,6 +63,51 @@
         </inbodydescription>
         <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="15" column="25" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="15" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a9529b070cfd240c0c8858fed50134f88" prot="public" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.Models.ConfigurationCatalog.KdVariantId</definition>
+        <argsstring></argsstring>
+        <name>KdVariantId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.ConfigurationCatalog.KdVariantId</qualifiedname>
+        <initializer>= &quot;enigma-kd&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="16" column="25" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a9414cc80dac1cd93f54c31899efb52ec" prot="public" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.Models.ConfigurationCatalog.SwissKVariantId</definition>
+        <argsstring></argsstring>
+        <name>SwissKVariantId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.ConfigurationCatalog.SwissKVariantId</qualifiedname>
+        <initializer>= &quot;enigma-k-swiss&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="17" column="25" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a0bf27d5b4fd8a32cc2443c25ccc3f034" prot="public" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.Models.ConfigurationCatalog.TirpitzVariantId</definition>
+        <argsstring></argsstring>
+        <name>TirpitzVariantId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.ConfigurationCatalog.TirpitzVariantId</qualifiedname>
+        <initializer>= &quot;enigma-t-tirpitz&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="18" column="25" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a175f66a8464a173ba44936b0ec19e21f" prot="public" static="yes" mutable="no">
         <type>const string</type>
         <definition>const string ThePinkMile.Enigmatic.Models.ConfigurationCatalog.ZaehlwerkVariantId</definition>
@@ -76,7 +121,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="16" column="25" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="16" bodyend="-1"/>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="19" column="25" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="19" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1afbf388f8f62b7912ceacfef834e12042" prot="public" static="yes" mutable="no">
         <type>const string</type>
@@ -91,7 +136,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="17" column="25" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="17" bodyend="-1"/>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="20" column="25" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="20" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="property">
@@ -109,7 +154,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="20" column="33" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="20" bodyend="20"/>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="23" column="33" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="23" bodyend="23"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -125,7 +170,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="22" column="34" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="22" bodyend="69"/>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="25" column="34" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="25" bodyend="75"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1af798fa4babf2f459d17127c398adc0b7" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref></type>
@@ -139,7 +184,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="71" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="71" bodyend="87"/>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="77" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="77" bodyend="93"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a83f59f25149f0112592754e93e0a8705" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref></type>
@@ -153,7 +198,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="89" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="89" bodyend="106"/>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="95" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="95" bodyend="112"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a23207149cd316875611c604098ab5aa7" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref></type>
@@ -167,7 +212,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="108" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="108" bodyend="123"/>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="114" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="114" bodyend="129"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a3a0524e77b15eca44ad4f5eddd76d444" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref></type>
@@ -181,7 +226,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="125" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="125" bodyend="140"/>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="131" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="131" bodyend="146"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a7e480bc130b76bf699c7e2e354dd9fcf" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref></type>
@@ -195,7 +240,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="142" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="142" bodyend="157"/>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="148" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="148" bodyend="163"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1ad9bb1e242fb6cfc62db01e29c15b5173" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref></type>
@@ -209,7 +254,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="159" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="159" bodyend="175"/>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="165" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="165" bodyend="181"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a8ff53487541366920a006ac16ccc7cd3" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref></type>
@@ -223,7 +268,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="177" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="177" bodyend="192"/>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="183" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="183" bodyend="198"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1afac1831f12a898521b51d814d8a89a68" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref></type>
@@ -237,7 +282,49 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="194" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="194" bodyend="209"/>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="200" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="200" bodyend="215"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a0857170a4624cfee731b0722bb1b86c5" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref></type>
+        <definition>static MachineDefinition ThePinkMile.Enigmatic.Models.ConfigurationCatalog.EnigmaKd</definition>
+        <argsstring>()</argsstring>
+        <name>EnigmaKd</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.ConfigurationCatalog.EnigmaKd</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="217" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="217" bodyend="232"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1aaf97f0537ec4018fcbdf2674fdd85dba" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref></type>
+        <definition>static MachineDefinition ThePinkMile.Enigmatic.Models.ConfigurationCatalog.EnigmaSwissK</definition>
+        <argsstring>()</argsstring>
+        <name>EnigmaSwissK</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.ConfigurationCatalog.EnigmaSwissK</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="234" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="234" bodyend="249"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1ad5411515a13516cb0b3bb5c43554d85f" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref></type>
+        <definition>static MachineDefinition ThePinkMile.Enigmatic.Models.ConfigurationCatalog.EnigmaTirpitz</definition>
+        <argsstring>()</argsstring>
+        <name>EnigmaTirpitz</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.ConfigurationCatalog.EnigmaTirpitz</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="251" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="251" bodyend="271"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a859c045c05b6b26c451cf2de5eadad61" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref></type>
@@ -279,7 +366,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="211" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="211" bodyend="253"/>
+        <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="273" column="38" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="273" bodyend="315"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -287,7 +374,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="10" column="15" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="11" bodyend="254"/>
+    <location file="EnigmaNG.Models/ConfigurationCatalog.cs" line="10" column="15" bodyfile="EnigmaNG.Models/ConfigurationCatalog.cs" bodystart="11" bodyend="316"/>
     <listofallmembers>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a7399bbe633a4092bb9902caf5bb95273" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>All</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1aadf275a2b4bb1a3c9b2a08d9d6ca8bac" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>BuildAll</name></member>
@@ -297,14 +384,20 @@
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a23207149cd316875611c604098ab5aa7" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>EnigmaGAbwehr</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1af798fa4babf2f459d17127c398adc0b7" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>EnigmaIWehrmacht</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1afac1831f12a898521b51d814d8a89a68" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>EnigmaKCommercial</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a0857170a4624cfee731b0722bb1b86c5" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>EnigmaKd</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a7e480bc130b76bf699c7e2e354dd9fcf" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>EnigmaKRailway</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1ad9bb1e242fb6cfc62db01e29c15b5173" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>EnigmaM3Naval</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a83f59f25149f0112592754e93e0a8705" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>EnigmaM4Naval</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1aaf97f0537ec4018fcbdf2674fdd85dba" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>EnigmaSwissK</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1ad5411515a13516cb0b3bb5c43554d85f" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>EnigmaTirpitz</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a3a0524e77b15eca44ad4f5eddd76d444" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>EnigmaZaehlwerkA28</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a536b2e151c03981fe7072df2aaa7b791" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>HistoricalVariantId</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a9529b070cfd240c0c8858fed50134f88" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>KdVariantId</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a92cba45a40c46ebc662fd4579fd74fac" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>M3VariantId</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1af97d2f7941938900c41e734871d3e88f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>M4VariantId</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1afbf388f8f62b7912ceacfef834e12042" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>RailwayVariantId</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a9414cc80dac1cd93f54c31899efb52ec" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>SwissKVariantId</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a0bf27d5b4fd8a32cc2443c25ccc3f034" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>TirpitzVariantId</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog_1a175f66a8464a173ba44936b0ec19e21f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::ConfigurationCatalog</scope><name>ZaehlwerkVariantId</name></member>
     </listofallmembers>
   </compounddef>

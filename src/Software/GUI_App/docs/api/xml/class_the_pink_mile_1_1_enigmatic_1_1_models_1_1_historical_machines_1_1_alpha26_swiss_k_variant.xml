@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_swiss_k_variant" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Models::HistoricalMachines::Alpha26SwissKVariant</compoundname>
+    <basecompoundref refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant" prot="public" virt="non-virtual">ThePinkMile.Enigmatic.Models.IRotorVariant</basecompoundref>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_swiss_k_variant_1ab2d5d3e670fa0d0562f3e7dbdc5fbaf4" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26SwissKVariant.Id</definition>
+        <argsstring></argsstring>
+        <name>Id</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26SwissKVariant.Id</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1aa288276fe1e0cacef1e4501b8d58808d">Id</reimplements>
+        <briefdescription>
+<para>Stable variant id (e.g. &quot;enigma-alpha26-historical&quot;). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/HistoricalMachines.cs" line="121" column="23" bodyfile="EnigmaNG.Models/HistoricalMachines.cs" bodystart="121" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_swiss_k_variant_1a75081b0133747044964709c0acfe089a" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26SwissKVariant.Name</definition>
+        <argsstring></argsstring>
+        <name>Name</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26SwissKVariant.Name</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a8b69619f4618360d6262b23c1fe3c583">Name</reimplements>
+        <briefdescription>
+<para>Display name. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/HistoricalMachines.cs" line="122" column="23" bodyfile="EnigmaNG.Models/HistoricalMachines.cs" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_swiss_k_variant_1a88264adeccbd7b6b6b434b22442e9997" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref></type>
+        <definition>MachineAlphabet ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26SwissKVariant.Alphabet</definition>
+        <argsstring></argsstring>
+        <name>Alphabet</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26SwissKVariant.Alphabet</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1aac27d82368193fba3d75e3d3d3c67ae4">Alphabet</reimplements>
+        <briefdescription>
+<para>The value domain this variant operates over. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/HistoricalMachines.cs" line="123" column="32" bodyfile="EnigmaNG.Models/HistoricalMachines.cs" bodystart="123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_swiss_k_variant_1a3d5fc34216cd9d8d1dd092b413da4735" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5792625e158dc7792cbbdc5761f8a724" kindref="member">RotorWiringInfo</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;RotorWiringInfo&gt; ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26SwissKVariant.Rotors</definition>
+        <argsstring></argsstring>
+        <name>Rotors</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26SwissKVariant.Rotors</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a13bea0453beb465cb5b7d1c3d5fd1415">Rotors</reimplements>
+        <initializer>=
+        [
+            new(&quot;I&quot;, &quot;I&quot;, <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1aef24bf33be34aca5779b82c6c2430011" kindref="member">Wiring.FromCharacterMap</ref>(&quot;PEZUOHXSCVFMTBGLRINQJWAYDK&quot;, <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ad193dd2be8a9ec72458b0a79765a50e2" kindref="member">MachineAlphabet.Alpha26</ref>), 24 ),
+            new(&quot;II&quot;, &quot;II&quot;, <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1aef24bf33be34aca5779b82c6c2430011" kindref="member">Wiring.FromCharacterMap</ref>(&quot;ZOUESYDKFWPCIQXHMVBLGNJRAT&quot;, <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ad193dd2be8a9ec72458b0a79765a50e2" kindref="member">MachineAlphabet.Alpha26</ref>), 4 ),
+            new(&quot;III&quot;, &quot;III&quot;, <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1aef24bf33be34aca5779b82c6c2430011" kindref="member">Wiring.FromCharacterMap</ref>(&quot;EHRVXGAOBQUSIMZFLYNWKTPDJC&quot;, <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ad193dd2be8a9ec72458b0a79765a50e2" kindref="member">MachineAlphabet.Alpha26</ref>), 13 ),
+        ]</initializer>
+        <briefdescription>
+<para>The variant&apos;s rotor wiring catalogue. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/HistoricalMachines.cs" line="125" column="30" bodyfile="EnigmaNG.Models/HistoricalMachines.cs" bodystart="125" bodyend="125"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_swiss_k_variant_1af301b7fe9d3dedebc03647e88089a0f5" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a1bd9f64bbe721c20c4b3e4fe0cb26ed6" kindref="member">ReflectorWiringInfo</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;ReflectorWiringInfo&gt; ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26SwissKVariant.Reflectors</definition>
+        <argsstring></argsstring>
+        <name>Reflectors</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26SwissKVariant.Reflectors</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a8175b3f1c0467631e9575afb5c8cf035">Reflectors</reimplements>
+        <initializer>=
+        [
+            new(&quot;UKW-Commercial&quot;, &quot;Commercial UKW (unchanged)&quot;,
+                Wiring.FromCharacterMap(&quot;IMETCGFRAYSQBZXWLHKDVUPOJN&quot;, <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ad193dd2be8a9ec72458b0a79765a50e2" kindref="member">MachineAlphabet.Alpha26</ref>)),
+        ]</initializer>
+        <briefdescription>
+<para>The variant&apos;s reflector catalogue (may be empty). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/HistoricalMachines.cs" line="132" column="30" bodyfile="EnigmaNG.Models/HistoricalMachines.cs" bodystart="132" bodyend="132"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_swiss_k_variant_1ab868ffb4a102b5d4c38cd3218b83be9a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set" kindref="compound">SteppingRuleSet</ref></type>
+        <definition>SteppingRuleSet ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26SwissKVariant.DefaultStepping</definition>
+        <argsstring>(int rotorCount)</argsstring>
+        <name>DefaultStepping</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26SwissKVariant.DefaultStepping</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant_1a54a5017a72deb291a08b20bd2d80487e">DefaultStepping</reimplements>
+        <param>
+          <type>int</type>
+          <declname>rotorCount</declname>
+        </param>
+        <briefdescription>
+<para>Default stepping rules for a machine built from this variant with the given rotor count. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.Models/HistoricalMachines.cs" line="138" column="32" bodyfile="EnigmaNG.Models/HistoricalMachines.cs" bodystart="138" bodyend="138"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Swiss-K variant: Air Force rotors I–III + commercial UKW. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26SwissKVariant</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_swiss_k_variant"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>ThePinkMile.Enigmatic.Models.IRotorVariant</label>
+        <link refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Models.HistoricalMachines.Alpha26SwissKVariant</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_swiss_k_variant"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>ThePinkMile.Enigmatic.Models.IRotorVariant</label>
+        <link refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant"/>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.Models/HistoricalMachines.cs" line="119" column="11" bodyfile="EnigmaNG.Models/HistoricalMachines.cs" bodystart="120" bodyend="139"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_swiss_k_variant_1a88264adeccbd7b6b6b434b22442e9997" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::HistoricalMachines::Alpha26SwissKVariant</scope><name>Alphabet</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_swiss_k_variant_1ab868ffb4a102b5d4c38cd3218b83be9a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::HistoricalMachines::Alpha26SwissKVariant</scope><name>DefaultStepping</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_swiss_k_variant_1ab2d5d3e670fa0d0562f3e7dbdc5fbaf4" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::HistoricalMachines::Alpha26SwissKVariant</scope><name>Id</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_swiss_k_variant_1a75081b0133747044964709c0acfe089a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::HistoricalMachines::Alpha26SwissKVariant</scope><name>Name</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_swiss_k_variant_1af301b7fe9d3dedebc03647e88089a0f5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::HistoricalMachines::Alpha26SwissKVariant</scope><name>Reflectors</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_swiss_k_variant_1a3d5fc34216cd9d8d1dd092b413da4735" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::HistoricalMachines::Alpha26SwissKVariant</scope><name>Rotors</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

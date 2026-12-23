@@ -64,7 +64,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="GUI_App/App.axaml.cs" line="57" column="36" bodyfile="GUI_App/App.axaml.cs" bodystart="57" bodyend="89"/>
+        <location file="GUI_App/App.axaml.cs" line="57" column="36" bodyfile="GUI_App/App.axaml.cs" bodystart="57" bodyend="92"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -93,7 +93,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="GUI_App/App.axaml.cs" line="19" column="15" bodyfile="GUI_App/App.axaml.cs" bodystart="20" bodyend="90"/>
+    <location file="GUI_App/App.axaml.cs" line="19" column="15" bodyfile="GUI_App/App.axaml.cs" bodystart="20" bodyend="93"/>
     <listofallmembers>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_app_1afb29264b84361046770fa49182f658ef" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::App</scope><name>BuildServices</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_app_1ac678c1d5f0a3d3804cc65a13d864ac74" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::App</scope><name>Initialize</name></member>
