@@ -93,7 +93,8 @@ public sealed partial class TimelineViewModel : ObservableObject
         new(1937, "Enigma K commercial sales", "The plugboard-less commercial Enigma K is sold to Austria, Spain, Italy, Sweden and Croatia; Dilly Knox and Mavis Lever break it in the Spanish Civil War on 24 April 1937.", Theater.German),
         new(1942, "Enigma M4 Kriegsmarine", "The four-rotor M4 with the thin 'Greek wheel' Beta enters U-boat service (blackout 1 February 1942); the ten-month Shark blackout prompts a massive Allied re-attack.", Theater.German,
             "enigma-m4-naval.jpg", "Enigma M4 four-rotor machine with thin Greek wheel", "Bundesarchiv / CC BY-SA, via Wikimedia Commons"),
-        new(1944, "Procedure tightening", "German operators shrink the key space through procedural changes late in the war; the structural reflector weakness — no letter ever enciphers to itself — remains the crack the Allies exploit.", Theater.German),
+        new(1944, "Procedure tightening", "German operators shrink the key space through procedural changes late in the war; the structural reflector weakness — no letter ever enciphers to itself — remains the crack the Allies exploit.", Theater.German,
+            "enigma-plugboard-separate.jpg", "Enigma Steckerbrett (plugboard), National Cryptologic Museum", "CC0 (Wikimedia Commons)"),
     ];
 
     public IReadOnlyList<TimelineEvent> AsiaPacific { get; } =
