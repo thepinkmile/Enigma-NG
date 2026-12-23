@@ -218,3 +218,4 @@ Checkpoints are listed in chronological order. Checkpoint 1 is the oldest, highe
 | 211 | Enigmatic rebuild: owner-feedback fixes, 3D Live Model, screenshots, Doxygen, Stryker/Velopack | 211-enigmatic-rebuild-3d-model-docs-packaging.md |
 | 212 | Wireframe-fidelity passes 2-3: per-machine History, configuration panels, icon, gauges | 212-wireframe-fidelity-passes-history-config-icon.md |
 | 213 | Owner punch-list round: profiles repair, History ungate, timeline/3D polish, D-K-M3 pipelines, map prose | 213-punchlist-profiles-history-ungate-3d-polish-dkm3-map.md |
+| 214 | Punch-list round 3 + verification/packaging gate (demo telemetry, timeline photos, publishes, vpk repack) | 214-punchlist-round3-demo-telemetry-packaging-gate.md |
