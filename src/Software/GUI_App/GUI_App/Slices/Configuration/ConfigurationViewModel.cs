@@ -84,7 +84,8 @@ public sealed partial class ConfigurationViewModel : ObservableObject
     public RotorSlotViewModel MiddleRotor { get; } = new("II");
     public RotorSlotViewModel SlowRotor { get; } = new("I");
 
-    /// <summary>Plugboard cable pairs as "A-B" labels (stand-in editor; full Steckerbrett later).</summary>
+    /// <summary>Plugboard cable pairs as "A-B" labels; edited through the interactive
+    /// Steckerbrett socket grid (<see cref="ToggleSocket"/>).</summary>
     public ObservableCollection<string> PlugboardPairs { get; } = [];
 
     /// <summary>Saved components drawer contents (Custom mode).</summary>

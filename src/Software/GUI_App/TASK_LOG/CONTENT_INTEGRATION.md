@@ -108,15 +108,18 @@ Until this is decided, the Timeline view keeps its curated milestone set.
 - Library: **complete and rich** — and grown during the rebuild: researched events added for
   PURPLE/Magic (1940), Banburismus (1941), Colossus/Tunny (1943-44) and Midway/JN-25 (1942).
 - In-app surfacing: **Profiles done** (full biographies via `Content/profiles.json` +
-  `ProfileLibrary`, 33 profiles incl. Tutte, Flowers and Grotjan). **Timeline partially done** — the curated three-track set
-  was enriched with library-sourced dates/facts (34 events incl. the new research); full
-  runtime library loading still awaits the §4 theatre-tagging decision. **Map** gained pins
-  for the new events (Dollis Hill, Washington D.C.); per-location event lists remain open.
-  **Configurations** lists every library-documented historical machine (16 entries) with
-  period photographs, setup chains and rotor-spec tables; per-machine prose dossiers live in
-  the History slice. Enigma D, K, M3, KD, Swiss-K and Tirpitz now carry **loadable
-  pipelines**; the Enigma Z wirings are documented but its driven UKW is not an involution
-  (the model's reflector contract requires one), and the 28-contact A&B/C machines plus the
-  TypeX/SIGABA/NEMA/CCM families stay descriptive until modelable wirings exist.
+  `ProfileLibrary`, 33 profiles incl. Tutte, Flowers and Grotjan; live name/role search;
+  20 portraits, the rest manifest-researched as licence-unavailable). **Timeline** carries
+  40+ curated three-track events with library-sourced dates/facts and period photographs
+  (15 events); full runtime library loading still awaits the §4 theatre-tagging decision.
+  **Map done** — 15 locations with enriched descriptions, related-timeline-event
+  cross-references, alliance filters and centre-on-select camera.
+  **Configurations** lists every library-documented historical machine (19 entries) with
+  period photographs (incl. Typex Mark XXII and SIGABA M-134-C, CC-licensed), setup chains
+  and rotor-spec tables; per-machine prose dossiers (11 machines) live in the History
+  slice. Enigma D, K, M3, KD, Swiss-K and Tirpitz carry **loadable pipelines**; the Enigma
+  Z wirings are documented but its driven UKW is not an involution (the model's reflector
+  contract requires one), and the 28-contact A&B/C machines plus the TypeX/SIGABA/NEMA/CCM
+  families stay descriptive until modelable wirings exist.
 - No library content was rewritten; the library is used read-only as the source of truth
   (new events follow its format and citation conventions).
