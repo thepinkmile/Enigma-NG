@@ -697,6 +697,85 @@
    ]
   },
   {
+   "id": "edward-hebern",
+   "name": "Edward Hebern",
+   "role": "American electrical engineer and inventor of the first electromechanical rotor cipher machine (patented 1921, built 1922)",
+   "when": "Born 15 October 1881; died 26 January 1952",
+   "where": "Born: Monticello, Indiana, USA; worked: San Francisco / Oakland, California, USA; Hebern Cryptographic Machine Company, Oakland",
+   "image": null,
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Portrait",
+     "heading": true
+    },
+    {
+     "text": "No freely licensed portrait is known to exist in the content library. Possible avenues for rights-holder contact:",
+     "heading": false
+    },
+    {
+     "text": "• US Naval History and Heritage Command (ECVM service records)",
+     "heading": false
+    },
+    {
+     "text": "• Oakland, California local archives (Hebern Cryptographic Machine Company records)",
+     "heading": false
+    },
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Edward Herber Hebern was born in Monticello, Indiana, in 1881 and trained as an electrical engineer. Working from concepts of electrical substitution dating back to the telegraph era — and independently of the European rotor inventors — he designed what is generally recognised as the first electromechanical rotor cipher machine.",
+     "heading": false
+    },
+    {
+     "text": "The Hebern Rotor Machine (1917–1927)",
+     "heading": true
+    },
+    {
+     "text": "Hebern began development around 1917 and filed his landmark patent in 1921 (US 1,392,305, granted later that decade family of patents covering rotor cipher machines). His machine used a series of wired rotor discs that substituted letters electrically, with the rotors stepping to change the substitution alphabet — the essential rotor-machine principle that the German Enigma used in a different mechanical form.",
+     "heading": false
+    },
+    {
+     "text": "Hebern's early machines had weaknesses (notably a reciprocal circuit that leaked information), and his company struggled commercially. The US Navy nevertheless bought into the concept: the ECVM (Electro Cryptographic Version of the Hebern Machine) entered US Navy service in the late 1920s and remained in use, with modifications, into the 1930s.",
+     "heading": false
+    },
+    {
+     "text": "Legacy",
+     "heading": true
+    },
+    {
+     "text": "Hebern's significance is less about any single machine than about the tradition he opened:",
+     "heading": false
+    },
+    {
+     "text": "• He proved rotor substitution machines were buildable, years before Enigma reached market.",
+     "heading": false
+    },
+    {
+     "text": "• The US Navy's ECVM line grew from his work and fed the personnel and institutional knowledge",
+     "heading": false
+    },
+    {
+     "text": "that produced the later American machines — most famously the SIGABA, whose SIGGOO stepping (Frank Rowlett) made it unbreakable in the field during the Second World War.",
+     "heading": false
+    },
+    {
+     "text": "• His patents and public demonstrations forced the European inventors' designs into a",
+     "heading": false
+    },
+    {
+     "text": "competitive, patent-laden field.",
+     "heading": false
+    },
+    {
+     "text": "Hebern died in 1952, largely unrecognized in his lifetime — a pattern shared by several early cipher-machine pioneers.",
+     "heading": false
+    }
+   ]
+  },
+  {
    "id": "edward-travis",
    "name": "Edward Travis",
    "role": "Head of the Government Code and Cypher School (GC&CS) / GCHQ from February 1942 to 1952",

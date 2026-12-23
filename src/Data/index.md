@@ -21,7 +21,7 @@
 
 ---
 
-## Profiles (34 files)
+## Profiles (35 files)
 
 ### Pre-Enigma Cipher Figures
 
@@ -71,6 +71,7 @@
 | [William Tutte](profiles/william-tutte.md) | Mathematician; statistical cryptanalysis of the Lorenz "Tunny" cipher underpinning Colossus | b. 1914 | Newcastle upon Tyne/Bletchley, England |
 | [Tommy Flowers](profiles/tommy-flowers.md) | Post Office engineer; built Colossus, the first programmable electronic digital computer | 1905–1998 | Royton/London, England |
 | [Frank Rowlett](profiles/frank-rowlett.md) | SIS/NSA mathematician; co-inventor of the SIGABA's SIGGOO stepping mechanism | 1910–2006 | Danville, Virginia/Washington, D.C. |
+| [Edward Hebern](profiles/edward-hebern.md) | Inventor of the first electromechanical rotor cipher machine; US Navy ECVM lineage | 1881–1952 | Monticello, Indiana/Oakland, California |
 
 ### Support and Intelligence Figures
 
@@ -84,7 +85,7 @@
 
 ---
 
-## Timeline Events (38 files)
+## Timeline Events (42 files)
 
 ### Ancient and Classical Era
 
@@ -115,6 +116,7 @@
 | File | Event | When |
 | ------ | ------- | ------ |
 | [Scherbius Patent](timeline/scherbius-patent-1918.md) | DE416219 — the founding Enigma patent | 23 Feb 1918 |
+| [Hebern Rotor Patents](timeline/hebern-rotor-1921.md) | US 1,392,305 — the first electromechanical rotor cipher machine | 1921 |
 | [ChiMaAG Founded](timeline/chimaag-founding-1923.md) | Enigma manufacturing company established | 9 Jul 1923 |
 | [Enigma Military Adoption](timeline/enigma-military-adoption-1926.md) | German Navy adopts Enigma C | 1926 |
 | [Wehrmacht Enigma I](timeline/enigma-Wehrmacht-1932.md) | Army and later Luftwaffe adopt plugboard Enigma | 1928–1935 |

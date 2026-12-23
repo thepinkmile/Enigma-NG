@@ -48,6 +48,7 @@ Downloaded files are in `src/Data/images/`.
 | William Tutte | No free lead image on Wikipedia or Commons (checked 2026-12-23) | Yes — Institute of Mathematics, Newcastle archives |
 | Genevieve Grotjan | No free lead image on Wikipedia or Commons (checked 2026-12-23) | Yes — NSA historical photographs |
 | Frank Rowlett | No free portrait located (2026-12-23) | Yes — NSA Cryptologic Collection, VMI archives |
+| Edward Hebern | No free portrait located (2026-12-23) | Yes — Naval History and Heritage Command, Oakland archives |
 
 ---
 
