@@ -217,7 +217,7 @@
 
 ---
 
-## Images (33 files)
+## Images (36 files)
 
 For full attribution, licence details, and usage warnings, see **[Image Manifest](images/manifest.md)**.
 

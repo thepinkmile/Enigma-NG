@@ -24,6 +24,7 @@ Downloaded files are in `src/Data/images/`.
 | colin-grazier-memorial.jpg | Colin Grazier memorial plaque, Tamworth (relief likeness — no wartime photo available) | CC BY-SA 2.0 | Chris Buet / Geograph Britain and Ireland / CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Able_Seaman,_Colin_Grazier_Memorial_(3)_-_geograph.org.uk_-_1002037_(cropped).jpg) |
 | william-friedman.jpg | William Friedman — official NSA portrait | PD (US Gov / NSA — `PD-USGov-NSA`) | None required | [Commons](https://commons.wikimedia.org/wiki/File:William-Friedman.jpg) |
 | ukusa-washington-1945.jpg | UKUSA Agreement signing, Washington, November 1945 — Edward Travis (left), Harry Hinsley (centre), John Tiltman (right) | PD (Crown Copyright expired 1995) | None required | [Commons](https://commons.wikimedia.org/wiki/File:UKUSA_Washington.jpg) |
+| tommy-flowers.jpg | Tommy Flowers (portrait) | PD | None required | [Commons](https://commons.wikimedia.org/wiki/File:Tommy_Flowers.jpg) |
 | gustave-bertrand.jpg | Gustave Bertrand — post-war photograph | ⚠️ Disputed (sourced from Kozaczuk & Garliński, Warsaw 1986; copyright status unclear) | Contact Service Historique de la Défense, France, for confirmation | [Commons](https://commons.wikimedia.org/wiki/File:Gustave_Bertrand_-_After-war_photo.jpg) |
 
 ### Confirmed No Free Individual Portrait Available
@@ -44,6 +45,8 @@ Downloaded files are in `src/Data/images/`.
 | Edward Travis | Group photo only (ukusa-washington-1945.jpg) | N/A — group photo added |
 | Gustave Bertrand | Disputed copyright (gustave-bertrand.jpg) | Yes — Service Historique de la Défense France noted in profile |
 | Francis Fasson | No image on Wikipedia or Commons | No dedicated profile |
+| William Tutte | No free lead image on Wikipedia or Commons (checked 2026-12-23) | Yes — Institute of Mathematics, Newcastle archives |
+| Genevieve Grotjan | No free lead image on Wikipedia or Commons (checked 2026-12-23) | Yes — NSA historical photographs |
 
 ---
 

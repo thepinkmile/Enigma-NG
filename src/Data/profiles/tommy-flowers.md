@@ -8,11 +8,7 @@
 | Where | Born: Royton, Lancashire, England (53.576°N, -2.140°W); built: Post Office Research Station, Dollis Hill, London (51.555°N, -0.2375°W); installed: Bletchley Park, Buckinghamshire (51.9975°N, 0.7406°W) |
 | Related | [Colossus and Tunny](../timeline/colossus-tunny-1943.md), [William Tutte](william-tutte.md) |
 
-## Portrait
-
-No free portrait available in the content library. Archival photographs may exist via the
-[Science Museum Group](https://www.sciencemuseumgroup.org.uk/) and the Post Office archive;
-rights to be confirmed before use.
+![Tommy Flowers, portrait (public domain, via Wikimedia Commons)](../images/tommy-flowers.jpg)
 
 ## Biography
 
