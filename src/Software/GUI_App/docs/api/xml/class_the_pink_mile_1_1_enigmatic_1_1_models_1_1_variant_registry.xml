@@ -109,7 +109,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.Models/Variants.cs" line="109" column="35" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="109" bodyend="119"/>
+        <location file="EnigmaNG.Models/Variants.cs" line="109" column="35" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="109" bodyend="120"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -117,7 +117,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="EnigmaNG.Models/Variants.cs" line="56" column="7" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="57" bodyend="120"/>
+    <location file="EnigmaNG.Models/Variants.cs" line="56" column="7" bodyfile="EnigmaNG.Models/Variants.cs" bodystart="57" bodyend="121"/>
     <listofallmembers>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a4346ffe904c2c2449d43d114496d29b3" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::VariantRegistry</scope><name>_variants</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a34a78921e62a33c3b31aaa2555dd9b8f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::VariantRegistry</scope><name>All</name></member>
