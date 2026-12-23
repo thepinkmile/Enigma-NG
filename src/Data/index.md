@@ -127,6 +127,7 @@
 | [First Bombe Operational](timeline/bombe-operational-1940.md) | *Victory* (March); *Agnus Dei* with diagonal board (Aug) | Mar–Aug 1940 |
 | [Luftwaffe Red Network Broken](timeline/luftwaffe-red-break-1940.md) | Herivel tip enables daily reading of Luftwaffe Enigma | 22 May 1940 |
 | [Japanese PURPLE Broken](timeline/purple-cipher-1940.md) | US breaks the Fuji diplomatic cipher machine; Magic intelligence begins | Sep–Oct 1940 |
+| [Midway / JN-25](timeline/midway-jn25-1942.md) | The "AF" ruse and broken JN-25 set the Midway ambush | 4–7 Jun 1942 |
 
 ### World War II — Intelligence Operations (1941–1944)
 

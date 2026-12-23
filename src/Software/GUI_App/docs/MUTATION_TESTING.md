@@ -35,10 +35,15 @@ the file was reverted. The test suite therefore does kill realistic mutations; t
 - Mutant DLL injection is logged into all three test `bin` folders, yet every mutant
   "survives" — the VSTest host may be loading the pre-mutation assembly, or Stryker
   5.2 may not fully support .NET 11 (`net11.0`, SDK 11.0.101) mutant orchestration.
+- **Follow-up probe (2026-12-23):** a focused run mutating only `MachineSimulator.cs`
+  at concurrency 1 still reported 88 tests found (all three suites) and 0 kills out of
+  50 mutants — the anomaly is harness-level (mutated assembly not effective at test
+  time), not scope- or concurrency-related.
 - Next attempts:
-  1. Re-run with `--concurrency 1 -V debug` and inspect a single mutant's runner log.
-  2. Try Stryker on `net10.0` target if a multi-target is introduced.
-  3. Check Stryker issue tracker for `net11.0` / xunit.v3 VSTest support.
+  1. Try Stryker on a `net10.0` target if a multi-target is introduced.
+  2. Check Stryker issue tracker for `net11.0` / xunit.v3 VSTest support.
+  3. As a stopgap, run targeted manual mutations in CI-style scripts (the RotorStage
+     probe above is the template).
 
 HTML reports are written to `src/Software/GUI_App/StrykerOutput/<timestamp>/reports/`
 (git-ignored; regenerate on demand).

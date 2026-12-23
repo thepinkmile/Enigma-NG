@@ -86,6 +86,7 @@ public sealed partial class TimelineViewModel : ObservableObject
     [
         new(1941, "Pacific War begins", "Japanese diplomatic and naval cipher systems see heavy wartime use across the Pacific theatre.", Theater.AsiaPacific),
         new(1942, "JNA-60 'Carmine'", "The Japanese naval machine used for inter-base traffic; later broken by US Navy cryptanalysts.", Theater.AsiaPacific),
+        new(1942, "Midway / JN-25", "The 'AF' water-shortage ruse plus broken JN-25 fragments confirm the target; Nimitz ambushes the Mobile Force (4–7 June 1942).", Theater.AsiaPacific),
         new(1943, "US Navy cryptanalysis", "Station Cast and Fleet Radio units read Japanese naval communications, shaping Pacific operations.", Theater.AsiaPacific),
         new(1945, "Pacific closure", "Broken Japanese communications contribute to the final stages of the war in the Pacific.", Theater.AsiaPacific),
     ];
