@@ -270,6 +270,19 @@ ignore rule to use the projects or scripts.
 * **Status:** Board-level hardware architecture is defined in the active design specs; implementation
   planning and pseudo-code remain tracked as open work in `design/Design_Log/index.md`.
 
+### 4. Desktop App — Enigmatic (Avalonia / .NET)
+
+The desktop control terminal and educational companion lives in
+`src/Software/GUI_App` (solution `Enigmatic.slnx`, app assembly **Enigmatic**, namespace
+`ThePinkMile.Enigmatic`). It talks to the machine through the hardware REST API
+(`EnigmaNG.HardwareApi` stand-in included) and runs a pure-software **Live Model** simulator
+with a software-rendered 3D Enigma viewport when no hardware is present.
+
+* **Usage guide (with screenshots):** `src/Software/GUI_App/docs/USAGE.md`
+* **API documentation (Doxygen):** `src/Software/GUI_App/docs/api/html/index.html`
+* **Build / run / test:** see `USAGE.md` §2 (`dotnet build src/Software/GUI_App/Enigmatic.slnx`).
+* **Packaging:** Velopack win-x64 installer flow documented in `USAGE.md` §9.
+
 ---
 
 ## ⚠️ Safety & Design Rules (KiCAD 9)

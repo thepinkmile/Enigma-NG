@@ -105,10 +105,15 @@ Until this is decided, the Timeline view keeps its curated milestone set.
 
 ## 5. Status
 
-- Library: **complete and rich** (no gaps found for WW2 / Enigma educational content).
+- Library: **complete and rich** — and grown during the rebuild: researched events added for
+  PURPLE/Magic (1940), Banburismus (1941), Colossus/Tunny (1943-44) and Midway/JN-25 (1942).
 - In-app surfacing: **Profiles done** (full biographies via `Content/profiles.json` +
   `ProfileLibrary`, 30 profiles). **Timeline partially done** — the curated three-track set
-  was enriched with exact dates and facts drawn from the library's per-event metadata
-  (German 8, Asia/Pacific 4, Allied 18 events); full runtime library loading still awaits
-  the §4 theatre-tagging decision. **Map/Configurations prose** integration remains open.
-- No content was modified; the library is used read-only as the source of truth.
+  was enriched with library-sourced dates/facts (34 events incl. the new research); full
+  runtime library loading still awaits the §4 theatre-tagging decision. **Map** gained pins
+  for the new events (Dollis Hill, Washington D.C.); per-location event lists remain open.
+  **Configurations** lists every library-documented historical machine (16 entries) with
+  period photographs, setup chains and rotor-spec tables; per-machine prose dossiers live in
+  the History slice.
+- No library content was rewritten; the library is used read-only as the source of truth
+  (new events follow its format and citation conventions).
