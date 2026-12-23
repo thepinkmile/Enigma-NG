@@ -29,7 +29,8 @@
         </Grid>
 
         <!-- Location list + detail -->
-        <StackPanel Grid.Column="1" Spacing="12">
+        <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="12">
             <ListBox ItemsSource="{Binding Locations}" SelectedItem="{Binding Selected}"
                      MaxHeight="200" Background="Transparent" BorderBrush="#004D40">
                 <ListBox.ItemTemplate>
@@ -61,6 +62,7 @@
                                Text="{Binding Selected.EventCount, StringFormat={}{0} event(s) associated}}" />
                 </StackPanel>
             </Border>
-        </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </UserControl>
