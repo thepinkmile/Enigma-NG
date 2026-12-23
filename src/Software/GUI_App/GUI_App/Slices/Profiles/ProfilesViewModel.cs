@@ -31,7 +31,41 @@ public sealed partial class ProfilesViewModel : ObservableObject
 {
     [ObservableProperty] private CipherProfile? _selected;
 
+    /// <summary>Case-insensitive search over name and role; empty shows every profile.</summary>
+    [ObservableProperty] private string _searchText = string.Empty;
+
     public IReadOnlyList<CipherProfile> Profiles { get; } = Build();
+
+    /// <summary>Profiles matching <see cref="SearchText"/> — drives the list rail.</summary>
+    public IReadOnlyList<CipherProfile> FilteredProfiles
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(SearchText))
+            {
+                return Profiles;
+            }
+
+            return
+            [
+                .. Profiles.Where(p =>
+                    p.Name.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
+                    p.Role.Contains(SearchText, StringComparison.OrdinalIgnoreCase)),
+            ];
+        }
+    }
+
+    partial void OnSearchTextChanged(string value)
+    {
+        OnPropertyChanged(nameof(FilteredProfiles));
+
+        // Keep the selection visible: fall back to the first match when the current
+        // profile is filtered out.
+        if (Selected is not null && !FilteredProfiles.Contains(Selected))
+        {
+            Selected = FilteredProfiles.FirstOrDefault();
+        }
+    }
 
     public ProfilesViewModel() => Selected = Profiles[0];
 

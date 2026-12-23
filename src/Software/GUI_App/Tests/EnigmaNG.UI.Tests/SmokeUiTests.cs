@@ -279,6 +279,23 @@ public class SmokeUiTests
     }
 
     [AvaloniaFact]
+    public void Profiles_Search_Filters_List_And_Keeps_Selection_Valid()
+    {
+        var vm = new ProfilesViewModel();
+        var all = vm.Profiles.Count;
+
+        vm.SearchText = "turing";
+        Assert.NotEmpty(vm.FilteredProfiles);
+        Assert.All(vm.FilteredProfiles, p =>
+            Assert.True(p.Name.Contains("Turing", StringComparison.OrdinalIgnoreCase) ||
+                        p.Role.Contains("turing", StringComparison.OrdinalIgnoreCase)));
+        Assert.True(vm.Selected is null || vm.FilteredProfiles.Contains(vm.Selected));
+
+        vm.SearchText = string.Empty;
+        Assert.Equal(all, vm.FilteredProfiles.Count);
+    }
+
+    [AvaloniaFact]
     public void MachineViewport3D_Exploded_Toggle_Rebuilds_Without_Error()
     {
         var viewport = new ThePinkMile.Enigmatic.Controls.MachineViewport3D();
