@@ -108,7 +108,7 @@ Until this is decided, the Timeline view keeps its curated milestone set.
 - Library: **complete and rich** — and grown during the rebuild: researched events added for
   PURPLE/Magic (1940), Banburismus (1941), Colossus/Tunny (1943-44) and Midway/JN-25 (1942).
 - In-app surfacing: **Profiles done** (full biographies via `Content/profiles.json` +
-  `ProfileLibrary`, 30 profiles). **Timeline partially done** — the curated three-track set
+  `ProfileLibrary`, 33 profiles incl. Tutte, Flowers and Grotjan). **Timeline partially done** — the curated three-track set
   was enriched with library-sourced dates/facts (34 events incl. the new research); full
   runtime library loading still awaits the §4 theatre-tagging decision. **Map** gained pins
   for the new events (Dollis Hill, Washington D.C.); per-location event lists remain open.

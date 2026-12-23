@@ -21,7 +21,7 @@
 
 ---
 
-## Profiles (30 files)
+## Profiles (33 files)
 
 ### Pre-Enigma Cipher Figures
 
@@ -68,6 +68,8 @@
 | [Stuart Milner-Barry](profiles/stuart-milner-barry.md) | Chess international master; led Hut 6; hand-delivered Geese Letter | 1906–1995 | Cambridge/Bletchley, England |
 | [Harry Hinsley](profiles/harry-hinsley.md) | Naval Enigma analyst; later official historian; "2–4 year" estimate | 1918–1998 | Cambridge/Bletchley, England |
 | [Harold Keen](profiles/harold-keen.md) | BTM Chief Engineer; designed and built the Bombe; 60+ patents | 1894–1973 | Letchworth, England |
+| [William Tutte](profiles/william-tutte.md) | Mathematician; statistical cryptanalysis of the Lorenz "Tunny" cipher underpinning Colossus | b. 1914 | Newcastle upon Tyne/Bletchley, England |
+| [Tommy Flowers](profiles/tommy-flowers.md) | Post Office engineer; built Colossus, the first programmable electronic digital computer | 1905–1998 | Royton/London, England |
 
 ### Support and Intelligence Figures
 
@@ -76,6 +78,7 @@
 | [Hans-Thilo Schmidt](profiles/hans-thilo-schmidt.md) | German spy (Asche); provided operating manuals enabling the Polish break | 1888–1943 | Berlin, Germany |
 | [Fasson and Grazier](profiles/fasson-and-grazier.md) | Royal Navy officers; drowned boarding U-559; George Cross (posthumous) | 1913/1920–1942 | North Africa / Mediterranean |
 | [William Friedman](profiles/william-friedman.md) | American cryptanalyst; coined "cryptanalysis"; broke PURPLE; Index of Coincidence | 1891–1969 | Washington DC, USA |
+| [Genevieve Grotjan](profiles/genevieve-grotjan.md) | SIS analyst; the rotor-stepping insight that broke Japanese PURPLE in September 1940 | b. 1919 | Washington DC, USA |
 | [Winston Churchill](profiles/winston-churchill.md) | British Prime Minister; championed Ultra intelligence; "Action This Day" | 1874–1965 | London, England |
 
 ---

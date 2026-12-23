@@ -16,7 +16,7 @@ public sealed class ProfilesLibraryTests
     {
         var vm = new ProfilesViewModel();
 
-        Assert.Equal(30, vm.Profiles.Count);
+        Assert.Equal(33, vm.Profiles.Count);
         Assert.All(vm.Profiles, p =>
         {
             Assert.NotEmpty(p.Name);

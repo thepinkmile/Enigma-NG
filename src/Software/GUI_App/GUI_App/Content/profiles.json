@@ -1022,6 +1022,53 @@
    ]
   },
   {
+   "id": "genevieve-grotjan",
+   "name": "Genevieve Grotjan",
+   "role": "American cryptologist and mathematician at the US Army Signal Intelligence Service",
+   "when": "Born 1919; worked at the Signal Intelligence Service from 1940; PURPLE broken September 1940",
+   "where": "Work: Signal Intelligence Service, Washington, D.C., USA (38.895°N, -77.026°W)",
+   "image": null,
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Portrait",
+     "heading": true
+    },
+    {
+     "text": "No portrait available in the content library. A photograph may exist via the NSA / Cryptological Museum archives; rights to be confirmed before use.",
+     "heading": false
+    },
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Genevieve Grotjan joined the Signal Intelligence Service in Washington in the early years of the war as one of the small team of mathematicians and linguists tasked with attacking the highest-level Japanese diplomatic cipher, which the US codebreakers called PURPLE and the Japanese called the \"Fuji\" or 97-shiki-ohan. In 1940 she was a young analyst working alongside William Friedman and Frank Rowlett on the problem that had stalled American cryptanalysis for months.",
+     "heading": false
+    },
+    {
+     "text": "The Stepping Insight",
+     "heading": true
+    },
+    {
+     "text": "In September 1940 Grotjan noticed a statistical irregularity in the stepping of one of the machine's wheels: under certain conditions the wheel's stepping pawl was effectively \"reversed\", producing an asymmetry a purely mechanical cipher should not show. The clue looked small, but it was exactly the crack the whole team needed. Combined with Friedman's deduction of the internal wiring, it allowed the team to reconstruct the machine's stepping mechanism and complete the reconstruction of PURPLE — announced on 25 September 1940.",
+     "heading": false
+    },
+    {
+     "text": "From that day, \"Magic\" intercepted and read the diplomatic traffic between Tokyo, Berlin and Rome at a level that shaped American strategy through Pearl Harbor and beyond.",
+     "heading": false
+    },
+    {
+     "text": "Recognition",
+     "heading": true
+    },
+    {
+     "text": "Grotjan's contribution was classified for decades and her name appeared on almost no public account of the feat. She left the Service when she married, and later worked as a mathematician; her role in breaking PURPLE became widely known only through NSA histories and the work of historians such as Margaret Dedeaux (\"The Puzzle Palace\" era accounts). She is remembered today as one of the women cryptologists whose insight broke Japan's highest-level diplomatic cipher.",
+     "heading": false
+    }
+   ]
+  },
+  {
    "id": "giovan-battista-bellaso",
    "name": "Giovan Battista Bellaso",
    "role": "Italian cryptographer",
@@ -2446,6 +2493,61 @@
    ]
   },
   {
+   "id": "tommy-flowers",
+   "name": "Tommy Flowers",
+   "role": "British Post Office telecommunications engineer",
+   "when": "Born 1905; Colossus Mark 1 operational December 1943; Mark 2 in 1944",
+   "where": "Born: Royton, Lancashire, England (53.576°N, -2.140°W); built: Post Office Research Station, Dollis Hill, London (51.555°N, -0.2375°W); installed: Bletchley Park, Buckinghamshire (51.9975°N, 0.7406°W)",
+   "image": null,
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Portrait",
+     "heading": true
+    },
+    {
+     "text": "No free portrait available in the content library. Archival photographs may exist via the Science Museum Group and the Post Office archive; rights to be confirmed before use.",
+     "heading": false
+    },
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Tommy Flowers was born in Royton, Lancashire in 1905 and trained as an engineer at the GPO Post Office training college. He spent his career in the Post Office Research Station system, rising to a senior engineering role at the Dollis Hill research labs, where he worked on telephone exchange equipment and, during the war, on the security of the telephone network.",
+     "heading": false
+    },
+    {
+     "text": "The Argument for Valves",
+     "heading": true
+    },
+    {
+     "text": "When Bletchley's Special List section needed a machine to run William Tutte's statistical attacks on the Lorenz \"Tunny\" cipher, the establishment's first proposal was another electro-mechanical device. Flowers argued — against considerable scepticism, including from senior figures who visited Dollis Hill — that electronic vacuum tubes, not relays, were the only technology fast and reliable enough. His persistence won: he was given a small team and a free hand to build it.",
+     "heading": false
+    },
+    {
+     "text": "Colossus",
+     "heading": true
+    },
+    {
+     "text": "Flowers designed and built Colossus Mark 1 at Dollis Hill in a matter of months; it was installed at Bletchley Park in December 1943 and broke the key of the \"Ziggurats\" messages within days. Mark 2 (1944) grew to ten cabinets and roughly 1,600 valves, reading paper tape at speed and running Tutte's alignment routines hundreds of times faster than any human team. Between the two machines, Tunny traffic — including messages concerning the V-1 campaign and the Ardennes offensive — was read for the remainder of the war.",
+     "heading": false
+    },
+    {
+     "text": "Flowers also solved the practical problems nobody else would touch: paper-tape handling, valve reliability under continuous operation, and the power/heat budget of a room-sized electronic computer in 1943.",
+     "heading": false
+    },
+    {
+     "text": "Secrecy and Recognition",
+     "heading": true
+    },
+    {
+     "text": "Colossus was so secret that its existence was not officially acknowledged until 2000 — the 1974 Ultra declassification deliberately omitted it. Flowers received the OBE in 1946 but public recognition came only at the end of his life; he died in 1998. Historians now regard Colossus as the first programmable electronic digital computer, and Flowers as its builder — an engineer whose machine decided the war's most secret cipher race.",
+     "heading": false
+    }
+   ]
+  },
+  {
    "id": "willi-korn",
    "name": "Willi Korn",
    "role": "German engineer at Scherbius's Chiffriermaschinen-Aktiengesellschaft (ChiMaAG)",
@@ -2615,6 +2717,61 @@
     },
     {
      "text": "> ℹ️ William Friedman's portrait is available via NSA historical archives but licence status for reproduction is uncertain. Not included in image set.",
+     "heading": false
+    }
+   ]
+  },
+  {
+   "id": "william-tutte",
+   "name": "William Tutte",
+   "role": "British mathematician and Bletchley Park codebreaker",
+   "when": "Born 1914; worked at Bletchley Park (Special List / Newman's section) 1941–1945",
+   "where": "Born:Newcastle upon Tyne, England (54.978°N, -1.618°W); work: Bletchley Park, Buckinghamshire (51.9975°N, 0.7406°W)",
+   "image": null,
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Portrait",
+     "heading": true
+    },
+    {
+     "text": "No free portrait available in the content library. A photograph may exist via the Science Museum Group or the Newton Institute archives; rights to be confirmed before use.",
+     "heading": false
+    },
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "William Tutte was born in Newcastle upon Tyne in 1914 and studied at Cambridge (Queen's College), where his talent for combinatorics and graph theory was evident early. He worked on radio phasing and frequency-hopping systems at the Telecommunications Research Establishment before the war, then joined the Table Top (later Hiltingbury) cipher group — the section that would become Bletchley Park's Special List side.",
+     "heading": false
+    },
+    {
+     "text": "Tunny and the Statistical Attack",
+     "heading": true
+    },
+    {
+     "text": "From 1942 Tutte led the attack on the Lorenz SZ40/SZ42 (\"Tunny\") teleprinter cipher used for Hitler's most secret communications with his commanders. Tunny was not a rotor machine: a five-wheel chaining stage plus a twelve-wheel Massey stream system produced a key stream of enormous period, immune to Bombe-style methods.",
+     "heading": false
+    },
+    {
+     "text": "His breakthrough was to realise that with enough known-plaintext (\"cribs\") aligned against the ciphertext, the differences between them revealed the key stream's structure directly — a statistical, not mechanical, attack. He developed binomial test statistics and difference charts that made manual and later machine attacks on Tunny possible.",
+     "heading": false
+    },
+    {
+     "text": "From Paper to Colossus",
+     "heading": true
+    },
+    {
+     "text": "Tutte's alignment routines were far too labour-intensive for hand computation at the required speed. Tommy Flowers — the Post Office engineer — argued that electronic valves were the only practical technology, and his Colossus machines (first operational December 1943) ran Tutte's methods hundreds of times faster than any human team, breaking the \"Ziggurats\" key within days. Tutte and Flowers are therefore usually named together as the pair whose mathematics and engineering between them produced the first programmable electronic computer.",
+     "heading": false
+    },
+    {
+     "text": "Legacy",
+     "heading": true
+    },
+    {
+     "text": "Tunny work stayed secret for decades (omitted even from the 1974 Ultra declassification to protect source). Tutte received the OBE in 1946 and was elected FRS; he later chaired the committee that kept Bletchley's story alive in public memory. His statistical cryptanalysis of stream ciphers prefigured modern techniques by half a century.",
      "heading": false
     }
    ]
