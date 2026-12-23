@@ -30,6 +30,16 @@ was applied directly and `dotnet test` **failed 2 tests** (`RotorStageTests`), t
 the file was reverted. The test suite therefore does kill realistic mutations; the
 0% score reflects a Stryker harness problem, not weak tests.
 
+Further manual stopgap probes (2026-12-23), each applied, tested and reverted:
+
+| Mutant | File | Tests failed |
+| --- | --- | --- |
+| `rotors[slot - 1]` → `rotors[slot]` (turnover neighbour) | `Stepping.cs` | 3 (`Middle_Steps_When_Fast_Is_At_Turnover`, `Middle_Rotor_Anomaly_*`) |
+| `values[i] = v` → `values[i] = (v + 1) % len` (wiring parse off-by-one) | `Wiring.cs` | 26 of 70 model tests |
+
+Both mutants were killed, confirming the stepping and wiring contracts are covered by
+assertions that fail on realistic regressions.
+
 ## Suspected cause / next steps
 
 - Mutant DLL injection is logged into all three test `bin` folders, yet every mutant
