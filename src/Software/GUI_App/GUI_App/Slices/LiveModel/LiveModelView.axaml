@@ -43,7 +43,7 @@
             <Button x:Name="XRayButton" Content="◐ X-RAY" Click="OnToggleXRay"
                     ToolTip.Tip="See through the rotor drums and reflector housing" />
             <TextBlock Text="Press a key below to encode — the pulse traces keyboard → plugboard → rotors → reflector → lampboard."
-                       FontSize="11" Foreground="#3D6B60" VerticalAlignment="Center" Margin="8,0,0,0" />
+                       FontSize="11" Foreground="#6E9C8E" VerticalAlignment="Center" Margin="8,0,0,0" />
         </StackPanel>
 
         <!-- ============ Active trace ============ -->
@@ -65,7 +65,7 @@
                             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="6">
                                 <TextBlock Text="◻  3D VISUALIZATION UNAVAILABLE" FontSize="12" FontWeight="Bold"
                                            Foreground="#80CBC4" HorizontalAlignment="Center" />
-                                <TextBlock x:Name="SceneFallbackReason" FontSize="11" Foreground="#3D6B60"
+                                <TextBlock x:Name="SceneFallbackReason" FontSize="11" Foreground="#6E9C8E"
                                            TextWrapping="Wrap" TextAlignment="Center" MaxWidth="420" />
                             </StackPanel>
                         </Border>
@@ -73,7 +73,7 @@
                     <TextBlock x:Name="SceneStatus" IsVisible="False" FontSize="10" Foreground="#FFB300"
                                TextWrapping="Wrap" Margin="0,6,0,0" />
                     <TextBlock Text="Right-drag to orbit · Shift-drag to pan · wheel to zoom · click a 3D key to type"
-                               FontSize="10" Foreground="#3D6B60" Margin="0,6,0,0" />
+                               FontSize="10" Foreground="#6E9C8E" Margin="0,6,0,0" />
                 </StackPanel>
             </Border>
             <Border Grid.Column="1" Classes="panel" Width="420">
@@ -81,7 +81,7 @@
                     <TextBlock Text="SIGNAL PATH" FontSize="12" FontWeight="Bold" Foreground="#80CBC4"
                                HorizontalAlignment="Center" Margin="0,0,0,6" />
                     <TextBlock Text="{Binding IsExploded, Converter={x:Static vm:ExplodedHintConverter.Instance}}"
-                               FontSize="10" Foreground="#3D6B60" HorizontalAlignment="Center" Margin="0,0,0,8" />
+                               FontSize="10" Foreground="#6E9C8E" HorizontalAlignment="Center" Margin="0,0,0,8" />
                     <controls:SignalPathVisual x:Name="SignalPath" Height="140"
                                                IsExploded="{Binding IsExploded}"
                                                HorizontalAlignment="Stretch" />
