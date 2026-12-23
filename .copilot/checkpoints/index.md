@@ -217,3 +217,4 @@ Checkpoints are listed in chronological order. Checkpoint 1 is the oldest, highe
 | 210 | Strata 0.1.89 adopted with crash workaround; launchers fixed and proven; local session ready | 210-strata-0189-launcher-fixes-local-session-ready.md |
 | 211 | Enigmatic rebuild: owner-feedback fixes, 3D Live Model, screenshots, Doxygen, Stryker/Velopack | 211-enigmatic-rebuild-3d-model-docs-packaging.md |
 | 212 | Wireframe-fidelity passes 2-3: per-machine History, configuration panels, icon, gauges | 212-wireframe-fidelity-passes-history-config-icon.md |
+| 213 | Owner punch-list round: profiles repair, History ungate, timeline/3D polish, D-K-M3 pipelines, map prose | 213-punchlist-profiles-history-ungate-3d-polish-dkm3-map.md |

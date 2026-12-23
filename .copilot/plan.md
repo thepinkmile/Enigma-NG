@@ -6,16 +6,18 @@
 
 ---
 
-## Active workstream: Enigmatic app rebuild (autonomous week, checkpoint 211)
+## Active workstream: Enigmatic app rebuild (autonomous week, checkpoint 213)
 
 A parallel online session is executing the owner's GUI rebuild brief on branch
 `feature/ai-app-gen` (local commits only, deadline 2026-12-30 09:00 UTC). Read
-`.copilot\checkpoints\212-wireframe-fidelity-passes-history-config-icon.md` (latest) and
-`.copilot\checkpoints\211-enigmatic-rebuild-3d-model-docs-packaging.md` for the full state:
+`.copilot\checkpoints\213-punchlist-profiles-history-ungate-3d-polish-dkm3-map.md` (latest) and
+`.copilot\checkpoints\212-wireframe-fidelity-passes-history-config-icon.md` for the full state:
 Enigmatic rebrand + namespaces + .slnx + six-OS publish profiles, all owner-feedback UI fixes,
 software-rendered 3D Live Model, real screenshots in `docs/USAGE.md`, Doxygen API docs,
-Stryker baseline (harness anomaly documented) and Velopack packaging. Session-specific logs live
-in `src\Software\GUI_App\TASK_LOG\` (ASSUMPTIONS.md — next ID A-016; TIMELOG.md;
+Stryker baseline (harness anomaly documented) and Velopack packaging; plus the punch-list round:
+profiles repair/enrichment, History ungated to Educational, timeline/3D/settings polish, loadable
+D/K/M3 pipelines and library-rich map prose. Session-specific logs live
+in `src\Software\GUI_App\TASK_LOG\` (ASSUMPTIONS.md — next ID A-017; TIMELOG.md;
 CONTENT_INTEGRATION.md). Do not touch `feature/ai-app-gen` from launcher-lineage sessions; the
 rebuild session owns that branch until the deadline.
 
