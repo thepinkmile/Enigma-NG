@@ -84,6 +84,28 @@ public sealed class SimulatedHardwareService : IHardwareService
         }
     }
 
+    /// <summary>
+    /// Simulated signal-encoder status: the CPLD is online, the message counter climbs with
+    /// elapsed time and the last-encode latency drifts on a fast sine around ~12 ms.
+    /// </summary>
+    public EncoderStatus GetEncoderStatus()
+    {
+        var now = DateTime.UtcNow;
+        var seconds = now.TimeOfDay.TotalSeconds;
+
+        lock (_gate)
+        {
+            var messages = (long)(seconds * 0.8) + _jitter.Next(0, 40);
+            var latency = Math.Clamp(12 + Math.Sin(seconds / 3.0 * 2 * Math.PI) * 4 + (_jitter.NextDouble() - 0.5) * 2, 4, 30);
+
+            return new EncoderStatus(
+                CpldOnline: true,
+                MessagesEncoded: messages,
+                LastEncodeLatencyMs: Math.Round(latency, 1),
+                now);
+        }
+    }
+
     public string? GetConfiguration()
     {
         lock (_gate) return _configurationJson;

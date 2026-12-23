@@ -70,7 +70,7 @@ On launch the app shows a **splash**, probes the hardware REST API, then routes 
 The stand-in REST API (`EnigmaNG.HardwareApi`) simulates a connected machine entirely in
 memory, so the full UI can be exercised before physical hardware exists.
 
-![Dashboard in hardware mode](images/dashboard.png)
+![Dashboard in educational (no-hardware) mode](images/dashboard.png)
 ![Dashboard in no-hardware (educational) mode](images/dashboard-no-hardware.png)
 ![Dashboard with demo telemetry (gauges animated)](images/dashboard-demo.png)
 
@@ -103,14 +103,16 @@ The at-a-glance hardware state (wireframe 01):
   @ 0x45) and *Power Module* load (teal, INA219 @ 0x40). The arcs sweep with the live
   reading; the centre shows the value.
 - **Signal Encoder** — the KBD → CPLD → 30 Rotors → LAMP flow, CPLD state, encoded-message
-  count and last-encode latency (demo-labelled while Demo telemetry is on; placeholders in
-  educational mode until the device API exposes encoder detail).
+  count and last-encode latency, live from the device `/api/encoder` endpoint in hardware
+  mode (demo-labelled while Demo telemetry is on; placeholders in educational mode).
 - **System Health** — a **thermal history line graph** (CPU and eFuse temperatures over the
   last ~5 minutes, 35–85 °C) plus CPU and RAM usage gauges.
 - **Recent Activity** — the device event feed; with Demo telemetry on it fills with
   timestamped synthetic entries (rotor tilt, CPLD heartbeat, key-event traces).
 
 Telemetry refreshes every second while the screen is visible.
+
+![Dashboard in hardware (stand-in API) mode](images/dashboard-hardware.png)
 
 ### 5.2 History
 

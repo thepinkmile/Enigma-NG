@@ -34,6 +34,14 @@ Scenario: System stats returns gauge values in plausible ranges
 	And the CPU usage is between 0 and 100 percent
 	And the RAM usage is positive and below the total
 
+@encoder
+Scenario: Encoder status reports a healthy CPLD
+	When I GET /api/encoder
+	Then the response status is 200
+	And the CPLD is online
+	And the encoded message count is non-negative
+	And the last encode latency is between 0 and 100 milliseconds
+
 @configuration
 Scenario: A valid machine configuration round-trips
 	When I PUT a valid Enigma machine configuration

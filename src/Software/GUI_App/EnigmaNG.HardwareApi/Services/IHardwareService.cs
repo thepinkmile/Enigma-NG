@@ -20,6 +20,9 @@ public interface IHardwareService
     /// <summary>Current system health (thermal, CPU, RAM) for dashboard gauges.</summary>
     SystemStats GetSystemStats();
 
+    /// <summary>Current signal-encoder (CPLD) status for the dashboard Signal Encoder panel.</summary>
+    EncoderStatus GetEncoderStatus();
+
     /// <summary>
     /// The active machine configuration as a serialised ThePinkMile.Enigmatic.Models.MachineDefinition
     /// JSON document, or null when none has been set.

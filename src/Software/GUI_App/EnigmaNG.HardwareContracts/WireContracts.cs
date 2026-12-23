@@ -33,6 +33,13 @@ public sealed record ProgrammingStatus(
     [property: JsonPropertyName("progressPercent")] double ProgressPercent,
     [property: JsonPropertyName("currentTarget")] string? CurrentTarget);
 
+/// <summary>Signal-encoder (CPLD) status for the dashboard Signal Encoder panel.</summary>
+public sealed record EncoderStatus(
+    [property: JsonPropertyName("cpldOnline")] bool CpldOnline,
+    [property: JsonPropertyName("messagesEncoded")] long MessagesEncoded,
+    [property: JsonPropertyName("lastEncodeLatencyMs")] double LastEncodeLatencyMs,
+    [property: JsonPropertyName("timestampUtc")] DateTime TimestampUtc);
+
 /// <summary>
 /// Dynamic system health for dashboard gauges (thermal + CPU + RAM). Values are simulated in
 /// the stand-in (plausible, time-varying) and read from real sensors in the Pi implementation.

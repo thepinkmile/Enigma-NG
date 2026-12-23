@@ -38,6 +38,9 @@ file sealed class StubHardwareClient : IHardwareClient
     public Task<SystemStats?> GetSystemStatsAsync(CancellationToken cancellationToken = default) =>
         Task.FromResult<SystemStats?>(null);
 
+    public Task<EncoderStatus?> GetEncoderStatusAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<EncoderStatus?>(null);
+
     public Task<string?> GetConfigurationAsync(CancellationToken cancellationToken = default) =>
         Task.FromResult<string?>(null);
 

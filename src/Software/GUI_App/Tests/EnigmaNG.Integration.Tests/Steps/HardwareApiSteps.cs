@@ -182,6 +182,24 @@ public sealed class HardwareApiSteps : IDisposable
 
     private JsonElement SystemStats => _body!.RootElement;
 
+    [Then(@"the CPLD is online")]
+    public void ThenTheCpldIsOnline()
+    {
+        Assert.True(SystemStats.GetProperty("cpldOnline").GetBoolean());
+    }
+
+    [Then(@"the encoded message count is non-negative")]
+    public void ThenTheEncodedMessageCountIsNonNegative()
+    {
+        Assert.True(SystemStats.GetProperty("messagesEncoded").GetInt64() >= 0);
+    }
+
+    [Then(@"the last encode latency is between (.*) and (.*) milliseconds")]
+    public void ThenTheLastEncodeLatencyIsBetween(double min, double max)
+    {
+        Assert.InRange(SystemStats.GetProperty("lastEncodeLatencyMs").GetDouble(), min, max);
+    }
+
     [Then(@"the CPU temperature is between (.*) and (.*) degrees")]
     public void ThenTheCpuTemperatureIsBetween(double min, double max)
     {

@@ -56,6 +56,9 @@ public sealed class HardwareApiClient : IHardwareClient
     public Task<SystemStats?> GetSystemStatsAsync(CancellationToken cancellationToken = default) =>
         _http.GetFromJsonAsync<SystemStats>(U("/api/system"), Json, cancellationToken);
 
+    public Task<EncoderStatus?> GetEncoderStatusAsync(CancellationToken cancellationToken = default) =>
+        _http.GetFromJsonAsync<EncoderStatus>(U("/api/encoder"), Json, cancellationToken);
+
     public async Task<string?> GetConfigurationAsync(CancellationToken cancellationToken = default)
     {
         using var response = await _http.GetAsync(U("/api/configuration"), cancellationToken);

@@ -27,7 +27,7 @@ public sealed partial class DashboardViewModel : ObservableObject
     [ObservableProperty] private string _rotorStackPower = "—";
     [ObservableProperty] private string _rotorStackDetail = "awaiting telemetry";
     [ObservableProperty] private string _powerModuleDetail = "awaiting telemetry";
-    [ObservableProperty] private string _encoderBadge = "Stand-in — encoder telemetry not wired";
+    [ObservableProperty] private string _encoderBadge = "No encoder data — educational mode";
 
     // Signal-encoder detail (wireframe 01: CPLD state, message count, last encode).
     [ObservableProperty] private string _cpldState = "○ Not polled";
@@ -160,6 +160,22 @@ public sealed partial class DashboardViewModel : ObservableObject
         catch
         {
             // System stats unavailable: keep last-known values.
+        }
+
+        try
+        {
+            var encoder = await _hardware.GetEncoderStatusAsync(cancellationToken);
+            if (encoder is not null)
+            {
+                EncoderBadge = encoder.CpldOnline ? "All Systems Nominal" : "CPLD fault — check JTAG chain";
+                CpldState = encoder.CpldOnline ? "● ON" : "○ OFFLINE";
+                EncoderMessages = $"{encoder.MessagesEncoded:N0} messages";
+                LastEncode = $"{encoder.LastEncodeLatencyMs:0}ms ago";
+            }
+        }
+        catch
+        {
+            // Encoder status unavailable: keep last-known values.
         }
     }
 

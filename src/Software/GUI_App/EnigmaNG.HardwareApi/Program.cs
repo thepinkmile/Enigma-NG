@@ -32,6 +32,8 @@ app.MapGet("/api/telemetry", (IHardwareService hw) => Results.Ok(hw.GetTelemetry
 
 app.MapGet("/api/system", (IHardwareService hw) => Results.Ok(hw.GetSystemStats()));
 
+app.MapGet("/api/encoder", (IHardwareService hw) => Results.Ok(hw.GetEncoderStatus()));
+
 app.MapGet("/api/configuration", (IHardwareService hw) =>
 {
     var config = hw.GetConfiguration();

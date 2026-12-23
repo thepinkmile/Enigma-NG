@@ -21,6 +21,9 @@ public interface IHardwareClient
     /// <summary>System health (thermal, CPU, RAM) for the dashboard gauges.</summary>
     Task<SystemStats?> GetSystemStatsAsync(CancellationToken cancellationToken = default);
 
+    /// <summary>Signal-encoder (CPLD) status for the dashboard Signal Encoder panel.</summary>
+    Task<EncoderStatus?> GetEncoderStatusAsync(CancellationToken cancellationToken = default);
+
     /// <summary>Raw canonical machine-definition JSON, or null when none is stored.</summary>
     Task<string?> GetConfigurationAsync(CancellationToken cancellationToken = default);
 
