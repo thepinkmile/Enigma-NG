@@ -127,6 +127,7 @@ public sealed partial class TimelineViewModel : ObservableObject
             "winston-churchill.jpg", "Winston Churchill, Prime Minister", "Library of Congress Prints & Photographs Division (PD-US)"),
         new(1941, "Abwehr Enigma broken", "Knox breaks the Abwehr/G-Enigma (4-rotor, no plugboard) on 8 December 1941 — read for the rest of the war, supporting Double Cross and the Western-Front and North-African operations.", Theater.Allied,
             "enigma-g-abwehr.jpg", "Enigma G (Abwehr variant)", "Matt Crypto / CC BY-SA 3.0, via Wikimedia Commons"),
+        new(1941, "SIGABA joint adoption", "The US Army (SIGABA / M-134) and Navy (ECM Mark II) jointly adopt the 15-rotor SIGABA — Friedman's M-134 concept with Rowlett's SIGGOO stepping — the most complex rotor machine of the war, never broken by any Axis power.", Theater.Allied),
         new(1942, "U-559 capture", "Fasson and Grazier seize the short Signalbuch and weather codes from U-559 on 30 October 1942; both die for it, and the capture ends the ten-month Shark blackout.", Theater.Allied,
             "colin-grazier-memorial.jpg", "Colin Grazier memorial plaque, Tamworth", "Chris Buet / Geograph Britain and Ireland / CC BY-SA 2.0"),
         new(1943, "Colossus reads Tunny", "Tommy Flowers' programmable electronic computer breaks the Lorenz cipher (Dec 1943) — the first operational electronic computer; Mark 2 with ten cabinets reads Tunny traffic through 1944–45.", Theater.Allied,
