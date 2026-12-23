@@ -149,7 +149,7 @@ The interactive Enigma simulator (wireframe 04) — the centrepiece visualisatio
 
 ### 5.5 Timeline
 
-Three horizontal, left-to-right **ruler-style timelines** over a shared 1918–1952 axis
+Three horizontal, left-to-right **ruler-style timelines** over a shared 1918–2025 axis
 (wireframe 05): **German** (red), **Asian / Pacific** (orange) and **Allied** (blue). Toggle
 theatre filters, **scroll horizontally, zoom with the mouse wheel** (12–120 px/year) and
 click any year-proportional marker to read the event detail.

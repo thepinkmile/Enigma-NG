@@ -24,13 +24,14 @@ public sealed class TimelineZoomTests
     public void Ruler_Densifies_When_Zoomed_In()
     {
         var vm = new TimelineViewModel();
-        Assert.Equal(18, vm.Ticks.Count); // 1918..1952 every 2 years at default scale
+        Assert.Equal((TimelineViewModel.EndYear - TimelineViewModel.StartYear) / 2 + 1, vm.Ticks.Count);
 
         vm.PixelsPerYear = 60; // >= 60 → every year
 
-        Assert.Equal(35, vm.Ticks.Count);
+        var yearTicks = TimelineViewModel.EndYear - TimelineViewModel.StartYear + 1;
+        Assert.Equal(yearTicks, vm.Ticks.Count);
         Assert.Equal(0, vm.Ticks[0].LeftOffset);
-        Assert.Equal(34 * 60, vm.Ticks[^1].LeftOffset);
+        Assert.Equal((yearTicks - 1) * 60, vm.Ticks[^1].LeftOffset);
     }
 
     [AvaloniaFact]

@@ -32,15 +32,16 @@ public sealed record RulerTick(int Year, double LeftOffset);
 
 /// <summary>
 /// Educational Timeline slice (wireframe 05): three horizontal, left-to-right ruler-style
-/// timelines (top = German, middle = Asian/Pacific, bottom = Allied) over a shared 1918–1952
-/// year axis, with theatre filters and an event detail pane. Milestones are curated from the
+/// timelines (top = German, middle = Asian/Pacific, bottom = Allied) over a shared 1918–2025
+/// year axis (the axis now carries the post-war Ultra/Turing-rehabilitation legacy events),
+/// with theatre filters and an event detail pane. Milestones are curated from the
 /// <c>src\Data</c> content library; the full runtime-integration plan is in
 /// <c>TASK_LOG/CONTENT_INTEGRATION.md</c>.
 /// </summary>
 public sealed partial class TimelineViewModel : ObservableObject
 {
     public const int StartYear = 1918;
-    public const int EndYear = 1952;
+    public const int EndYear = 2025;
     public const double MinPixelsPerYear = 12;
     public const double MaxPixelsPerYear = 120;
 
@@ -140,6 +141,11 @@ public sealed partial class TimelineViewModel : ObservableObject
             "ukusa-washington-1945.jpg", "UKUSA Agreement signing, Washington, November 1945", "PD (Crown Copyright expired 1995)"),
         new(1952, "Turing prosecution", "Turing is convicted of gross indecency on 31 March 1952; he dies two years later. The 2013 royal pardon and the 2017 Turing law follow.", Theater.Allied,
             "alan-turing.jpg", "Alan Turing (1951, Elliott & Fry studio)", "PD-UK (Elliott & Fry / Wikimedia Commons)"),
+        new(1974, "Ultra declassified", "Wintersell's 'The Ultra Secret' ends the wartime silence: most Enigma/Ultra material is released under the 1974 declassification, while the Tunny/Colossus story stays sealed until the 2000s.", Theater.Allied),
+        new(2009, "Government apology", "Prime Minister Gordon Brown issues a formal apology in the name of the British government for Turing's treatment (10 September 2009).", Theater.Allied),
+        new(2013, "Royal pardon", "A royal pardon under the Royal Assent of 2013 clears Turing's conviction posthumously (December 2013).", Theater.Allied),
+        new(2017, "Turing law", "The Policing and Crime Act's 'turing law' grants posthumous pardons to tens of thousands of men convicted under historic anti-indecency laws (31 January 2017).", Theater.Allied),
+        new(2021, "Turing on the £50 note", "Alan Turing's portrait enters circulation on the Bank of England's £50 note (23 June 2021), honouring the mathematician who broke the Enigma.", Theater.Allied),
     ];
 
     public TimelineViewModel()
