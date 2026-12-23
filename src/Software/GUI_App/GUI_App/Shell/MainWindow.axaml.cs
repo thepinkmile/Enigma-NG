@@ -1,13 +1,32 @@
+using System.ComponentModel;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.LogicalTree;
+using Avalonia.Threading;
 
 namespace ThePinkMile.Enigmatic.Shell;
 
 /// <summary>Application shell: collapsible nav rail, header, content host and status bar.
-/// Screens are stand-alone vertical slices resolved via DataTemplates.</summary>
+/// Screens are stand-alone vertical slices resolved via DataTemplates.
+/// When the rail is collapsed, hovering or clicking a section header opens a flyout
+/// listing that section's sub-items (same look as the expanded rail sub-nav). While
+/// the rail is expanded the flyouts are detached, so the section headers keep their
+/// original inline sub-nav toggle behaviour.</summary>
 public partial class MainWindow : Window
 {
+    /// <summary>Grace period before a hover flyout closes, so the pointer can travel
+    /// from the rail icon into the flyout without it disappearing.</summary>
+    private static readonly TimeSpan FlyoutDismissDelay = TimeSpan.FromMilliseconds(600);
+
     private readonly ShellViewModel _shell;
+
+    /// <summary>Section-header buttons that own a collapsed-rail flyout, mapped to the
+    /// flyout so it can be re-attached whenever the rail collapses again.</summary>
+    private readonly Dictionary<Button, FlyoutBase> _railFlyouts = new();
+
+    private DispatcherTimer? _flyoutDismissTimer;
 
     public MainWindow(ShellViewModel shell)
     {
@@ -15,38 +34,156 @@ public partial class MainWindow : Window
         InitializeComponent();
         DataContext = shell;
 
+        CaptureRailFlyouts();
+        _shell.PropertyChanged += OnShellPropertyChanged;
+        ApplyRailFlyoutAvailability();
+
         // Splash → hardware detection → dashboard (or No-Hardware educational mode).
         _ = shell.InitializeAsync();
     }
 
+    // ============ Collapsed-rail flyout plumbing ============
+
+    private void CaptureRailFlyouts()
+    {
+        foreach (var button in this.GetLogicalDescendants().OfType<Button>())
+        {
+            if (button.Flyout is { } flyout)
+            {
+                _railFlyouts[button] = flyout;
+            }
+        }
+    }
+
+    private void OnShellPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(ShellViewModel.IsRailExpanded))
+        {
+            ApplyRailFlyoutAvailability();
+        }
+    }
+
+    /// <summary>Flyouts exist only while the rail is collapsed; expanded-rail clicks
+    /// must keep toggling the inline sub-nav instead of popping a flyout.</summary>
+    private void ApplyRailFlyoutAvailability()
+    {
+        foreach (var (button, flyout) in _railFlyouts)
+        {
+            button.Flyout = _shell.IsRailExpanded ? null : flyout;
+        }
+    }
+
+    /// <summary>Opens a section's flyout when the rail is collapsed (hover or click).</summary>
+    private void OnRailPointerEntered(object? sender, PointerEventArgs e)
+    {
+        if (_shell.IsRailExpanded || sender is not Button button)
+        {
+            return;
+        }
+
+        _flyoutDismissTimer?.Stop();
+
+        if (button.Flyout is PopupFlyoutBase { IsOpen: false } flyout)
+        {
+            flyout.ShowAt(button);
+        }
+    }
+
+    /// <summary>Schedules a short-delay close so the pointer can move into the flyout.</summary>
+    private void OnRailPointerExited(object? sender, PointerEventArgs e)
+    {
+        if (_shell.IsRailExpanded)
+        {
+            return;
+        }
+
+        _flyoutDismissTimer ??= new DispatcherTimer { Interval = FlyoutDismissDelay };
+        _flyoutDismissTimer.Tick -= OnFlyoutDismissTick;
+        _flyoutDismissTimer.Tick += OnFlyoutDismissTick;
+        _flyoutDismissTimer.Stop();
+        _flyoutDismissTimer.Start();
+    }
+
+    /// <summary>Pointer entered the flyout itself: cancel the pending dismiss.</summary>
+    private void OnRailFlyoutHover(object? sender, PointerEventArgs e) => _flyoutDismissTimer?.Stop();
+
+    private void OnFlyoutDismissTick(object? sender, EventArgs e)
+    {
+        _flyoutDismissTimer?.Stop();
+        CloseRailFlyouts();
+    }
+
+    private void CloseRailFlyouts()
+    {
+        _flyoutDismissTimer?.Stop();
+        foreach (var (button, flyout) in _railFlyouts)
+        {
+            if (flyout is PopupFlyoutBase { IsOpen: true } popupFlyout)
+            {
+                popupFlyout.Hide();
+            }
+        }
+    }
+
+    // ============ Rail navigation ============
+
     private void OnToggleRail(object? sender, RoutedEventArgs e) =>
         _shell.IsRailExpanded = !_shell.IsRailExpanded;
 
-    private void OnToggleHardware(object? sender, RoutedEventArgs e) =>
-        _shell.HardwareSectionOpen = !_shell.HardwareSectionOpen;
+    private void OnToggleHardware(object? sender, RoutedEventArgs e)
+    {
+        // Collapsed rail: the flyout carries the sub-menu, so a click opens it instead
+        // of toggling the (hidden) inline sub-nav.
+        if (sender is Button button && !_shell.IsRailExpanded)
+        {
+            if (button.Flyout is PopupFlyoutBase { IsOpen: false } flyout)
+            {
+                flyout.ShowAt(button);
+            }
 
-    private void OnToggleEducational(object? sender, RoutedEventArgs e) =>
+            return;
+        }
+
+        _shell.HardwareSectionOpen = !_shell.HardwareSectionOpen;
+    }
+
+    private void OnToggleEducational(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button button && !_shell.IsRailExpanded)
+        {
+            if (button.Flyout is PopupFlyoutBase { IsOpen: false } flyout)
+            {
+                flyout.ShowAt(button);
+            }
+
+            return;
+        }
+
         _shell.EducationalSectionOpen = !_shell.EducationalSectionOpen;
+    }
 
     private void OnNavDashboard(object? sender, RoutedEventArgs e) => _shell.Navigate(SliceId.Dashboard);
 
-    private void OnNavHistory(object? sender, RoutedEventArgs e) => _shell.Navigate(SliceId.History);
+    private void OnNavHistory(object? sender, RoutedEventArgs e) { CloseRailFlyouts(); _shell.Navigate(SliceId.History); }
 
-    private void OnNavConfiguration(object? sender, RoutedEventArgs e) => _shell.Navigate(SliceId.Configuration);
+    private void OnNavConfiguration(object? sender, RoutedEventArgs e) { CloseRailFlyouts(); _shell.Navigate(SliceId.Configuration); }
 
-    private void OnNavLiveModel(object? sender, RoutedEventArgs e) => _shell.Navigate(SliceId.LiveModel);
+    private void OnNavLiveModel(object? sender, RoutedEventArgs e) { CloseRailFlyouts(); _shell.Navigate(SliceId.LiveModel); }
 
-    private void OnNavCustom(object? sender, RoutedEventArgs e) =>
+    private void OnNavCustom(object? sender, RoutedEventArgs e)
+    {
         // Custom mode is the Configuration screen with the custom sub-mode selected (M4).
+        CloseRailFlyouts();
         _shell.Navigate(SliceId.Configuration);
+    }
 
-    private void OnNavTimeline(object? sender, RoutedEventArgs e) => _shell.Navigate(SliceId.Timeline);
+    private void OnNavTimeline(object? sender, RoutedEventArgs e) { CloseRailFlyouts(); _shell.Navigate(SliceId.Timeline); }
 
-    private void OnNavMap(object? sender, RoutedEventArgs e) => _shell.Navigate(SliceId.Map);
+    private void OnNavMap(object? sender, RoutedEventArgs e) { CloseRailFlyouts(); _shell.Navigate(SliceId.Map); }
 
-    private void OnNavProfiles(object? sender, RoutedEventArgs e) => _shell.Navigate(SliceId.Profiles);
+    private void OnNavProfiles(object? sender, RoutedEventArgs e) { CloseRailFlyouts(); _shell.Navigate(SliceId.Profiles); }
 
-    private void OnNavConfigurations(object? sender, RoutedEventArgs e) => _shell.Navigate(SliceId.Configurations);
+    private void OnNavConfigurations(object? sender, RoutedEventArgs e) { CloseRailFlyouts(); _shell.Navigate(SliceId.Configurations); }
 
     private void OnNavSettings(object? sender, RoutedEventArgs e) => _shell.Navigate(SliceId.Settings);
 }

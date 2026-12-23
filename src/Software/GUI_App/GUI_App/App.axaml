@@ -44,6 +44,52 @@
         <Style Selector="ListBoxItem">
             <Setter Property="Foreground" Value="#E0F2F1" />
         </Style>
+        <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#005D4F" />
+        </Style>
+
+        <!-- Owner accessibility sweep: app-wide readable-text defaults. Local (element-level)
+             values still win over these setters, so views that intentionally restyle text
+             (e.g. the amber Apply button) keep their explicit foregrounds. -->
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="#E0F2F1" />
+        </Style>
+        <Style Selector="RepeatButton">
+            <Setter Property="Foreground" Value="#E0F2F1" />
+        </Style>
+        <Style Selector="ToggleButton">
+            <Setter Property="Foreground" Value="#E0F2F1" />
+        </Style>
+        <Style Selector="RadioButton">
+            <Setter Property="Foreground" Value="#E0F2F1" />
+        </Style>
+        <Style Selector="Slider">
+            <Setter Property="Foreground" Value="#E0F2F1" />
+        </Style>
+        <Style Selector="ToggleSwitch">
+            <Setter Property="Foreground" Value="#E0F2F1" />
+        </Style>
+
+        <!-- Popups / flyouts / tooltips default to theme (light) chrome; force the dark
+             palette so popup text is never black-on-black or black-on-white chrome. -->
+        <Style Selector="FlyoutPresenter">
+            <Setter Property="Background" Value="#003D33" />
+            <Setter Property="BorderBrush" Value="#004D40" />
+            <Setter Property="Foreground" Value="#E0F2F1" />
+        </Style>
+        <Style Selector="ToolTip">
+            <Setter Property="Background" Value="#003D33" />
+            <Setter Property="BorderBrush" Value="#004D40" />
+            <Setter Property="Foreground" Value="#E0F2F1" />
+        </Style>
+        <Style Selector="ContextMenu">
+            <Setter Property="Background" Value="#003D33" />
+            <Setter Property="BorderBrush" Value="#004D40" />
+            <Setter Property="Foreground" Value="#E0F2F1" />
+        </Style>
+        <Style Selector="MenuItem">
+            <Setter Property="Foreground" Value="#E0F2F1" />
+        </Style>
     </Application.Styles>
 
     <!-- Enigma-NG wireframe palette (design/Software/ThePinkMile.Enigmatic/Wireframes/00-app-shell.drawio).
@@ -64,7 +110,7 @@
         <SolidColorBrush x:Key="ToggleBg" Color="#005D4F" />
         <SolidColorBrush x:Key="ToggleBorder" Color="#006655" />
         <SolidColorBrush x:Key="Divider" Color="#005D4F" />
-        <SolidColorBrush x:Key="MutedText" Color="#3D6B60" />
+        <SolidColorBrush x:Key="MutedText" Color="#6E9C8E" />
         <SolidColorBrush x:Key="VersionText" Color="#607D8B" />
         <SolidColorBrush x:Key="ContentBorder" Color="#004D40" />
     </Application.Resources>

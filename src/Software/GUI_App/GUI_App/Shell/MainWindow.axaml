@@ -50,6 +50,20 @@
         <Style Selector="Button.railSubNav:pointerover /template/ ContentPresenter">
             <Setter Property="Background" Value="#005D4F" />
         </Style>
+
+        <!-- Collapsed-rail flyout items: same look as the expanded rail sub-nav. -->
+        <Style Selector="Button.railFlyoutItem">
+            <Setter Property="Padding" Value="12,7" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+        <Style Selector="Button.railFlyoutItem /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Button.railFlyoutItem:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#005D4F" />
+        </Style>
     </Window.Styles>
 
     <Grid ColumnDefinitions="Auto,*" RowDefinitions="64,*,40">
@@ -85,8 +99,11 @@
                             </StackPanel>
                         </Button>
 
-                        <!-- Hardware (section header) -->
-                        <Button Classes="railNav" Click="OnToggleHardware"
+                        <!-- Hardware (section header). When the rail is collapsed the
+                             sub-menu opens as a flyout (hover or click); when expanded the
+                             click toggles the inline sub-nav as before. -->
+                        <Button x:Name="HardwareRailButton" Classes="railNav" Click="OnToggleHardware"
+                                PointerEntered="OnRailPointerEntered" PointerExited="OnRailPointerExited"
                                 IsEnabled="{Binding IsHardwareNavEnabled}" ToolTip.Tip="Hardware">
                             <StackPanel Orientation="Horizontal" Spacing="12">
                                 <TextBlock Text="&#9881;" FontSize="18" VerticalAlignment="Center"
@@ -95,6 +112,24 @@
                                            IsVisible="{Binding IsRailExpanded}"
                                            Foreground="{StaticResource NavText}" />
                             </StackPanel>
+                            <Button.Flyout>
+                                <Flyout Placement="Right">
+                                    <Border Background="#003D33" BorderBrush="#004D40" BorderThickness="1"
+                                            CornerRadius="6" Padding="4" MinWidth="180"
+                                            DataContext="{Binding #HardwareRailButton.DataContext}"
+                                            PointerEntered="OnRailFlyoutHover">
+                                        <StackPanel Spacing="2">
+                                            <Button x:Name="HardwareFlyoutConfiguration" Classes="railFlyoutItem" Click="OnNavConfiguration">
+                                                <TextBlock Text="&#9671;  Configuration"
+                                                           Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Configuration}" />
+                                            </Button>
+                                            <Button x:Name="HardwareFlyoutCustom" Classes="railFlyoutItem" Click="OnNavCustom">
+                                                <TextBlock Text="&#9670;  Custom..." Foreground="{StaticResource Accent}" />
+                                            </Button>
+                                        </StackPanel>
+                                    </Border>
+                                </Flyout>
+                            </Button.Flyout>
                         </Button>
 
                         <!-- Hardware sub-nav -->
@@ -110,13 +145,50 @@
                             </StackPanel>
                         </Border>
 
-                        <!-- Educational (section header) -->
-                        <Button Classes="railNav" Click="OnToggleEducational" ToolTip.Tip="Educational">
+                        <!-- Educational (section header). Collapsed rail: flyout sub-menu. -->
+                        <Button x:Name="EducationalRailButton" Classes="railNav" Click="OnToggleEducational"
+                                PointerEntered="OnRailPointerEntered" PointerExited="OnRailPointerExited"
+                                ToolTip.Tip="Educational">
                             <StackPanel Orientation="Horizontal" Spacing="12">
                                 <TextBlock Text="&#10033;" FontSize="18" VerticalAlignment="Center" Foreground="{StaticResource NavText}" />
                                 <TextBlock Text="Educational" FontSize="13" VerticalAlignment="Center" Foreground="{StaticResource NavText}"
                                            IsVisible="{Binding IsRailExpanded}" />
                             </StackPanel>
+                            <Button.Flyout>
+                                <Flyout Placement="Right">
+                                    <Border Background="#003D33" BorderBrush="#004D40" BorderThickness="1"
+                                            CornerRadius="6" Padding="4" MinWidth="180"
+                                            DataContext="{Binding #EducationalRailButton.DataContext}"
+                                            PointerEntered="OnRailFlyoutHover">
+                                        <StackPanel Spacing="2">
+                                            <Button x:Name="EducationalFlyoutHistory" Classes="railFlyoutItem" Click="OnNavHistory">
+                                                <TextBlock Text="&#9675;  History"
+                                                           Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=History}" />
+                                            </Button>
+                                            <Button x:Name="EducationalFlyoutTimeline" Classes="railFlyoutItem" Click="OnNavTimeline">
+                                                <TextBlock Text="&#9675;  Timeline"
+                                                           Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Timeline}" />
+                                            </Button>
+                                            <Button x:Name="EducationalFlyoutMap" Classes="railFlyoutItem" Click="OnNavMap">
+                                                <TextBlock Text="&#9675;  Map"
+                                                           Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Map}" />
+                                            </Button>
+                                            <Button x:Name="EducationalFlyoutProfiles" Classes="railFlyoutItem" Click="OnNavProfiles">
+                                                <TextBlock Text="&#9675;  Profiles"
+                                                           Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Profiles}" />
+                                            </Button>
+                                            <Button x:Name="EducationalFlyoutConfigurations" Classes="railFlyoutItem" Click="OnNavConfigurations">
+                                                <TextBlock Text="&#9675;  Configurations"
+                                                           Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Configurations}" />
+                                            </Button>
+                                            <Button x:Name="EducationalFlyoutLiveModel" Classes="railFlyoutItem" Click="OnNavLiveModel">
+                                                <TextBlock Text="&#9673;  Live Model"
+                                                           Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=LiveModel}" />
+                                            </Button>
+                                        </StackPanel>
+                                    </Border>
+                                </Flyout>
+                            </Button.Flyout>
                         </Button>
 
                         <!-- Educational sub-nav -->

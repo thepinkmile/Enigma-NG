@@ -34,7 +34,7 @@
                         <StackPanel>
                             <TextBlock Text="{Binding ImageCaption}" FontSize="10" FontStyle="Italic"
                                        Foreground="#80CBC4" />
-                            <TextBlock Text="{Binding ImageAttribution}" FontSize="9" Foreground="#3D6B60" />
+                            <TextBlock Text="{Binding ImageAttribution}" FontSize="9" Foreground="#6E9C8E" />
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -94,7 +94,7 @@
                     <StackPanel Margin="0,4">
                         <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="Bold"
                                    Foreground="#80CBC4" TextWrapping="Wrap" />
-                        <TextBlock Text="{Binding Subtitle}" FontSize="9" Foreground="#3D6B60" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding Subtitle}" FontSize="9" Foreground="#6E9C8E" TextWrapping="Wrap" />
                     </StackPanel>
                 </DataTemplate>
             </ListBox.ItemTemplate>

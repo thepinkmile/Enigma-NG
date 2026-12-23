@@ -26,7 +26,7 @@
                     <Grid ColumnDefinitions="*,Auto" Margin="0,4">
                         <StackPanel Grid.Column="0">
                             <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="Bold" Foreground="#80CBC4" />
-                            <TextBlock Text="{Binding Era}" FontSize="10" Foreground="#3D6B60" />
+                            <TextBlock Text="{Binding Era}" FontSize="10" Foreground="#6E9C8E" />
                         </StackPanel>
                         <Border Grid.Column="1" Background="#002B22" BorderBrush="#005D4F" BorderThickness="1"
                                 CornerRadius="8" Padding="7,2" VerticalAlignment="Center">
@@ -86,7 +86,7 @@
                                     <Grid ColumnDefinitions="80,*,Auto">
                                         <TextBlock Grid.Column="0" Text="{Binding Kind}" FontSize="10" FontWeight="Bold" Foreground="#FFB300" />
                                         <TextBlock Grid.Column="1" Text="{Binding Label}" FontSize="10" Foreground="#80CBC4" />
-                                        <TextBlock Grid.Column="2" Text="{Binding RotorWiringId}" FontSize="9" Foreground="#3D6B60" />
+                                        <TextBlock Grid.Column="2" Text="{Binding RotorWiringId}" FontSize="9" Foreground="#6E9C8E" />
                                     </Grid>
                                 </Border>
                             </DataTemplate>
@@ -94,7 +94,7 @@
                     </ItemsControl>
 
                     <TextBlock Text="Descriptive entry — loadable pipeline lands with further historical work."
-                               FontSize="10" FontStyle="Italic" Foreground="#2A5040" Margin="0,16,0,0"
+                               FontSize="10" FontStyle="Italic" Foreground="#6E9C8E" Margin="0,16,0,0"
                                IsVisible="{Binding HasStages, Converter={x:Static controls:InvertBoolConverter.Instance}}" />
 
                     <!-- Rotor specifications (wireframe 08) -->
@@ -109,7 +109,7 @@
                                             <TextBlock Grid.Column="0" Text="{Binding Component}" FontSize="10" FontWeight="Bold" Foreground="#E0E0E0" />
                                             <TextBlock Grid.Column="1" Text="{Binding Wiring}" FontSize="10" Foreground="#80CBC4" FontFamily="Consolas, monospace" />
                                             <TextBlock Grid.Column="2" Text="{Binding Turnover}" FontSize="10" Foreground="#FFB300" HorizontalAlignment="Center" />
-                                            <TextBlock Grid.Column="3" Text="{Binding Notes}" FontSize="9" Foreground="#3D6B60" TextWrapping="Wrap" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Notes}" FontSize="9" Foreground="#6E9C8E" TextWrapping="Wrap" />
                                         </Grid>
                                     </Border>
                                 </DataTemplate>

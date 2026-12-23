@@ -82,7 +82,7 @@
               <StackPanel>
                 <TextBlock Text="{Binding Selected.ImageCaption}" FontSize="9" FontStyle="Italic"
                            Foreground="#80CBC4" />
-                <TextBlock Text="{Binding Selected.ImageAttribution}" FontSize="8" Foreground="#3D6B60" />
+                <TextBlock Text="{Binding Selected.ImageAttribution}" FontSize="8" Foreground="#6E9C8E" />
               </StackPanel>
             </Border>
           </Grid>
