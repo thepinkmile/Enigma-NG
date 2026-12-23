@@ -64,6 +64,7 @@ Downloaded files are in `src/Data/images/`.
 | bombe-reconstruction.jpg | Turing-Welchman Bombe reconstruction (TNMOC, 2008) — NOTE: reconstruction, not original | CC BY-SA 3.0 | Antoine Taveneaux / CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:TuringBombeBletchleyPark.jpg) |
 | lorenz-sz42.jpg | Lorenz SZ42 teleprinter cipher machine (Tunny) | PD | None required | [Commons](https://commons.wikimedia.org/wiki/File:Lorenz-SZ42-2.jpg) |
 | typex-machine.jpg | Typex (Mark XXII) — British 5-rotor cipher machine | CC BY-SA 3.0 | Attribution required — see Commons file page | [Commons](https://commons.wikimedia.org/wiki/File:Typex.jpg) |
+| sigaba-machine.jpg | SIGABA (M-134-C, CSP-888) — American 15-rotor cipher machine | CC BY-SA 2.5 | Mark Pellegrini / CC BY-SA 2.5 | [Commons](https://commons.wikimedia.org/wiki/File:SIGABA_(M-134-C,_CSP-888)_4.jpg) |
 
 ---
 

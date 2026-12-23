@@ -197,7 +197,7 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
             5, "TypeX (future plugin)", null, "typex-machine.jpg"));
         list.Add(new("SIGABA", "US Army / Navy, WWII",
             "American 15-rotor rotor machine (M-134 / CSPM800 family); never broken during the war. Different machine family — pipeline pending.",
-            15, "SIGABA (future plugin)", null));
+            15, "SIGABA (future plugin)", null, "sigaba-machine.jpg"));
         list.Add(new("NEMA", "Swiss Army, 1947–1992",
             "Swiss 10-rotor 'Neue Maschine' (TD-4), Enigma-K Swiss successor; dedicated stepping rotors; never broken. Cipher wirings declassified 1992; integral reflector wiring unpublished — pipeline pending.",
             10, "NEMA (future plugin)", null));

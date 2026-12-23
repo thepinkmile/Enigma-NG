@@ -41,3 +41,4 @@
 | 2026-12-23 | Punch-list round 17 (gate): Settings reviewed clean; content coverage verified complete; **Velopack win-x64 repacked** (self-contained, unsigned); Doxygen regen confirmed unchanged; **checkpoint 218** synced. | This commit. |
 | 2026-12-23 | Punch-list round 18: **Profiles search filter** — case-insensitive name/role search above the list rail with selection fallback; new UI test (28 UI green); screenshot recaptured. | This commit. |
 | 2026-12-23 | Punch-list round 20 (content): **Typex period photograph** (CC BY-SA 3.0, Wikimedia Commons) sourced, manifest-tracked and attached to the TypeX configurations entry; library image count 37. Suite green. | This commit. |
+| 2026-12-23 | Punch-list round 21 (content): **SIGABA (M-134-C, CSP-888) photograph** (CC BY-SA 2.5, Mark Pellegrini) sourced, manifest-tracked and attached to the SIGABA configurations entry; library images 38. NEMA/TypeX-wiring remain without free imagery. Suite green. | This commit. |
