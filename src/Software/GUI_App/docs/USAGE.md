@@ -72,6 +72,7 @@ memory, so the full UI can be exercised before physical hardware exists.
 
 ![Dashboard in hardware mode](images/dashboard.png)
 ![Dashboard in no-hardware (educational) mode](images/dashboard-no-hardware.png)
+![Dashboard with demo telemetry (gauges animated)](images/dashboard-demo.png)
 
 ---
 
@@ -232,6 +233,7 @@ PrintWindow harness (no extra tooling needed):
 2. The app accepts a startup deep-link — `Enigmatic.exe --slice <SliceId>`
    (`Dashboard`, `History`, `Configuration`, `LiveModel`, `Timeline`, `Map`, `Profiles`,
    `Configurations`, `Settings`) — which opens that screen after hardware detection.
+   `--demo-telemetry` additionally enables synthetic dashboard telemetry for visual demos.
 3. Capture the window with `PrintWindow` (`PW_RENDERFULLCONTENT`) and save the PNG under
    `docs\images\` with the filename used by the matching `![...](images/...)` reference.
    The harness script used for the current captures is kept at

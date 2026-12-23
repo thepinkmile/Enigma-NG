@@ -42,6 +42,12 @@ public partial class App : Application
                 }
             }
 
+            // Optional: start with synthetic demo telemetry (visual demos / screenshot harness).
+            if (args.Contains("--demo-telemetry", StringComparer.OrdinalIgnoreCase))
+            {
+                DemoTelemetry.Enabled = true;
+            }
+
             desktop.MainWindow = Services.GetRequiredService<MainWindow>();
         }
 
