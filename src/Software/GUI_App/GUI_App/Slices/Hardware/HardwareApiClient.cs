@@ -93,10 +93,30 @@ public sealed class HardwareApiClient : IHardwareClient
         return response.IsSuccessStatusCode;
     }
 
-    public Task<HardwareHealth?> GetHealthAsync(CancellationToken cancellationToken = default) =>
-        _http.GetFromJsonAsync<HardwareHealth>(U("/api/hardware/health"), Json, cancellationToken);
+    public async Task<HardwareHealth?> GetHealthAsync(CancellationToken cancellationToken = default)
+    {
+        // Documented contract: null when the API is unreachable OR unsupported. GetFromJsonAsync
+        // would throw HttpRequestException on unreachable, so honour the contract explicitly
+        // (review finding #6) — same shape as GetConfigurationAsync.
+        try
+        {
+            using var response = await _http.GetAsync(U("/api/hardware/health"), cancellationToken);
+            if (!response.IsSuccessStatusCode)
+            {
+                return null;
+            }
+
+            return await response.Content.ReadFromJsonAsync<HardwareHealth>(Json, cancellationToken);
+        }
+        catch (HttpRequestException)
+        {
+            return null;
+        }
+    }
 
     public async Task<IReadOnlyList<HardwareComponentInfo>> IdentifyComponentsAsync(CancellationToken cancellationToken = default) =>
+        // Unreachable API throws HttpRequestException here, matching GetTelemetryAsync /
+        // GetRecentEventsAsync (the interface doc states this explicitly).
         await _http.GetFromJsonAsync<IReadOnlyList<HardwareComponentInfo>>(U("/api/hardware/identify"), Json, cancellationToken)
         ?? Array.Empty<HardwareComponentInfo>();
 
