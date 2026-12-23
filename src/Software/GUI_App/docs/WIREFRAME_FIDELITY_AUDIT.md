@@ -61,7 +61,7 @@ slice. Status values: **yes** (faithful), **partial** (present but deviates),
 | --- | --- | --- | --- |
 | Apply to Machine button (top-right), Historical lock notice, Custom mode + Save | yes | `Slices\Configuration\ConfigurationView.axaml` | — |
 | Rotor cards: ring setting, start position, turnover note per slot | yes | BLATT I/II/III cards with Ring Setting / Start Pos. | — |
-| **Card order + SLOW/FAST labelling**: wireframe is REFLECTOR → SLOT 3 SLOW (Rotor III) → SLOT 2 MIDDLE (II) → SLOT 1 FAST (I) | no | `ConfigurationView.axaml` renders **BLATT I — SLOW, BLATT II — MIDDLE, BLATT III — FAST**, then UKW | **Inverted on two axes**: position order (I first vs III first) *and* speed labels (Rotor I is historically the FAST rotor; wireframe agrees). Likely a labelling bug with educational impact — verify against `ConfigurationViewModel` slot semantics, then flip labels/order to match wireframe. |
+| **Card order + SLOW/FAST labelling**: wireframe is REFLECTOR → SLOT 3 SLOW (Rotor III) → SLOT 2 MIDDLE (II) → SLOT 1 FAST (I) | partial | `ConfigurationView.axaml` renders **BLATT I — SLOW, BLATT II — MIDDLE, BLATT III — FAST**, then UKW | **Corrected 2026-12-23 — see the Correction section below**: not a historical bug. The app uses the III-fast convention consistently (matching the oracle-verified golden vector); the wireframe uses the opposite, equally arbitrary convention. Remaining true delta: reflector card position (trailing vs leading) only. |
 | Plugboard Steckerbrett visual (pair letters, cable view) | yes | `PLUGBOARD CONFIGURATION — STECKERBRETT` panel, socket palette | — |
 | Saved Components drawer | yes | Right-rail 280px `SAVED COMPONENTS` panel | — |
 | Key-space calculation | yes (extra) | `KEY SPACE CALCULATION` panel | Wireframe places this in History's technical section; both placements acceptable. |
@@ -138,11 +138,12 @@ Highest owner-visibility first. (Resolved-today items — timeline 3-ruler
 structure, map geography alignment, dark-theme readability, collapsed-rail
 flyouts — are excluded; they shipped in `ffd7260`/`df2b0a4`/`254ef5b`.)
 
-1. **Hardware Configuration rotor card order + SLOW/FAST labels inverted**
-   (BLATT I labelled SLOW; wireframe and history say Rotor I = FAST, cards
-   ordered III→I with reflector leading). Wrong labels on an educational
-   screen are worse than missing ones — fix first, verify against
-   `ConfigurationViewModel` semantics.
+1. ~~**Hardware Configuration rotor card order + SLOW/FAST labels inverted**~~
+   **WITHDRAWN 2026-12-23 after verification — see the Correction section
+   below.** No code change. Residual cosmetic delta (reflector card trailing
+   vs leading) may be reordered in a later round if the owner wants strict
+   visual parity with wireframe 03; a DEC entry should record the app's
+   III-fast convention before any wireframe amendment.
 2. **Timeline detail pane to the right + chip filters (All/Other) + zoom-level
    dots** — the owner's timeline complaint is structurally resolved, but the
    wireframe's right-side pane and chip row are the next-most-visible deltas.
@@ -177,3 +178,44 @@ flyouts — are excluded; they shipped in `ffd7260`/`df2b0a4`/`254ef5b`.)
 - Uncommitted worktree state at audit time included other agents' WIP
   (rail-flyout follow-ups, dashboard/hardware-api edits); none of it is
   reflected here.
+
+---
+
+## Correction — backlog gap #1 (rotor card SLOW/FAST), verified 2026-12-23
+
+The original audit ranked "Hardware Configuration rotor cards inverted
+(BLATT I labelled SLOW)" as the top fidelity gap, asserting *"Rotor I is
+historically the FAST rotor; wireframe agrees."* That historical claim was
+**wrong**, and no UI change was made. Verification trail:
+
+1. **Engine physics is correct.** German Wikipedia (*Enigma
+   Maschine* → Funktion): the current enters the **right-hand** rotor first,
+   traverses right→middle→left, reflects, and returns — matching
+   `MachinePipeline`'s documented contract ("slot 0 = fastest, first rotor
+   the signal meets").
+2. **There is no historically fixed rotor arrangement.** The daily key sheet's
+   *Walzenlage* chose the rotor order each day; "I = fast" vs "III = fast" is
+   a teaching convention, not a fact. The wireframe's "SLOT 1 — FAST = ROTOR I"
+   and the app's "BLATT III — FAST" are opposite conventions of equal
+   historical standing.
+3. **The app's convention is the internally consistent, oracle-verified one.**
+   `ConfigurationCatalog`'s Enigma I definition (signal order III→II→I, i.e.
+   III fast), the `ConfigurationViewModel` defaults (`FastRotor = "III"`),
+   `SteppingEngineTests.Middle_Rotor_Anomaly_Matches_Oracle_Trace`
+   (CodeBreakers `CreateModelI("I II III","ADU",…)` ⇒ III rightmost/fast), and
+   `VariantCatalogTests.EnigmaI_Definition_Loads_To_The_Golden_Vector`
+   (`AAAAA → BDZGO`) all encode III-fast consistently.
+4. **Independent cross-check.** The PyEnigma reference library and a throwaway
+   probe against `EnigmaNG.Models` agree exactly on both arrangements:
+   fast rotor = I → `FTZMG`; fast rotor = III → `BDZGO`. The canonical
+   `BDZGO` test vector therefore corresponds to **III in the fast (right)
+   slot**, confirming the app's convention reproduces the oracle-verified
+   output — flipping the UI to the wireframe's convention would break the
+   golden-vector alignment and desynchronise the editor defaults from the
+   catalog definition.
+
+**Disposition:** gap withdrawn. Recommended follow-ups (separate rounds,
+owner-gated): (a) record the III-fast convention in a `DEC-NNN` entry;
+(b) optionally amend wireframe 03's SLOT labels to match; (c) if strict visual
+parity is wanted, move the UKW reflector card to the leading position in
+`ConfigurationView.axaml` — cosmetic only, no semantics change.
