@@ -59,3 +59,4 @@
 | 2026-12-23 | Round 42 (gate): Velopack win-x64 repacked for rounds 37–41 (socket grid, ENIGMATIC branding, timeline highlight). | This commit. |
 | 2026-12-23 | Punch-list round 43: **`--help` CLI flag** (usage, deep-links, env override) verified from the built exe; USAGE noted. Suite green. | This commit. |
 | 2026-12-23 | Round 44: **linux-arm64 publish profile verified** post-rounds (self-contained apphost produced; temp output cleaned). | This commit. |
+| 2026-12-23 | Round 45: **osx-arm64 publish profile verified** (self-contained apphost produced; temp output cleaned). All six publish profiles exercised across the week. | This commit. |
