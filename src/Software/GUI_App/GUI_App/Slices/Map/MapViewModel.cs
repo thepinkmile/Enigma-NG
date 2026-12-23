@@ -47,6 +47,29 @@ public sealed partial class MapViewModel : ObservableObject
 
     [ObservableProperty] private MachineLocation? _selected;
 
+    /// <summary>Active alliance filter chip: "All", "Allied" or "Axis" (wireframe 06 filters).</summary>
+    [ObservableProperty] private string _allianceFilter = "All";
+
+    /// <summary>Locations matching the active alliance filter — drives both the list and the pins.</summary>
+    public IReadOnlyList<MachineLocation> VisibleLocations => AllianceFilter switch
+    {
+        "Allied" => [.. Locations.Where(l => l.Alliance == Alliance.Allied)],
+        "Axis" => [.. Locations.Where(l => l.Alliance == Alliance.Axis)],
+        _ => Locations,
+    };
+
+    partial void OnAllianceFilterChanged(string value)
+    {
+        OnPropertyChanged(nameof(VisibleLocations));
+
+        // Keep the selection meaningful: fall back to the first visible location when the
+        // current pin is filtered out.
+        if (Selected is not null && !VisibleLocations.Contains(Selected))
+        {
+            Selected = VisibleLocations.FirstOrDefault();
+        }
+    }
+
     public IReadOnlyList<MachineLocation> Locations { get; } =
     [
         new("Bletchley Park", "United Kingdom",

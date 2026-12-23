@@ -129,7 +129,7 @@ public partial class MapView : UserControl
         {
             vm.PropertyChanged += (_, args) =>
             {
-                if (args.PropertyName == nameof(MapViewModel.Selected))
+                if (args.PropertyName is nameof(MapViewModel.Selected) or nameof(MapViewModel.AllianceFilter))
                 {
                     BuildPins();
                 }
@@ -226,6 +226,20 @@ public partial class MapView : UserControl
         _panStart = pointer;
     }
 
+    private void OnFilterAll(object? sender, RoutedEventArgs e) => SetFilter("All");
+
+    private void OnFilterAllied(object? sender, RoutedEventArgs e) => SetFilter("Allied");
+
+    private void OnFilterAxis(object? sender, RoutedEventArgs e) => SetFilter("Axis");
+
+    private void SetFilter(string filter)
+    {
+        if (DataContext is MapViewModel vm)
+        {
+            vm.AllianceFilter = filter;
+        }
+    }
+
     private void OnReleased(object? sender, PointerReleasedEventArgs e)
     {
         if (!_panning)
@@ -247,7 +261,7 @@ public partial class MapView : UserControl
         _pinOverlay.Children.Clear();
         _pins.Clear();
 
-        foreach (var location in vm.Locations)
+        foreach (var location in vm.VisibleLocations)
         {
             var isSelected = vm.Selected == location;
             var fill = isSelected ? SelectedFill : location.Alliance == Alliance.Axis ? AxisFill : AlliedFill;

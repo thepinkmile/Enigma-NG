@@ -279,6 +279,23 @@ public class SmokeUiTests
     }
 
     [AvaloniaFact]
+    public void Map_Alliance_Filter_Narrows_Visible_Locations()
+    {
+        var vm = new MapViewModel();
+        var all = vm.VisibleLocations.Count;
+        Assert.Equal(all, vm.Locations.Count);
+
+        vm.AllianceFilter = "Axis";
+        Assert.True(vm.VisibleLocations.Count < all);
+        Assert.All(vm.VisibleLocations, l => Assert.Equal(Alliance.Axis, l.Alliance));
+        // Selection stays valid under the filter (falls back to a visible location).
+        Assert.True(vm.Selected is null || vm.VisibleLocations.Contains(vm.Selected));
+
+        vm.AllianceFilter = "All";
+        Assert.Equal(all, vm.VisibleLocations.Count);
+    }
+
+    [AvaloniaFact]
     public void Demo_Telemetry_Fills_Dashboard_Gauges_In_NoHardware_Mode()
     {
         DemoTelemetry.Enabled = true;
