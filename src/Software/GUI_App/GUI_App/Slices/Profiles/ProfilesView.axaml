@@ -16,10 +16,11 @@
         </Style>
     </UserControl.Styles>
 
-    <Grid ColumnDefinitions="340,*" Margin="20,16">
-        <!-- Profile list -->
-        <ListBox Grid.Column="0" ItemsSource="{Binding Profiles}" SelectedItem="{Binding Selected}"
-                 Margin="0,0,12,0" Background="Transparent" BorderBrush="#004D40">
+    <!-- Wireframe 07 places the profiles list rail on the right, detail on the left. -->
+    <Grid ColumnDefinitions="*,340" Margin="20,16">
+        <!-- Profile list (right rail) -->
+        <ListBox Grid.Column="1" ItemsSource="{Binding Profiles}" SelectedItem="{Binding Selected}"
+                 Margin="12,0,0,0" Background="Transparent" BorderBrush="#004D40">
             <ListBox.ItemTemplate>
                 <DataTemplate DataType="{x:Type vm:CipherProfile}">
                     <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,4">
@@ -39,7 +40,7 @@
         </ListBox>
 
         <!-- Profile detail -->
-        <Border Grid.Column="1" Classes="panel">
+        <Border Grid.Column="0" Classes="panel" Margin="0,0,12,0">
             <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                 <Grid ColumnDefinitions="160,*">
                     <Border Grid.Column="0" Width="160" Height="200" Background="#002B22" CornerRadius="8" VerticalAlignment="Top">
