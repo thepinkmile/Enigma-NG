@@ -246,6 +246,7 @@ PrintWindow harness (no extra tooling needed):
    (`Dashboard`, `History`, `Configuration`, `LiveModel`, `Timeline`, `Map`, `Profiles`,
    `Configurations`, `Settings`) — which opens that screen after hardware detection.
    `--demo-telemetry` additionally enables synthetic dashboard telemetry for visual demos.
+   `Enigmatic.exe --help` prints the full option list.
 3. Capture the window with `PrintWindow` (`PW_RENDERFULLCONTENT`), sizing the bitmap from
    `GetWindowRect` (not `GetClientRect` — the client rect crops the bottom status bar),
    and save the PNG under `docs\images\` with the filename used by the matching

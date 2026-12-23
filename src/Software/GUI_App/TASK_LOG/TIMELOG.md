@@ -57,3 +57,4 @@
 | 2026-12-23 | Round 40 (gate): **checkpoint 223** synced. Suite green: Models 70 / UI 30 / Integration 10. | This commit. |
 | 2026-12-23 | Punch-list round 41: **timeline marker selection highlight** — the selected event gets an amber ring + tinted backing and the tracks rebuild on selection; timeline screenshot recaptured. Suite green. | This commit. |
 | 2026-12-23 | Round 42 (gate): Velopack win-x64 repacked for rounds 37–41 (socket grid, ENIGMATIC branding, timeline highlight). | This commit. |
+| 2026-12-23 | Punch-list round 43: **`--help` CLI flag** (usage, deep-links, env override) verified from the built exe; USAGE noted. Suite green. | This commit. |
