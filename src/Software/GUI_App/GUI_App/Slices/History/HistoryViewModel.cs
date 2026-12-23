@@ -42,7 +42,7 @@ public sealed record MachineDossier(
 /// period photograph, description, references and a rotor/reflector specification table
 /// generated from the machine's catalog definition (real wirings + turnovers resolved
 /// through the variant registry). The machine list covers every modelled machine:
-/// Enigma I, M4 naval, Abwehr G, Zählwerk A28 and Railway K.
+/// Enigma D, Enigma K, Enigma I, M4 naval, M3 naval, Abwehr G, Zählwerk A28 and Railway K.
 /// </summary>
 public sealed partial class HistoryViewModel : ObservableObject
 {
@@ -50,6 +50,46 @@ public sealed partial class HistoryViewModel : ObservableObject
 
     public IReadOnlyList<MachineDossier> Machines { get; } =
     [
+        new(
+            "Enigma D — Commercial Export (First Settable-UKW Enigma)",
+            "Commercial Export Cipher Machine  ·  1927–1930s  ·  Three Rotors, Settable UKW, No Plugboard",
+            "enigma-d-commercial.jpg",
+            "Commercial Enigma D — National Cryptologic Museum",
+            "National Cryptologic Museum / CC0, via Wikimedia Commons",
+            [
+                "The Enigma D (1927) was the first Enigma with QWERTZ key order and a fully settable UKW reflector " +
+                "with 26 positions — the direct mechanical ancestor of every later military and commercial Enigma. " +
+                "It was widely exported and became the template the German services adapted for the military Enigma I.",
+                "Its commercial rotors and driven UKW wiring survive in the content library and are modelled here as " +
+                "a full loadable pipeline (shared with the Zählwerk A28 / Abwehr G wiring family); like all commercial " +
+                "machines of the type it carried no plugboard.",
+            ],
+            [
+                "src/Data/configurations/enigma-d-commercial.md (content library)",
+                "Crypto Museum wiring: <https://cryptomuseum.com/crypto/enigma/wiring.htm#13>",
+            ],
+            "enigma-d-commercial"),
+
+        new(
+            "Enigma K — Commercial / Diplomatic (Plugboard-less)",
+            "Commercial / Diplomatic Cipher Machine  ·  1930s  ·  Three Rotors, No Plugboard",
+            "enigma-k-commercial.jpg",
+            "Enigma K (commercial variant)",
+            "Wikimedia Commons / CC0",
+            [
+                "The Enigma K was the plugboard-less commercial Enigma sold to Austria, Spain, Italy, Sweden and " +
+                "Croatia; its wiring family (standard commercial rotors I–III with the commercial UKW) underpinned " +
+                "several national machines, and the Railway K, KD and T were all derived from it.",
+                "Dilly Knox and Mavis Lever broke the table-only Enigma K in the Spanish Civil War (24 April 1937) — " +
+                "the first Enigma read by Bletchley Park, kept secret until 2000. Its wirings are preserved in the " +
+                "content library and modelled here as a loadable pipeline.",
+            ],
+            [
+                "src/Data/configurations/enigma-k-commercial.md (content library)",
+                "Crypto Museum wiring: <https://cryptomuseum.com/crypto/enigma/wiring.htm#29>",
+            ],
+            "enigma-k-commercial"),
+
         new(
             "Enigma I — Wehrmacht / Luftwaffe (Three-Rotor Standard Machine)",
             "German Military Cipher Machine  ·  Adopted 1930  ·  Production approx. 40,000 units  ·  Three Rotors + Plugboard",
@@ -96,6 +136,26 @@ public sealed partial class HistoryViewModel : ObservableObject
                 "Wikipedia: Enigma machine — Four-rotor U-boat Enigma",
             ],
             "enigma-m4-naval"),
+
+        new(
+            "Enigma M3 — Kriegsmarine Surface Fleet (Naval Three-Rotor)",
+            "Kriegsmarine Cipher Machine  ·  1930s–1942  ·  Three Rotors from I–VIII + Plugboard",
+            null,
+            string.Empty,
+            string.Empty,
+            [
+                "The M3 was the standard Kriegsmarine three-rotor Enigma for surface ships and shore stations. It " +
+                "shared rotors I–V with the Army Enigma I and added the naval-exclusive rotors VI, VII and VIII " +
+                "(double notch H+U); naval procedure required at least one naval rotor in the machine each day.",
+                "Hut 8 read M3 traffic through Banburismus and the Bombes; captures from U-110 (May 1941) and later " +
+                "U-559 (October 1942) fed the naval reads. The U-boat arm moved to the four-rotor M4 in February 1942. " +
+                "Its wirings are preserved in the content library and modelled here as a loadable pipeline.",
+            ],
+            [
+                "src/Data/configurations/enigma-m3-naval.md (content library)",
+                "Hinsley et al., British Intelligence in the Second World War (HMSO)",
+            ],
+            "enigma-m3-naval"),
 
         new(
             "Enigma G — Abwehr Intelligence Machine",

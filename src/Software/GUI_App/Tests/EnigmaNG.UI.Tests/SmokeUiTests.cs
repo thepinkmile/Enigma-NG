@@ -260,7 +260,8 @@ public class SmokeUiTests
     public void History_Machine_Selector_Regenerates_Spec_Table()
     {
         var vm = new HistoryViewModel();
-        Assert.Equal("enigma-i-wehrmacht", vm.Selected!.DefinitionId);
+        Assert.Equal("enigma-d-commercial", vm.Selected!.DefinitionId);
+        vm.Selected = vm.Machines.Single(m => m.DefinitionId == "enigma-i-wehrmacht");
         var iRows = vm.RotorSpecs;
         Assert.Contains(iRows, r => r.Name == "Rotor I (fast)" || r.Name.Contains("Rotor I"));
         Assert.Contains(iRows, r => r.Turnover == "Q"); // Rotor I turnover Q
