@@ -114,9 +114,10 @@ Telemetry refreshes every second while the screen is visible.
 
 ### 5.2 History
 
-The historical dossier for a machine (wireframe 02): title, period photograph (with licence
-attribution), description, references, and a **rotor/reflector specification table**
-generated from the variant model (real wirings + turnovers).
+The historical dossier for a machine (wireframe 02): **machine list rail** on the right,
+and on the left the dossier itself — title, period photograph (with licence attribution),
+description, references, and a **rotor/reflector specification table** generated from the
+variant model (real wirings + turnovers).
 
 ![History dossier](images/history.png)
 
@@ -137,8 +138,10 @@ The interactive Enigma simulator (wireframe 04) — the centrepiece visualisatio
 
 - The **3D Enigma viewport** (left) renders a low-poly machine — body, rotor windows,
   plugboard, QWERTZ keyboard and hinged lampboard lid — with a pure software 3D renderer.
-  **Drag to rotate, scroll to zoom.** Pressing a key depresses its 3D key and lights the
-  matching 3D lamp; CLEAR extinguishes the lampboard.
+  **Drag to rotate, scroll to zoom, tap a 3D key to type.** Pressing a key (on-screen,
+  physical keyboard or tapped in 3D) depresses its 3D key and lights the matching 3D lamp;
+  CLEAR extinguishes the lampboard. The **EXPLODED VIEW** toggle floats the rotor drums
+  above the deck and opens the lid wider.
 - Press any key on the **on-screen keyboard** (or use the machine) to encode. A glowing
   **pulse animates along the signal path** (right) — keyboard → plugboard → rotors →
   reflector → and back out to the lampboard — highlighting each stage in flight.
@@ -176,6 +179,7 @@ and a place photo where available.
 
 The people behind the machines (wireframe 07) — portrait, role and **full biography** for
 each figure (parsed from the content library), with licence attribution where required.
+A **search box** above the list rail filters profiles live by name or role.
 
 ![Profiles screen with portrait](images/profiles.png)
 
