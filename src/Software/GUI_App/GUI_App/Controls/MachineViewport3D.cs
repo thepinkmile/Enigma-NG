@@ -64,7 +64,17 @@ public sealed class MachineViewport3D : Control
     private const double DeckZ = 9.0;
 
     private static readonly V3 LightDir = new V3(0.35, -0.55, 0.75).Normalised();
-    private static readonly IBrush CaseBrush = Brush.Parse("#001A12");
+    private static readonly V3 FillDir = new V3(-0.45, -0.25, 0.30).Normalised();
+    private static readonly IBrush Backdrop = new LinearGradientBrush
+    {
+        StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative),
+        EndPoint = new RelativePoint(0, 1, RelativeUnit.Relative),
+        GradientStops =
+        {
+            new GradientStop(Color.Parse("#0A2A21"), 0),
+            new GradientStop(Color.Parse("#001410"), 1),
+        },
+    };
     private const double CameraDistance = 62;
     private const double TargetHeight = 7;
 
@@ -166,7 +176,7 @@ public sealed class MachineViewport3D : Control
             return;
         }
 
-        context.DrawRectangle(CaseBrush, null, new Rect(0, 0, width, height), 8, 8);
+        context.DrawRectangle(Backdrop, null, new Rect(0, 0, width, height), 8, 8);
 
         var centre = new Point(width / 2, height / 2 + height * 0.06);
         var focal = Math.Min(width, height) * 1.6 * _zoom;
@@ -228,9 +238,10 @@ public sealed class MachineViewport3D : Control
                 continue;
             }
 
-            // Lambertian flat shading.
+            // Lambertian flat shading: key light + cool fill + ambient.
             var diffuse = Math.Max(0, V3.Dot(normal, LightDir));
-            var brightness = 0.38 + 0.62 * diffuse;
+            var fill = Math.Max(0, V3.Dot(normal, FillDir));
+            var brightness = 0.40 + 0.55 * diffuse + 0.22 * fill;
 
             var r = face.R;
             var g = face.G;
@@ -324,23 +335,23 @@ public sealed class MachineViewport3D : Control
             [V(-15, -12, -0.75), V(15, -12, -0.75), V(15, 12, -0.75), V(-15, 12, -0.75)],
             8, 20, 15));
 
-        // Body (grey sheet-metal box).
-        AddBox(-13, 13, -10, 10, 0, DeckZ, 92, 97, 102);
+        // Body (dark gunmetal sheet metal, as the historical lacquered cases).
+        AddBox(-13, 13, -10, 10, 0, DeckZ, 52, 56, 62);
 
         // Feet.
         foreach (var (fx, fy) in new[] { (-11, -8), (11, -8), (-11, 8), (11, 8) })
         {
-            AddBox(fx - 1, fx + 1, fy - 1, fy + 1, -0.7, 0, 42, 45, 48);
+            AddBox(fx - 1, fx + 1, fy - 1, fy + 1, -0.7, 0, 30, 32, 36);
         }
 
         // Rotor indicator windows on the front face.
         foreach (var wx in new[] { -3.2, 0, 3.2 })
         {
-            AddBox(wx - 1.0, wx + 1.0, -10.15, -9.95, 5.8, 7.8, 20, 24, 28);
+            AddBox(wx - 1.0, wx + 1.0, -10.15, -9.95, 5.8, 7.8, 12, 14, 16);
         }
 
-        // Nameplate strip.
-        AddBox(-5, 5, -10.1, -9.95, 8.3, 8.9, 107, 91, 58);
+        // Nameplate strip (brass).
+        AddBox(-5, 5, -10.1, -9.95, 8.3, 8.9, 166, 130, 66);
 
         // Plugboard sockets (decorative quads on the front face, two rows).
         foreach (var sz in new[] { 2.0, 4.4 })
@@ -351,9 +362,11 @@ public sealed class MachineViewport3D : Control
                 _faces.Add(new Face3(
                     [V(sx - 0.28, -10.02, sz - 0.28), V(sx + 0.28, -10.02, sz - 0.28),
                      V(sx + 0.28, -10.02, sz + 0.28), V(sx - 0.28, -10.02, sz + 0.28)],
-                    23, 25, 28));
+                    15, 16, 18));
             }
         }
+
+        AddPlugCables();
 
         // Keyboard: three QWERTZ rows of round keys on the front deck.
         AddKeyRow(Row1, -4.0);
@@ -368,7 +381,57 @@ public sealed class MachineViewport3D : Control
     {
         foreach (var (letter, x) in RowLayout(row))
         {
-            AddCylinder(x, y, KeyRadius, DeckZ, DeckZ + 1.15, 8, 205, 210, 214, key: letter, cap: true);
+            AddCylinder(x, y, KeyRadius, DeckZ, DeckZ + 1.15, 8, 38, 40, 44, key: letter, cap: true);
+        }
+    }
+
+    /// <summary>Decorative Steckerbrett plug cables: sagging ribbons in front of the
+    /// front panel, connecting socket pairs in mixed colours.</summary>
+    private void AddPlugCables()
+    {
+        var colors = new (byte R, byte G, byte B)[]
+        {
+            (192, 57, 43), (21, 101, 192), (46, 125, 50), (251, 192, 45), (226, 226, 226),
+        };
+        var pairs = new (int A, double Za, int B, double Zb)[]
+        {
+            (0, 2.0, 4, 4.4), (2, 4.4, 7, 2.0), (5, 2.0, 9, 4.4), (1, 2.0, 6, 4.4), (3, 4.4, 8, 2.0),
+        };
+        const double cableY = -10.45;
+
+        for (var c = 0; c < pairs.Length; c++)
+        {
+            var (a, za, b, zb) = pairs[c];
+            var ax = -9.9 + a * 2.2;
+            var bx = -9.9 + b * 2.2;
+            var sag = 1.1 + Math.Abs(bx - ax) * 0.05;
+            var (cr, cg, cb) = colors[c % colors.Length];
+
+            V3 At(double t) =>
+                V(ax + (bx - ax) * t, cableY, za + (zb - za) * t - sag * Math.Sin(Math.PI * t));
+
+            const int segments = 9;
+            var previous = At(0);
+            for (var s = 1; s <= segments; s++)
+            {
+                var current = At(s / (double)segments);
+                var dx = current.X - previous.X;
+                var dz = current.Z - previous.Z;
+                var len = Math.Sqrt(dx * dx + dz * dz);
+                if (len > 1e-9)
+                {
+                    var px = -dz / len * 0.11;
+                    var pz = dx / len * 0.11;
+                    _faces.Add(new Face3(
+                        [V(previous.X - px, cableY, previous.Z - pz),
+                         V(current.X - px, cableY, current.Z - pz),
+                         V(current.X + px, cableY, current.Z + pz),
+                         V(previous.X + px, cableY, previous.Z + pz)],
+                        cr, cg, cb));
+                }
+
+                previous = current;
+            }
         }
     }
 
@@ -388,9 +451,10 @@ public sealed class MachineViewport3D : Control
         }
 
         // Lid shell (closed-position coords, then rotated about the hinge).
-        AddBoxTransformed(-13, 13, -3, 10, DeckZ, DeckZ + 1.4, 92, 97, 102, RotateLid);
+        AddBoxTransformed(-13, 13, -3, 10, DeckZ, DeckZ + 1.4, 52, 56, 62, RotateLid);
 
-        // Lampboard lamps on the inner face (quads just below the lid underside).
+        // Lampboard lamps on the inner face (ivory glass quads just below the lid underside;
+        // they flash amber when the enciphered letter lights).
         var rows = new (string Row, double Y)[] { (Row1, 0.0), (Row2, 2.6), (Row3, 5.2) };
         foreach (var (row, y) in rows)
         {
@@ -399,12 +463,14 @@ public sealed class MachineViewport3D : Control
                 var z = DeckZ - 0.06;
                 var pts = new[]
                 {
+                    // Reversed winding so the face normal points out of the opened lid
+                    // (toward the camera); otherwise back-face culling hides the lampboard.
                     RotateLid(V(x - 0.5, y - 0.5, z)),
-                    RotateLid(V(x + 0.5, y - 0.5, z)),
-                    RotateLid(V(x + 0.5, y + 0.5, z)),
                     RotateLid(V(x - 0.5, y + 0.5, z)),
+                    RotateLid(V(x + 0.5, y + 0.5, z)),
+                    RotateLid(V(x + 0.5, y - 0.5, z)),
                 };
-                _faces.Add(new Face3(pts, 35, 38, 42, key: letter, lamp: true));
+                _faces.Add(new Face3(pts, 214, 208, 192, key: letter, lamp: true));
             }
         }
     }
