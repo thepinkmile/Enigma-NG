@@ -42,7 +42,8 @@ public sealed record MachineDossier(
 /// period photograph, description, references and a rotor/reflector specification table
 /// generated from the machine's catalog definition (real wirings + turnovers resolved
 /// through the variant registry). The machine list covers every modelled machine:
-/// Enigma D, Enigma K, Enigma I, M4 naval, M3 naval, Abwehr G, Zählwerk A28 and Railway K.
+/// Enigma D, Enigma K, Enigma I, M4 naval, M3 naval, Abwehr G, KD, Swiss-K, Tirpitz,
+/// Zählwerk A28 and Railway K.
 /// </summary>
 public sealed partial class HistoryViewModel : ObservableObject
 {
@@ -176,6 +177,65 @@ public sealed partial class HistoryViewModel : ObservableObject
                 "Wikipedia: Abwehr Enigma",
             ],
             "enigma-g-abwehr"),
+
+        new(
+            "Enigma KD — Mil Amt Intelligence Link",
+            "Mil Amt Intelligence Cipher Machine  ·  WWII  ·  Three Rotors, Rewirable UKW-D, No Plugboard",
+            null,
+            string.Empty,
+            string.Empty,
+            [
+                "The Enigma KD served the Mil Amt intelligence link (Berlin–Madrid–Lisbon): an Enigma K variant " +
+                "with field-rewirable UKW-D and nine-notch rotors, changed on a weekly-ish schedule.",
+                "A single machine — ex-Swedish FRA — survived to the present and carries the wiring preserved in " +
+                "the content library; it is modelled here as a loadable pipeline, with the nine-notch stepping " +
+                "schedule approximated by the first documented turnover.",
+            ],
+            [
+                "src/Data/configurations/enigma-kd.md (content library)",
+                "Hamer/Sullivan/Weierud, Cryptologia (1998)",
+            ],
+            "enigma-kd"),
+
+        new(
+            "Swiss-K — Swiss Air Force Wiring",
+            "Swiss Forces Cipher Machine  ·  WWII  ·  Three Rotors, No Plugboard",
+            "enigma-k-swiss.jpg",
+            "Swiss Army Enigma K variant (black photograph)",
+            "Rama / CC BY-SA 2.0 FR, via Wikimedia Commons",
+            [
+                "The Swiss-K was a Swiss-modified Enigma K with rewired rotors, used by the Swiss Army, Air Force " +
+                "and Foreign Ministry; Swiss diplomatic traffic was broken by Bletchley's Tiltman in September 1939 " +
+                "and Army traffic by French intelligence — the Swiss discovered the breach in 1941 and commissioned " +
+                "the NEMA replacement.",
+                "The Air Force wiring (the only known service wiring) is preserved in the content library and " +
+                "modelled here; the Swiss stationary-rightmost-rotor stepping anomaly is noted, not modelled.",
+            ],
+            [
+                "src/Data/configurations/enigma-k-swiss.md (content library)",
+                "Crypto Museum — Swiss Enigma K",
+            ],
+            "enigma-k-swiss"),
+
+        new(
+            "Enigma T (Tirpitz) — German–Japanese Liaison",
+            "Axis Liaison Cipher Machine  ·  WWII  ·  Eight Rotors, Unique ETW, No Plugboard",
+            "enigma-t-tirpitz.jpg",
+            "Enigma T (Tirpitz) — National Cryptologic Museum",
+            "National Cryptologic Museum / CC0, via Wikimedia Commons",
+            [
+                "The Enigma T ('Tirpitz') was the only Enigma used by two Axis powers: eight rotors and a unique " +
+                "non-standard ETW — the only one in the Enigma family — for German–Japanese liaison traffic, " +
+                "ordered by Japan from Berlin and delivered to Japanese agents and U-boat supply stations.",
+                "Roughly 300–400 units were delivered; about 70 were captured near Lorient in August 1944. The " +
+                "library-documented rotors and UKW are modelled here as a loadable pipeline; the unique ETW has no " +
+                "pipeline stage and the five-notch schedules collapse to the first documented turnover.",
+            ],
+            [
+                "src/Data/configurations/enigma-t-tirpitz.md (content library)",
+                "Crypto Museum — Enigma T",
+            ],
+            "enigma-t-tirpitz"),
 
         new(
             "Zählwerk A28 — Commercial Counting Machine",

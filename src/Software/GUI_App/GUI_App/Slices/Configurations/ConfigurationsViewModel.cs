@@ -157,6 +157,9 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
             ("enigma-g-abwehr", "Abwehr intelligence, c. 1939–1945", "enigma-g-abwehr.jpg"),
             ("enigma-d-commercial", "Commercial export, 1927–1930s", "enigma-d-commercial.jpg"),
             ("enigma-k-commercial", "Commercial / diplomatic, 1930s", "enigma-k-commercial.jpg"),
+            ("enigma-k-swiss", "Swiss forces, WWII", "enigma-k-swiss.jpg"),
+            ("enigma-kd", "Mil Amt intelligence link, WWII", null),
+            ("enigma-t-tirpitz", "German–Japanese liaison, WWII", "enigma-t-tirpitz.jpg"),
             ("enigma-zaehlwerk-a28", "Commercial / Abwehr, 1930s", null),
             ("enigma-k-railway", "Reichsbahn ('Rocket'), 1942–1945", null),
         };
@@ -177,17 +180,8 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
         list.Add(new("Funkschlüssel C (Naval)", "Kriegsmarine, 1926",
             "First military Enigma: 28-contact rotors and a five-rotor selector ring, issued to the German Navy in 1926. Wiring pending.",
             5, "Enigma (Latin 26)", null));
-        list.Add(new("Swiss-K Enigma", "Swiss forces, WWII",
-            "Swiss-modified Enigma K with rewired rotors, used by the Swiss Army, Air Force and Foreign Ministry; broken by Bletchley Park and France. Wiring pending.",
-            3, "Enigma (Latin 26)", null));
-        list.Add(new("Enigma KD", "Mil Amt intelligence link, WWII",
-            "Enigma K variant with field-rewirable UKW-D and nine-notch rotors, used on the Berlin–Madrid–Lisbon intelligence link. Wiring pending.",
-            3, "Enigma (Latin 26)", null));
-        list.Add(new("Enigma T (Tirpitz)", "German–Japanese liaison, WWII",
-            "Eight-rotor Enigma with a unique non-standard ETW for Japanese–German liaison — the only Enigma used by two Axis powers. Wiring pending.",
-            8, "Enigma T (future plugin)", null));
         list.Add(new("Enigma Z (Zahlenmaschine)", "Numbers traffic, WWII",
-            "Numbers-only Enigma with ten-contact rotors (digits 0–9) for weather reports and pre-coded text. Wiring pending.",
+            "Numbers-only Enigma with ten-contact rotors (digits 0–9) for weather reports and pre-coded text. The library documents the Z103 wirings, but its driven UKW is not an involution — the model's reflector contract requires one — so the pipeline stays pending.",
             0, "Enigma Z (future plugin)", null));
         list.Add(new("Printing Enigmas", "Commercial / diplomatic, 1930s",
             "Handelsmaschine, PE26 and H29: Enigmas with typewriter-style printed output for continuous-text traffic instead of glow-lamps. Wiring pending.",

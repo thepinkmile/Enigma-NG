@@ -82,6 +82,94 @@ public static class HistoricalMachines
         public SteppingRuleSet DefaultStepping(int rotorCount) => SteppingRuleSet.HistoricalClassic(rotorCount);
     }
 
+    // ---- Enigma KD (Mil Amt intelligence link) --------------------------------
+    // From configurations/enigma-kd.md (FRA machine): nine-notch rotors and a rewirable
+    // UKW-D. The classic carry model expresses one turnover per rotor — the first
+    // documented turnover (S) is used; the multi-notch schedule is noted, not modelled.
+
+    /// <summary>KD variant: nine-notch rotors I–III + rewirable UKW-D (as found).</summary>
+    public sealed class Alpha26KdVariant : IRotorVariant
+    {
+        public string Id => "enigma-kd";
+        public string Name => "Enigma KD (Latin 26)";
+        public MachineAlphabet Alphabet => MachineAlphabet.Alpha26;
+
+        public IReadOnlyList<RotorWiringInfo> Rotors { get; } =
+        [
+            new("I", "I", Wiring.FromCharacterMap("VEZIOJCXKYDUNTWAPLQGBHSFMR", MachineAlphabet.Alpha26), 18 /* S, first of nine */),
+            new("II", "II", Wiring.FromCharacterMap("HGRBSJZETDLVPMQYCXAOKINFUW", MachineAlphabet.Alpha26), 18 /* S */),
+            new("III", "III", Wiring.FromCharacterMap("NWLHXGRBYOJSAZDVTPKFQMEUIC", MachineAlphabet.Alpha26), 18 /* S */),
+        ];
+
+        public IReadOnlyList<ReflectorWiringInfo> Reflectors { get; } =
+        [
+            new("UKW-KD", "Rewirable UKW-D (as found on the FRA machine)",
+                Wiring.FromCharacterMap("KOTVPNLMJIAGHFBEWYXCZDQSRU", MachineAlphabet.Alpha26)),
+        ];
+
+        public SteppingRuleSet DefaultStepping(int rotorCount) => SteppingRuleSet.HistoricalClassic(rotorCount);
+    }
+
+    // ---- Swiss-K (Swiss Air Force service wiring) ------------------------------
+    // From configurations/enigma-k-swiss.md: rewired rotors I–III with single notches
+    // (exact in the classic model) and the unchanged commercial UKW. The Swiss
+    // stationary-rightmost-rotor stepping anomaly is noted, not modelled.
+
+    /// <summary>Swiss-K variant: Air Force rotors I–III + commercial UKW.</summary>
+    public sealed class Alpha26SwissKVariant : IRotorVariant
+    {
+        public string Id => "enigma-k-swiss";
+        public string Name => "Swiss-K (Latin 26, Air Force wiring)";
+        public MachineAlphabet Alphabet => MachineAlphabet.Alpha26;
+
+        public IReadOnlyList<RotorWiringInfo> Rotors { get; } =
+        [
+            new("I", "I", Wiring.FromCharacterMap("PEZUOHXSCVFMTBGLRINQJWAYDK", MachineAlphabet.Alpha26), 24 /* Y */),
+            new("II", "II", Wiring.FromCharacterMap("ZOUESYDKFWPCIQXHMVBLGNJRAT", MachineAlphabet.Alpha26), 4 /* E */),
+            new("III", "III", Wiring.FromCharacterMap("EHRVXGAOBQUSIMZFLYNWKTPDJC", MachineAlphabet.Alpha26), 13 /* N */),
+        ];
+
+        public IReadOnlyList<ReflectorWiringInfo> Reflectors { get; } =
+        [
+            new("UKW-Commercial", "Commercial UKW (unchanged)",
+                Wiring.FromCharacterMap("IMETCGFRAYSQBZXWLHKDVUPOJN", MachineAlphabet.Alpha26)),
+        ];
+
+        public SteppingRuleSet DefaultStepping(int rotorCount) => SteppingRuleSet.HistoricalClassic(rotorCount);
+    }
+
+    // ---- Enigma T (Tirpitz, German–Japanese liaison) ---------------------------
+    // From configurations/enigma-t-tirpitz.md: eight rotors, a unique non-standard ETW
+    // (the only one in the Enigma family — not modelable: the pipeline has no ETW stage)
+    // and a unique UKW. Five-notch schedules collapse to the first documented turnover.
+
+    /// <summary>Tirpitz variant: rotors I–VIII + UKW-T.</summary>
+    public sealed class Alpha26TirpitzVariant : IRotorVariant
+    {
+        public string Id => "enigma-t-tirpitz";
+        public string Name => "Enigma T (Latin 26, Tirpitz)";
+        public MachineAlphabet Alphabet => MachineAlphabet.Alpha26;
+
+        public IReadOnlyList<RotorWiringInfo> Rotors { get; } =
+        [
+            new("I", "I", Wiring.FromCharacterMap("KPTYUELOCVGRFQDANJMBSWHZXI", MachineAlphabet.Alpha26), 22 /* W, first of five */),
+            new("II", "II", Wiring.FromCharacterMap("UPHZLWEQMTDJXCAKSOIGVBYFNR", MachineAlphabet.Alpha26), 22 /* W */),
+            new("III", "III", Wiring.FromCharacterMap("QUDLYRFEKONVZAXWHMGPJBSICT", MachineAlphabet.Alpha26), 22 /* W */),
+            new("IV", "IV", Wiring.FromCharacterMap("CIWTBKXNRESPFLYDAGVHQUOJZM", MachineAlphabet.Alpha26), 22 /* W */),
+            new("V", "V", Wiring.FromCharacterMap("UAXGISNJBVERDYLFZWTPCKOHMQ", MachineAlphabet.Alpha26), 24 /* Y */),
+            new("VI", "VI", Wiring.FromCharacterMap("XFUZGALVHCNYSEWQTDMRBKPIOJ", MachineAlphabet.Alpha26), 23 /* X */),
+            new("VII", "VII", Wiring.FromCharacterMap("BJVFTXPLNAYOZIKWGDQERUCHSM", MachineAlphabet.Alpha26), 24 /* Y */),
+            new("VIII", "VIII", Wiring.FromCharacterMap("YMTPNZHWKODAJXELUQVGCBISFR", MachineAlphabet.Alpha26), 23 /* X */),
+        ];
+
+        public IReadOnlyList<ReflectorWiringInfo> Reflectors { get; } =
+        [
+            new("UKW-T", "UKW-T (Tirpitz)", Wiring.FromCharacterMap("GEKPBTAUMOCNILJDXZYFHWVQSR", MachineAlphabet.Alpha26)),
+        ];
+
+        public SteppingRuleSet DefaultStepping(int rotorCount) => SteppingRuleSet.HistoricalClassic(rotorCount);
+    }
+
     // ---- Enigma Zählwerk A28 / Abwehr G driven UKW ----------------------------
     // From configurations/enigma-zählwerk-a28.md and enigma-g-abwehr.md (both quote the
     // same driven-UKW wiring). Gear (cogwheel) stepping with multi-position turnover is

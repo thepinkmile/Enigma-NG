@@ -13,6 +13,9 @@ public static class ConfigurationCatalog
     public const string CustomVariantId = "enigma-ng-base64-64";
     public const string M4VariantId = "enigma-m4-naval";
     public const string M3VariantId = "enigma-m3-naval";
+    public const string KdVariantId = "enigma-kd";
+    public const string SwissKVariantId = "enigma-k-swiss";
+    public const string TirpitzVariantId = "enigma-t-tirpitz";
     public const string ZaehlwerkVariantId = "enigma-zaehlwerk-a28";
     public const string RailwayVariantId = "enigma-k-railway";
 
@@ -29,6 +32,9 @@ public static class ConfigurationCatalog
             EnigmaGAbwehr(),
             EnigmaDCommercial(),
             EnigmaKCommercial(),
+            EnigmaKd(),
+            EnigmaSwissK(),
+            EnigmaTirpitz(),
             EnigmaZaehlwerkA28(),
             EnigmaKRailway(),
         };
@@ -204,6 +210,62 @@ public static class ConfigurationCatalog
             new() { Kind = MachineStageKind.Rotor, RotorVariantId = ZaehlwerkVariantId, RotorWiringId = "II", Position = 0, Label = "Rotor II (middle)" },
             new() { Kind = MachineStageKind.Rotor, RotorVariantId = ZaehlwerkVariantId, RotorWiringId = "III", Position = 0, Label = "Rotor III (slow)" },
             new() { Kind = MachineStageKind.Reflector, ReflectorVariantId = ZaehlwerkVariantId, ReflectorWiringId = "UKW-Driven", Label = "Commercial UKW" },
+            new() { Kind = MachineStageKind.Lampboard, Label = "Lampboard" },
+        ],
+    };
+
+    private static MachineDefinition EnigmaKd() => new()
+    {
+        Id = "enigma-kd",
+        Name = "Enigma KD — Mil Amt intelligence link",
+        Description = "Enigma K variant with field-rewirable UKW-D and nine-notch rotors, used on the Berlin–Madrid–Lisbon intelligence link. No plugboard; the multi-notch stepping schedule is approximated by the first documented turnover.",
+        SourceVariantId = KdVariantId,
+        Stages =
+        [
+            new() { Kind = MachineStageKind.Keyboard, Label = "Keyboard" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = KdVariantId, RotorWiringId = "I", Position = 0, Label = "Rotor I (fast)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = KdVariantId, RotorWiringId = "II", Position = 0, Label = "Rotor II (middle)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = KdVariantId, RotorWiringId = "III", Position = 0, Label = "Rotor III (slow)" },
+            new() { Kind = MachineStageKind.Reflector, ReflectorVariantId = KdVariantId, ReflectorWiringId = "UKW-KD", Label = "Rewirable UKW-D" },
+            new() { Kind = MachineStageKind.Lampboard, Label = "Lampboard" },
+        ],
+    };
+
+    private static MachineDefinition EnigmaSwissK() => new()
+    {
+        Id = "enigma-k-swiss",
+        Name = "Swiss-K — Swiss Air Force wiring",
+        Description = "Swiss-modified Enigma K with rewired rotors, used by the Swiss Army, Air Force and Foreign Ministry; broken by Bletchley Park and France. This pipeline carries the only known service wiring (Air Force); the Swiss stationary-rightmost-rotor stepping anomaly is noted, not modelled. No plugboard.",
+        SourceVariantId = SwissKVariantId,
+        Stages =
+        [
+            new() { Kind = MachineStageKind.Keyboard, Label = "Keyboard" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = SwissKVariantId, RotorWiringId = "I", Position = 0, Label = "Rotor I (fast)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = SwissKVariantId, RotorWiringId = "II", Position = 0, Label = "Rotor II (middle)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = SwissKVariantId, RotorWiringId = "III", Position = 0, Label = "Rotor III (slow)" },
+            new() { Kind = MachineStageKind.Reflector, ReflectorVariantId = SwissKVariantId, ReflectorWiringId = "UKW-Commercial", Label = "Commercial UKW" },
+            new() { Kind = MachineStageKind.Lampboard, Label = "Lampboard" },
+        ],
+    };
+
+    private static MachineDefinition EnigmaTirpitz() => new()
+    {
+        Id = "enigma-t-tirpitz",
+        Name = "Enigma T (Tirpitz) — German–Japanese liaison",
+        Description = "Eight-rotor Enigma with a unique non-standard ETW — the only Enigma used by two Axis powers. No plugboard; the unique ETW has no pipeline stage, and the five-notch schedules collapse to the first documented turnover.",
+        SourceVariantId = TirpitzVariantId,
+        Stages =
+        [
+            new() { Kind = MachineStageKind.Keyboard, Label = "Keyboard" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = TirpitzVariantId, RotorWiringId = "I", Position = 0, Label = "Rotor I (fast)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = TirpitzVariantId, RotorWiringId = "II", Position = 0, Label = "Rotor II" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = TirpitzVariantId, RotorWiringId = "III", Position = 0, Label = "Rotor III" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = TirpitzVariantId, RotorWiringId = "IV", Position = 0, Label = "Rotor IV" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = TirpitzVariantId, RotorWiringId = "V", Position = 0, Label = "Rotor V" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = TirpitzVariantId, RotorWiringId = "VI", Position = 0, Label = "Rotor VI" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = TirpitzVariantId, RotorWiringId = "VII", Position = 0, Label = "Rotor VII" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = TirpitzVariantId, RotorWiringId = "VIII", Position = 0, Label = "Rotor VIII (slow)" },
+            new() { Kind = MachineStageKind.Reflector, ReflectorVariantId = TirpitzVariantId, ReflectorWiringId = "UKW-T", Label = "UKW-T" },
             new() { Kind = MachineStageKind.Lampboard, Label = "Lampboard" },
         ],
     };

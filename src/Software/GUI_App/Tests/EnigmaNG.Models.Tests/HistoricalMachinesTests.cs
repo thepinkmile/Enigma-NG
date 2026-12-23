@@ -15,6 +15,9 @@ public sealed class HistoricalMachinesTests
     [Theory]
     [InlineData("enigma-m4-naval")]
     [InlineData("enigma-m3-naval")]
+    [InlineData("enigma-kd")]
+    [InlineData("enigma-k-swiss")]
+    [InlineData("enigma-t-tirpitz")]
     [InlineData("enigma-zaehlwerk-a28")]
     [InlineData("enigma-k-railway")]
     public void New_Variants_Are_Registered(string variantId)
@@ -28,6 +31,9 @@ public sealed class HistoricalMachinesTests
     [InlineData("enigma-g-abwehr", 3)]
     [InlineData("enigma-d-commercial", 3)]
     [InlineData("enigma-k-commercial", 3)]
+    [InlineData("enigma-kd", 3)]
+    [InlineData("enigma-k-swiss", 3)]
+    [InlineData("enigma-t-tirpitz", 8)]
     [InlineData("enigma-zaehlwerk-a28", 3)]
     [InlineData("enigma-k-railway", 3)]
     public void Catalog_Definitions_Build_Reciprocal_Simulators(string definitionId, int expectedRotorStages)
