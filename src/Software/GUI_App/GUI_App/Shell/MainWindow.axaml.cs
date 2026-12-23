@@ -164,26 +164,26 @@ public partial class MainWindow : Window
 
     private void OnNavDashboard(object? sender, RoutedEventArgs e) => _shell.Navigate(SliceId.Dashboard);
 
-    private void OnNavHistory(object? sender, RoutedEventArgs e) { CloseRailFlyouts(); _shell.Navigate(SliceId.History); }
+    private void OnNavHistory(object? sender, RoutedEventArgs e) { _shell.Navigate(SliceId.History); CloseRailFlyouts(); }
 
-    private void OnNavConfiguration(object? sender, RoutedEventArgs e) { CloseRailFlyouts(); _shell.Navigate(SliceId.Configuration); }
+    private void OnNavConfiguration(object? sender, RoutedEventArgs e) { _shell.Navigate(SliceId.Configuration); CloseRailFlyouts(); }
 
-    private void OnNavLiveModel(object? sender, RoutedEventArgs e) { CloseRailFlyouts(); _shell.Navigate(SliceId.LiveModel); }
+    private void OnNavLiveModel(object? sender, RoutedEventArgs e) { _shell.Navigate(SliceId.LiveModel); CloseRailFlyouts(); }
 
     private void OnNavCustom(object? sender, RoutedEventArgs e)
     {
         // Custom mode is the Configuration screen with the custom sub-mode selected (M4).
-        CloseRailFlyouts();
         _shell.Navigate(SliceId.Configuration);
+        CloseRailFlyouts();
     }
 
-    private void OnNavTimeline(object? sender, RoutedEventArgs e) { CloseRailFlyouts(); _shell.Navigate(SliceId.Timeline); }
+    private void OnNavTimeline(object? sender, RoutedEventArgs e) { _shell.Navigate(SliceId.Timeline); CloseRailFlyouts(); }
 
-    private void OnNavMap(object? sender, RoutedEventArgs e) { CloseRailFlyouts(); _shell.Navigate(SliceId.Map); }
+    private void OnNavMap(object? sender, RoutedEventArgs e) { _shell.Navigate(SliceId.Map); CloseRailFlyouts(); }
 
-    private void OnNavProfiles(object? sender, RoutedEventArgs e) { CloseRailFlyouts(); _shell.Navigate(SliceId.Profiles); }
+    private void OnNavProfiles(object? sender, RoutedEventArgs e) { _shell.Navigate(SliceId.Profiles); CloseRailFlyouts(); }
 
-    private void OnNavConfigurations(object? sender, RoutedEventArgs e) { CloseRailFlyouts(); _shell.Navigate(SliceId.Configurations); }
+    private void OnNavConfigurations(object? sender, RoutedEventArgs e) { _shell.Navigate(SliceId.Configurations); CloseRailFlyouts(); }
 
     private void OnNavSettings(object? sender, RoutedEventArgs e) => _shell.Navigate(SliceId.Settings);
 }

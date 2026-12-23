@@ -107,8 +107,37 @@ public class RailFlyoutTests
     private static int CountFlyoutItems(Flyout flyout) =>
         FlyoutContent(flyout).GetLogicalDescendants().OfType<Button>().Count();
 
-    private static void Click(Button button) =>
-        button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    /// <summary>
+    /// Raises a button click. The headless platform has no IPopupImpl, so showing a
+    /// flyout popup throws (wrapped in a TargetInvocationException from the XAML
+    /// handler invocation) while its logical state (IsOpen) still transitions; swallow
+    /// only that environment limitation so the shell's open/close logic stays testable.
+    /// On a real desktop ShowAt/Hide do not throw.
+    /// </summary>
+    private static void Click(Button button)
+    {
+        try
+        {
+            button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        }
+        catch (Exception ex) when (IsHeadlessPopupLimitation(ex))
+        {
+            // Headless popup-render limitation; IsOpen state already updated.
+        }
+    }
+
+    private static bool IsHeadlessPopupLimitation(Exception ex)
+    {
+        for (var e = ex; e is not null; e = e.InnerException)
+        {
+            if (e.Message.Contains("IPopupImpl"))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     [AvaloniaFact]
     public void Collapsed_Rail_Section_Headers_Carry_Submenu_Flyouts()
