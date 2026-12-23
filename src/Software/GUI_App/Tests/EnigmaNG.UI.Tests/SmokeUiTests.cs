@@ -277,4 +277,26 @@ public class SmokeUiTests
         Assert.False(vm.HasImage);
         Assert.NotEmpty(vm.RotorSpecs);
     }
+
+    [AvaloniaFact]
+    public void Demo_Telemetry_Fills_Dashboard_Gauges_In_NoHardware_Mode()
+    {
+        DemoTelemetry.Enabled = true;
+        try
+        {
+            var vm = new DashboardViewModel(new StubHardwareClient { Detected = false });
+            vm.RefreshAsync().GetAwaiter().GetResult();
+
+            Assert.False(vm.HasHardware);
+            Assert.Contains("demo", vm.RotorStackPower);
+            Assert.Contains("Demo", vm.PowerSourcesText);
+            Assert.NotEmpty(vm.CpuHistory);
+            Assert.InRange(vm.CpuUsagePercent, 0, 100);
+            Assert.InRange(vm.RamUsagePercent, 0, 100);
+        }
+        finally
+        {
+            DemoTelemetry.Enabled = false;
+        }
+    }
 }

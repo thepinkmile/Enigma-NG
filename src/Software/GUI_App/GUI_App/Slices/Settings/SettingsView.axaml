@@ -49,6 +49,9 @@
                     <CheckBox Content="Reduce motion — disables decorative animation"
                               IsChecked="{Binding ReduceMotion}" HorizontalAlignment="Left"
                               ToolTip.Tip="Accessibility option: keeps the Live Model fully functional but removes the signal-path pulse and key-press flash animations." />
+                    <CheckBox Content="Demo telemetry — simulate power / thermal / CPU / RAM data"
+                              IsChecked="{Binding DemoTelemetryEnabled}" HorizontalAlignment="Left"
+                              ToolTip.Tip="No-Hardware mode: drives the dashboard gauges and thermal graph with synthetic samples for visual demos. Clearly labelled as demo data." />
                 </StackPanel>
             </Border>
 

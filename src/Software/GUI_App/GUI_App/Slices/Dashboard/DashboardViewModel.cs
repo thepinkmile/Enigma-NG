@@ -77,13 +77,21 @@ public sealed partial class DashboardViewModel : ObservableObject
         HasHardware = status?.HardwareDetected ?? false;
         if (!HasHardware)
         {
-            PowerSourcesText = "No hardware — educational mode";
-            PoeStateText = "○ No input";
-            UsbStateText = "○ Unavailable";
-            BatteryStateText = "○ Not connected";
-            RotorStackPower = "—";
-            RotorStackDetail = "awaiting telemetry";
-            PowerModuleDetail = "awaiting telemetry";
+            if (DemoTelemetry.Enabled)
+            {
+                SynthesiseDemoTelemetry();
+            }
+            else
+            {
+                PowerSourcesText = "No hardware — educational mode";
+                PoeStateText = "○ No input";
+                UsbStateText = "○ Unavailable";
+                BatteryStateText = "○ Not connected";
+                RotorStackPower = "—";
+                RotorStackDetail = "awaiting telemetry";
+                PowerModuleDetail = "awaiting telemetry";
+            }
+
             return;
         }
 
@@ -140,6 +148,48 @@ public sealed partial class DashboardViewModel : ObservableObject
         {
             // System stats unavailable: keep last-known values.
         }
+    }
+
+    /// <summary>Synthetic demo samples (Settings → Demo telemetry): smooth sine-driven
+    /// values in plausible INA219 / eFuse / CPU / RAM ranges, labelled as demo so nothing
+    /// is mistaken for real hardware data.</summary>
+    private void SynthesiseDemoTelemetry()
+    {
+        var t = Environment.TickCount64 / 1000.0;
+
+        PowerSourcesText = "Demo telemetry — educational mode";
+        PoeStateText = "● ACTIVE (demo)";
+        UsbStateText = "○ Standby (demo)";
+        BatteryStateText = "○ Not connected (demo)";
+
+        var rotorVolts = 5.02 + 0.03 * Math.Sin(t / 5.0);
+        var rotorWatts = 2.6 + 0.8 * Math.Sin(t / 7.0) + 0.15 * Math.Sin(t / 1.3);
+        var rotorAmps = rotorWatts / rotorVolts;
+        RotorStackPower = $"{rotorWatts:0.00}W (demo)";
+        RotorStackDetail = $"{rotorVolts:0.00}V / {rotorAmps:0.00}A — synthetic";
+        RotorStackPowerValue = rotorWatts;
+
+        var moduleAmps = 0.55 + 0.10 * Math.Sin(t / 9.0 + 1.7);
+        PowerModuleDetail = "5.00V — 5V_MAIN Rail (demo)";
+        PowerModulePercent = Math.Clamp(moduleAmps / PowerModuleFullScaleAmps * 100, 0, 100);
+        PowerModuleValueText = $"{PowerModulePercent:0}%";
+
+        var cpuTemp = 52 + 6 * Math.Sin(t / 11.0) + 1.5 * Math.Sin(t / 2.1);
+        var efuseTemp = 44 + 4 * Math.Sin(t / 13.0 + 0.9);
+        CpuTempText = $"{cpuTemp:0.0} °C (demo)";
+        EfuseTempText = $"{efuseTemp:0.0} °C (demo)";
+        ThermalSummary = $"CPU {cpuTemp:0.0} °C · eFuse {efuseTemp:0.0} °C (demo)";
+        AppendThermalSample(cpuTemp, efuseTemp);
+
+        var cpuUsage = 24 + 10 * Math.Sin(t / 6.0);
+        CpuUsagePercent = cpuUsage;
+        CpuUsageText = $"{cpuUsage:0.#}% (demo)";
+
+        const double ramTotalMb = 16384;
+        var ramUsedMb = 9216 + 512 * Math.Sin(t / 17.0);
+        RamUsagePercent = ramUsedMb / ramTotalMb * 100;
+        RamUsageText = $"{ramUsedMb / 1024.0:0.0} GB / {ramTotalMb / 1024.0:0.0} GB (demo)";
+        RamUsagePercentText = $"{RamUsagePercent:0.#}%";
     }
 
     /// <summary>Appends a thermal sample, trims to the rolling window, and republishes the

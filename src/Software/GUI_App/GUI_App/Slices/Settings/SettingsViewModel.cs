@@ -29,6 +29,21 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
     }
 
+    /// <summary>Proxies the app-wide demo-telemetry flag: synthesised power/thermal/CPU/RAM
+    /// samples drive the dashboard gauges in No-Hardware mode (visual demos).</summary>
+    public bool DemoTelemetryEnabled
+    {
+        get => ThePinkMile.Enigmatic.Slices.Hardware.DemoTelemetry.Enabled;
+        set
+        {
+            if (ThePinkMile.Enigmatic.Slices.Hardware.DemoTelemetry.Enabled != value)
+            {
+                ThePinkMile.Enigmatic.Slices.Hardware.DemoTelemetry.Enabled = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+
     public string AppVersion { get; } = FormatVersion();
 
     public IReadOnlyList<string> AboutLinks { get; } =

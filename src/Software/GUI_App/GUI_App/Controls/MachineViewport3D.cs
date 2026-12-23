@@ -75,7 +75,7 @@ public sealed class MachineViewport3D : Control
             new GradientStop(Color.Parse("#001410"), 1),
         },
     };
-    private const double CameraDistance = 62;
+    private const double CameraDistance = 55;
     private const double TargetHeight = 7;
 
     private readonly List<Face3> _faces = [];
@@ -344,10 +344,14 @@ public sealed class MachineViewport3D : Control
             AddBox(fx - 1, fx + 1, fy - 1, fy + 1, -0.7, 0, 30, 32, 36);
         }
 
-        // Rotor indicator windows on the front face.
+        // Rotor indicator windows on the front face (dark frame + lit letter disc).
         foreach (var wx in new[] { -3.2, 0, 3.2 })
         {
             AddBox(wx - 1.0, wx + 1.0, -10.15, -9.95, 5.8, 7.8, 12, 14, 16);
+            _faces.Add(new Face3(
+                [V(wx - 0.7, -10.18, 6.1), V(wx + 0.7, -10.18, 6.1),
+                 V(wx + 0.7, -10.18, 7.5), V(wx - 0.7, -10.18, 7.5)],
+                205, 195, 165));
         }
 
         // Nameplate strip (brass).

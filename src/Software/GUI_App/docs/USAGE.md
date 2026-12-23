@@ -190,7 +190,10 @@ prefilled and ready to apply (edits you make there layer on top of the historica
 
 ### 5.9 Settings
 
-Application, display and hardware connection settings, and the about page.
+Application, display and hardware connection settings, and the about page. The **Demo
+telemetry** option synthesises plausible power / thermal / CPU / RAM samples in
+No-Hardware mode so the dashboard gauges and thermal graph can be shown for visual
+demos; every demo value is labelled `(demo)` in the UI.
 
 ![Settings screen](images/settings.png)
 
