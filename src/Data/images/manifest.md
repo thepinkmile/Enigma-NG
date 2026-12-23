@@ -63,6 +63,7 @@ Downloaded files are in `src/Data/images/`.
 | enigma-d-commercial.jpg | Commercial Enigma D (National Cryptologic Museum) | CC0 | None required | [Commons](https://commons.wikimedia.org/wiki/File:Commercial_ENIGMA_-_National_Cryptologic_Museum_-_DSC07755.JPG) |
 | bombe-reconstruction.jpg | Turing-Welchman Bombe reconstruction (TNMOC, 2008) — NOTE: reconstruction, not original | CC BY-SA 3.0 | Antoine Taveneaux / CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:TuringBombeBletchleyPark.jpg) |
 | lorenz-sz42.jpg | Lorenz SZ42 teleprinter cipher machine (Tunny) | PD | None required | [Commons](https://commons.wikimedia.org/wiki/File:Lorenz-SZ42-2.jpg) |
+| typex-machine.jpg | Typex (Mark XXII) — British 5-rotor cipher machine | CC BY-SA 3.0 | Attribution required — see Commons file page | [Commons](https://commons.wikimedia.org/wiki/File:Typex.jpg) |
 
 ---
 

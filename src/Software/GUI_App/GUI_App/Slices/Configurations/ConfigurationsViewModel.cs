@@ -194,7 +194,7 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
         // machine families); honest labelling until their pipelines are modelled.
         list.Add(new("TypeX", "RAF / Commonwealth, 1937–1950s",
             "British 5-rotor Enigma-derived machine; typewriter keyboard with paper-tape output; never broken by Axis forces. Wiring not in the content library — pipeline pending.",
-            5, "TypeX (future plugin)", null));
+            5, "TypeX (future plugin)", null, "typex-machine.jpg"));
         list.Add(new("SIGABA", "US Army / Navy, WWII",
             "American 15-rotor rotor machine (M-134 / CSPM800 family); never broken during the war. Different machine family — pipeline pending.",
             15, "SIGABA (future plugin)", null));
