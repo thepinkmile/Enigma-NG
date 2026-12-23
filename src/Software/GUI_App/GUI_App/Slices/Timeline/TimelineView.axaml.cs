@@ -21,6 +21,13 @@ public partial class TimelineView : UserControl
     private static readonly IBrush AsiaBrush = Brush.Parse("#E65100");
     private static readonly IBrush AlliedBrush = Brush.Parse("#1565C0");
     private static readonly IBrush RulerLine = Brush.Parse("#44506080");
+    private static readonly IBrush AccentDotBrush = Brush.Parse("#FFB300");
+    private static readonly IBrush UnfilledDotBrush = Brush.Parse("#6E9C8E");
+
+    /// <summary>Below this scale the markers collapse to plain dots (wireframe legend:
+    /// pin-level detail), above it they carry the year label, and at 60+ px/yr the
+    /// title joins them (card level).</summary>
+    private const double YearLabelZoomThreshold = 24;
 
     private bool _subscribed;
     private bool _canvasSubscribed;
@@ -70,6 +77,36 @@ public partial class TimelineView : UserControl
         BuildTrack(vm, GermanTrack, vm.German, GermanBrush);
         BuildTrack(vm, AsiaTrack, vm.AsiaPacific, AsiaBrush);
         BuildTrack(vm, AlliedTrack, vm.Allied, AlliedBrush);
+        BuildZoomDots(vm);
+    }
+
+    /// <summary>"All" theatre chip (wireframe 05): switch every theatre back on.</summary>
+    private void OnFilterAll(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is TimelineViewModel vm)
+        {
+            vm.ShowAllTheatres();
+        }
+    }
+
+    /// <summary>The wireframe 05 zoom-level indicator: seven dots beside the −/+ buttons,
+    /// filled up to the current <see cref="TimelineViewModel.ZoomLevelIndex"/>.</summary>
+    private void BuildZoomDots(TimelineViewModel vm)
+    {
+        ZoomDots.Children.Clear();
+        for (var i = 0; i < TimelineViewModel.ZoomDotCount; i++)
+        {
+            var filled = i <= vm.ZoomLevelIndex;
+            var dot = new Ellipse
+            {
+                Width = 8,
+                Height = 8,
+                Fill = filled ? AccentDotBrush : Brushes.Transparent,
+                Stroke = filled ? AccentDotBrush : UnfilledDotBrush,
+                StrokeThickness = 1,
+            };
+            ZoomDots.Children.Add(dot);
+        }
     }
 
     private void BuildRuler(TimelineViewModel vm)
@@ -104,9 +141,12 @@ public partial class TimelineView : UserControl
         canvas.Children.Clear();
 
         // Centre the marker row vertically in whatever height the stretched track has.
+        // Marker tiers (wireframe 05 legend): dots at low zoom, year + stem mid zoom,
+        // and year + title cards once the axis is wide enough.
         var height = canvas.Height > 0 ? canvas.Height : 84;
         var withTitles = vm.PixelsPerYear >= 60;
-        var markerHeight = withTitles ? 78 : 44; // year label + stem + dot (+ title when zoomed)
+        var withYears = vm.PixelsPerYear >= YearLabelZoomThreshold;
+        var markerHeight = withTitles ? 78 : withYears ? 44 : 20;
         var markerTop = Math.Max(4, (height - markerHeight) / 2);
 
         // Baseline for the track.
@@ -187,29 +227,39 @@ public partial class TimelineView : UserControl
             HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
         };
 
-        var year = new TextBlock
-        {
-            Text = evt.Year.ToString(),
-            FontSize = 10,
-            FontWeight = FontWeight.Bold,
-            Foreground = color,
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-        };
+        var stack = new StackPanel { Spacing = 2 };
 
-        var stem = new Border
+        if (vm.PixelsPerYear >= YearLabelZoomThreshold)
         {
-            Width = 2,
-            Height = 14,
-            Background = color,
-            Opacity = 0.5,
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-        };
+            // Year label + stem above the dot (mid zoom and up).
+            var year = new TextBlock
+            {
+                Text = evt.Year.ToString(),
+                FontSize = 10,
+                FontWeight = FontWeight.Bold,
+                Foreground = color,
+                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
+            };
 
-        var stack = new StackPanel
+            var stem = new Border
+            {
+                Width = 2,
+                Height = 14,
+                Background = color,
+                Opacity = 0.5,
+                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
+            };
+
+            stack.Children.Add(year);
+            stack.Children.Add(stem);
+            stack.Children.Add(dot);
+        }
+        else
         {
-            Spacing = 2,
-            Children = { year, stem, dot },
-        };
+            // Low zoom: the marker is a plain dot (wireframe legend "pin" level) so a
+            // century of events doesn't smear into unreadable labels.
+            stack.Children.Add(dot);
+        }
 
         // When zoomed in, show the event title under the marker (wireframe 05 cards).
         if (vm.PixelsPerYear >= 60)

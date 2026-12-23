@@ -45,6 +45,10 @@ public sealed partial class TimelineViewModel : ObservableObject
     public const double MinPixelsPerYear = 12;
     public const double MaxPixelsPerYear = 120;
 
+    /// <summary>Number of zoom-level indicator dots shown next to the zoom buttons
+    /// (wireframe 05: ●●●●○○○ style level indicator).</summary>
+    public const int ZoomDotCount = 7;
+
     /// <summary>Horizontal scale of the year axis; wheel/buttons zoom this. The setter
     /// clamps to [MinPixelsPerYear, MaxPixelsPerYear] and raises the dependents.</summary>
     private double _pixelsPerYear = 30;
@@ -64,6 +68,20 @@ public sealed partial class TimelineViewModel : ObservableObject
             OnPropertyChanged();
             OnPropertyChanged(nameof(TrackWidth));
             OnPropertyChanged(nameof(Ticks));
+            OnPropertyChanged(nameof(ZoomLevelIndex));
+        }
+    }
+
+    /// <summary>Current zoom level as an index into the <see cref="ZoomDotCount"/> dot
+    /// indicator (0 = most zoomed out, ZoomDotCount-1 = most zoomed in), mapped on a
+    /// logarithmic scale so each step feels like one "notch" of zoom.</summary>
+    public int ZoomLevelIndex
+    {
+        get
+        {
+            var t = (Math.Log(PixelsPerYear) - Math.Log(MinPixelsPerYear)) /
+                    (Math.Log(MaxPixelsPerYear) - Math.Log(MinPixelsPerYear));
+            return (int)Math.Round(Math.Clamp(t, 0, 1) * (ZoomDotCount - 1));
         }
     }
 
@@ -90,6 +108,14 @@ public sealed partial class TimelineViewModel : ObservableObject
     public TimelineViewModel()
     {
         Selected = German[0];
+    }
+
+    /// <summary>"All" chip action (wireframe 05 filter row): switch every theatre back on.</summary>
+    public void ShowAllTheatres()
+    {
+        ShowGerman = true;
+        ShowAsiaPacific = true;
+        ShowAllied = true;
     }
 
     public IEnumerable<TimelineEvent> VisibleEvents(Theater theater) => theater switch
