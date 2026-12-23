@@ -100,10 +100,6 @@
                         <!-- Hardware sub-nav -->
                         <Border IsVisible="{Binding HardwareSubNavVisible}" Background="{StaticResource SubNavBg}">
                             <StackPanel>
-                                <Button Classes="railSubNav" Click="OnNavHistory"
-                                        Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=History}">
-                                    <TextBlock Text="&#9671;  History" />
-                                </Button>
                                 <Button Classes="railSubNav" Click="OnNavConfiguration"
                                         Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Configuration}">
                                     <TextBlock Text="&#9671;  Configuration" />
@@ -126,6 +122,10 @@
                         <!-- Educational sub-nav -->
                         <Border IsVisible="{Binding EducationalSubNavVisible}" Background="{StaticResource SubNavBg}">
                             <StackPanel>
+                                <Button Classes="railSubNav" Click="OnNavHistory"
+                                        Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=History}">
+                                    <TextBlock Text="&#9675;  History" />
+                                </Button>
                                 <Button Classes="railSubNav" Click="OnNavTimeline"
                                         Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Timeline}">
                                     <TextBlock Text="&#9675;  Timeline" />

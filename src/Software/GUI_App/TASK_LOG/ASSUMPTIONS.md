@@ -254,3 +254,21 @@
   bloat the repo. Owner decides later whether to install/promote them.
 - **Status:** implemented — regeneration commands documented in `docs\USAGE.md` §9 and
   `docs\MUTATION_TESTING.md`.
+
+## A-016 — History slice is educational (ungated from hardware)
+
+- **What:** the History slice (wireframe 02) now contains per-machine **dossiers** — selector,
+  period photograph, library prose, references and a rotor-spec table generated from the
+  variant model. It contains no device/runtime data, so it is no longer gated behind the
+  hardware nav: it moved from the Hardware sub-nav to the **Educational** sub-nav, is
+  reachable in No-Hardware mode (like Live Model per A-012), and its header tagline changed
+  from "Power events, rotor programming history and diagnostics" to "Machine dossiers —
+  wiring, rotor specifications and references". Only **Configuration** stays hardware-gated.
+- **Why:** the dossier content is educational; gating it meant the owner (running
+  No-Hardware mode on this laptop) could never see the screen the wireframes define. The
+  stale tagline and nav placement were leftovers from an earlier device-history concept.
+  USAGE.md §2 already described the dossier as educational — this aligns code with docs.
+- **Commit:** this commit. Before = the previous HEAD (`bac4d6a`).
+- **Status:** implemented — `ShellViewModel.Navigate` gate, `MainWindow.axaml` nav move,
+  `SmokeUiTests.Shell_Refuses_Hardware_Slices_In_NoHardware_Mode` updated, USAGE.md §4
+  updated.

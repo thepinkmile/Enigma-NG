@@ -81,9 +81,9 @@ The left **nav rail** collapses to icons (72 px) or expands with labels (240 px)
 hamburger toggle.
 
 - **Dashboard** — always available.
-- **Hardware** section (locked in No-Hardware mode): **History**, **Configuration**.
-- **Educational** section: **Timeline**, **Map**, **Profiles**, **Configurations**,
-  **Live Model**.
+- **Hardware** section (locked in No-Hardware mode): **Configuration**.
+- **Educational** section: **History**, **Timeline**, **Map**, **Profiles**,
+  **Configurations**, **Live Model**.
 - **Settings** — always available (bottom of the rail).
 
 The header shows the current screen's title and tagline; the status bar shows a live clock

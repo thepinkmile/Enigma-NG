@@ -135,14 +135,15 @@ public sealed partial class ShellViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Routes to a screen. History and Configuration require the physical machine; Live Model
-    /// is available in both modes — it mirrors the machine when connected and runs the pure
-    /// software model (the owner's exploded-view / signal-path visualisation) in No-Hardware
-    /// mode, per the owner's request and the LiveModelViewModel design note.
+    /// Routes to a screen. Configuration requires the physical machine; History (machine
+    /// dossiers), Live Model and the educational slices are available in both modes — Live
+    /// Model mirrors the machine when connected and runs the pure software model
+    /// (the owner's exploded-view / signal-path visualisation) in No-Hardware mode, per the
+    /// owner's request and the LiveModelViewModel design note.
     /// </summary>
     public void Navigate(SliceId slice)
     {
-        if (!IsHardwareNavEnabled && slice is SliceId.History or SliceId.Configuration)
+        if (!IsHardwareNavEnabled && slice is SliceId.Configuration)
         {
             return;
         }
@@ -152,7 +153,7 @@ public sealed partial class ShellViewModel : ObservableObject
         (HeaderTitle, HeaderTagline) = slice switch
         {
             SliceId.Dashboard => ("Dashboard", "System power, telemetry and hardware status"),
-            SliceId.History => ("Hardware — History", "Power events, rotor programming history and diagnostics"),
+            SliceId.History => ("History", "Machine dossiers — wiring, rotor specifications and references"),
             SliceId.Configuration => ("Hardware — Configuration", "Configure rotors, plugboard and reflector for your Enigmatic build"),
             SliceId.LiveModel => ("Live Model", "Interactive Enigma simulator — mirrors the machine when connected"),
             SliceId.Timeline => ("Educational — Timeline", "The history of cipher machines, era by era"),
@@ -163,12 +164,12 @@ public sealed partial class ShellViewModel : ObservableObject
             _ => (slice.ToString(), string.Empty),
         };
 
-        if (slice is SliceId.History or SliceId.Configuration)
+        if (slice is SliceId.Configuration)
         {
             HardwareSectionOpen = true;
         }
 
-        if (slice is SliceId.Timeline or SliceId.Map or SliceId.Profiles or SliceId.Configurations or SliceId.LiveModel)
+        if (slice is SliceId.History or SliceId.Timeline or SliceId.Map or SliceId.Profiles or SliceId.Configurations or SliceId.LiveModel)
         {
             EducationalSectionOpen = true;
         }
