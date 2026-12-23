@@ -9,6 +9,7 @@ Current captures (1280×720, stand-in hardware API running):
 | File | Screen |
 | --- | --- |
 | `dashboard.png` | Dashboard (hardware mode, live telemetry) |
+| `dashboard-no-hardware.png` | Dashboard (no-hardware educational mode) |
 | `history.png` | Hardware — History dossier |
 | `configuration.png` | Hardware — Configuration |
 | `live_model.png` | Live Model (3D viewport + signal path) |

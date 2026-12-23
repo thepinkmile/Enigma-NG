@@ -40,7 +40,9 @@
                             <StackPanel Spacing="4">
                                 <TextBlock Text="PoE+ 802.3bt" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" />
                                 <TextBlock Text="48V — primary supply" FontSize="11" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
-                                <TextBlock Text="&#9679; ACTIVE" FontSize="11" FontWeight="Bold" Foreground="{StaticResource Accent}" HorizontalAlignment="Center" />
+                                <TextBlock Text="{Binding PoeStateText}" FontSize="11" FontWeight="Bold"
+                                           Foreground="{Binding HasHardware, Converter={x:Static controls:SocketPaletteConverter.Instance}, ConverterParameter=text}"
+                                           HorizontalAlignment="Center" />
                             </StackPanel>
                         </Border>
                         <!-- USB-C -->
@@ -48,7 +50,8 @@
                             <StackPanel Spacing="4">
                                 <TextBlock Text="USB-C" FontSize="12" FontWeight="Bold" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
                                 <TextBlock Text="5V — available" FontSize="11" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
-                                <TextBlock Text="&#9675; Standby" FontSize="11" Foreground="{StaticResource MutedText}" HorizontalAlignment="Center" />
+                                <TextBlock Text="{Binding UsbStateText}" FontSize="11"
+                                           Foreground="{StaticResource MutedText}" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Border>
                         <!-- Battery -->
@@ -56,7 +59,8 @@
                             <StackPanel Spacing="4">
                                 <TextBlock Text="Battery" FontSize="12" FontWeight="Bold" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
                                 <TextBlock Text="monitoring (stand-in)" FontSize="11" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
-                                <TextBlock Text="&#9675; Monitoring" FontSize="11" Foreground="{StaticResource MutedText}" HorizontalAlignment="Center" />
+                                <TextBlock Text="{Binding BatteryStateText}" FontSize="11"
+                                           Foreground="{StaticResource MutedText}" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Border>
                     </UniformGrid>

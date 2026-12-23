@@ -16,6 +16,9 @@ public sealed partial class DashboardViewModel : ObservableObject
     private readonly IHardwareClient _hardware;
 
     [ObservableProperty] private bool _hasHardware;
+    [ObservableProperty] private string _poeStateText = "● ACTIVE";
+    [ObservableProperty] private string _usbStateText = "○ Standby";
+    [ObservableProperty] private string _batteryStateText = "○ Monitoring";
     [ObservableProperty] private string _powerSourcesText = "No hardware — educational mode";
     [ObservableProperty] private string _rotorStackPower = "—";
     [ObservableProperty] private string _rotorStackDetail = "awaiting telemetry";
@@ -75,11 +78,18 @@ public sealed partial class DashboardViewModel : ObservableObject
         if (!HasHardware)
         {
             PowerSourcesText = "No hardware — educational mode";
+            PoeStateText = "○ No input";
+            UsbStateText = "○ Unavailable";
+            BatteryStateText = "○ Not connected";
             RotorStackPower = "—";
             RotorStackDetail = "awaiting telemetry";
             PowerModuleDetail = "awaiting telemetry";
             return;
         }
+
+        PoeStateText = "● ACTIVE";
+        UsbStateText = "○ Standby";
+        BatteryStateText = "○ Monitoring";
 
         PowerSourcesText = status is null
             ? "Connected"

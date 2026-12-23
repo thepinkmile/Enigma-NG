@@ -71,6 +71,7 @@ The stand-in REST API (`EnigmaNG.HardwareApi`) simulates a connected machine ent
 memory, so the full UI can be exercised before physical hardware exists.
 
 ![Dashboard in hardware mode](images/dashboard.png)
+![Dashboard in no-hardware (educational) mode](images/dashboard-no-hardware.png)
 
 ---
 
