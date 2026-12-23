@@ -77,7 +77,7 @@ Rules while a session is served by this local Strata engine:
    dry-run verified); live check pending with the owner's online session.
 3. Research and implement the basalt variant (NVFP4 model; paths in `agent-launchers/index.md`) —
    action once task 2 is complete. **IMPLEMENTED 2026-12-22**: `launch-basalt.ps1` provider script
-   + `-Provider basalt`; machine setup done (cuBLAS 13 DLLs copied into `D:\basalt-v0.9.0\bin\`,
+   with `-Provider basalt`; machine setup done (cuBLAS 13 DLLs copied into `D:\basalt-v0.9.0\bin\`,
    `uv sync` run, doctor clean except busy port 8080). **First live session pending — owner to
    test with the online copilot configuration; the squad must not launch or test basalt from a
    local session (it would end the session's own model).** No perf poller yet (follow-up).
