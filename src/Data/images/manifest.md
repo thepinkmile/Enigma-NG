@@ -85,7 +85,7 @@ Downloaded files are in `src/Data/images/`.
 
 | Filename | Subject | Licence | Attribution | Commons Source |
 | ---------- | --------- | --------- | ------------- | ---------------- |
-| equirect-world-topographic.jpg | World base map for the Map slice — equirectangular topographic, downscaled 4424×2214 → 2048×1024 (exact 2:1 = full −180..180 / 90..−90 extent, so pin projection math is exact) | CC BY-SA 4.0 | Map: Gundan / CC BY-SA 4.0, via Wikimedia Commons | [Commons](https://commons.wikimedia.org/wiki/File:Equirectangular-projection-topographic-world.jpg) |
+| equirect-world-topographic.jpg | Former world base map for the Map slice — superseded by the embedded public-domain Natural Earth 110m vector coastlines (`Controls\WorldMapData.cs`), which guarantee exact pin/geography alignment; retained for reference | CC BY-SA 4.0 | Map: Gundan / CC BY-SA 4.0, via Wikimedia Commons | [Commons](https://commons.wikimedia.org/wiki/File:Equirectangular-projection-topographic-world.jpg) |
 | bletchley-park-mansion.jpg | Bletchley Park mansion (exterior) | CC BY-SA | DeFacto / CC BY-SA | [Commons](https://commons.wikimedia.org/wiki/File:Bletchley_Park_Mansion.jpg) |
 | denniston-office-bletchley.jpg | Recreation of Commander Denniston's office, Bletchley Park (2018) | CC BY 2.0 | Flickr/CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Recreation_of_Commander_Denniston%27s_office_%2842837282015%29.jpg) |
 

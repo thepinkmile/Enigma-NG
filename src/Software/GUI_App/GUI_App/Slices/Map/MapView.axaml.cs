@@ -5,18 +5,18 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using Avalonia.Media.Imaging;
-using Avalonia.Platform;
+using ThePinkMile.Enigmatic.Controls;
 
 namespace ThePinkMile.Enigmatic.Slices.Map;
 
 /// <summary>
-/// Educational Map slice view (wireframe 06), Google-maps style: the embedded
-/// equirectangular world topographic map (2048×1024, exact 2:1 full-world extent) is
-/// drawn on a world layer with a scale+translate camera; scroll-wheel zooms around the
-/// cursor and press-drag pans. Alliance-coloured diamond pins live in a screen-space
-/// overlay so they stay a constant size at any zoom, and are repositioned from the
-/// camera on every change.
+/// Educational Map slice view (wireframe 06), Google-maps style: a vector world base map
+/// (Natural Earth 110m coastlines, public domain — see <see cref="WorldMapLayer"/>) is drawn
+/// on a 2048×1024 equirectangular world layer with a scale+translate camera; scroll-wheel
+/// zooms around the cursor and press-drag pans. Alliance-coloured diamond pins live in a
+/// screen-space overlay so they stay a constant size at any zoom, and are repositioned from
+/// the camera on every change — using the same projection as the coastline layer, so pins
+/// land exactly on the geography they represent.
 /// </summary>
 public partial class MapView : UserControl
 {
@@ -41,47 +41,6 @@ public partial class MapView : UserControl
     private double _maxScale = 20;
     private bool _cameraReady;
 
-    private static Bitmap? _worldMap;
-
-    /// <summary>
-    /// Loads the embedded world map. The <see cref="Bitmap"/> string constructor only
-    /// accepts filesystem paths, so embedded assets must go through
-    /// <see cref="Avalonia.Platform.AssetLoader.Open"/>.
-    /// </summary>
-    private static Bitmap LoadWorldMap()
-    {
-        if (_worldMap is not null)
-        {
-            return _worldMap;
-        }
-
-        try
-        {
-            using var stream = AssetLoader.Open(new Uri("avares://Enigmatic/Assets/Images/equirect-world-topographic.jpg"));
-            _worldMap = new Bitmap(stream);
-        }
-        catch (Exception)
-        {
-            // Missing-asset fallback: flat dark tile so the UI still renders.
-            var fb = new WriteableBitmap(
-                new PixelSize(1, 1),
-                new Vector(96, 96),
-                Avalonia.Platform.PixelFormat.Bgra8888,
-                AlphaFormat.Opaque);
-            var pixel = new byte[] { 0x12, 0x1A, 0x00, 0xFF };
-            using var locked = fb.Lock();
-            for (var i = 0; i < pixel.Length; i++)
-            {
-                System.Runtime.InteropServices.Marshal.WriteByte(
-                    new IntPtr(locked.Address.ToInt64() + i), pixel[i]);
-            }
-
-            _worldMap = fb;
-        }
-
-        return _worldMap;
-    }
-
     private sealed record PinEntry(
         MachineLocation Location,
         Button Pin,
@@ -89,22 +48,17 @@ public partial class MapView : UserControl
         TextBlock Count,
         Border? Glow);
 
+    /// <summary>Test hook: number of pins currently placed on the overlay.</summary>
+    public int PinCountForTest => _pins.Count;
+
     public MapView()
     {
         InitializeComponent();
 
-        // World layer: the base map, scaled/translated by the camera.
+        // World layer: the vector coastline map, scaled/translated by the camera.
         var world = new Canvas { Width = MapViewModel.WorldWidth, Height = MapViewModel.WorldHeight };
         world.RenderTransform = new TransformGroup { Children = { _scale, _translate } };
-        var image = new Image
-        {
-            Source = LoadWorldMap(),
-            Width = MapViewModel.WorldWidth,
-            Height = MapViewModel.WorldHeight,
-            Stretch = Stretch.Fill,
-            IsHitTestVisible = false,
-        };
-        world.Children.Add(image);
+        world.Children.Add(new WorldMapLayer());
         MapCanvas.Children.Add(world);
 
         // Pin overlay: screen-space so pins/labels keep a constant size at any zoom.
@@ -115,10 +69,15 @@ public partial class MapView : UserControl
         MapCanvas.PointerPressed += OnPressed;
         MapCanvas.PointerMoved += OnMoved;
         MapCanvas.PointerReleased += OnReleased;
+        DataContextChanged += OnDataContextChanged;
         Loaded += OnLoaded;
     }
 
-    private void OnLoaded(object? sender, RoutedEventArgs e)
+    private void OnDataContextChanged(object? sender, EventArgs e) => InitializeFromViewModel();
+
+    private void OnLoaded(object? sender, RoutedEventArgs e) => InitializeFromViewModel();
+
+    private void InitializeFromViewModel()
     {
         if (DataContext is not MapViewModel vm)
         {

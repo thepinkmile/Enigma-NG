@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using ThePinkMile.Enigmatic.Controls;
 
 namespace ThePinkMile.Enigmatic.Slices.Map;
 
@@ -36,9 +37,11 @@ public sealed record MachineLocation(
 
 /// <summary>
 /// Educational Map slice (wireframe 06): where the machines were built, used and broken.
-/// The centre pane is an equirectangular European-theatre map (28°N–67°N, 15°W–45°E) with
-/// diamond pins projected from lat/long, colour-coded by alliance and highlighted when
-/// selected. Place photos come from <c>src\Data\images</c> where available.
+/// The centre pane is an equirectangular world map (vector Natural Earth coastlines, public
+/// domain) with the European-theatre window (28°N–67°N, 15°W–45°E) fitted on open; pins are
+/// projected from real lat/long through the same equirectangular projection as the coastline
+/// layer (<see cref="WorldMapData"/>), colour-coded by alliance and highlighted when selected.
+/// Place photos come from <c>src\Data\images</c> where available.
 /// </summary>
 public sealed partial class MapViewModel : ObservableObject
 {
@@ -74,7 +77,7 @@ public sealed partial class MapViewModel : ObservableObject
     [
         new("Bletchley Park", "United Kingdom",
             "Headquarters of Britain's Government Code and Cypher School (GC&CS) from 1939 to 1963; home of the Bombe and the Enigma-breaking effort. At its peak the estate housed some ten thousand staff, and Hut 6 (Army Enigma), Hut 8 (naval Enigma) and the Newman's/Special List sections grew out of its huts. Ultra decrypts were distributed from here to the armies, navies and air forces of the Allies.",
-            52.0, -0.74, Alliance.Allied, 8, "bletchley-park-mansion.jpg",
+            51.99, -0.74, Alliance.Allied, 8, "bletchley-park-mansion.jpg",
             ["Bletchley Park established", "Bletchley Park Bombe", "Geese letter to Churchill"]),
         new("Berlin", "Germany",
             "Centre of Enigma manufacture, distribution and military cipher administration: Chiffriermaschinen AG built the machines and the RSHA/OKW cipher offices issued their key sheets. The city's traffic was a prime target of the bombing campaign and of SIS/MI6 sources later in the war.",
@@ -122,16 +125,19 @@ public sealed partial class MapViewModel : ObservableObject
 
     public MapViewModel() => Selected = Locations[0];
 
-    /// <summary>World base-map canvas size (the embedded equirectangular image is exactly 2:1,
-    /// covering −180..180 longitude and 90..−90 latitude, so world-pixel projection is exact).</summary>
+    /// <summary>World base-map canvas size (the vector coastline layer is exactly 2:1,
+    /// covering −180..180 longitude and 90..−90 latitude, so world-pixel projection is exact
+    /// for both the coastlines and the pins).</summary>
     public const double WorldWidth = 2048, WorldHeight = 1024;
 
     /// <summary>Licence attribution for the world base map (shown in the info bar).</summary>
-    public string MapAttribution { get; } = "Map: Gundan / CC BY-SA 4.0, via Wikimedia Commons";
+    public string MapAttribution { get; } = "Map data: Natural Earth 110m (public domain)";
 
-    /// <summary>Equirectangular projection: longitude → world-pixel x (0 = 180°W).</summary>
-    public double WorldX(double longitude) => (longitude + 180) / 360 * WorldWidth;
+    /// <summary>Equirectangular projection: longitude → world-pixel x (0 = 180°W).
+    /// Shares its implementation with <see cref="WorldMapLayer"/> so pins and coastlines
+    /// can never drift apart.</summary>
+    public double WorldX(double longitude) => WorldMapData.ProjectX(longitude);
 
     /// <summary>Equirectangular projection: latitude → world-pixel y (0 = 90°N).</summary>
-    public double WorldY(double latitude) => (90 - latitude) / 180 * WorldHeight;
+    public double WorldY(double latitude) => WorldMapData.ProjectY(latitude);
 }
