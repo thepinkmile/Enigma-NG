@@ -52,6 +52,9 @@
                     <CheckBox Content="Demo telemetry — simulate power / thermal / CPU / RAM data"
                               IsChecked="{Binding DemoTelemetryEnabled}" HorizontalAlignment="Left"
                               ToolTip.Tip="No-Hardware mode: drives the dashboard gauges and thermal graph with synthetic samples for visual demos. Clearly labelled as demo data." />
+                    <Button Content="Reset to defaults" Click="OnResetDefaults" HorizontalAlignment="Left"
+                            Margin="0,4,0,0" Padding="12,4" FontSize="11"
+                            ToolTip.Tip="Restore the stand-in API URL, 1 s polling, and turn off Reduce motion and Demo telemetry." />
                 </StackPanel>
             </Border>
 

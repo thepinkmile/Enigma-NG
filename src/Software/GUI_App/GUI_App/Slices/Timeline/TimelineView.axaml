@@ -21,6 +21,8 @@
       <Button Content="−" Click="OnZoomOut" Margin="16,0,0,0" Padding="8,2" FontSize="13"
               ToolTip.Tip="Zoom out" />
       <Button Content="+" Click="OnZoomIn" Padding="8,2" FontSize="13" ToolTip.Tip="Zoom in" />
+      <Button Content="Full range" Click="OnZoomReset" Padding="10,2" FontSize="11" Margin="6,0,0,0"
+              ToolTip.Tip="Reset the axis to the full 1918–2025 range" />
       <TextBlock Text="Wheel to zoom · drag scrollbars to pan" Opacity="0.45" FontSize="10"
                  VerticalAlignment="Center" Margin="8,0,0,0" />
     </StackPanel>

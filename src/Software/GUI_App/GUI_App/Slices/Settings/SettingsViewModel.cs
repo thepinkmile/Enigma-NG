@@ -77,6 +77,20 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
     }
 
+    /// <summary>Restores the documented defaults: stand-in API URL, 1 s polling, motion and
+    /// demo telemetry off.</summary>
+    public void ResetToDefaults()
+    {
+        _settings.BaseUrl = "http://127.0.0.1:5219";
+        _settings.PollMs = 1000;
+        MotionPreference.ReducedMotion = false;
+        ThePinkMile.Enigmatic.Slices.Hardware.DemoTelemetry.Enabled = false;
+        OnPropertyChanged(nameof(ApiBaseUrl));
+        OnPropertyChanged(nameof(TelemetryPollMs));
+        OnPropertyChanged(nameof(ReduceMotion));
+        OnPropertyChanged(nameof(DemoTelemetryEnabled));
+    }
+
     public string AppVersion { get; } = FormatVersion();
 
     public IReadOnlyList<string> AboutLinks { get; } =

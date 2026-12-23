@@ -279,6 +279,35 @@ public class SmokeUiTests
     }
 
     [AvaloniaFact]
+    public void Settings_ResetToDefaults_Restores_Documented_Values()
+    {
+        var previousUrl = HardwareConnectionSettings.Instance.BaseUrl;
+        var previousPoll = HardwareConnectionSettings.Instance.PollMs;
+        try
+        {
+            var vm = new SettingsViewModel(HardwareConnectionSettings.Instance);
+            vm.ApiBaseUrl = "http://127.0.0.1:9999";
+            vm.TelemetryPollMs = 2500;
+            vm.ReduceMotion = true;
+            DemoTelemetry.Enabled = true;
+
+            vm.ResetToDefaults();
+
+            Assert.Equal("http://127.0.0.1:5219", HardwareConnectionSettings.Instance.BaseUrl);
+            Assert.Equal(1000, HardwareConnectionSettings.Instance.PollMs);
+            Assert.False(MotionPreference.ReducedMotion);
+            Assert.False(DemoTelemetry.Enabled);
+        }
+        finally
+        {
+            HardwareConnectionSettings.Instance.BaseUrl = previousUrl;
+            HardwareConnectionSettings.Instance.PollMs = previousPoll;
+            MotionPreference.ReducedMotion = false;
+            DemoTelemetry.Enabled = false;
+        }
+    }
+
+    [AvaloniaFact]
     public void Profiles_Search_Filters_List_And_Keeps_Selection_Valid()
     {
         var vm = new ProfilesViewModel();

@@ -166,6 +166,17 @@ public partial class TimelineView : UserControl
 
     private void OnZoomOut(object? sender, RoutedEventArgs e) => ZoomAt(1 / 1.25, TimelineScroll.Bounds.Width / 2);
 
+    private void OnZoomReset(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is not TimelineViewModel vm)
+        {
+            return;
+        }
+
+        vm.PixelsPerYear = TimelineViewModel.MinPixelsPerYear;
+        TimelineScroll.Offset = new Vector(0, TimelineScroll.Offset.Y);
+    }
+
     private static Button BuildMarker(TimelineViewModel vm, TimelineEvent evt, IBrush color)
     {
         var dot = new Ellipse

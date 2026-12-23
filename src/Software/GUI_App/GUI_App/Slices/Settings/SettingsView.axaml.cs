@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 
 namespace ThePinkMile.Enigmatic.Slices.Settings;
 
@@ -6,4 +7,12 @@ namespace ThePinkMile.Enigmatic.Slices.Settings;
 public partial class SettingsView : UserControl
 {
     public SettingsView() => InitializeComponent();
+
+    private void OnResetDefaults(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is SettingsViewModel vm)
+        {
+            vm.ResetToDefaults();
+        }
+    }
 }
