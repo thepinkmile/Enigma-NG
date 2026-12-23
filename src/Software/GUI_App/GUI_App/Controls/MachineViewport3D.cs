@@ -98,8 +98,15 @@ public sealed class MachineViewport3D : Control
     private double _zoom = 1.0;
     private bool _dragging;
     private Point _dragStart;
+    private double _totalDrag;
     private char? _pressedKey;
     private char? _litLamp;
+
+    /// <summary>Screen-space hit regions for the keyboard keys (collected during Render).</summary>
+    private readonly Dictionary<char, List<(Point[] Poly, double Depth)>> _keyHit = new();
+
+    /// <summary>Raised when a tap (press without drag) lands on a 3D keyboard key.</summary>
+    public event EventHandler<char>? KeyPressed;
 
     static MachineViewport3D()
     {
@@ -165,6 +172,7 @@ public sealed class MachineViewport3D : Control
     {
         _dragging = true;
         _dragStart = e.GetPosition(this);
+        _totalDrag = 0;
         e.Pointer.Capture(this);
         Cursor = new Cursor(StandardCursorType.Hand);
     }
@@ -177,6 +185,7 @@ public sealed class MachineViewport3D : Control
         }
 
         var now = e.GetPosition(this);
+        _totalDrag += Math.Abs(now.X - _dragStart.X) + Math.Abs(now.Y - _dragStart.Y);
         _yaw += (now.X - _dragStart.X) * 0.008;
         _pitch = Math.Clamp(_pitch + (now.Y - _dragStart.Y) * 0.008, -0.25, 1.35);
         _dragStart = now;
@@ -188,6 +197,55 @@ public sealed class MachineViewport3D : Control
         _dragging = false;
         e.Pointer.Capture(null);
         Cursor = null;
+
+        // Tap (press without meaningful drag) on a visible 3D key enciphers that letter.
+        if (_totalDrag < 5)
+        {
+            var letter = HitTestKey(e.GetPosition(this));
+            if (letter is char hit)
+            {
+                KeyPressed?.Invoke(this, hit);
+            }
+        }
+    }
+
+    /// <summary>Returns the frontmost keyboard key whose visible faces contain <paramref name="p"/>.</summary>
+    private char? HitTestKey(Point p)
+    {
+        char? best = null;
+        var bestDepth = double.MaxValue;
+
+        foreach (var (letter, faces) in _keyHit)
+        {
+            foreach (var (poly, depth) in faces)
+            {
+                if (depth < bestDepth && PointInPolygon(p, poly))
+                {
+                    best = letter;
+                    bestDepth = depth;
+                }
+            }
+        }
+
+        return best;
+    }
+
+    /// <summary>Standard ray-cast point-in-polygon test.</summary>
+    private static bool PointInPolygon(Point p, Point[] poly)
+    {
+        var inside = false;
+        for (var i = 0; i < poly.Length; i++)
+        {
+            var a = poly[i];
+            var b = poly[(i + 1) % poly.Length];
+            if ((a.Y > p.Y) != (b.Y > p.Y) &&
+                p.X < (b.X - a.X) * (p.Y - a.Y) / (b.Y - a.Y) + a.X)
+            {
+                inside = !inside;
+            }
+        }
+
+        return inside;
     }
 
     protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
@@ -256,6 +314,8 @@ public sealed class MachineViewport3D : Control
             .OrderByDescending(i => faceDepths[i])
             .ToList();
 
+        _keyHit.Clear();
+
         foreach (var i in order)
         {
             var face = _faces[i];
@@ -266,6 +326,18 @@ public sealed class MachineViewport3D : Control
             if (V3.Dot(normal, centreFace - camPos) >= 0)
             {
                 continue;
+            }
+
+            // Collect visible keyboard-key faces for tap hit-testing (not the lampboard).
+            if (face.Key is char keyChar && !face.Lamp)
+            {
+                if (!_keyHit.TryGetValue(keyChar, out var polys))
+                {
+                    polys = [];
+                    _keyHit[keyChar] = polys;
+                }
+
+                polys.Add((screenPts[i], faceDepths[i]));
             }
 
             // Lambertian flat shading: key light + cool fill + ambient.

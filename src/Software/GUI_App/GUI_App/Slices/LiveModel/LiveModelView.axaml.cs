@@ -29,6 +29,9 @@ public partial class LiveModelView : UserControl
         InitializeComponent();
         _animTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(TickMilliseconds) };
         _animTimer.Tick += OnAnimTick;
+
+        // Tapping a 3D keyboard key enciphers like the on-screen keyboard.
+        Machine3D.KeyPressed += (_, letter) => Press(letter);
     }
 
     private void OnKeyClick(object? sender, RoutedEventArgs e)
