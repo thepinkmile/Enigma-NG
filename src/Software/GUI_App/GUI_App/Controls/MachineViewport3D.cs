@@ -111,6 +111,11 @@ public sealed class MachineViewport3D : Control
             return;
         }
 
+        if (MotionPreference.ReducedMotion)
+        {
+            return; // decorative key-depress animation suppressed (Settings → Reduce motion)
+        }
+
         _pressedKey = letter;
         _releaseTimer.Stop();
         _releaseTimer.Start();
