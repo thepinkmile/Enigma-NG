@@ -272,7 +272,8 @@ dotnet test .\src\Software\GUI_App\Tests\EnigmaNG.Integration.Tests
 
 ## 5. Risks and open questions
 
-1. **TinyFFR native coverage is the dominant risk.** `Egodystonic.TinyFFR 1.0.0` ships native
+1. **TinyFFR native coverage is the dominant risk.** *(Resolution in §6 — 1.1.0/1.2.0 do NOT
+   widen coverage; graceful degradation is required.)* `Egodystonic.TinyFFR 1.0.0` ships native
    assets for **win-x64, linux-x64, osx-arm64 only** (verified in the local package cache).
    `win-arm64`, `linux-arm64`, and `osx-x64` publishes succeed but contain no
    `TinyFFR.Native` library → `MachineScene` construction will throw
@@ -309,6 +310,80 @@ dotnet test .\src\Software\GUI_App\Tests\EnigmaNG.Integration.Tests
 6. **Self-contained payload size.** All six profiles are `SelfContained=true`; expect
    ~70–150 MB per RID publish (framework + TinyFFR natives). Fine for museum kiosk
    deployments; consider framework-dependent + Velopack runtime packs later if size matters.
+
+---
+
+## 6. Native coverage verification (resolved 2026-12-23)
+
+Risk #1 from §5 was verified directly by downloading the candidate nupkgs from NuGet.org
+(`api.nuget.org/v3-flatcontainer/...`) into the git-ignored `temp\tinyffr-probe\` folder and
+inspecting the zip layout (script kept at `temp\tinyffr-probe\inspect.ps1`; large nupkgs
+deleted afterwards — all commands below are reproducible).
+
+### 6.1 Findings — per-version native RID matrix
+
+| Package version | Package size | `runtimes/` RIDs | Missing gaps | Managed TFM |
+|---|---|---|---|---|
+| `Egodystonic.TinyFFR` 1.0.0 | ~209 MB (local cache) | win-x64, linux-x64, osx-arm64 | win-arm64, linux-arm64, osx-x64 | net9.0 |
+| `Egodystonic.TinyFFR` 1.1.0 | 219,214,759 B (~209 MB) | win-x64, linux-x64, osx-arm64 | **identical gaps** | (core lib) |
+| `Egodystonic.TinyFFR` 1.2.0 | 220,161,989 B (~210 MB) | win-x64, linux-x64, osx-arm64 | **identical gaps** | net10.0 |
+| `Egodystonic.TinyFFR.Avalonia` 1.0.0 / 1.1.0 / 1.2.0 | ~93–94 KB each | *(no `runtimes/` at all — pure managed wrapper)* | n/a | net9.0 → net10.0 (1.1.0+) |
+
+Native file sets (identical in 1.0.0 → 1.2.0):
+
+- `win-x64`: `TinyFFR.Native.dll`, `SDL2.dll`, `assimp-vc143-mt.dll`
+- `linux-x64`: `libTinyFFR.Native.so`, `libSDL2-2.0.so.0`, `libassimp.so.6`, `libc++.so.1`, `libc++abi.so.1`, `libunwind.so.1`
+- `osx-arm64`: `libTinyFFR.Native.dylib`, `libSDL2-2.0.0.dylib`, `libassimp.6.dylib`
+
+**Conclusion: upgrading to 1.1.0 or 1.2.0 does NOT add linux-arm64, win-arm64, or osx-x64
+natives.** The coverage is unchanged across all three versions.
+
+### 6.2 Dependency chain
+
+- `Egodystonic.TinyFFR.Avalonia {v}` → `Avalonia [12.0.0, 13.0.0)` (compatible with the app's
+  12.2.0) + `Egodystonic.TinyFFR {v}` (exact pin), both `exclude="Build,Analyzers"`.
+- `Egodystonic.TinyFFR 1.2.0` → `Microsoft.Extensions.Logging.Abstractions 10.0.0`; targets
+  `net10.0` (fine for our `net11.0` app; 1.0.0 targeted net9.0).
+- All natives ride transitively through the core package's `runtimes/` — the head-project
+  `ExcludeAssets` dance in §2.2 remains the correct flow regardless of version.
+
+### 6.3 Upstream intent
+
+The 1.2.0 `PACKAGE_README.md` states support for *"Windows, MacOS (Apple Silicon only),
+Linux (Debian/Ubuntu)"* — matching the shipped RIDs exactly. The gaps are **upstream design
+scope, not a packaging accident**, so no near-term release is expected to fill
+linux-arm64 / win-arm64 / osx-x64. (Source: github.com/Egodystonic/TinyFFR, commit
+`945a7ef` per the nuspec.)
+
+### 6.4 Recommendation
+
+1. **Stay on `Egodystonic.TinyFFR.Avalonia 1.0.0`** for the migration (no coverage benefit
+   from upgrading; 1.2.0's net10.0 target and API drift are unneeded risk). Revisit upgrades
+   only for features/fixes, verified against the RID matrix above each time.
+2. **Graceful degradation is mandatory, not optional**, for `win-arm64`, `linux-arm64`, and
+   `osx-x64` builds. Design:
+   - Add a 3D-capability probe next to `Visualization\MachineScene` usage: attempt TinyFFR
+     scene/native initialisation inside try/catch (`DllNotFoundException`,
+     `EntryPointNotFoundException`, TinyFFR's own native-load exception), OR pre-check
+     `RuntimeInformation.RuntimeIdentifier` against the supported set
+     `{win-x64, linux-x64, osx-arm64}` — prefer the try/catch probe as it also survives
+     future package matrix changes; cache the result once per process.
+   - When unavailable: keep the app fully functional on the existing 2D/educational
+     visualisations (LabMachine, keyboard/lampboard controls) and surface a visible,
+     non-modal notice ("3D machine view unavailable on this platform — using 2D view")
+     instead of throwing at startup. The No-Hardware/demo modes already prove the app can
+     run without the 3D path.
+   - Publish smoke (Step 4, §4) must additionally assert that the three supported RIDs'
+     outputs contain `TinyFFR.Native.*` and that the unsupported three publish cleanly with
+     a documented runtime notice.
+3. **CM5 / linux-arm64 long-term option (owner decision, out of migration scope):** build
+   `libTinyFFR.Native.so` for aarch64 Linux from the upstream source (CMake/C++, repo pinned
+   in the nuspec) or request the RID via a GitHub issue / Discord
+   (discord.gg/5vMDq7znwj). Until then, CM5-hosted Enigmatic runs with the 2D fallback, or a
+   linux-x64 dev machine is used for 3D.
+4. **osx-x64 (Intel Macs):** upstream explicitly targets Apple Silicon only for macOS. If
+   Intel-Mac support is required by the owner, the same fallback notice applies; the osx-x64
+   RID profile can still be kept for build-completeness.
 
 ---
 
