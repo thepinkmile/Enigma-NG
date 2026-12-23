@@ -16,10 +16,11 @@
         </Style>
     </UserControl.Styles>
 
-    <Grid ColumnDefinitions="420,*" Margin="20,16">
-        <!-- Configuration list -->
-        <ListBox Grid.Column="0" ItemsSource="{Binding Configurations}" SelectedItem="{Binding Selected}"
-                 Margin="0,0,12,0" Background="Transparent" BorderBrush="#004D40">
+    <!-- Wireframe 08 places the configuration list rail on the right, detail on the left. -->
+    <Grid ColumnDefinitions="*,340" Margin="20,16">
+        <!-- Configuration list (right rail) -->
+        <ListBox Grid.Column="1" ItemsSource="{Binding Configurations}" SelectedItem="{Binding Selected}"
+                 Margin="12,0,0,0" Background="Transparent" BorderBrush="#004D40">
             <ListBox.ItemTemplate>
                 <DataTemplate DataType="{x:Type vm:MachineConfiguration}">
                     <Grid ColumnDefinitions="*,Auto" Margin="0,4">
@@ -37,8 +38,8 @@
             </ListBox.ItemTemplate>
         </ListBox>
 
-        <!-- Configuration detail -->
-        <Border Grid.Column="1" Classes="panel">
+        <!-- Configuration detail (left pane) -->
+        <Border Grid.Column="0" Classes="panel" Margin="0,0,12,0">
             <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                 <StackPanel>
                     <TextBlock Text="{Binding Selected.Name}" FontSize="20" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" />
