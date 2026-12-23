@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:ThePinkMile.Enigmatic.Slices.LiveModel"
              xmlns:controls="using:ThePinkMile.Enigmatic.Controls"
+             xmlns:tiny="using:Egodystonic.TinyFFR.Avalonia"
              x:Class="ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelView"
              x:DataType="vm:LiveModelViewModel"
              Focusable="True"
@@ -39,6 +40,8 @@
                     ToolTip.Tip="Explode / collapse the component view" />
             <Button Content="◉ SIGNAL TRACE" Click="OnToggleTrace"
                     ToolTip.Tip="Toggle the text signal trace" />
+            <Button x:Name="XRayButton" Content="◐ X-RAY" Click="OnToggleXRay"
+                    ToolTip.Tip="See through the rotor drums and reflector housing" />
             <TextBlock Text="Press a key below to encode — the pulse traces keyboard → plugboard → rotors → reflector → lampboard."
                        FontSize="11" Foreground="#3D6B60" VerticalAlignment="Center" Margin="8,0,0,0" />
         </StackPanel>
@@ -53,11 +56,24 @@
                 <StackPanel>
                     <TextBlock Text="ENIGMA — 3D" FontSize="12" FontWeight="Bold" Foreground="#80CBC4"
                                Margin="0,0,0,6" />
-                    <controls:MachineViewport3D x:Name="Machine3D" Height="260"
-                                                HorizontalAlignment="Stretch"
-                                                IsExploded="{Binding IsExploded}" />
-                    <TextBlock Text="Drag to rotate · scroll to zoom · tap a 3D key to type" FontSize="10"
-                               Foreground="#3D6B60" Margin="0,6,0,0" />
+                    <Panel Height="300" MinHeight="240">
+                        <tiny:TinyFfrSceneView x:Name="SceneView" Focusable="True" />
+                        <!-- Graceful fallback for platforms without TinyFFR native libraries
+                             (natives ship for win-x64 / linux-x64 / osx-arm64 only). -->
+                        <Border x:Name="SceneFallback" IsVisible="False" Background="#001A12"
+                                BorderBrush="#004D40" BorderThickness="1" CornerRadius="4">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="6">
+                                <TextBlock Text="◻  3D VISUALIZATION UNAVAILABLE" FontSize="12" FontWeight="Bold"
+                                           Foreground="#80CBC4" HorizontalAlignment="Center" />
+                                <TextBlock x:Name="SceneFallbackReason" FontSize="11" Foreground="#3D6B60"
+                                           TextWrapping="Wrap" TextAlignment="Center" MaxWidth="420" />
+                            </StackPanel>
+                        </Border>
+                    </Panel>
+                    <TextBlock x:Name="SceneStatus" IsVisible="False" FontSize="10" Foreground="#FFB300"
+                               TextWrapping="Wrap" Margin="0,6,0,0" />
+                    <TextBlock Text="Right-drag to orbit · Shift-drag to pan · wheel to zoom · click a 3D key to type"
+                               FontSize="10" Foreground="#3D6B60" Margin="0,6,0,0" />
                 </StackPanel>
             </Border>
             <Border Grid.Column="1" Classes="panel" Width="420">

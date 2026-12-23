@@ -1,20 +1,23 @@
 using System.Text;
 using CommunityToolkit.Mvvm.ComponentModel;
 using ThePinkMile.Enigmatic.Models;
+using ThePinkMile.Enigmatic.Visualization;
 
 namespace ThePinkMile.Enigmatic.Slices.LiveModel;
 
 /// <summary>
-/// Live Model slice: an interactive Enigma simulator running on <c>ThePinkMile.Enigmatic.Models</c>.
-/// Key presses drive the <see cref="MachineSimulator"/> (stepping + signal path with trace),
-/// surfacing the lampboard output, the active signal trace and plaintext/ciphertext logs.
-/// In No-Hardware mode this is the pure software model (the owner's exploded-view /
-/// signal-path visualisation target); in Hardware mode the same screen will later mirror
-/// the physical machine's state (rotor positions fed from the device).
+/// Live Model slice: an interactive Enigma simulator running on <c>ThePinkMile.Enigmatic.Models</c>
+/// through the <see cref="LabMachine"/> visualization adapter, so the TinyFFR 3D scene and the
+/// software model never diverge. Key presses drive the adapter's <see cref="MachineSimulator"/>
+/// (stepping + signal path with trace), surfacing the lampboard output, the active signal trace
+/// and plaintext/ciphertext logs. The last stroke is exposed as <see cref="LastStroke"/> for the
+/// view to replay in the 3D scene.
+/// In No-Hardware mode this is the pure software model; in Hardware mode the same screen will
+/// later mirror the physical machine's state (rotor positions fed from the device).
 /// </summary>
 public sealed partial class LiveModelViewModel : ObservableObject
 {
-    private MachineSimulator _simulator;
+    private LabMachine _machine;
 
     [ObservableProperty] private string _plaintextLog = string.Empty;
     [ObservableProperty] private string _ciphertextLog = string.Empty;
@@ -28,19 +31,35 @@ public sealed partial class LiveModelViewModel : ObservableObject
     /// <summary>On-screen keyboard letters (A–Z).</summary>
     public IReadOnlyList<char> Keys { get; } = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".ToCharArray();
 
-    public LiveModelViewModel() => _simulator = BuildDefaultEnigmaI();
+    /// <summary>The adapter-backed machine the 3D scene visualizes and the cipher runs on.</summary>
+    public LabMachine Machine => _machine;
+
+    /// <summary>Most recent stroke in scene form (rotor windows before/after + nine-hop trace),
+    /// or null before the first press / after a clear.</summary>
+    public KeyStroke? LastStroke { get; private set; }
+
+    /// <summary>
+    /// False when the loaded configuration could not be mapped onto the 3D scene's
+    /// three-rotor / single-reflector / plugboard shape; the scene then falls back to the
+    /// standard Enigma I machine and the view should say so.
+    /// </summary>
+    public bool VisualizationSupported { get; private set; } = true;
+
+    public LiveModelViewModel() => _machine = new LabMachine();
 
     /// <summary>Handles one key press: step the machine, run the signal, update the display.</summary>
     public void PressKey(char key)
     {
         if (!char.IsLetter(key)) return;
         var upper = char.ToUpperInvariant(key);
-        var stroke = _simulator.ExecuteKey(upper);
+        var stroke = _machine.Press(upper);
+        LastStroke = stroke;
         PlaintextLog += upper;
         CiphertextLog += stroke.Output;
         LitLamp = stroke.Output.ToString();
-        RotorPositions = new string(stroke.PositionsAfter.Select(PositionToLetter).ToArray());
-        ActiveTrace = SignalTraceOn ? FormatTrace(stroke.Trace) : string.Empty;
+        RotorPositions = new string(_machine.Simulator.Pipeline.Rotors
+            .Select(static rotor => PositionToLetter(rotor.Position)).ToArray());
+        ActiveTrace = SignalTraceOn ? FormatTrace(stroke) : string.Empty;
     }
 
     /// <summary>Clears the logs and resets the rotors to AAA.</summary>
@@ -50,7 +69,8 @@ public sealed partial class LiveModelViewModel : ObservableObject
         CiphertextLog = string.Empty;
         LitLamp = string.Empty;
         ActiveTrace = string.Empty;
-        _simulator.ResetRotorPositions(0, 0, 0);
+        LastStroke = null;
+        _machine.Simulator.ResetRotorPositions(0, 0, 0);
         RotorPositions = "AAA";
     }
 
@@ -60,77 +80,118 @@ public sealed partial class LiveModelViewModel : ObservableObject
 
     /// <summary>
     /// Loads a pre-canned configuration (historical replica or custom Base64-64) as the active
-    /// machine, rebuilding the simulator from its <see cref="MachineDefinition"/> via the
-    /// <see cref="ConfigurationLoader"/> and resetting the logs.
+    /// machine when it matches the 3D scene's shape — exactly three A–Z rotors, one reflector
+    /// and at most one ten-pair plugboard — rebuilding the <see cref="LabMachine"/> from its
+    /// <see cref="MachineDefinition"/> via the variant catalogue. Configurations outside that
+    /// shape (e.g. M4 with Greek wheels) fall back to the standard Enigma I machine and set
+    /// <see cref="VisualizationSupported"/> to false. Stepping uses the classic carry rules.
     /// </summary>
     public void LoadConfiguration(MachineDefinition definition)
     {
         ArgumentNullException.ThrowIfNull(definition);
 
-        _simulator = ConfigurationLoader.BuildSimulator(definition, VariantRegistry.CreateWithBuiltIns());
         ConfigurationName = definition.Name;
+        var machine = TryBuildMachine(definition);
+        VisualizationSupported = machine is not null;
+        _machine = machine ?? new LabMachine();
         PlaintextLog = string.Empty;
         CiphertextLog = string.Empty;
         LitLamp = string.Empty;
         ActiveTrace = string.Empty;
+        LastStroke = null;
+        RotorPositions = "AAA";
+    }
 
-        var rotorCount = definition.Stages.Count(s => s.Kind == MachineStageKind.Rotor);
-        RotorPositions = new string('A', Math.Max(1, rotorCount));
+    /// <summary>
+    /// Maps a definition onto the scene's machine when possible; null when the shape or the
+    /// variant wiring data does not fit the three-rotor 3D visualization.
+    /// </summary>
+    private static LabMachine? TryBuildMachine(MachineDefinition definition)
+    {
+        var registry = VariantRegistry.CreateWithBuiltIns();
+        var rotorStages = definition.Stages.Where(s => s.Kind == MachineStageKind.Rotor).ToList();
+        var reflectorStages = definition.Stages.Where(s => s.Kind == MachineStageKind.Reflector).ToList();
+        var plugboardStages = definition.Stages.Where(s => s.Kind == MachineStageKind.Plugboard).ToList();
+        if (rotorStages.Count != 3 || reflectorStages.Count != 1 || plugboardStages.Count > 1) return null;
+
+        // Scene order: definitions list stages fastest-first, the scene numbers rotor I (slow) first.
+        var rotorSpecs = new RotorSpec[3];
+        var positions = new char[3];
+        var rings = new char[3];
+        for (var j = 0; j < 3; j++)
+        {
+            var stage = rotorStages[j]; // signal order: j = 0 is the fastest rotor
+            if (stage.RotorVariantId is not { } variantId || stage.RotorWiringId is not { } wiringId) return null;
+            var variant = registry.Find(variantId);
+            var wiring = variant?.Rotors.FirstOrDefault(r => r.Id == wiringId);
+            if (wiring is null || wiring.Wiring.Size != 26) return null;
+            var sceneIndex = 2 - j;
+            rotorSpecs[sceneIndex] = new RotorSpec(wiring.Wiring, stage.TurnoverOverride ?? wiring.TurnoverIndex);
+            if (stage.Position is < 0 or > 25 || stage.RingSetting is < 0 or > 25) return null;
+            positions[sceneIndex] = (char)('A' + stage.Position);
+            rings[sceneIndex] = (char)('A' + stage.RingSetting);
+        }
+
+        var reflectorStage = reflectorStages[0];
+        if (reflectorStage.ReflectorVariantId is not { } reflectorVariantId ||
+            reflectorStage.ReflectorWiringId is not { } reflectorWiringId) return null;
+        var reflectorWiring = registry.Find(reflectorVariantId)?.Reflectors
+            .FirstOrDefault(r => r.Id == reflectorWiringId)?.Wiring;
+        if (reflectorWiring is null || reflectorWiring.Size != 26) return null;
+        Reflector reflector;
+        try
+        {
+            reflector = new Reflector(reflectorWiring);
+        }
+        catch (ArgumentException)
+        {
+            return null; // not an involution — the scene's reflector geometry cannot represent it
+        }
+
+        var machine = new LabMachine(rotorSpecs, reflector);
+        var plugboard = string.Empty;
+        if (plugboardStages.Count == 1 && plugboardStages[0].PlugboardPairs is { Count: > 0 } pairs)
+        {
+            if (pairs.Count > 10) return null;
+            var used = new HashSet<int>();
+            var letters = new List<string>(pairs.Count);
+            foreach (var pair in pairs)
+            {
+                if (pair.Length != 2 || pair.Any(p => p is < 0 or > 25) || pair[0] == pair[1] ||
+                    !used.Add(pair[0]) || !used.Add(pair[1])) return null;
+                letters.Add($"{(char)('A' + pair[0])}{(char)('A' + pair[1])}");
+            }
+
+            plugboard = string.Join(" ", letters);
+        }
+
+        machine.Configure(new string(positions), new string(rings), plugboard);
+        return machine;
     }
 
     private static char PositionToLetter(int position) => (char)('A' + (position % 26));
 
-    /// <summary>
-    /// Default Enigma I: rotors III/II/I (fast→slow signal order), UKW-B reflector, no
-    /// plugboard (identity wiring), positions AAA, classic carry stepping.
-    /// </summary>
-    private static MachineSimulator BuildDefaultEnigmaI()
-    {
-        var variant = new Alpha26HistoricalVariant();
-        var rotorIII = variant.Rotors.Single(r => r.Id == "III");
-        var rotorII = variant.Rotors.Single(r => r.Id == "II");
-        var rotorI = variant.Rotors.Single(r => r.Id == "I");
-        var ukwB = variant.Reflectors.Single(r => r.Id == "UKW-B");
-
-        var fast = MachineStage.RotorStage_(new RotorStage(rotorIII.Wiring, rotorIII.TurnoverIndex, 0), "III");
-        var middle = MachineStage.RotorStage_(new RotorStage(rotorII.Wiring, rotorII.TurnoverIndex, 0), "II");
-        var slow = MachineStage.RotorStage_(new RotorStage(rotorI.Wiring, rotorI.TurnoverIndex, 0), "I");
-
-        var pipeline = new MachinePipeline(
-        [
-            MachineStage.Keyboard(),
-            MachineStage.Plugboard(Wiring.Identity(26)),
-            fast,
-            middle,
-            slow,
-            MachineStage.Reflector(ukwB.Wiring),
-            MachineStage.Lampboard(),
-        ]);
-
-        return new MachineSimulator(pipeline, variant.DefaultStepping(3), MachineAlphabet.Alpha26);
-    }
-
     /// <summary>Compact signal trace: stage abbreviations and letter transitions, forward then return.</summary>
-    private static string FormatTrace(IReadOnlyList<SignalHop> trace)
+    private static string FormatTrace(KeyStroke stroke)
     {
-        if (trace.Count == 0) return string.Empty;
+        if (stroke.Hops.Count == 0) return string.Empty;
         var sb = new StringBuilder();
-        sb.Append(PositionToLetter(trace[0].From));
-        foreach (var hop in trace)
+        sb.Append(stroke.Input);
+        foreach (var hop in stroke.Hops)
         {
-            sb.Append(hop.IsReturn ? " ⇐ " : " → ");
-            sb.Append(Abbrev(hop.Stage, hop.RotorSlot));
-            sb.Append(' ').Append(PositionToLetter(hop.From)).Append('→').Append(PositionToLetter(hop.To));
+            sb.Append(hop.Returning ? " ⇐ " : " → ");
+            sb.Append(Abbrev(hop.Stage, hop.Rotor));
+            sb.Append(' ').Append(PositionToLetter(hop.Input)).Append('→').Append(PositionToLetter(hop.Output));
         }
 
         return sb.ToString();
     }
 
-    private static string Abbrev(MachineStageKind kind, int? rotorSlot) => kind switch
+    private static string Abbrev(SignalStage stage, int rotor) => stage switch
     {
-        MachineStageKind.Plugboard => "PB",
-        MachineStageKind.Reflector => "UKW",
-        MachineStageKind.Rotor => $"R{rotorSlot.GetValueOrDefault() + 1}",
-        _ => kind.ToString(),
+        SignalStage.Plugboard => "PB",
+        SignalStage.Reflector => "UKW",
+        SignalStage.Rotor => $"R{3 - rotor}", // scene rotor 2 (fast) is the machine's R1
+        _ => stage.ToString(),
     };
 }

@@ -354,13 +354,21 @@ public class SmokeUiTests
     }
 
     [AvaloniaFact]
-    public void MachineViewport3D_Exploded_Toggle_Rebuilds_Without_Error()
+    public void MachineScene_Constructs_And_Exploded_Flag_Toggles()
     {
-        var viewport = new ThePinkMile.Enigmatic.Controls.MachineViewport3D();
-        viewport.IsExploded = true;
-        viewport.PressKey('A');
-        viewport.IsExploded = false;
-        Assert.False(viewport.IsExploded);
+        // The Live Model screen now hosts a real TinyFFR scene (HeadlessMode factory); prove it
+        // builds from the copied OBJ meshes and that the exploded toggle round-trips.
+        using var scene = new ThePinkMile.Enigmatic.Visualization.MachineScene();
+        scene.Reset("AAA", "AAA");
+        scene.Exploded = true;
+        Assert.True(scene.Exploded);
+        scene.XRay = true;
+        scene.Play(new ThePinkMile.Enigmatic.Visualization.KeyStroke(
+            'A', 'B', "AAA", "AAB",
+            [new(ThePinkMile.Enigmatic.Visualization.SignalStage.Plugboard, 0, 0)]));
+        Assert.True(scene.IsAnimating);
+        scene.Exploded = false;
+        Assert.False(scene.Exploded);
     }
 
     [AvaloniaFact]

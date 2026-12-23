@@ -11,6 +11,13 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// </summary>
 public class UiTestBootstrap
 {
+    static UiTestBootstrap()
+    {
+        // The headless platform rasterizes text degenerately; let the TinyFFR 3D machine scene
+        // (Live Model slice) build in tests without tripping its production glyph-sanity guard.
+        Environment.SetEnvironmentVariable("ENIGMATIC_LENIENT_GLYPH_RASTERIZATION", "1");
+    }
+
     public static AppBuilder BuildAvaloniaApp() =>
         AppBuilder.Configure<App>()
             .UseHeadless(new AvaloniaHeadlessPlatformOptions());

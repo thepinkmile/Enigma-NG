@@ -32,8 +32,17 @@
     <PackageReference Include="Material.Icons.Avalonia" Version="3.0.2" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
+    <!-- TinyFFR 3D machine scene: this project IS the desktop host, so the package is
+         referenced WITHOUT ExcludeAssets="native" — that is exactly how the CodeBreakers
+         example supplies native TinyFFR runtimes (its shared library excludes natives and
+         the .Desktop host project re-references the package to pull them in). The native
+         DLLs ride along transitively via the Egodystonic.TinyFFR core package runtimes/. -->
     <PackageReference Include="Egodystonic.TinyFFR.Avalonia" Version="1.0.0" />
     <PackageReference Include="Velopack" Version="1.2.161" />
+    <!-- Generated low-poly OBJ meshes for the TinyFFR MachineScene (copied from
+         APP-CodeBreakers). Explicit None items with copy-to-output so TinyFFR's file-based
+         AssetLoader finds them next to the app; deliberately NOT AvaloniaResources. -->
+    <None Include="Assets\Models\*.obj" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <!-- NOTE: Avalonia.Diagnostics has no 12.x release (latest 11.3.24), so the
          DevTools conditional reference from the placeholder project is dropped. -->
   </ItemGroup>
