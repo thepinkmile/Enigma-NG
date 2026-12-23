@@ -27,15 +27,15 @@
     <!-- Scrollable ruler + tracks -->
     <ScrollViewer x:Name="TimelineScroll" Grid.Row="1" HorizontalScrollBarVisibility="Auto"
                   VerticalScrollBarVisibility="Disabled" PointerWheelChanged="OnTimelineWheel">
-      <StackPanel Width="{Binding TrackWidth}">
+      <Grid Width="{Binding TrackWidth}" RowDefinitions="26,*,*,*">
 
         <!-- Year ruler -->
-        <Border Height="26" Background="{StaticResource ContentBorder}" CornerRadius="4,4,0,0">
+        <Border Grid.Row="0" Height="26" Background="{StaticResource ContentBorder}" CornerRadius="4,4,0,0">
           <Canvas x:Name="RulerCanvas" />
         </Border>
 
         <!-- German track -->
-        <Border Height="84" IsVisible="{Binding ShowGerman}" Background="#14C62828" Padding="0,4">
+        <Border Grid.Row="1" IsVisible="{Binding ShowGerman}" Background="#14C62828" Padding="0,4">
           <Grid>
             <TextBlock Text="GERMAN" FontSize="9" Opacity="0.6" Margin="6,0,0,0" VerticalAlignment="Top" />
             <Canvas x:Name="GermanTrack" />
@@ -43,7 +43,7 @@
         </Border>
 
         <!-- Asian / Pacific track -->
-        <Border Height="84" IsVisible="{Binding ShowAsiaPacific}" Background="#14E65100" Padding="0,4">
+        <Border Grid.Row="2" IsVisible="{Binding ShowAsiaPacific}" Background="#14E65100" Padding="0,4">
           <Grid>
             <TextBlock Text="ASIAN / PACIFIC" FontSize="9" Opacity="0.6" Margin="6,0,0,0" VerticalAlignment="Top" />
             <Canvas x:Name="AsiaTrack" />
@@ -51,13 +51,13 @@
         </Border>
 
         <!-- Allied track -->
-        <Border Height="84" IsVisible="{Binding ShowAllied}" Background="#141565C0" Padding="0,4">
+        <Border Grid.Row="3" IsVisible="{Binding ShowAllied}" Background="#141565C0" Padding="0,4">
           <Grid>
             <TextBlock Text="ALLIED" FontSize="9" Opacity="0.6" Margin="6,0,0,0" VerticalAlignment="Top" />
             <Canvas x:Name="AlliedTrack" />
           </Grid>
         </Border>
-      </StackPanel>
+      </Grid>
     </ScrollViewer>
 
     <!-- Detail pane -->

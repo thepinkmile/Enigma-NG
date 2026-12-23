@@ -23,6 +23,7 @@ public partial class TimelineView : UserControl
     private static readonly IBrush RulerLine = Brush.Parse("#44506080");
 
     private bool _subscribed;
+    private bool _canvasSubscribed;
 
     public TimelineView()
     {
@@ -47,6 +48,17 @@ public partial class TimelineView : UserControl
                 }
             };
             _subscribed = true;
+        }
+
+        // The tracks stretch to fill the available height, so markers must be re-centred
+        // whenever a track canvas changes size (first layout, window resize, track toggles).
+        if (!_canvasSubscribed)
+        {
+            void OnTrackSize(object? s, SizeChangedEventArgs e) => Rebuild(vm);
+            GermanTrack.SizeChanged += OnTrackSize;
+            AsiaTrack.SizeChanged += OnTrackSize;
+            AlliedTrack.SizeChanged += OnTrackSize;
+            _canvasSubscribed = true;
         }
 
         Rebuild(vm);
@@ -91,6 +103,11 @@ public partial class TimelineView : UserControl
     {
         canvas.Children.Clear();
 
+        // Centre the marker row vertically in whatever height the stretched track has.
+        var height = canvas.Height > 0 ? canvas.Height : 84;
+        const double markerHeight = 44; // year label + stem + dot + spacing
+        var markerTop = Math.Max(4, (height - markerHeight) / 2);
+
         // Baseline for the track.
         var baseline = new Border
         {
@@ -100,14 +117,14 @@ public partial class TimelineView : UserControl
             Opacity = 0.35,
         };
         Canvas.SetLeft(baseline, 20);
-        Canvas.SetTop(baseline, 46);
+        Canvas.SetTop(baseline, height / 2 - 1);
         canvas.Children.Add(baseline);
 
         foreach (var evt in events)
         {
             var marker = BuildMarker(vm, evt, color);
             Canvas.SetLeft(marker, (evt.Year - TimelineViewModel.StartYear) * vm.PixelsPerYear + 8);
-            Canvas.SetTop(marker, 22);
+            Canvas.SetTop(marker, markerTop);
             canvas.Children.Add(marker);
         }
     }
