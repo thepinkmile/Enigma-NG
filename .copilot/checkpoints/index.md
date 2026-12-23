@@ -228,3 +228,4 @@ Checkpoints are listed in chronological order. Checkpoint 1 is the oldest, highe
 | 221 | Live device panels: encoder + event feeds (rounds 32–34) | 221-live-device-panels.md |
 | 222 | Live status bar + full-window capture fix (rounds 35–36) | 222-status-bar-and-capture-fix.md |
 | 223 | Interactive Steckerbrett + polish (rounds 37–40) | 223-interactive-steckerbrett.md |
+| 224 | Polish + platform verification (rounds 41–45) | 224-polish-and-platform-verification.md |
