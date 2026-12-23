@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Text.Json;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using ThePinkMile.Enigmatic.Slices.Configuration;
@@ -54,9 +55,11 @@ public sealed partial class ShellViewModel : ObservableObject
     [ObservableProperty] private string _headerTagline = "System power, telemetry and hardware status";
     [ObservableProperty] private string _statusClock = "";
     [ObservableProperty] private string _statusNetwork = "Offline";
-    [ObservableProperty] private string _activeConfiguration = "No active configuration";
+    [ObservableProperty] private string _activeConfiguration = "—";
     [ObservableProperty] private string _programmingLabel = "Ready";
     [ObservableProperty] private double _programmingProgress;
+
+    private int _statusTick;
     [ObservableProperty] private bool _hardwareSectionOpen;
     [ObservableProperty] private bool _educationalSectionOpen;
 
@@ -129,9 +132,60 @@ public sealed partial class ShellViewModel : ObservableObject
         };
 
         _clockTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
-        _clockTimer.Tick += (_, _) => StatusClock = DateTime.Now.ToString("dd MMM yyyy  HH:mm:ss");
+        _clockTimer.Tick += async (_, _) =>
+        {
+            StatusClock = DateTime.Now.ToString("dd MMM yyyy  HH:mm:ss");
+
+            // Refresh the device status-bar extras (programming + active configuration)
+            // every 5 s while a machine is connected.
+            if (!IsNoHardwareMode && ++_statusTick % 5 == 0)
+            {
+                await RefreshDeviceStatusAsync();
+            }
+        };
         StatusClock = DateTime.Now.ToString("dd MMM yyyy  HH:mm:ss");
         _clockTimer.Start();
+    }
+
+    /// <summary>Polls /api/programming/status and /api/configuration for the status bar;
+    /// failures keep the last-known values (the status bar is informational only).</summary>
+    private async Task RefreshDeviceStatusAsync()
+    {
+        try
+        {
+            var programming = await _hardware.GetProgrammingStatusAsync();
+            if (programming is not null)
+            {
+                ProgrammingProgress = programming.ProgressPercent;
+                ProgrammingLabel = programming.IsProgramming
+                    ? $"Programming {programming.CurrentTarget ?? "target"} {programming.ProgressPercent:0}%"
+                    : "Ready";
+            }
+        }
+        catch
+        {
+            // Programming status unavailable: keep last-known values.
+        }
+
+        try
+        {
+            var json = await _hardware.GetConfigurationAsync();
+            if (string.IsNullOrWhiteSpace(json))
+            {
+                ActiveConfiguration = "—";
+                return;
+            }
+
+            using var doc = JsonDocument.Parse(json);
+            if (doc.RootElement.TryGetProperty("name", out var name) && name.ValueKind == JsonValueKind.String)
+            {
+                ActiveConfiguration = name.GetString() ?? "—";
+            }
+        }
+        catch
+        {
+            // Configuration unavailable: keep last-known value.
+        }
     }
 
     /// <summary>
@@ -210,6 +264,11 @@ public sealed partial class ShellViewModel : ObservableObject
         else
         {
             StatusNetwork = "No hardware — educational mode";
+        }
+
+        if (detected)
+        {
+            await RefreshDeviceStatusAsync();
         }
 
         IsSplashVisible = false;

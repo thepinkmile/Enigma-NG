@@ -246,8 +246,10 @@ PrintWindow harness (no extra tooling needed):
    (`Dashboard`, `History`, `Configuration`, `LiveModel`, `Timeline`, `Map`, `Profiles`,
    `Configurations`, `Settings`) — which opens that screen after hardware detection.
    `--demo-telemetry` additionally enables synthetic dashboard telemetry for visual demos.
-3. Capture the window with `PrintWindow` (`PW_RENDERFULLCONTENT`) and save the PNG under
-   `docs\images\` with the filename used by the matching `![...](images/...)` reference.
+3. Capture the window with `PrintWindow` (`PW_RENDERFULLCONTENT`), sizing the bitmap from
+   `GetWindowRect` (not `GetClientRect` — the client rect crops the bottom status bar),
+   and save the PNG under `docs\images\` with the filename used by the matching
+   `![...](images/...)` reference.
    **Configuration** is hardware-gated: start `EnigmaNG.HardwareApi.exe` first, otherwise the
    deep-link falls back to the No-Hardware dashboard.
    The harness script used for the current captures is kept at
