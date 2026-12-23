@@ -9,7 +9,7 @@ namespace ThePinkMile.Enigmatic.Controls;
 
 /// <summary>
 /// Converts an embedded image filename (e.g. "alan-turing.jpg") into a <see cref="Bitmap"/>
-/// loaded from the app's Assets/Images avares bundle (see GUI_App.csproj). Returns null for
+/// loaded from the app's Assets/Images avares bundle (see EnigmaNG.Desktop.csproj). Returns null for
 /// missing/blank/unreadable files so views can fall back to a placeholder. Bitmaps are cached
 /// per filename to avoid re-decoding on every list virtualisation pass.
 /// </summary>

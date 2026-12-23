@@ -7,7 +7,7 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 
 /// <summary>
 /// Verifies the embedded-image pipeline: every portrait referenced by the educational slices
-/// must resolve from the app's avares bundle (GUI_App.csproj links src\Data\images as
+/// must resolve from the app's avares bundle (EnigmaNG.Desktop.csproj links src\Data\images as
 /// Assets/Images/*). A regression here is silent at runtime (the converter swallows failures
 /// and shows a placeholder), so it is pinned by a test.
 /// </summary>

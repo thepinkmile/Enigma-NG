@@ -23,7 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\GUI_App\GUI_App.csproj" />
+    <ProjectReference Include="..\..\GUI_App\EnigmaNG.Desktop.csproj" />
   </ItemGroup>
 
 </Project>

@@ -187,11 +187,11 @@ vpk pack -p .\artifacts\linux-x64\publish -r linux-x64 -u <VELOPACK_FEED_URL> -g
 
 | Project | Reference today | After split |
 |---|---|---|
-| `Tests\EnigmaNG.UI.Tests` | `..\..\GUI_App\GUI_App.csproj` | `..\..\EnigmaNG.App\EnigmaNG.App.csproj` (the ONLY test change). `UiTestBootstrap` uses `App`, `ShellViewModel`, and slice view-models — all core. Headless tests never needed `Avalonia.Desktop`, `Velopack`, or TinyFFR natives; dropping the head reference also *removes* TinyFFR native assets from the test output (faster, cleaner). `Avalonia.Headless.XUnit` package reference is unchanged. |
+| `Tests\EnigmaNG.UI.Tests` | `..\..\GUI_App\EnigmaNG.Desktop.csproj` | `..\..\EnigmaNG.App\EnigmaNG.App.csproj` (the ONLY test change). `UiTestBootstrap` uses `App`, `ShellViewModel`, and slice view-models — all core. Headless tests never needed `Avalonia.Desktop`, `Velopack`, or TinyFFR natives; dropping the head reference also *removes* TinyFFR native assets from the test output (faster, cleaner). `Avalonia.Headless.XUnit` package reference is unchanged. |
 | `Tests\EnigmaNG.Integration.Tests` | `EnigmaNG.HardwareApi`, `EnigmaNG.Models` | **Unchanged** — `WebApplicationFactory<Program>` binds the HardwareApi `Program`, not the GUI one. |
 | `Tests\EnigmaNG.Models.Tests` | `EnigmaNG.Models` | **Unchanged.** |
 
-`Enigmatic.slnx`: replace the single `GUI_App/GUI_App.csproj` entry with
+`Enigmatic.slnx`: replace the single `GUI_App/EnigmaNG.Desktop.csproj` entry with
 `EnigmaNG.App/EnigmaNG.App.csproj` + `EnigmaNG.Desktop/EnigmaNG.Desktop.csproj`.
 Housekeeping: `docs\api` (Doxyfile) and `docs\USAGE.md` mention build commands — update paths
 in the same PR that does the migration (doc-only).

@@ -16,8 +16,8 @@ Please load session state from the repo-local `.copilot` directory by reading
 
 - From the repo root, lint Markdown with `.\node_modules\.bin\markdownlint.cmd "design/**/*.md"`. To lint a single file, run `.\node_modules\.bin\markdownlint.cmd .\README.md`.
 - Build the only executable project with `dotnet build .\src\Software\GUI_App\Enigmatic.slnx`.
-- Run the desktop app with `dotnet run --project .\src\Software\GUI_App\GUI_App.csproj`.
-- Publish the CM5-targeted Linux build with `dotnet publish .\src\Software\GUI_App\GUI_App.csproj /p:PublishProfile=Properties\PublishProfiles\linux-arm64.pubxml`.
+- Run the desktop app with `dotnet run --project .\src\Software\GUI_App\GUI_App\EnigmaNG.Desktop.csproj`.
+- Publish the CM5-targeted Linux build with `dotnet publish .\src\Software\GUI_App\GUI_App\EnigmaNG.Desktop.csproj /p:PublishProfile=Properties\PublishProfiles\linux-arm64.pubxml`.
 - There are currently no automated test projects in the repository.
   `dotnet test .\src\Software\GUI_App\Enigmatic.slnx` restores and builds the
   solution, but there is no single-test command yet because no test assembly
