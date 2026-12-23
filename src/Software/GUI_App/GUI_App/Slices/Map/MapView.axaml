@@ -55,7 +55,7 @@
             </Border>
             <TextBlock Grid.Row="2" FontSize="11" Foreground="#80CBC4" Margin="4,6,0,0"
                        Text="Drag to pan  ·  Scroll to zoom  —  European Theater" />
-            <TextBlock Grid.Row="2" FontSize="9" Foreground="#3D6B60" Margin="4,6,0,0"
+            <TextBlock Grid.Row="2" FontSize="9" Foreground="#6E9C8E" Margin="4,6,0,0"
                        HorizontalAlignment="Right" Text="{Binding MapAttribution}" />
         </Grid>
 
@@ -70,7 +70,7 @@
                             <Ellipse Width="10" Height="10" VerticalAlignment="Center"
                                      Fill="{Binding Alliance, Converter={x:Static vm:AllianceToBrushConverter.Instance}}" />
                             <TextBlock Text="{Binding Name}" FontSize="12" Foreground="#80CBC4" />
-                            <TextBlock Text="{Binding Country}" FontSize="10" Foreground="#3D6B60" />
+                            <TextBlock Text="{Binding Country}" FontSize="10" Foreground="#6E9C8E" />
                         </StackPanel>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
@@ -101,7 +101,7 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <TextBlock Margin="0,10,0,0" FontSize="10" Foreground="#3D6B60"
+                    <TextBlock Margin="0,10,0,0" FontSize="10" Foreground="#6E9C8E"
                                Text="{Binding Selected.EventCount, StringFormat={}{0} event(s) associated}}" />
                 </StackPanel>
             </Border>

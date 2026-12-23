@@ -16,6 +16,9 @@ public sealed partial class DashboardViewModel
         var t = Environment.TickCount64 / 1000.0;
 
         PowerSourcesText = "Demo telemetry — educational mode";
+        // The active-config strip stays visible in demo mode but is clearly labelled
+        // (no machine is applied), consistent with the other demo readouts.
+        ActiveConfiguration = "No configuration applied (demo)";
         PoeStateText = "● ACTIVE (demo)";
         UsbStateText = "○ Standby (demo)";
         BatteryStateText = "○ Not connected (demo)";

@@ -1,4 +1,5 @@
 using Avalonia.Headless.XUnit;
+using Avalonia.LogicalTree;
 using ThePinkMile.Enigmatic.HardwareContracts;
 using ThePinkMile.Enigmatic.Slices.Dashboard;
 using ThePinkMile.Enigmatic.Slices.Hardware;
@@ -90,5 +91,96 @@ public class DashboardConfigurationTests
         viewModel.RefreshAsync().GetAwaiter().GetResult();
 
         Assert.Equal("No active configuration", viewModel.ActiveConfiguration);
+    }
+
+    [AvaloniaFact]
+    public void Refresh_Demo_Telemetry_Labels_ActiveConfiguration_As_Demo()
+    {
+        // No-hardware client: demo synthesis kicks in and must label the active-config
+        // strip as demo (consistent with the other synthetic readouts).
+        var client = new NoHardwareStubClient();
+        var viewModel = new DashboardViewModel(client);
+
+        DemoTelemetry.Enabled = true;
+        try
+        {
+            viewModel.RefreshAsync().GetAwaiter().GetResult();
+            Assert.Contains("(demo)", viewModel.ActiveConfiguration);
+        }
+        finally
+        {
+            DemoTelemetry.Enabled = false;
+        }
+    }
+
+    [AvaloniaFact]
+    public void DashboardView_Renders_ActiveConfiguration_Strip()
+    {
+        // The dashboard body carries an "ACTIVE CONFIGURATION" strip bound to the VM.
+        var viewModel = new DashboardViewModel(new ConfigurationStubHardwareClient
+        {
+            ConfigurationJson = ThreeRotorDefinition,
+        });
+        viewModel.RefreshAsync().GetAwaiter().GetResult();
+
+        var view = new ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView
+        {
+            DataContext = viewModel,
+        };
+        var window = new Avalonia.Controls.Window { Content = view, Width = 1280, Height = 720 };
+        window.Show();
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+
+        var labels = view.GetLogicalDescendants()
+            .OfType<Avalonia.Controls.TextBlock>()
+            .Where(t => t.Text == "ACTIVE CONFIGURATION")
+            .ToList();
+        Assert.Single(labels);
+
+        var valueBlock = view.GetLogicalDescendants()
+            .OfType<Avalonia.Controls.TextBlock>()
+            .SingleOrDefault(t => t.Text == viewModel.ActiveConfiguration);
+        Assert.NotNull(valueBlock);
+
+        window.Close();
+    }
+
+    /// <summary>Stub that reports no hardware so the demo-telemetry path runs.</summary>
+    private sealed class NoHardwareStubClient : IHardwareClient
+    {
+        public Task<bool> ProbeAsync(CancellationToken cancellationToken = default) => Task.FromResult(false);
+
+        public Task<HardwareStatus?> GetStatusAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<HardwareStatus?>(new HardwareStatus(false, [], null, IsSimulated: false));
+
+        public Task<IReadOnlyList<TelemetryReading>> GetTelemetryAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<TelemetryReading>>(Array.Empty<TelemetryReading>());
+
+        public Task<SystemStats?> GetSystemStatsAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<SystemStats?>(null);
+
+        public Task<EncoderStatus?> GetEncoderStatusAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<EncoderStatus?>(null);
+
+        public Task<IReadOnlyList<DeviceEvent>> GetRecentEventsAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<DeviceEvent>>(Array.Empty<DeviceEvent>());
+
+        public Task<string?> GetConfigurationAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<string?>(null);
+
+        public Task<bool> SetConfigurationAsync(string definitionJson, CancellationToken cancellationToken = default) =>
+            Task.FromResult(true);
+
+        public Task<HardwareHealth?> GetHealthAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<HardwareHealth?>(null);
+
+        public Task<IReadOnlyList<HardwareComponentInfo>> IdentifyComponentsAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<HardwareComponentInfo>>(Array.Empty<HardwareComponentInfo>());
+
+        public Task<ProgrammingStatus> GetProgrammingStatusAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult(new ProgrammingStatus(false, 0, null));
+
+        public Task<ProgrammingStatus> StartProgrammingAsync(string target, CancellationToken cancellationToken = default) =>
+            Task.FromResult(new ProgrammingStatus(false, 0, null));
     }
 }
