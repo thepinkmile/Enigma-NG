@@ -36,6 +36,11 @@
             <Setter Property="Background" Value="#002B22" />
             <Setter Property="BorderBrush" Value="#005D4F" />
         </Style>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="#005D4F" />
+            <Setter Property="Foreground" Value="#E0F2F1" />
+            <Setter Property="BorderBrush" Value="#006655" />
+        </Style>
         <Style Selector="ListBoxItem">
             <Setter Property="Foreground" Value="#E0F2F1" />
         </Style>

@@ -23,8 +23,6 @@
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="24,20" Spacing="14" MaxWidth="720" HorizontalAlignment="Left">
 
-            <TextBlock Text="Settings" FontSize="22" FontWeight="Bold" Foreground="White" />
-
             <!-- Hardware connection -->
             <Border Classes="panel">
                 <StackPanel Spacing="8">
@@ -48,8 +46,9 @@
                         <TextBlock Grid.Column="0" Text="Theme" FontSize="11" Foreground="#80CBC4" VerticalAlignment="Center" />
                         <TextBlock Grid.Column="1" Text="{Binding ThemeMode}" FontSize="11" Foreground="#E0E0E0" VerticalAlignment="Center" />
                     </Grid>
-                    <CheckBox Content="Reduce motion — suppress the Live Model signal-path pulse animation"
-                              IsChecked="{Binding ReduceMotion}" />
+                    <CheckBox Content="Reduce motion — disables decorative animation"
+                              IsChecked="{Binding ReduceMotion}" HorizontalAlignment="Left"
+                              ToolTip.Tip="Accessibility option: keeps the Live Model fully functional but removes the signal-path pulse and key-press flash animations." />
                 </StackPanel>
             </Border>
 
