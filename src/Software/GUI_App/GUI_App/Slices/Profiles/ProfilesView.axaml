@@ -20,7 +20,7 @@
     <Grid ColumnDefinitions="*,340" Margin="20,16">
         <!-- Profile list (right rail) with search filter -->
         <StackPanel Grid.Column="1" Margin="12,0,0,0" Spacing="6">
-            <TextBox Text="{Binding SearchText}" Watermark="Search name or role…" FontSize="11"
+            <TextBox Text="{Binding SearchText}" PlaceholderText="Search name or role…" FontSize="11"
                      ToolTip.Tip="Filters the profile list by name or role" />
         <ListBox ItemsSource="{Binding FilteredProfiles}" SelectedItem="{Binding Selected}"
                  Background="Transparent" BorderBrush="#004D40">

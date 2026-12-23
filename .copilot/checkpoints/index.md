@@ -223,3 +223,4 @@ Checkpoints are listed in chronological order. Checkpoint 1 is the oldest, highe
 | 216 | Map cross-references, 3D motion preference, packaging gate | 216-map-crossrefs-motion-packaging-gate.md |
 | 217 | Wireframe-fidelity rounds 6–12 (dashboard, configs, map, timeline, profiles, configuration) | 217-wireframe-fidelity-rounds.md |
 | 218 | Fidelity rounds 13–17 (history rail, 3D exploded view, packaging gate) | 218-fidelity-rounds-13-17.md |
+| 219 | Content photos, 3D key tap, profiles search (rounds 18–24) | 219-content-and-3d-ux.md |
