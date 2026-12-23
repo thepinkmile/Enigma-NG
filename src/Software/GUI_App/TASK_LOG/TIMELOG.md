@@ -47,3 +47,4 @@
 | 2026-12-23 | Punch-list round 26: **idle 3D drift** — the machine slowly rotates when not dragged (suppressed by Reduce motion; paused while interacting), timer lifecycle bound to the visual tree. Suite green. | This commit. |
 | 2026-12-23 | Punch-list rounds 27–28: README desktop section refreshed (`f9c78ec`); **map camera recentres on the selected pin** (zoom preserved) so list/pin clicks bring locations into view; map screenshot recaptured. Suite green. | This commit. |
 | 2026-12-23 | Punch-list round 29–30: full nine-screen screenshot regression pass (`ab5f0ea`); **Settings Reset-to-defaults** (URL/poll/motion/demo) with UI test; **Timeline "Full range" zoom-reset button**; settings screenshot recaptured. Suite green: 29 UI. | This commit. |
+| 2026-12-23 | Round 31 (gate): Doxygen regen (unchanged); **Velopack repacked**; **checkpoint 220** synced. Suite green: Models 70 / UI 29 / Integration 8. | This commit. |
