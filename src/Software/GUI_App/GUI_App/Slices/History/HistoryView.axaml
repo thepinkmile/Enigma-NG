@@ -14,13 +14,11 @@
         </Style>
     </UserControl.Styles>
 
-    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="24,20">
-
-            <!-- Machine selector (wireframe 02 machine list) -->
-            <TextBlock Text="MACHINE" FontSize="10" FontWeight="Bold" Foreground="#80CBC4" />
-            <ComboBox ItemsSource="{Binding Machines}" SelectedItem="{Binding Selected}"
-                      MinWidth="480" HorizontalAlignment="Left" Margin="0,4,0,12" />
+    <!-- Wireframe 02 pattern: dossier left, machine list rail right (as Profiles/Configurations). -->
+    <Grid ColumnDefinitions="*,300" Margin="24,20">
+        <ScrollViewer Grid.Column="0" HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto" Margin="0,0,16,0">
+        <StackPanel>
 
             <!-- Title + subtitle -->
             <TextBlock Text="{Binding MachineName}" FontSize="22" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" />
@@ -86,5 +84,20 @@
                 </StackPanel>
             </Border>
         </StackPanel>
-    </ScrollViewer>
+        </ScrollViewer>
+
+        <!-- Machine list rail (wireframe 02) -->
+        <ListBox Grid.Column="1" ItemsSource="{Binding Machines}" SelectedItem="{Binding Selected}"
+                 Background="Transparent" BorderBrush="#004D40">
+            <ListBox.ItemTemplate>
+                <DataTemplate DataType="{x:Type vm:MachineDossier}">
+                    <StackPanel Margin="0,4">
+                        <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="Bold"
+                                   Foreground="#80CBC4" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding Subtitle}" FontSize="9" Foreground="#3D6B60" TextWrapping="Wrap" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
 </UserControl>
