@@ -18,6 +18,7 @@ public enum Alliance
 /// <param name="Alliance">Side of the conflict (pin colour).</param>
 /// <param name="EventCount">Number of associated events (shown under the pin).</param>
 /// <param name="Image">Embedded place photo filename under Assets/Images, or null.</param>
+/// <param name="Events">Timeline event titles associated with the place (detail pane).</param>
 public sealed record MachineLocation(
     string Name,
     string Country,
@@ -26,7 +27,12 @@ public sealed record MachineLocation(
     double Longitude,
     Alliance Alliance,
     int EventCount,
-    string? Image = null);
+    string? Image = null,
+    IReadOnlyList<string>? Events = null)
+{
+    /// <summary>True when the location carries related timeline event titles.</summary>
+    public bool HasEvents => Events is { Count: > 0 };
+}
 
 /// <summary>
 /// Educational Map slice (wireframe 06): where the machines were built, used and broken.
@@ -45,13 +51,14 @@ public sealed partial class MapViewModel : ObservableObject
     [
         new("Bletchley Park", "United Kingdom",
             "Headquarters of Britain's Government Code and Cypher School (GC&CS) from 1939 to 1963; home of the Bombe and the Enigma-breaking effort. At its peak the estate housed some ten thousand staff, and Hut 6 (Army Enigma), Hut 8 (naval Enigma) and the Newman's/Special List sections grew out of its huts. Ultra decrypts were distributed from here to the armies, navies and air forces of the Allies.",
-            52.0, -0.74, Alliance.Allied, 8, "bletchley-park-mansion.jpg"),
+            52.0, -0.74, Alliance.Allied, 8, "bletchley-park-mansion.jpg",
+            ["Bletchley Park established", "Bletchley Park Bombe", "Geese letter to Churchill"]),
         new("Berlin", "Germany",
             "Centre of Enigma manufacture, distribution and military cipher administration: Chiffriermaschinen AG built the machines and the RSHA/OKW cipher offices issued their key sheets. The city's traffic was a prime target of the bombing campaign and of SIS/MI6 sources later in the war.",
-            52.52, 13.40, Alliance.Axis, 6),
+            52.52, 13.40, Alliance.Axis, 6, null, ["Scherbius patent", "ChiMaAG founded"]),
         new("Warsaw", "Poland",
             "The Polish Cipher Bureau (Biuro Szyfrów) achieved the first reconstruction of the Enigma's wiring in the early 1930s. Its mathematicians — Rejewski, Różycki and Zygalski — built the cyclometer and the Polish bomba that read German Army traffic until 1938.",
-            52.23, 21.01, Alliance.Allied, 4),
+            52.23, 21.01, Alliance.Allied, 4, null, ["Polish breakthrough", "Pyry conference"]),
         new("Paris", "France",
             "Under occupation, Paris hosted the German military administration's cipher office and the Abwehr/SD stations that handled Enigma traffic for Western Europe. After the war, French services and museums preserved the machine heritage — today an Enigma collection stands in the city.",
             48.86, 2.35, Alliance.Allied, 5),
@@ -69,7 +76,7 @@ public sealed partial class MapViewModel : ObservableObject
             50.29, 18.67, Alliance.Axis, 1),
         new("Lorient", "France",
             "Atlantic U-boat base whose Enigma traffic was a primary target of Allied cryptanalysis. The Bay of Biscay boat flows read from Lorient and other Atlantic ports fed the U-boat crisis assessments of 1940–1943.",
-            47.75, -3.37, Alliance.Axis, 4),
+            47.75, -3.37, Alliance.Axis, 4, null, ["Enigma T (Tirpitz)"]),
         new("London", "United Kingdom",
             "Broadway Buildings was GC&CS's home before the move to Bletchley Park; Ultra was distributed from the capital to the armies, navies and air forces of the Allies. The city remained the administrative heart of British signals intelligence throughout the war.",
             51.51, -0.13, Alliance.Allied, 2),
@@ -78,16 +85,16 @@ public sealed partial class MapViewModel : ObservableObject
             52.20, 0.12, Alliance.Allied, 3),
         new("Bydgoszcz", "Poland",
             "Polish Cipher Bureau station where Rejewski, Różycki and Zygalski broke the Enigma in 1932. The station's work — and the French and British handover of the results at Pyry in 1939 — stands as the foundation of all later Enigmabreaking.",
-            53.12, 18.00, Alliance.Allied, 2),
+            53.12, 18.00, Alliance.Allied, 2, null, ["Polish breakthrough"]),
         new("Cape Matapan", "Greece",
             "First naval battle decided by Enigma intelligence (March 1941): decrypts of Italian naval signals let the Mediterranean fleet ambush a superior Italian force. The victory closed the Mediterranean to Axis surface reinforcements for months.",
-            34.90, 22.40, Alliance.Allied, 1),
+            34.90, 22.40, Alliance.Allied, 1, null, ["Cape Matapan decrypts"]),
         new("Dollis Hill", "United Kingdom",
             "Post Office Research Station where Tommy Flowers built Colossus — the first programmable electronic computer — to read the Lorenz 'Tunny' cipher. The machine ran William Tutte's statistical attack on Hitler's teleprinter traffic from December 1943.",
-            51.555, -0.2375, Alliance.Allied, 1),
+            51.555, -0.2375, Alliance.Allied, 1, null, ["Colossus reads Tunny"]),
         new("Washington, D.C.", "United States",
             "US Army Signal Intelligence Service broke Japan's PURPLE diplomatic cipher machine here in 1940; 'Magic' decrypts shaped the road to Pearl Harbor. Friedman, Rowlett and Genevieve Grotjan's stepping insight cracked the Fuji cipher that had stalled American cryptanalysis.",
-            38.89, -77.03, Alliance.Allied, 2),
+            38.89, -77.03, Alliance.Allied, 2, null, ["Japanese PURPLE broken", "SIGABA joint adoption"]),
     ];
 
     public MapViewModel() => Selected = Locations[0];

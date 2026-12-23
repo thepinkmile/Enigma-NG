@@ -276,12 +276,18 @@ The desktop control terminal and educational companion lives in
 `src/Software/GUI_App` (solution `Enigmatic.slnx`, app assembly **Enigmatic**, namespace
 `ThePinkMile.Enigmatic`). It talks to the machine through the hardware REST API
 (`EnigmaNG.HardwareApi` stand-in included) and runs a pure-software **Live Model** simulator
-with a software-rendered 3D Enigma viewport when no hardware is present.
+with a software-rendered 3D Enigma viewport when no hardware is present. Eleven historical
+machine pipelines (Enigma I, M3/M4 naval, G, D, K, KD, Swiss-K, Tirpitz, Zählwerk A28,
+Railway K) plus the owner's custom Base64-64 set are loadable from the Configurations slice;
+the educational slices (History, Timeline, Map, Profiles, Configurations) are populated from
+the `src/Data` content library, and a **demo-telemetry** mode animates the dashboard gauges
+without hardware.
 
 * **Usage guide (with screenshots):** `src/Software/GUI_App/docs/USAGE.md`
 * **API documentation (Doxygen):** `src/Software/GUI_App/docs/api/html/index.html`
 * **Build / run / test:** see `USAGE.md` §2 (`dotnet build src/Software/GUI_App/Enigmatic.slnx`).
-* **Packaging:** Velopack win-x64 installer flow documented in `USAGE.md` §9.
+* **Packaging:** Velopack win-x64 installer flow documented in `USAGE.md` §9; self-contained
+  publish profiles exist for Windows / Linux / macOS (x64 + arm64).
 
 ---
 

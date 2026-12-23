@@ -58,6 +58,18 @@
                     </Border>
 
                     <TextBlock Text="{Binding Selected.Description}" FontSize="11" Foreground="#AAAAAA" TextWrapping="Wrap" />
+
+                    <!-- Related timeline events (cross-reference to the Timeline slice) -->
+                    <TextBlock Text="RELATED TIMELINE EVENTS" FontSize="9" FontWeight="Bold" Foreground="#80CBC4"
+                               Margin="0,10,0,2" IsVisible="{Binding Selected.HasEvents}" />
+                    <ItemsControl ItemsSource="{Binding Selected.Events}" IsVisible="{Binding Selected.HasEvents}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type x:String}">
+                                <TextBlock Text="{Binding .}" FontSize="10" Foreground="#5599DD" Margin="0,1"
+                                           TextWrapping="Wrap" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                     <TextBlock Margin="0,10,0,0" FontSize="10" Foreground="#3D6B60"
                                Text="{Binding Selected.EventCount, StringFormat={}{0} event(s) associated}}" />
                 </StackPanel>
