@@ -62,3 +62,4 @@
 | 2026-12-23 | Round 45: **osx-arm64 publish profile verified** (self-contained apphost produced; temp output cleaned). All six publish profiles exercised across the week. | This commit. |
 | 2026-12-23 | Round 46 (gate): **checkpoint 224** synced. Suite green: Models 70 / UI 30 / Integration 10. | This commit. |
 | 2026-12-23 | Punch-list round 47 (refactor): **timeline dataset extracted** — the 40-event three-theatre list moves from `TimelineViewModel` into a dedicated `TimelineEvents.cs` (`TimelineEventsData`) so the content is reviewable in one place; behaviour unchanged, suite green. | This commit. |
+| 2026-12-23 | Punch-list round 48 (refactor): **dashboard demo synthesis extracted** into `DashboardViewModel.Demo.cs` (partial) — gauges/encoder/activity demo paths separated from the hardware polling path; behaviour unchanged, suite green. | This commit. |
