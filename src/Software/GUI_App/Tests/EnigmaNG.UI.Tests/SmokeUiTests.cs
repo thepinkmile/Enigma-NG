@@ -279,6 +279,16 @@ public class SmokeUiTests
     }
 
     [AvaloniaFact]
+    public void MachineViewport3D_Exploded_Toggle_Rebuilds_Without_Error()
+    {
+        var viewport = new ThePinkMile.Enigmatic.Controls.MachineViewport3D();
+        viewport.IsExploded = true;
+        viewport.PressKey('A');
+        viewport.IsExploded = false;
+        Assert.False(viewport.IsExploded);
+    }
+
+    [AvaloniaFact]
     public void Map_Alliance_Filter_Narrows_Visible_Locations()
     {
         var vm = new MapViewModel();

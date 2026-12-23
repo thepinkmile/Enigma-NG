@@ -54,7 +54,8 @@
                     <TextBlock Text="ENIGMA — 3D" FontSize="12" FontWeight="Bold" Foreground="#80CBC4"
                                Margin="0,0,0,6" />
                     <controls:MachineViewport3D x:Name="Machine3D" Height="260"
-                                                HorizontalAlignment="Stretch" />
+                                                HorizontalAlignment="Stretch"
+                                                IsExploded="{Binding IsExploded}" />
                     <TextBlock Text="Drag to rotate · scroll to zoom" FontSize="10"
                                Foreground="#3D6B60" Margin="0,6,0,0" />
                 </StackPanel>

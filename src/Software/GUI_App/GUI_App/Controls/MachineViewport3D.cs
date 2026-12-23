@@ -76,7 +76,18 @@ public sealed class MachineViewport3D : Control
         },
     };
     private const double CameraDistance = 55;
-    private const double TargetHeight = 7;
+    private double _targetZ = 7;
+
+    /// <summary>Exploded-view flag: floats the rotor drums above the deck and opens the lid
+    /// wider so the lampboard stays visible (wired to the Live Model toggle).</summary>
+    public static readonly StyledProperty<bool> IsExplodedProperty =
+        AvaloniaProperty.Register<MachineViewport3D, bool>(nameof(IsExploded));
+
+    public bool IsExploded
+    {
+        get => GetValue(IsExplodedProperty);
+        set => SetValue(IsExplodedProperty, value);
+    }
 
     private readonly List<Face3> _faces = [];
     private readonly Dictionary<(byte, byte, byte), IBrush> _brushCache = [];
@@ -89,6 +100,20 @@ public sealed class MachineViewport3D : Control
     private Point _dragStart;
     private char? _pressedKey;
     private char? _litLamp;
+
+    static MachineViewport3D()
+    {
+        AffectsRender<MachineViewport3D>(IsExplodedProperty);
+        IsExplodedProperty.Changed.AddClassHandler<MachineViewport3D>((c, _) => c.OnIsExplodedChanged());
+    }
+
+    private void OnIsExplodedChanged()
+    {
+        _targetZ = IsExploded ? 11 : 7;
+        _faces.Clear();
+        BuildEnigmaMesh();
+        InvalidateVisual();
+    }
 
     public MachineViewport3D()
     {
@@ -210,7 +235,7 @@ public sealed class MachineViewport3D : Control
                 // Orbit: yaw about Z (up), then pitch about X.
                 var x1 = v.X * cosYaw - v.Y * sinYaw;
                 var y1 = v.X * sinYaw + v.Y * cosYaw;
-                var z1 = v.Z - TargetHeight;
+                var z1 = v.Z - _targetZ;
                 var y2 = y1 * cosPitch - z1 * sinPitch;
                 var z2 = y1 * sinPitch + z1 * cosPitch;
 
@@ -225,7 +250,7 @@ public sealed class MachineViewport3D : Control
         }
 
         // Camera position in world space (for back-face culling).
-        var camPos = RotateForCamera(new V3(0, -CameraDistance, 0)) + new V3(0, 0, TargetHeight);
+        var camPos = RotateForCamera(new V3(0, -CameraDistance, 0)) + new V3(0, 0, _targetZ);
 
         var order = Enumerable.Range(0, _faces.Count)
             .OrderByDescending(i => faceDepths[i])
@@ -382,8 +407,34 @@ public sealed class MachineViewport3D : Control
         AddKeyRow(Row2, -6.2);
         AddKeyRow(Row3, -8.4);
 
-        // Lid, hinged at the rear top edge, opened ~100°; lampboard on its inner face.
-        BuildLid();
+        // Exploded view: the three rotor drums float above the deck, nickel/brass/ivory.
+        if (IsExploded)
+        {
+            AddExplodedRotors();
+        }
+
+        // Lid, hinged at the rear top edge (opened wider in exploded view so the lampboard
+        // stays visible); lampboard on its inner face.
+        BuildLid(IsExploded ? -130 : -100);
+    }
+
+    /// <summary>Exploded-view rotor drums: three stepped cylinders hovering over the top
+    /// deck in the fast/middle/slow positions, each with a dark index ring.</summary>
+    private void AddExplodedRotors()
+    {
+        var drums = new (double X, byte R, byte G, byte B)[]
+        {
+            (-4.2, 166, 130, 66),  // fast — brass
+            (0, 182, 188, 194),    // middle — nickel
+            (4.2, 205, 195, 165),  // slow — ivory
+        };
+
+        foreach (var (x, r, g, b) in drums)
+        {
+            AddCylinder(x, -2.0, 1.7, DeckZ + 6.0, DeckZ + 10.5, 14, r, g, b, cap: true);
+            // Index ring (dark band near the top of the drum).
+            AddCylinder(x, -2.0, 1.78, DeckZ + 9.8, DeckZ + 10.2, 14, 24, 26, 28, cap: false);
+        }
     }
 
     private void AddKeyRow(string row, double y)
@@ -444,11 +495,11 @@ public sealed class MachineViewport3D : Control
         }
     }
 
-    private void BuildLid()
+    private void BuildLid(double openDegrees)
     {
         const double hingeY = 10;
         const double hingeZ = DeckZ;
-        const double theta = -100 * Math.PI / 180;
+        var theta = openDegrees * Math.PI / 180;
         var cos = Math.Cos(theta);
         var sin = Math.Sin(theta);
 
