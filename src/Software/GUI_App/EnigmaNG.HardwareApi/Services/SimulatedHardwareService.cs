@@ -17,6 +17,26 @@ public sealed class SimulatedHardwareService : IHardwareService
     private readonly object _gate = new();
     private string? _configurationJson;
     private string? _programmingTarget;
+    private string _profile = HardwareSimulationProfiles.FullyCompatible;
+
+    // Component ids used by the identification/health contracts (names follow the board
+    // naming in design\Electronics: Controller, Power Module, Cypher board rotor stack,
+    // Cypher-Input/Output/Plugboard, Encoder Module).
+    internal const string ControllerBoardId = "controller-board";
+    internal const string PowerModuleId = "power-module";
+    internal const string RotorStackId = "rotor-mini-stack";
+    internal const string ReflectorCartridgeId = "reflector-cartridge";
+    internal const string CypherInputId = "cypher-input-board";
+    internal const string CypherOutputId = "cypher-output-board";
+    internal const string PlugboardBoardId = "plugboard-board";
+    internal const string EncoderModuleId = "encoder-module";
+
+    // Reflector cartridge variants: the default adapter holds any wiring; the incompatible
+    // profile fakes a fixed UKW-C cartridge (M3 naval) that only matches UKW-C wiring ids.
+    private const string ReflectorAdapterVariant = "ENIG-REFL-ADAPT";
+    private const string ReflectorUkwCOnlyVariant = "ENIG-REFL-UKWC";
+    private const string RotorStack3SlotVariant = "ENIG-CYP-3ROTOR";
+    private const string RotorStack2SlotVariant = "ENIG-CYP-2ROTOR";
 
     /// <summary>Creates the service with a fixed jitter seed (reproducible readings).</summary>
     public SimulatedHardwareService(int jitterSeed = 20261222)
@@ -149,6 +169,179 @@ public sealed class SimulatedHardwareService : IHardwareService
         // names, string enums) so GET always returns the same canonical shape regardless
         // of how the client spelled the payload.
         lock (_gate) _configurationJson = JsonSerializer.Serialize(definition, DefinitionOptions);
+    }
+
+    public string ApplyConfiguration(string definitionJson, string? profile)
+    {
+        // Validate the definition FIRST so a rejected payload leaves stored state and the
+        // simulated profile untouched, then switch profile, then store.
+        var definition = JsonSerializer.Deserialize<MachineDefinition>(
+            GuardedJson(definitionJson), DefinitionOptions) ?? throw new JsonException("Configuration document is empty.");
+        ValidateProfile(profile);
+        lock (_gate)
+        {
+            _profile = NormaliseProfile(profile);
+            _configurationJson = JsonSerializer.Serialize(definition, DefinitionOptions);
+            return _configurationJson;
+        }
+    }
+
+    /// <summary>
+    /// Simulated component inventory. A real backend reads board-ID straps (e.g.
+    /// BOARD_ROLE_ID[3:0] on the Cypher-Input PCA9534A @ 0x38) and EEPROM identity pages;
+    /// the stand-in derives presence/variants from the active simulated profile.
+    /// </summary>
+    public IReadOnlyList<HardwareComponentInfo> IdentifyComponents()
+    {
+        lock (_gate) return BuildInventory(_profile);
+    }
+
+    /// <summary>
+    /// Health snapshot: the current inventory plus faults raised by comparing it against the
+    /// stored active configuration (missing component, variant mismatch, capacity exceeded).
+    /// </summary>
+    public HardwareHealth GetHealth()
+    {
+        MachineDefinition? definition = null;
+        string profile;
+        IReadOnlyList<HardwareComponentInfo> inventory;
+        lock (_gate)
+        {
+            profile = _profile;
+            inventory = BuildInventory(profile);
+            if (_configurationJson is not null)
+            {
+                definition = JsonSerializer.Deserialize<MachineDefinition>(_configurationJson, DefinitionOptions);
+            }
+        }
+
+        var faults = EvaluateFaults(inventory, definition);
+        return new HardwareHealth(inventory, faults, faults.Count == 0, profile, DateTime.UtcNow);
+    }
+
+    public void SetSimulationProfile(string? profile)
+    {
+        ValidateProfile(profile);
+        lock (_gate) _profile = NormaliseProfile(profile);
+    }
+
+    private static string GuardedJson(string definitionJson)
+    {
+        ArgumentNullException.ThrowIfNull(definitionJson);
+        return definitionJson;
+    }
+
+    /// <summary>Normalises null/empty to the fully-compatible default.</summary>
+    private static string NormaliseProfile(string? profile) =>
+        string.IsNullOrWhiteSpace(profile) ? HardwareSimulationProfiles.FullyCompatible : profile;
+
+    private static void ValidateProfile(string? profile)
+    {
+        if (!string.IsNullOrWhiteSpace(profile) && !HardwareSimulationProfiles.All.Contains(profile))
+        {
+            throw new ArgumentException(
+                $"Unknown simulated hardware profile '{profile}'. Valid profiles: {string.Join(", ", HardwareSimulationProfiles.All)}.",
+                nameof(profile));
+        }
+    }
+
+    /// <summary>Builds the component inventory for a profile. Callers must hold <see cref="_gate"/>.</summary>
+    private static IReadOnlyList<HardwareComponentInfo> BuildInventory(string profile)
+    {
+        var stackVariant = profile == HardwareSimulationProfiles.IncompatibleRotorStack
+            ? RotorStack2SlotVariant
+            : RotorStack3SlotVariant;
+        var reflectorVariant = profile == HardwareSimulationProfiles.IncompatibleReflector
+            ? ReflectorUkwCOnlyVariant
+            : ReflectorAdapterVariant;
+
+        return
+        [
+            new HardwareComponentInfo(ControllerBoardId, "Controller Board (CM5 carrier)", "controller",
+                "ENIG-CTL-R1", null, Present: true, Detail: "Compute Module 5 carrier; Link-Alpha/Link-Beta host"),
+            new HardwareComponentInfo(PowerModuleId, "Power Module", "power", "ENIG-PM-R1", "0x40",
+                Present: true, Detail: "INA219 U10 on I2C0 monitoring 5V_MAIN"),
+            new HardwareComponentInfo(RotorStackId, "Rotor mini-stack (Cypher board)", "cipher",
+                stackVariant, "0x40",
+                Present: profile != HardwareSimulationProfiles.MissingRotorStack,
+                Detail: profile == HardwareSimulationProfiles.MissingRotorStack
+                    ? "Rotor mini-stack not detected on the Cypher board"
+                    : $"INA219 U2 on I2C1; {RotorStackCapacity(stackVariant)} rotor slots"),
+            new HardwareComponentInfo(ReflectorCartridgeId, "Reflector cartridge", "reflector",
+                reflectorVariant, null, Present: true,
+                Detail: reflectorVariant == ReflectorUkwCOnlyVariant
+                    ? "Fixed UKW-C cartridge (M3 naval) — UKW-C wiring only"
+                    : "Adjustable cartridge — any reflector wiring"),
+            new HardwareComponentInfo(CypherInputId, "Cypher-Input keyboard board", "input", "ENIG-CYPI-26", "0x38",
+                Present: true, Detail: "26-character variant; PCA9534A U4 @ 0x38"),
+            new HardwareComponentInfo(CypherOutputId, "Cypher-Output lamp board", "output", "ENIG-CYPO-26", "0x38",
+                Present: true, Detail: "26-lamp variant"),
+            new HardwareComponentInfo(PlugboardBoardId, "Cypher-Plugboard board", "plugboard", "ENIG-CYPLUG-64", "0x38",
+                Present: profile != HardwareSimulationProfiles.MissingPlugboardBoard,
+                Detail: profile == HardwareSimulationProfiles.MissingPlugboardBoard
+                    ? "Plugboard board not detected"
+                    : "64-contact plugboard variant"),
+            new HardwareComponentInfo(EncoderModuleId, "Encoder Module (CPLD)", "encoder", "ENIG-ENC-CPLD-R1", null,
+                Present: true, Detail: "Signal-encoder CPLD online"),
+        ];
+    }
+
+    /// <summary>Rotor slot capacity of an identified rotor mini-stack variant.</summary>
+    private static int RotorStackCapacity(string stackVariant) =>
+        stackVariant == RotorStack2SlotVariant ? 2 : 3;
+
+    /// <summary>
+    /// Compatibility evaluation: missing components or incompatible variants that prevent the
+    /// stored configuration from running on the identified hardware.
+    /// </summary>
+    private static IReadOnlyList<HardwareFault> EvaluateFaults(
+        IReadOnlyList<HardwareComponentInfo> inventory, MachineDefinition? definition)
+    {
+        var faults = new List<HardwareFault>();
+        if (definition is null)
+        {
+            return faults;
+        }
+
+        var rotorStages = definition.Stages.Count(s => s.Kind == MachineStageKind.Rotor);
+        var needsPlugboard = definition.Stages.Any(s => s.Kind == MachineStageKind.Plugboard);
+        var reflectorStages = definition.Stages.Where(s => s.Kind == MachineStageKind.Reflector).ToList();
+
+        var stack = inventory.First(c => c.ComponentId == RotorStackId);
+        if (!stack.Present && rotorStages > 0)
+        {
+            faults.Add(new HardwareFault(RotorStackId, "COMPONENT_MISSING", "error",
+                $"Configuration '{definition.Name}' requires {rotorStages} rotor(s) but no rotor mini-stack was identified."));
+        }
+        else if (stack.Present && rotorStages > RotorStackCapacity(stack.Variant))
+        {
+            faults.Add(new HardwareFault(RotorStackId, "INCOMPATIBLE_VARIANT", "error",
+                $"Configuration '{definition.Name}' requires {rotorStages} rotor(s) but the identified rotor mini-stack ({stack.Variant}) supports only {RotorStackCapacity(stack.Variant)}."));
+        }
+
+        var plugboard = inventory.First(c => c.ComponentId == PlugboardBoardId);
+        if (!plugboard.Present && needsPlugboard)
+        {
+            faults.Add(new HardwareFault(PlugboardBoardId, "COMPONENT_MISSING", "error",
+                $"Configuration '{definition.Name}' includes a plugboard stage but no Cypher-Plugboard board was identified."));
+        }
+
+        var reflector = inventory.First(c => c.ComponentId == ReflectorCartridgeId);
+        if (reflector.Variant == ReflectorUkwCOnlyVariant)
+        {
+            // Fixed UKW-C cartridge: only UKW-C wiring ids can run on it.
+            var unsupported = reflectorStages
+                .Where(s => !string.Equals(s.ReflectorWiringId, "UKW-C", StringComparison.OrdinalIgnoreCase)
+                         && !string.Equals(s.ReflectorWiringId, "UKW-C-thin", StringComparison.OrdinalIgnoreCase))
+                .ToList();
+            foreach (var stage in unsupported)
+            {
+                faults.Add(new HardwareFault(ReflectorCartridgeId, "INCOMPATIBLE_VARIANT", "error",
+                    $"Configuration '{definition.Name}' requests reflector wiring '{stage.ReflectorWiringId}' but the identified cartridge ({reflector.Variant}) supports UKW-C wiring only."));
+            }
+        }
+
+        return faults;
     }
 
     public ProgrammingStatus GetProgrammingStatus()

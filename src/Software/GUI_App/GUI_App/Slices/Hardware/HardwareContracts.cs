@@ -33,6 +33,30 @@ public interface IHardwareClient
     /// <summary>True when the device accepted and stored the definition.</summary>
     Task<bool> SetConfigurationAsync(string definitionJson, CancellationToken cancellationToken = default);
 
+    // The three members below carry default (no-op/empty) implementations so existing
+    // in-memory stubs (UI tests) keep compiling; HardwareApiClient overrides them with the
+    // real HTTP calls against the stand-in/real API.
+
+    /// <summary>
+    /// Applies a machine configuration via POST /api/configuration/apply. The optional
+    /// <paramref name="profile"/> selects the stand-in's simulated hardware profile
+    /// (see <see cref="HardwareSimulationProfiles"/>); the real backend ignores it.
+    /// True when the device accepted and stored the definition.
+    /// </summary>
+    Task<bool> ApplyConfigurationAsync(string definitionJson, string? profile = null,
+        CancellationToken cancellationToken = default) => Task.FromResult(false);
+
+    /// <summary>
+    /// Health snapshot: identified components plus faults raised against the stored active
+    /// configuration. Null when the API is unreachable or unsupported.
+    /// </summary>
+    Task<HardwareHealth?> GetHealthAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<HardwareHealth?>(null);
+
+    /// <summary>Identified component inventory (board IDs / variants).</summary>
+    Task<IReadOnlyList<HardwareComponentInfo>> IdentifyComponentsAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<IReadOnlyList<HardwareComponentInfo>>(Array.Empty<HardwareComponentInfo>());
+
     Task<ProgrammingStatus> GetProgrammingStatusAsync(CancellationToken cancellationToken = default);
 
     Task<ProgrammingStatus> StartProgrammingAsync(string target, CancellationToken cancellationToken = default);

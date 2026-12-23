@@ -81,6 +81,25 @@ public sealed class HardwareApiClient : IHardwareClient
         return response.IsSuccessStatusCode;
     }
 
+    public async Task<bool> ApplyConfigurationAsync(string definitionJson, string? profile = null,
+        CancellationToken cancellationToken = default)
+    {
+        // Optional simulated-hardware profile selector (stand-in only; ignored by the real backend).
+        var path = string.IsNullOrWhiteSpace(profile)
+            ? "/api/configuration/apply"
+            : $"/api/configuration/apply?profile={Uri.EscapeDataString(profile)}";
+        using var content = new StringContent(definitionJson, Encoding.UTF8, "application/json");
+        using var response = await _http.PostAsync(U(path), content, cancellationToken);
+        return response.IsSuccessStatusCode;
+    }
+
+    public Task<HardwareHealth?> GetHealthAsync(CancellationToken cancellationToken = default) =>
+        _http.GetFromJsonAsync<HardwareHealth>(U("/api/hardware/health"), Json, cancellationToken);
+
+    public async Task<IReadOnlyList<HardwareComponentInfo>> IdentifyComponentsAsync(CancellationToken cancellationToken = default) =>
+        await _http.GetFromJsonAsync<IReadOnlyList<HardwareComponentInfo>>(U("/api/hardware/identify"), Json, cancellationToken)
+        ?? Array.Empty<HardwareComponentInfo>();
+
     public Task<ProgrammingStatus> GetProgrammingStatusAsync(CancellationToken cancellationToken = default) =>
         _http.GetFromJsonAsync<ProgrammingStatus>(U("/api/programming/status"), Json, cancellationToken)
             .ContinueWith(t => t.Result ?? new ProgrammingStatus(false, 0, null), cancellationToken);

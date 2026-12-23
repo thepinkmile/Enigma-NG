@@ -61,6 +61,37 @@ app.MapPut("/api/configuration", (IHardwareService hw, HttpRequest request) =>
     });
 });
 
+// Component identification + health: the stand-in derives the inventory from the active
+// simulated profile (?profile=... on apply); the real backend reads board IDs live.
+app.MapGet("/api/hardware/identify", (IHardwareService hw) => Results.Ok(hw.IdentifyComponents()));
+
+app.MapGet("/api/hardware/health", (IHardwareService hw) => Results.Ok(hw.GetHealth()));
+
+app.MapPost("/api/configuration/apply", (IHardwareService hw, HttpRequest request, string? profile) =>
+{
+    // Accepts the same MachineDefinition document as PUT /api/configuration; the optional
+    // ?profile= query selects the stand-in's simulated hardware profile (see
+    // HardwareSimulationProfiles) so tests can drive missing/incompatible component states.
+    return Task.Run(async () =>
+    {
+        using var reader = new StreamReader(request.Body);
+        var body = await reader.ReadToEndAsync(CancellationToken.None);
+        try
+        {
+            var stored = hw.ApplyConfiguration(body, profile);
+            return Results.Content(stored, "application/json");
+        }
+        catch (JsonException e)
+        {
+            return Results.BadRequest(new { error = "Invalid machine configuration.", detail = e.Message });
+        }
+        catch (ArgumentException e)
+        {
+            return Results.BadRequest(new { error = "Unknown simulated hardware profile.", detail = e.Message });
+        }
+    });
+});
+
 app.MapGet("/api/programming/status", (IHardwareService hw) => Results.Ok(hw.GetProgrammingStatus()));
 
 app.MapPost("/api/programming/start", (IHardwareService hw, ProgrammingStartRequest request) =>

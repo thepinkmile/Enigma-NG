@@ -180,6 +180,18 @@ public sealed partial class DashboardViewModel : ObservableObject
 
         try
         {
+            // Active machine configuration (GET /api/configuration reflects whatever was
+            // last applied via PUT /api/configuration or POST /api/configuration/apply).
+            var definition = await _hardware.GetConfigurationAsync(cancellationToken);
+            ActiveConfiguration = DescribeActiveConfiguration(definition);
+        }
+        catch
+        {
+            // Configuration unavailable: keep last-known value.
+        }
+
+        try
+        {
             var events = await _hardware.GetRecentEventsAsync(cancellationToken);
             if (events.Count > 0)
             {
@@ -193,6 +205,45 @@ public sealed partial class DashboardViewModel : ObservableObject
         catch
         {
             // Event feed unavailable: keep last-known entries.
+        }
+    }
+
+    /// <summary>
+    /// Human-readable summary of the stored machine-definition JSON: name plus rotor count
+    /// (e.g. "Enigma I — 3 rotors"); null/blank when no configuration is stored.
+    /// </summary>
+    internal static string DescribeActiveConfiguration(string? definitionJson)
+    {
+        if (string.IsNullOrWhiteSpace(definitionJson))
+        {
+            return "No active configuration";
+        }
+
+        try
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse(definitionJson);
+            var name = doc.RootElement.TryGetProperty("name", out var nameElement) &&
+                       nameElement.ValueKind == System.Text.Json.JsonValueKind.String
+                ? nameElement.GetString()
+                : null;
+            var rotorCount = doc.RootElement.TryGetProperty("stages", out var stages) &&
+                             stages.ValueKind == System.Text.Json.JsonValueKind.Array
+                ? stages.EnumerateArray().Count(s =>
+                    s.TryGetProperty("kind", out var kind) &&
+                    kind.ValueKind == System.Text.Json.JsonValueKind.String &&
+                    kind.GetString() == "Rotor")
+                : 0;
+
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                return rotorCount > 0 ? $"Active configuration — {rotorCount} rotor(s)" : "Active configuration";
+            }
+
+            return rotorCount > 0 ? $"{name} — {rotorCount} rotor(s)" : name;
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            return "Active configuration (unreadable)";
         }
     }
 

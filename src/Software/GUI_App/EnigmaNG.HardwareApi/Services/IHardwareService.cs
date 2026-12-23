@@ -38,6 +38,37 @@ public interface IHardwareService
     /// </summary>
     void SetConfiguration(string definitionJson);
 
+    /// <summary>
+    /// Applies a machine configuration and (optionally) switches the stand-in's simulated
+    /// hardware profile. Validates the definition first, so a rejected payload leaves both
+    /// the stored configuration and the profile untouched. Returns the stored canonical
+    /// configuration JSON. Throws <see cref="System.Text.Json.JsonException"/> for an invalid
+    /// definition and <see cref="System.ArgumentException"/> for an unknown profile (both
+    /// mapped to HTTP 400).
+    /// </summary>
+    string ApplyConfiguration(string definitionJson, string? profile);
+
+    /// <summary>
+    /// The identified component inventory (board IDs / variants as a real backend would read
+    /// them from board-ID straps and EEPROMs). The stand-in derives it from the active
+    /// simulated profile.
+    /// </summary>
+    IReadOnlyList<HardwareComponentInfo> IdentifyComponents();
+
+    /// <summary>
+    /// Health snapshot: identified components plus faults raised when an identified component
+    /// or variant is incompatible with the stored active configuration (or missing entirely).
+    /// </summary>
+    HardwareHealth GetHealth();
+
+    /// <summary>
+    /// Switches the stand-in's simulated hardware profile (see
+    /// <see cref="HardwareSimulationProfiles"/>). Null/empty selects the fully-compatible
+    /// default. Throws <see cref="System.ArgumentException"/> for an unknown profile name.
+    /// No-op semantics on the real backend (components are identified live).
+    /// </summary>
+    void SetSimulationProfile(string? profile);
+
     /// <summary>Current programming (JTAG/CPLD) status; stubbed in the stand-in.</summary>
     ProgrammingStatus GetProgrammingStatus();
 
