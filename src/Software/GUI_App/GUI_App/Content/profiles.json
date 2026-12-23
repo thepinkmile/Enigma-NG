@@ -915,6 +915,77 @@
    ]
   },
   {
+   "id": "frank-rowlett",
+   "name": "Frank Rowlett",
+   "role": "American mathematician and cryptographer",
+   "when": "Born 20 April 1910; died 15 January 2006",
+   "where": "Born: Danville, Virginia, USA; worked: Signal Intelligence Service / NSA, Washington, D.C., USA (38.89°N, -77.03°W)",
+   "image": null,
+   "attribution": null,
+   "bio": [
+    {
+     "text": "Portrait",
+     "heading": true
+    },
+    {
+     "text": "No freely licensed portrait is known to exist in the content library. Possible avenues for rights-holder contact:",
+     "heading": false
+    },
+    {
+     "text": "• National Security Agency historical photographs (NSA Cryptologic Collection)",
+     "heading": false
+    },
+    {
+     "text": "• Virginia Military Institute archives (Rowlett taught mathematics there after his",
+     "heading": false
+    },
+    {
+     "text": "government service)",
+     "heading": false
+    },
+    {
+     "text": "Biography",
+     "heading": true
+    },
+    {
+     "text": "Frank Rowlett was born in Danville, Virginia, in 1910 and became a mathematician, earning his doctorate in mathematics before the United States entered the Second World War. He joined the Army's Signal Intelligence Service (SIS) in 1940, working under William Friedman in the small laboratory that would grow into the National Security Agency.",
+     "heading": false
+    },
+    {
+     "text": "The SIGABA and SIGGOO",
+     "heading": true
+    },
+    {
+     "text": "The SIS's most ambitious wartime machine was the SIGABA — known to the Army as the M-134 and to the Navy as the ECM Mark II — a fifteen-rotor cipher machine whose non-reciprocal stepping and multiple simultaneous rotor circuits made it, in practice, unbreakable. The machine's crown mechanical achievement was the SIGGOO stepping unit, developed by Rowlett: a set of ganged wheels that drove the rotor clusters in irregular, mutually independent patterns, destroying the repeated patterns that had doomed earlier rotor machines to statistical attack.",
+     "heading": false
+    },
+    {
+     "text": "Rowlett's SIGGOO, combined with the interrupter circuits that kept the rotors from stepping on every key press, gave the SIGABA its extraordinary key space. No SIGABA was ever compromised during the war, and captured machines were never defeated in the field.",
+     "heading": false
+    },
+    {
+     "text": "Later Work and the Sphinx",
+     "heading": true
+    },
+    {
+     "text": "After the war Rowlett remained in the growing signals-intelligence establishment, serving as a chief of mathematics in the NSA's laboratory structure. In the late 1940s he was among the designers of the Sphinx — a theoretical machine of up to twenty-six rotors whose switching complexity was believed to be unbreakable by any foreseeable means. The Sphinx was never built; the advent of electronic computers made its mechanical approach moot, but it remains a landmark of cryptographic engineering ambition.",
+     "heading": false
+    },
+    {
+     "text": "Rowlett later taught mathematics at the Virginia Military Institute and died in 2006, at the age of ninety-five.",
+     "heading": false
+    },
+    {
+     "text": "Historical Significance",
+     "heading": true
+    },
+    {
+     "text": "Rowlett represents the American rotor-machine tradition at its peak: where the German programme refined the Enigma for volume traffic, the American programme — Friedman's system concepts with Rowlett's SIGGOO stepping — produced a machine of such complexity that the war never produced a successful attack against it in the field.",
+     "heading": false
+    }
+   ]
+  },
+  {
    "id": "friedrich-kasiski",
    "name": "Friedrich Kasiski",
    "role": "Prussian military officer and cryptanalyst",

@@ -21,7 +21,7 @@
 
 ---
 
-## Profiles (33 files)
+## Profiles (34 files)
 
 ### Pre-Enigma Cipher Figures
 
@@ -70,6 +70,7 @@
 | [Harold Keen](profiles/harold-keen.md) | BTM Chief Engineer; designed and built the Bombe; 60+ patents | 1894–1973 | Letchworth, England |
 | [William Tutte](profiles/william-tutte.md) | Mathematician; statistical cryptanalysis of the Lorenz "Tunny" cipher underpinning Colossus | b. 1914 | Newcastle upon Tyne/Bletchley, England |
 | [Tommy Flowers](profiles/tommy-flowers.md) | Post Office engineer; built Colossus, the first programmable electronic digital computer | 1905–1998 | Royton/London, England |
+| [Frank Rowlett](profiles/frank-rowlett.md) | SIS/NSA mathematician; co-inventor of the SIGABA's SIGGOO stepping mechanism | 1910–2006 | Danville, Virginia/Washington, D.C. |
 
 ### Support and Intelligence Figures
 
