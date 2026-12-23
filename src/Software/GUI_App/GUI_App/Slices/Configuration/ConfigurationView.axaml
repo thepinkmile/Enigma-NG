@@ -68,56 +68,71 @@
                         <TextBlock Text="🔒 Historical: rotor type fixed, ring &amp; start position configurable.   Custom: select any wiring from the variant plugins."
                                    FontSize="10" Foreground="#3D6B60" Margin="0,0,0,12" />
 
-                        <!-- Fast rotor (III) -->
-                        <Grid ColumnDefinitions="1.2*,1*,1*" Margin="0,0,0,8">
-                            <ComboBox Grid.Column="0" ItemsSource="{Binding RotorTypeOptions}"
-                                      SelectedItem="{Binding FastRotor.WiringId}"
-                                      IsEnabled="{Binding IsRotorTypeEditable}" Margin="0,0,8,0" />
-                            <StackPanel Grid.Column="1" Margin="0,0,8,0">
-                                <TextBlock Classes="fieldLabel" Text="Ring" />
-                                <NumericUpDown Minimum="0" Maximum="25" Value="{Binding FastRotor.RingSetting}" />
-                            </StackPanel>
-                            <StackPanel Grid.Column="2">
-                                <TextBlock Classes="fieldLabel" Text="Start" />
-                                <NumericUpDown Minimum="0" Maximum="25" Value="{Binding FastRotor.Position}" />
-                            </StackPanel>
-                        </Grid>
+                        <!-- Rotor cards side by side (wireframe 03: BLATT I/II/III + UKW) -->
+                        <Grid ColumnDefinitions="*,*,*,*">
+                            <!-- Slow rotor (I) -->
+                            <Border Grid.Column="0" Background="#002B22" BorderBrush="#005D4F" BorderThickness="1"
+                                    CornerRadius="6" Padding="10" Margin="0,0,8,0">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="BLATT I — SLOW" FontSize="10" FontWeight="Bold" Foreground="#80CBC4" />
+                                    <ComboBox ItemsSource="{Binding RotorTypeOptions}"
+                                              SelectedItem="{Binding SlowRotor.WiringId}"
+                                              IsVisible="{Binding IsRotorTypeEditable}" />
+                                    <TextBlock Text="{Binding SlowRotor.WiringId}" FontSize="14" FontWeight="Bold"
+                                               Foreground="#E0E0E0"
+                                               IsVisible="{Binding IsRotorTypeEditable, Converter={x:Static controls:InvertBoolConverter.Instance}}" />
+                                    <TextBlock Classes="fieldLabel" Text="Ring Setting" />
+                                    <NumericUpDown Minimum="0" Maximum="25" Value="{Binding SlowRotor.RingSetting}" />
+                                    <TextBlock Classes="fieldLabel" Text="Start Pos." />
+                                    <NumericUpDown Minimum="0" Maximum="25" Value="{Binding SlowRotor.Position}" />
+                                </StackPanel>
+                            </Border>
 
-                        <!-- Middle rotor (II) -->
-                        <Grid ColumnDefinitions="1.2*,1*,1*" Margin="0,0,0,8">
-                            <ComboBox Grid.Column="0" ItemsSource="{Binding RotorTypeOptions}"
-                                      SelectedItem="{Binding MiddleRotor.WiringId}"
-                                      IsEnabled="{Binding IsRotorTypeEditable}" Margin="0,0,8,0" />
-                            <StackPanel Grid.Column="1" Margin="0,0,8,0">
-                                <TextBlock Classes="fieldLabel" Text="Ring" />
-                                <NumericUpDown Minimum="0" Maximum="25" Value="{Binding MiddleRotor.RingSetting}" />
-                            </StackPanel>
-                            <StackPanel Grid.Column="2">
-                                <TextBlock Classes="fieldLabel" Text="Start" />
-                                <NumericUpDown Minimum="0" Maximum="25" Value="{Binding MiddleRotor.Position}" />
-                            </StackPanel>
-                        </Grid>
+                            <!-- Middle rotor (II) -->
+                            <Border Grid.Column="1" Background="#002B22" BorderBrush="#005D4F" BorderThickness="1"
+                                    CornerRadius="6" Padding="10" Margin="0,0,8,0">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="BLATT II — MIDDLE" FontSize="10" FontWeight="Bold" Foreground="#80CBC4" />
+                                    <ComboBox ItemsSource="{Binding RotorTypeOptions}"
+                                              SelectedItem="{Binding MiddleRotor.WiringId}"
+                                              IsVisible="{Binding IsRotorTypeEditable}" />
+                                    <TextBlock Text="{Binding MiddleRotor.WiringId}" FontSize="14" FontWeight="Bold"
+                                               Foreground="#E0E0E0"
+                                               IsVisible="{Binding IsRotorTypeEditable, Converter={x:Static controls:InvertBoolConverter.Instance}}" />
+                                    <TextBlock Classes="fieldLabel" Text="Ring Setting" />
+                                    <NumericUpDown Minimum="0" Maximum="25" Value="{Binding MiddleRotor.RingSetting}" />
+                                    <TextBlock Classes="fieldLabel" Text="Start Pos." />
+                                    <NumericUpDown Minimum="0" Maximum="25" Value="{Binding MiddleRotor.Position}" />
+                                </StackPanel>
+                            </Border>
 
-                        <!-- Slow rotor (I) -->
-                        <Grid ColumnDefinitions="1.2*,1*,1*" Margin="0,0,0,12">
-                            <ComboBox Grid.Column="0" ItemsSource="{Binding RotorTypeOptions}"
-                                      SelectedItem="{Binding SlowRotor.WiringId}"
-                                      IsEnabled="{Binding IsRotorTypeEditable}" Margin="0,0,8,0" />
-                            <StackPanel Grid.Column="1" Margin="0,0,8,0">
-                                <TextBlock Classes="fieldLabel" Text="Ring" />
-                                <NumericUpDown Minimum="0" Maximum="25" Value="{Binding SlowRotor.RingSetting}" />
-                            </StackPanel>
-                            <StackPanel Grid.Column="2">
-                                <TextBlock Classes="fieldLabel" Text="Start" />
-                                <NumericUpDown Minimum="0" Maximum="25" Value="{Binding SlowRotor.Position}" />
-                            </StackPanel>
-                        </Grid>
+                            <!-- Fast rotor (III) -->
+                            <Border Grid.Column="2" Background="#002B22" BorderBrush="#005D4F" BorderThickness="1"
+                                    CornerRadius="6" Padding="10" Margin="0,0,8,0">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="BLATT III — FAST" FontSize="10" FontWeight="Bold" Foreground="#80CBC4" />
+                                    <ComboBox ItemsSource="{Binding RotorTypeOptions}"
+                                              SelectedItem="{Binding FastRotor.WiringId}"
+                                              IsVisible="{Binding IsRotorTypeEditable}" />
+                                    <TextBlock Text="{Binding FastRotor.WiringId}" FontSize="14" FontWeight="Bold"
+                                               Foreground="#E0E0E0"
+                                               IsVisible="{Binding IsRotorTypeEditable, Converter={x:Static controls:InvertBoolConverter.Instance}}" />
+                                    <TextBlock Classes="fieldLabel" Text="Ring Setting" />
+                                    <NumericUpDown Minimum="0" Maximum="25" Value="{Binding FastRotor.RingSetting}" />
+                                    <TextBlock Classes="fieldLabel" Text="Start Pos." />
+                                    <NumericUpDown Minimum="0" Maximum="25" Value="{Binding FastRotor.Position}" />
+                                </StackPanel>
+                            </Border>
 
-                        <!-- Reflector -->
-                        <Grid ColumnDefinitions="Auto,1*" Margin="0,4,0,0">
-                            <TextBlock Grid.Column="0" Classes="fieldLabel" Text="Reflector" Margin="0,0,12,0" />
-                            <ComboBox Grid.Column="1" ItemsSource="{Binding ReflectorOptions}"
-                                      SelectedItem="{Binding SelectedReflector}" />
+                            <!-- Reflector (UKW) -->
+                            <Border Grid.Column="3" Background="#002B22" BorderBrush="#005D4F" BorderThickness="1"
+                                    CornerRadius="6" Padding="10">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="UKW — REFLECTOR" FontSize="10" FontWeight="Bold" Foreground="#80CBC4" />
+                                    <ComboBox ItemsSource="{Binding ReflectorOptions}"
+                                              SelectedItem="{Binding SelectedReflector}" />
+                                </StackPanel>
+                            </Border>
                         </Grid>
                     </StackPanel>
                 </Border>
