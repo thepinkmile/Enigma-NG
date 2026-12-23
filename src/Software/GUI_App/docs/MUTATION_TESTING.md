@@ -36,6 +36,7 @@ Further manual stopgap probes (2026-12-23), each applied, tested and reverted:
 | --- | --- | --- |
 | `rotors[slot - 1]` → `rotors[slot]` (turnover neighbour) | `Stepping.cs` | 3 (`Middle_Steps_When_Fast_Is_At_Turnover`, `Middle_Rotor_Anomaly_*`) |
 | `values[i] = v` → `values[i] = (v + 1) % len` (wiring parse off-by-one) | `Wiring.cs` | 26 of 70 model tests |
+| `StepDelta(rotor.Position)` → `StepDelta(rotor.Position + 1)` (A-007 pre-step off-by-one) | `Stepping.cs` | 1 (`PerPosition_Step_Profile_Overrides_Uniform_Direction_And_Magnitude`) |
 
 Both mutants were killed, confirming the stepping and wiring contracts are covered by
 assertions that fail on realistic regressions.
