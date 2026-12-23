@@ -113,6 +113,7 @@ public sealed class VariantRegistry
         registry.Register(new Numeric10Variant());
         registry.Register(new Base6464Variant());
         registry.Register(new HistoricalMachines.Alpha26M4NavalVariant());
+        registry.Register(new HistoricalMachines.Alpha26M3NavalVariant());
         registry.Register(new HistoricalMachines.Alpha26ZaehlwerkVariant());
         registry.Register(new HistoricalMachines.Alpha26RailwayVariant());
         return registry;

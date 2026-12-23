@@ -46,6 +46,42 @@ public static class HistoricalMachines
         public SteppingRuleSet DefaultStepping(int rotorCount) => SteppingRuleSet.HistoricalClassic(rotorCount);
     }
 
+    // ---- Enigma M3 (Kriegsmarine three-rotor) ---------------------------------
+    // From configurations/enigma-m3-naval.md: shares rotors I–V with the Army Enigma I
+    // and adds the naval-exclusive rotors VI–VIII (double notch H+U); reflector UKW-B
+    // (standard) or UKW-C. The double notch cannot be expressed by the classic carry
+    // model — Z is chosen as the single expressible turnover, matching the M4 note.
+
+    /// <summary>M3 naval variant: rotors I–VIII + UKW-B/UKW-C.</summary>
+    public sealed class Alpha26M3NavalVariant : IRotorVariant
+    {
+        public string Id => "enigma-m3-naval";
+        public string Name => "Enigma M3 (Latin 26, naval)";
+        public MachineAlphabet Alphabet => MachineAlphabet.Alpha26;
+
+        public IReadOnlyList<RotorWiringInfo> Rotors { get; } =
+        [
+            // Army-shared rotors (identical wirings to Alpha26HistoricalVariant).
+            new("I", "I", Wiring.FromCharacterMap("EKMFLGDQVZNTOWYHXUSPAIBRCJ", MachineAlphabet.Alpha26), 16 /* Q */),
+            new("II", "II", Wiring.FromCharacterMap("AJDKSIRUXBLHWTMCQGZNPYFVOE", MachineAlphabet.Alpha26), 4 /* E */),
+            new("III", "III", Wiring.FromCharacterMap("BDFHJLCPRTXVZNYEIWGAKMUSQO", MachineAlphabet.Alpha26), 21 /* V */),
+            new("IV", "IV", Wiring.FromCharacterMap("ESOVPZJAYQUIRHXLNFTGKDCMWB", MachineAlphabet.Alpha26), 9 /* J */),
+            new("V", "V", Wiring.FromCharacterMap("VZBRGITYUPSDNHLXAWMJQOFECK", MachineAlphabet.Alpha26), 25 /* Z */),
+            // Naval-exclusive rotors (double notch H+U; Z as the single expressible turnover).
+            new("VI", "VI", Wiring.FromCharacterMap("JPGVOUMFYQBENHZRDKASXLICTW", MachineAlphabet.Alpha26), 25 /* Z */),
+            new("VII", "VII", Wiring.FromCharacterMap("NZJHGRCXMYSWBOUFAIVLPEKQDT", MachineAlphabet.Alpha26), 25 /* Z */),
+            new("VIII", "VIII", Wiring.FromCharacterMap("FKQHTLXOCBJSPDZRAMEWNIUYGV", MachineAlphabet.Alpha26), 25 /* Z */),
+        ];
+
+        public IReadOnlyList<ReflectorWiringInfo> Reflectors { get; } =
+        [
+            new("UKW-B", "UKW-B", Wiring.FromCharacterMap("YRUHQSLDPXNGOKMIEBFZCWVJAT", MachineAlphabet.Alpha26)),
+            new("UKW-C", "UKW-C", Wiring.FromCharacterMap("FVPJIAOYEDRZXWGCTKUQSBNMHL", MachineAlphabet.Alpha26)),
+        ];
+
+        public SteppingRuleSet DefaultStepping(int rotorCount) => SteppingRuleSet.HistoricalClassic(rotorCount);
+    }
+
     // ---- Enigma Zählwerk A28 / Abwehr G driven UKW ----------------------------
     // From configurations/enigma-zählwerk-a28.md and enigma-g-abwehr.md (both quote the
     // same driven-UKW wiring). Gear (cogwheel) stepping with multi-position turnover is

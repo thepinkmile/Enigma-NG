@@ -14,6 +14,7 @@ public sealed class HistoricalMachinesTests
 
     [Theory]
     [InlineData("enigma-m4-naval")]
+    [InlineData("enigma-m3-naval")]
     [InlineData("enigma-zaehlwerk-a28")]
     [InlineData("enigma-k-railway")]
     public void New_Variants_Are_Registered(string variantId)
@@ -23,7 +24,10 @@ public sealed class HistoricalMachinesTests
 
     [Theory]
     [InlineData("enigma-m4-naval", 4)]
+    [InlineData("enigma-m3-naval", 3)]
     [InlineData("enigma-g-abwehr", 3)]
+    [InlineData("enigma-d-commercial", 3)]
+    [InlineData("enigma-k-commercial", 3)]
     [InlineData("enigma-zaehlwerk-a28", 3)]
     [InlineData("enigma-k-railway", 3)]
     public void Catalog_Definitions_Build_Reciprocal_Simulators(string definitionId, int expectedRotorStages)
@@ -46,6 +50,28 @@ public sealed class HistoricalMachinesTests
     {
         var definition = ConfigurationCatalog.All.Single(d => d.Id == "enigma-g-abwehr");
         Assert.DoesNotContain(definition.Stages, s => s.Kind == MachineStageKind.Plugboard);
+    }
+
+    [Theory]
+    [InlineData("enigma-d-commercial")]
+    [InlineData("enigma-k-commercial")]
+    public void Commercial_D_and_K_Have_No_Plugboard_Stage(string definitionId)
+    {
+        var definition = ConfigurationCatalog.All.Single(d => d.Id == definitionId);
+        Assert.DoesNotContain(definition.Stages, s => s.Kind == MachineStageKind.Plugboard);
+    }
+
+    [Fact]
+    public void M3_Variant_Offers_All_Eight_Rotors_And_Navy_Reflector()
+    {
+        var variant = Registry.Find("enigma-m3-naval")!;
+        Assert.Equal(8, variant.Rotors.Count);
+        Assert.Contains(variant.Rotors, r => r.Id == "VIII");
+        Assert.Contains(variant.Reflectors, r => r.Id == "UKW-B");
+
+        var definition = ConfigurationCatalog.All.Single(d => d.Id == "enigma-m3-naval");
+        var reflector = definition.Stages.Single(s => s.Kind == MachineStageKind.Reflector);
+        Assert.Equal("UKW-B", reflector.ReflectorWiringId);
     }
 
     [Fact]

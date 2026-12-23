@@ -153,7 +153,10 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
         {
             ("enigma-i-wehrmacht", "German Military, 1928–1945", "enigma-i-Wehrmacht.jpg"),
             ("enigma-m4-naval", "Kriegsmarine (Shark), 1942–1945", "enigma-m4-naval.jpg"),
+            ("enigma-m3-naval", "Kriegsmarine surface fleet, 1930s–1942", null),
             ("enigma-g-abwehr", "Abwehr intelligence, c. 1939–1945", "enigma-g-abwehr.jpg"),
+            ("enigma-d-commercial", "Commercial export, 1927–1930s", "enigma-d-commercial.jpg"),
+            ("enigma-k-commercial", "Commercial / diplomatic, 1930s", "enigma-k-commercial.jpg"),
             ("enigma-zaehlwerk-a28", "Commercial / Abwehr, 1930s", null),
             ("enigma-k-railway", "Reichsbahn ('Rocket'), 1942–1945", null),
         };
@@ -174,20 +177,11 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
         list.Add(new("Funkschlüssel C (Naval)", "Kriegsmarine, 1926",
             "First military Enigma: 28-contact rotors and a five-rotor selector ring, issued to the German Navy in 1926. Wiring pending.",
             5, "Enigma (Latin 26)", null));
-        list.Add(new("Enigma D", "Commercial export, 1927–1930s",
-            "First Enigma with QWERTZ key order and a fully settable UKW reflector; the direct ancestor of every later military Enigma. Wiring pending.",
-            3, "Enigma (Latin 26)", null));
-        list.Add(new("Enigma K", "Commercial / diplomatic, 1930s",
-            "Plugboard-less commercial Enigma sold to Austria, Spain, Italy, Sweden and Croatia; broken by Dilly Knox and Mavis Lever in the Spanish Civil War. Wiring pending.",
-            3, "Enigma (Latin 26)", null));
         list.Add(new("Swiss-K Enigma", "Swiss forces, WWII",
             "Swiss-modified Enigma K with rewired rotors, used by the Swiss Army, Air Force and Foreign Ministry; broken by Bletchley Park and France. Wiring pending.",
             3, "Enigma (Latin 26)", null));
         list.Add(new("Enigma KD", "Mil Amt intelligence link, WWII",
             "Enigma K variant with field-rewirable UKW-D and nine-notch rotors, used on the Berlin–Madrid–Lisbon intelligence link. Wiring pending.",
-            3, "Enigma (Latin 26)", null));
-        list.Add(new("Enigma M3 (Naval)", "Kriegsmarine surface fleet, 1930s–1942",
-            "Standard Kriegsmarine three-rotor Enigma for surface ships and shore stations; the U-boat arm moved to M4 in February 1942. Wiring pending.",
             3, "Enigma (Latin 26)", null));
         list.Add(new("Enigma T (Tirpitz)", "German–Japanese liaison, WWII",
             "Eight-rotor Enigma with a unique non-standard ETW for Japanese–German liaison — the only Enigma used by two Axis powers. Wiring pending.",

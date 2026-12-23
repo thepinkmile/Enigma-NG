@@ -114,6 +114,8 @@ Until this is decided, the Timeline view keeps its curated milestone set.
   for the new events (Dollis Hill, Washington D.C.); per-location event lists remain open.
   **Configurations** lists every library-documented historical machine (16 entries) with
   period photographs, setup chains and rotor-spec tables; per-machine prose dossiers live in
-  the History slice.
+  the History slice. Enigma D, Enigma K and the M3 now carry **loadable pipelines**
+  (commercial rotors I–III + driven UKW; M3 naval rotors I–VIII + UKW-B/C) — the remaining
+  descriptive entries are machines whose wirings the library does not document.
 - No library content was rewritten; the library is used read-only as the source of truth
   (new events follow its format and citation conventions).

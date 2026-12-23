@@ -12,6 +12,7 @@ public static class ConfigurationCatalog
     public const string HistoricalVariantId = "enigma-alpha26-historical";
     public const string CustomVariantId = "enigma-ng-base64-64";
     public const string M4VariantId = "enigma-m4-naval";
+    public const string M3VariantId = "enigma-m3-naval";
     public const string ZaehlwerkVariantId = "enigma-zaehlwerk-a28";
     public const string RailwayVariantId = "enigma-k-railway";
 
@@ -24,7 +25,10 @@ public static class ConfigurationCatalog
         {
             EnigmaIWehrmacht(),
             EnigmaM4Naval(),
+            EnigmaM3Naval(),
             EnigmaGAbwehr(),
+            EnigmaDCommercial(),
+            EnigmaKCommercial(),
             EnigmaZaehlwerkA28(),
             EnigmaKRailway(),
         };
@@ -148,6 +152,58 @@ public static class ConfigurationCatalog
             new() { Kind = MachineStageKind.Rotor, RotorVariantId = RailwayVariantId, RotorWiringId = "II", Position = 0, Label = "Rotor II (middle)" },
             new() { Kind = MachineStageKind.Rotor, RotorVariantId = RailwayVariantId, RotorWiringId = "III", Position = 0, Label = "Rotor III (slow)" },
             new() { Kind = MachineStageKind.Reflector, ReflectorVariantId = RailwayVariantId, ReflectorWiringId = "UKW-Railway", Label = "Rewired UKW" },
+            new() { Kind = MachineStageKind.Lampboard, Label = "Lampboard" },
+        ],
+    };
+
+    private static MachineDefinition EnigmaM3Naval() => new()
+    {
+        Id = "enigma-m3-naval",
+        Name = "Enigma M3 — Kriegsmarine surface fleet",
+        Description = "Three-rotor naval Enigma for surface ships and shore stations. The preset shows the naval rotors VIII/VII/VI with UKW-B; daily settings could use any three of rotors I–VIII (a naval rotor was mandatory each day).",
+        SourceVariantId = M3VariantId,
+        Stages =
+        [
+            new() { Kind = MachineStageKind.Keyboard, Label = "Keyboard" },
+            new() { Kind = MachineStageKind.Plugboard, Label = "Plugboard" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = M3VariantId, RotorWiringId = "VIII", Position = 0, Label = "Rotor VIII (fast)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = M3VariantId, RotorWiringId = "VII", Position = 0, Label = "Rotor VII (middle)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = M3VariantId, RotorWiringId = "VI", Position = 0, Label = "Rotor VI (slow)" },
+            new() { Kind = MachineStageKind.Reflector, ReflectorVariantId = M3VariantId, ReflectorWiringId = "UKW-B", Label = "UKW-B" },
+            new() { Kind = MachineStageKind.Lampboard, Label = "Lampboard" },
+        ],
+    };
+
+    private static MachineDefinition EnigmaDCommercial() => new()
+    {
+        Id = "enigma-d-commercial",
+        Name = "Enigma D — Commercial export",
+        Description = "First Enigma with QWERTZ key order and a fully settable UKW reflector — the direct ancestor of every later military Enigma. Commercial rotors I–III with the driven UKW wiring (shared with the Zählwerk A28 / Abwehr G); no plugboard.",
+        SourceVariantId = ZaehlwerkVariantId,
+        Stages =
+        [
+            new() { Kind = MachineStageKind.Keyboard, Label = "Keyboard" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = ZaehlwerkVariantId, RotorWiringId = "I", Position = 0, Label = "Rotor I (fast)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = ZaehlwerkVariantId, RotorWiringId = "II", Position = 0, Label = "Rotor II (middle)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = ZaehlwerkVariantId, RotorWiringId = "III", Position = 0, Label = "Rotor III (slow)" },
+            new() { Kind = MachineStageKind.Reflector, ReflectorVariantId = ZaehlwerkVariantId, ReflectorWiringId = "UKW-Driven", Label = "Driven UKW" },
+            new() { Kind = MachineStageKind.Lampboard, Label = "Lampboard" },
+        ],
+    };
+
+    private static MachineDefinition EnigmaKCommercial() => new()
+    {
+        Id = "enigma-k-commercial",
+        Name = "Enigma K — Commercial / diplomatic",
+        Description = "Plugboard-less commercial Enigma sold to Austria, Spain, Italy, Sweden and Croatia; broken by Dilly Knox and Mavis Lever in the Spanish Civil War. Standard commercial rotors I–III with the commercial UKW wiring; no plugboard.",
+        SourceVariantId = ZaehlwerkVariantId,
+        Stages =
+        [
+            new() { Kind = MachineStageKind.Keyboard, Label = "Keyboard" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = ZaehlwerkVariantId, RotorWiringId = "I", Position = 0, Label = "Rotor I (fast)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = ZaehlwerkVariantId, RotorWiringId = "II", Position = 0, Label = "Rotor II (middle)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = ZaehlwerkVariantId, RotorWiringId = "III", Position = 0, Label = "Rotor III (slow)" },
+            new() { Kind = MachineStageKind.Reflector, ReflectorVariantId = ZaehlwerkVariantId, ReflectorWiringId = "UKW-Driven", Label = "Commercial UKW" },
             new() { Kind = MachineStageKind.Lampboard, Label = "Lampboard" },
         ],
     };
