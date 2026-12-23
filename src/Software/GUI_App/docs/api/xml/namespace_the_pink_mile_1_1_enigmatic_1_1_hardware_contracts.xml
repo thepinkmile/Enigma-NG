@@ -118,6 +118,66 @@
         </inbodydescription>
         <location file="EnigmaNG.HardwareContracts/WireContracts.cs" line="31" column="14" declfile="EnigmaNG.HardwareContracts/WireContracts.cs" declline="31" declcolumn="14"/>
       </memberdef>
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a41c0dc1491f7b79d211d911719b3b325" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.HardwareContracts.DeviceEvent</definition>
+        <argsstring>([property:JsonPropertyName(&quot;timestampUtc&quot;)] DateTime TimestampUtc, [property:JsonPropertyName(&quot;message&quot;)] string Message)</argsstring>
+        <name>DeviceEvent</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareContracts.DeviceEvent</qualifiedname>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;timestampUtc&quot;)]</attributes>
+          <type>DateTime</type>
+          <declname>TimestampUtc</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;message&quot;)]</attributes>
+          <type>string</type>
+          <declname>Message</declname>
+        </param>
+        <briefdescription>
+<para>One recent device event for the dashboard Recent Activity feed. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareContracts/WireContracts.cs" line="37" column="14" declfile="EnigmaNG.HardwareContracts/WireContracts.cs" declline="37" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a7b42902c0a4a0b1bdac88582aa649164" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.HardwareContracts.EncoderStatus</definition>
+        <argsstring>([property:JsonPropertyName(&quot;cpldOnline&quot;)] bool CpldOnline, [property:JsonPropertyName(&quot;messagesEncoded&quot;)] long MessagesEncoded, [property:JsonPropertyName(&quot;lastEncodeLatencyMs&quot;)] double LastEncodeLatencyMs, [property:JsonPropertyName(&quot;timestampUtc&quot;)] DateTime TimestampUtc)</argsstring>
+        <name>EncoderStatus</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareContracts.EncoderStatus</qualifiedname>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;cpldOnline&quot;)]</attributes>
+          <type>bool</type>
+          <declname>CpldOnline</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;messagesEncoded&quot;)]</attributes>
+          <type>long</type>
+          <declname>MessagesEncoded</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;lastEncodeLatencyMs&quot;)]</attributes>
+          <type>double</type>
+          <declname>LastEncodeLatencyMs</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;timestampUtc&quot;)]</attributes>
+          <type>DateTime</type>
+          <declname>TimestampUtc</declname>
+        </param>
+        <briefdescription>
+<para>Signal-encoder (CPLD) status for the dashboard Signal Encoder panel. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareContracts/WireContracts.cs" line="42" column="14" declfile="EnigmaNG.HardwareContracts/WireContracts.cs" declline="42" declcolumn="14"/>
+      </memberdef>
       <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a5a22fa8d34df29d55f6e2226f7671df2" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
         <type>record</type>
         <definition>record ThePinkMile.Enigmatic.HardwareContracts.SystemStats</definition>
@@ -161,7 +221,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareContracts/WireContracts.cs" line="40" column="14" declfile="EnigmaNG.HardwareContracts/WireContracts.cs" declline="40" declcolumn="14"/>
+        <location file="EnigmaNG.HardwareContracts/WireContracts.cs" line="52" column="14" declfile="EnigmaNG.HardwareContracts/WireContracts.cs" declline="52" declcolumn="14"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

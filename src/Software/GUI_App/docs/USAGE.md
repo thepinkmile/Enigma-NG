@@ -107,8 +107,9 @@ The at-a-glance hardware state (wireframe 01):
   mode (demo-labelled while Demo telemetry is on; placeholders in educational mode).
 - **System Health** — a **thermal history line graph** (CPU and eFuse temperatures over the
   last ~5 minutes, 35–85 °C) plus CPU and RAM usage gauges.
-- **Recent Activity** — the device event feed; with Demo telemetry on it fills with
-  timestamped synthetic entries (rotor tilt, CPLD heartbeat, key-event traces).
+- **Recent Activity** — the device event feed from `/api/events` in hardware mode; with
+  Demo telemetry on it fills with timestamped synthetic entries (rotor tilt, CPLD
+  heartbeat, key-event traces).
 
 Telemetry refreshes every second while the screen is visible.
 

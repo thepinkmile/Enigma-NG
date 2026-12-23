@@ -295,6 +295,8 @@
     <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a68893b6328289bac76553b4516888213" kind="function"><name>HardwareStatus</name></member>
     <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ae79c91370bbf0c3fc2d3b79cec06b709" kind="function"><name>TelemetryReading</name></member>
     <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a9b1729e0f60c479586b43615aec72bcb" kind="function"><name>ProgrammingStatus</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a41c0dc1491f7b79d211d911719b3b325" kind="function"><name>DeviceEvent</name></member>
+    <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a7b42902c0a4a0b1bdac88582aa649164" kind="function"><name>EncoderStatus</name></member>
     <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a5a22fa8d34df29d55f6e2226f7671df2" kind="function"><name>SystemStats</name></member>
   </compound>
   <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models" kind="namespace"><name>ThePinkMile::Enigmatic::Models</name>
@@ -350,6 +352,8 @@
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1afd6445fd38199272625300c95ad63daa" kind="function"><name>MapGet</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1ae5fde1c402f245f332d6ae63133a26f2" kind="function"><name>MapGet</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a1bb8101bb1f97a98d30552e6619afeff" kind="function"><name>MapGet</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a2b99743c273f0f14aee0175e3db81002" kind="function"><name>MapGet</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a9f70c3ec7ec83d0a1c1a6a9420ad9a4c" kind="function"><name>MapGet</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1ac43ce2f89396683343acd3978816dbb8" kind="function"><name>MapGet</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a82fec54138cdc19083ebefacbdd8f51f" kind="function"><name>MapPut</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a62be9090ec5d77d66c45f71ca89fd99f" kind="function"><name>MapGet</name></member>
