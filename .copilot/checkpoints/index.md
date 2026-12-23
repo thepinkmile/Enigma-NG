@@ -226,3 +226,4 @@ Checkpoints are listed in chronological order. Checkpoint 1 is the oldest, highe
 | 219 | Content photos, 3D key tap, profiles search (rounds 18–24) | 219-content-and-3d-ux.md |
 | 220 | UX polish rounds 25–30 + mutation probes + gates | 220-ux-polish-and-gates.md |
 | 221 | Live device panels: encoder + event feeds (rounds 32–34) | 221-live-device-panels.md |
+| 222 | Live status bar + full-window capture fix (rounds 35–36) | 222-status-bar-and-capture-fix.md |
