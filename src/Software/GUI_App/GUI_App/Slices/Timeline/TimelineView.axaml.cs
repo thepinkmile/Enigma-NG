@@ -105,7 +105,8 @@ public partial class TimelineView : UserControl
 
         // Centre the marker row vertically in whatever height the stretched track has.
         var height = canvas.Height > 0 ? canvas.Height : 84;
-        const double markerHeight = 44; // year label + stem + dot + spacing
+        var withTitles = vm.PixelsPerYear >= 60;
+        var markerHeight = withTitles ? 78 : 44; // year label + stem + dot (+ title when zoomed)
         var markerTop = Math.Max(4, (height - markerHeight) / 2);
 
         // Baseline for the track.
@@ -198,6 +199,24 @@ public partial class TimelineView : UserControl
             Spacing = 2,
             Children = { year, stem, dot },
         };
+
+        // When zoomed in, show the event title under the marker (wireframe 05 cards).
+        if (vm.PixelsPerYear >= 60)
+        {
+            var title = new TextBlock
+            {
+                Text = evt.Title,
+                FontSize = 8,
+                Foreground = Brush.Parse("#B0BEC5"),
+                Width = 96,
+                MaxLines = 2,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                TextAlignment = TextAlignment.Center,
+                TextWrapping = TextWrapping.Wrap,
+                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
+            };
+            stack.Children.Add(title);
+        }
 
         var marker = new Button
         {
