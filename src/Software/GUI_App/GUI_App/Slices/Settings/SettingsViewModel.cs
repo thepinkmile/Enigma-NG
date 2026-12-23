@@ -1,5 +1,6 @@
 using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
+using ThePinkMile.Enigmatic.Slices.Hardware;
 
 namespace ThePinkMile.Enigmatic.Slices.Settings;
 
@@ -10,8 +11,40 @@ namespace ThePinkMile.Enigmatic.Slices.Settings;
 /// </summary>
 public sealed partial class SettingsViewModel : ObservableObject
 {
-    [ObservableProperty] private string _apiBaseUrl = "http://127.0.0.1:5219";
-    [ObservableProperty] private int _telemetryPollMs = 1000;
+    private readonly HardwareConnectionSettings _settings;
+
+    public SettingsViewModel(HardwareConnectionSettings? settings = null) =>
+        _settings = settings ?? HardwareConnectionSettings.Instance;
+
+    /// <summary>Live REST API base URL — the hardware client resolves it per request.</summary>
+    public string ApiBaseUrl
+    {
+        get => _settings.BaseUrl;
+        set
+        {
+            if (_settings.BaseUrl != value)
+            {
+                _settings.BaseUrl = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+
+    /// <summary>Telemetry poll interval (ms) — the dashboard re-times its poll timer on the
+    /// next tick.</summary>
+    public int TelemetryPollMs
+    {
+        get => _settings.PollMs;
+        set
+        {
+            if (_settings.PollMs != value)
+            {
+                _settings.PollMs = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+
     [ObservableProperty] private string _themeMode = "Dark — Enigmatic wireframe palette";
 
     /// <summary>Proxies the app-wide <see cref="MotionPreference.ReducedMotion"/> flag so the

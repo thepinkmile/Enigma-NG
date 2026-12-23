@@ -59,15 +59,18 @@ public partial class App : Application
         var services = new ServiceCollection();
 
         // Hardware client slice: talks to the stand-in REST API (or the real Pi API
-        // once it exists). Base URL overridable for deployment targets.
+        // once it exists). Base URL overridable for deployment targets and editable
+        // live from Settings (HardwareConnectionSettings).
         var apiBase = Environment.GetEnvironmentVariable("ENIGMANG_HARDWARE_API_URL")
                       ?? "http://127.0.0.1:5219";
+        HardwareConnectionSettings.Instance.BaseUrl = apiBase;
+        services.AddSingleton(HardwareConnectionSettings.Instance);
         services.AddSingleton<IHardwareClient>(_ => new HardwareApiClient(
             new HttpClient
             {
-                BaseAddress = new Uri(apiBase),
                 Timeout = TimeSpan.FromSeconds(2),
-            }));
+            },
+            HardwareConnectionSettings.Instance));
 
         // Vertical slices: one view-model per screen (each screen is a stand-alone
         // vertical slice under Slices/<Name>/). Registered as singletons so the

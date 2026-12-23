@@ -14,6 +14,10 @@ namespace ThePinkMile.Enigmatic.Slices.Dashboard;
 public sealed partial class DashboardViewModel : ObservableObject
 {
     private readonly IHardwareClient _hardware;
+    private readonly HardwareConnectionSettings? _connection;
+
+    /// <summary>Telemetry poll interval (ms) honoured by the dashboard poll timer.</summary>
+    public int PollMs => _connection?.PollMs ?? 1000;
 
     [ObservableProperty] private bool _hasHardware;
     [ObservableProperty] private string _poeStateText = "● ACTIVE";
@@ -59,7 +63,11 @@ public sealed partial class DashboardViewModel : ObservableObject
         "—  No device events yet",
     };
 
-    public DashboardViewModel(IHardwareClient hardware) => _hardware = hardware;
+    public DashboardViewModel(IHardwareClient hardware, HardwareConnectionSettings? connection = null)
+    {
+        _hardware = hardware;
+        _connection = connection;
+    }
 
     /// <summary>Pulls status + telemetry + system stats once; safe to call repeatedly on a timer.</summary>
     public async Task RefreshAsync(CancellationToken cancellationToken = default)

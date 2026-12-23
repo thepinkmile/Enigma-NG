@@ -23,13 +23,22 @@ public partial class DashboardView : UserControl
         _vm = vm;
         _ = vm.RefreshAsync();
 
-        _pollTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        _pollTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(vm.PollMs) };
         _pollTimer.Tick += async (_, _) =>
         {
-            if (_vm is not null)
+            if (_vm is null)
             {
-                await _vm.RefreshAsync();
+                return;
             }
+
+            // Honour live Settings changes (Telemetry poll (ms)) without a restart.
+            var wanted = TimeSpan.FromMilliseconds(_vm.PollMs);
+            if (_pollTimer is not null && _pollTimer.Interval != wanted)
+            {
+                _pollTimer.Interval = wanted;
+            }
+
+            await _vm.RefreshAsync();
         };
         _pollTimer.Start();
     }

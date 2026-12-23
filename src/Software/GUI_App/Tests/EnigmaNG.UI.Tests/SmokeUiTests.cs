@@ -299,4 +299,27 @@ public class SmokeUiTests
             DemoTelemetry.Enabled = false;
         }
     }
+
+    [AvaloniaFact]
+    public void Settings_Proxies_Live_Hardware_Connection_Settings()
+    {
+        var previousUrl = HardwareConnectionSettings.Instance.BaseUrl;
+        var previousPoll = HardwareConnectionSettings.Instance.PollMs;
+        try
+        {
+            var vm = new SettingsViewModel(HardwareConnectionSettings.Instance);
+            vm.ApiBaseUrl = "http://127.0.0.1:9999";
+            vm.TelemetryPollMs = 2500;
+            Assert.Equal("http://127.0.0.1:9999", HardwareConnectionSettings.Instance.BaseUrl);
+            Assert.Equal(2500, HardwareConnectionSettings.Instance.PollMs);
+
+            var dash = new DashboardViewModel(new StubHardwareClient { Detected = false }, HardwareConnectionSettings.Instance);
+            Assert.Equal(2500, dash.PollMs);
+        }
+        finally
+        {
+            HardwareConnectionSettings.Instance.BaseUrl = previousUrl;
+            HardwareConnectionSettings.Instance.PollMs = previousPoll;
+        }
+    }
 }
