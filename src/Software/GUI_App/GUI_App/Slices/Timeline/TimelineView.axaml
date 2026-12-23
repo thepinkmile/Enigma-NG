@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:ThePinkMile.Enigmatic.Slices.Timeline"
+             xmlns:controls="using:ThePinkMile.Enigmatic.Controls"
              x:DataType="vm:TimelineViewModel"
              x:Class="ThePinkMile.Enigmatic.Slices.Timeline.TimelineView">
 
@@ -68,6 +69,22 @@
           <TextBlock Text="{Binding Selected.Title}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
         </StackPanel>
         <TextBlock Text="{Binding Selected.Description}" Opacity="0.85" TextWrapping="Wrap" />
+
+        <!-- Period photograph (when the content library has one for the event) -->
+        <Border Height="150" Background="#001A12" CornerRadius="6" Margin="0,8,0,0"
+                IsVisible="{Binding Selected.Image, Converter={x:Static controls:StringToBoolConverter.Instance}}">
+          <Grid>
+            <Image Source="{Binding Selected.Image, Converter={x:Static controls:EmbeddedImageConverter.Instance}}"
+                   Stretch="Uniform" />
+            <Border VerticalAlignment="Bottom" Background="#CC001410" Padding="8,4" CornerRadius="0,0,5,5">
+              <StackPanel>
+                <TextBlock Text="{Binding Selected.ImageCaption}" FontSize="9" FontStyle="Italic"
+                           Foreground="#80CBC4" />
+                <TextBlock Text="{Binding Selected.ImageAttribution}" FontSize="8" Foreground="#3D6B60" />
+              </StackPanel>
+            </Border>
+          </Grid>
+        </Border>
       </StackPanel>
     </Border>
   </Grid>
