@@ -129,7 +129,12 @@ public partial class MapView : UserControl
         {
             vm.PropertyChanged += (_, args) =>
             {
-                if (args.PropertyName is nameof(MapViewModel.Selected) or nameof(MapViewModel.AllianceFilter))
+                if (args.PropertyName == nameof(MapViewModel.Selected))
+                {
+                    BuildPins();
+                    CentreOnSelected();
+                }
+                else if (args.PropertyName == nameof(MapViewModel.AllianceFilter))
                 {
                     BuildPins();
                 }
@@ -139,6 +144,28 @@ public partial class MapView : UserControl
 
         BuildPins();
         FitCameraIfNeeded();
+    }
+
+    /// <summary>Recentres the camera on the selected pin (keeping the current zoom),
+    /// so list/pin selection brings the location into view.</summary>
+    private void CentreOnSelected()
+    {
+        if (!_cameraReady || DataContext is not MapViewModel viewModel || viewModel.Selected is null)
+        {
+            return;
+        }
+
+        var scale = _scale.ScaleX;
+        var screenX = viewModel.WorldX(viewModel.Selected.Longitude) * scale + _translate.X;
+        var screenY = viewModel.WorldY(viewModel.Selected.Latitude) * scale + _translate.Y;
+        var viewportWidth = MapCanvas.Bounds.Width;
+        var viewportHeight = MapCanvas.Bounds.Height;
+        if (viewportWidth <= 1 || viewportHeight <= 1)
+        {
+            return;
+        }
+
+        ApplyCamera(scale, viewportWidth / 2 - (screenX - _translate.X), viewportHeight / 2 - (screenY - _translate.Y));
     }
 
     /// <summary>Fits the European-theatre window (VM constants) to the viewport once.</summary>
