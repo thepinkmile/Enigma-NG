@@ -182,6 +182,24 @@ public sealed class HardwareApiSteps : IDisposable
 
     private JsonElement SystemStats => _body!.RootElement;
 
+    [Then(@"the feed has at least (.*) entries")]
+    public void ThenTheFeedHasAtLeastEntries(int count)
+    {
+        Assert.NotNull(_body);
+        Assert.True(_body!.RootElement.EnumerateArray().Count() >= count);
+    }
+
+    [Then(@"every entry has a timestamp and a message")]
+    public void ThenEveryEntryHasATimestampAndAMessage()
+    {
+        Assert.NotNull(_body);
+        foreach (var element in _body!.RootElement.EnumerateArray())
+        {
+            Assert.True(element.TryGetProperty("timestampUtc", out _));
+            Assert.False(string.IsNullOrWhiteSpace(element.GetProperty("message").GetString()));
+        }
+    }
+
     [Then(@"the CPLD is online")]
     public void ThenTheCpldIsOnline()
     {

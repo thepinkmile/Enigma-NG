@@ -23,6 +23,9 @@ public interface IHardwareService
     /// <summary>Current signal-encoder (CPLD) status for the dashboard Signal Encoder panel.</summary>
     EncoderStatus GetEncoderStatus();
 
+    /// <summary>Recent device events (newest first) for the dashboard activity feed.</summary>
+    IReadOnlyList<DeviceEvent> GetRecentEvents();
+
     /// <summary>
     /// The active machine configuration as a serialised ThePinkMile.Enigmatic.Models.MachineDefinition
     /// JSON document, or null when none has been set.

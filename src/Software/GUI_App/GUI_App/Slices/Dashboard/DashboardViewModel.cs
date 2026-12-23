@@ -177,6 +177,23 @@ public sealed partial class DashboardViewModel : ObservableObject
         {
             // Encoder status unavailable: keep last-known values.
         }
+
+        try
+        {
+            var events = await _hardware.GetRecentEventsAsync(cancellationToken);
+            if (events.Count > 0)
+            {
+                ActivityEntries.Clear();
+                foreach (var entry in events.Take(6))
+                {
+                    ActivityEntries.Add($"{entry.TimestampUtc.ToLocalTime():HH:mm:ss}  —  {entry.Message}");
+                }
+            }
+        }
+        catch
+        {
+            // Event feed unavailable: keep last-known entries.
+        }
     }
 
     /// <summary>Synthetic demo samples (Settings → Demo telemetry): smooth sine-driven

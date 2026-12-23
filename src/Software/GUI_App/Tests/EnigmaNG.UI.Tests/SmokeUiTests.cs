@@ -41,6 +41,9 @@ file sealed class StubHardwareClient : IHardwareClient
     public Task<EncoderStatus?> GetEncoderStatusAsync(CancellationToken cancellationToken = default) =>
         Task.FromResult<EncoderStatus?>(null);
 
+    public Task<IReadOnlyList<DeviceEvent>> GetRecentEventsAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<IReadOnlyList<DeviceEvent>>(Array.Empty<DeviceEvent>());
+
     public Task<string?> GetConfigurationAsync(CancellationToken cancellationToken = default) =>
         Task.FromResult<string?>(null);
 

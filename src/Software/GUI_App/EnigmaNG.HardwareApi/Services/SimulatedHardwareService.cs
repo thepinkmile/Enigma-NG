@@ -106,6 +106,25 @@ public sealed class SimulatedHardwareService : IHardwareService
         }
     }
 
+    /// <summary>
+    /// Simulated device event feed: a stable set of plausible recent events with timestamps
+    /// anchored to the current time (dashboard poll, JTAG scan, telemetry nominal, config
+    /// applied), newest first.
+    /// </summary>
+    public IReadOnlyList<DeviceEvent> GetRecentEvents()
+    {
+        var now = DateTime.UtcNow;
+        return
+        [
+            new(now.AddSeconds(-12), "Telemetry polling OK (INA219 rotor stack + power module)"),
+            new(now.AddSeconds(-45), "JTAG chain scan clean (CPLD, FPGA targets)"),
+            new(now.AddMinutes(-2), "Rotor position feed nominal (3 rotors)"),
+            new(now.AddMinutes(-5), "eFuse temperature within envelope"),
+            new(now.AddMinutes(-9), "Configuration store heartbeat OK"),
+            new(now.AddMinutes(-14), "Boot completed — stand-in hardware service"),
+        ];
+    }
+
     public string? GetConfiguration()
     {
         lock (_gate) return _configurationJson;

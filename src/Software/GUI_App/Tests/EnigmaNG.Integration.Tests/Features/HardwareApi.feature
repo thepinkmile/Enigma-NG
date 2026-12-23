@@ -42,6 +42,13 @@ Scenario: Encoder status reports a healthy CPLD
 	And the encoded message count is non-negative
 	And the last encode latency is between 0 and 100 milliseconds
 
+@events
+Scenario: The device event feed returns recent entries
+	When I GET /api/events
+	Then the response status is 200
+	And the feed has at least 3 entries
+	And every entry has a timestamp and a message
+
 @configuration
 Scenario: A valid machine configuration round-trips
 	When I PUT a valid Enigma machine configuration

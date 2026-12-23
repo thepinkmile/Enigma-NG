@@ -33,6 +33,11 @@ public sealed record ProgrammingStatus(
     [property: JsonPropertyName("progressPercent")] double ProgressPercent,
     [property: JsonPropertyName("currentTarget")] string? CurrentTarget);
 
+/// <summary>One recent device event for the dashboard Recent Activity feed.</summary>
+public sealed record DeviceEvent(
+    [property: JsonPropertyName("timestampUtc")] DateTime TimestampUtc,
+    [property: JsonPropertyName("message")] string Message);
+
 /// <summary>Signal-encoder (CPLD) status for the dashboard Signal Encoder panel.</summary>
 public sealed record EncoderStatus(
     [property: JsonPropertyName("cpldOnline")] bool CpldOnline,

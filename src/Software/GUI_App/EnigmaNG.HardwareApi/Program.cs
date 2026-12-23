@@ -34,6 +34,8 @@ app.MapGet("/api/system", (IHardwareService hw) => Results.Ok(hw.GetSystemStats(
 
 app.MapGet("/api/encoder", (IHardwareService hw) => Results.Ok(hw.GetEncoderStatus()));
 
+app.MapGet("/api/events", (IHardwareService hw) => Results.Ok(hw.GetRecentEvents()));
+
 app.MapGet("/api/configuration", (IHardwareService hw) =>
 {
     var config = hw.GetConfiguration();

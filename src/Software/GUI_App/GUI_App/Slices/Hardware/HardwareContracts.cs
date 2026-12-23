@@ -24,6 +24,9 @@ public interface IHardwareClient
     /// <summary>Signal-encoder (CPLD) status for the dashboard Signal Encoder panel.</summary>
     Task<EncoderStatus?> GetEncoderStatusAsync(CancellationToken cancellationToken = default);
 
+    /// <summary>Recent device events (newest first) for the dashboard activity feed.</summary>
+    Task<IReadOnlyList<DeviceEvent>> GetRecentEventsAsync(CancellationToken cancellationToken = default);
+
     /// <summary>Raw canonical machine-definition JSON, or null when none is stored.</summary>
     Task<string?> GetConfigurationAsync(CancellationToken cancellationToken = default);
 
