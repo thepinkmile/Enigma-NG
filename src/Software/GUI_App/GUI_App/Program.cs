@@ -25,7 +25,8 @@ internal sealed class Program
 
                   --slice <id>          Open a screen at startup (after hardware detection):
                                         Dashboard, History, Configuration, LiveModel,
-                                        Timeline, Map, Profiles, Configurations, Settings.
+                                        Timeline, Map, Profiles, Configurations, Topics,
+                                        Settings.
                                         Configuration requires the hardware API; other
                                         screens work in No-Hardware (educational) mode.
                   --demo-telemetry      Start with synthetic demo telemetry (dashboard
