@@ -185,6 +185,8 @@ public partial class MainWindow : Window
 
     private void OnNavConfigurations(object? sender, RoutedEventArgs e) { _shell.Navigate(SliceId.Configurations); CloseRailFlyouts(); }
 
+    private void OnNavTopics(object? sender, RoutedEventArgs e) { _shell.Navigate(SliceId.Topics); CloseRailFlyouts(); }
+
     /// <summary>Saved-configuration item in the expanded Hardware rail: opens Hardware
     /// Configuration with that configuration selected (wireframe 00-app-shell).</summary>
     private void OnNavSavedConfig(object? sender, RoutedEventArgs e)

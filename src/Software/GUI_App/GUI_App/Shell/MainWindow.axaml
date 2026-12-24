@@ -9,6 +9,7 @@
         xmlns:map="using:ThePinkMile.Enigmatic.Slices.Map"
         xmlns:profiles="using:ThePinkMile.Enigmatic.Slices.Profiles"
         xmlns:configurations="using:ThePinkMile.Enigmatic.Slices.Configurations"
+        xmlns:topics="using:ThePinkMile.Enigmatic.Slices.Topics"
         xmlns:settings="using:ThePinkMile.Enigmatic.Slices.Settings"
         x:Class="ThePinkMile.Enigmatic.Shell.MainWindow"
         x:DataType="shell:ShellViewModel"
@@ -229,6 +230,10 @@
                                                 <TextBlock Text="&#9675;  Configurations"
                                                            Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Configurations}" />
                                             </Button>
+                                            <Button x:Name="EducationalFlyoutTopics" Classes="railFlyoutItem" Click="OnNavTopics">
+                                                <TextBlock Text="&#9675;  Topics"
+                                                           Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Topics}" />
+                                            </Button>
                                         </StackPanel>
                                     </Border>
                                 </Flyout>
@@ -253,6 +258,10 @@
                                 <Button Classes="railSubNav" Click="OnNavConfigurations"
                                         Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Configurations}">
                                     <TextBlock Text="&#9675;  Configurations" />
+                                </Button>
+                                <Button Classes="railSubNav" Click="OnNavTopics"
+                                        Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Topics}">
+                                    <TextBlock Text="&#9675;  Topics" />
                                 </Button>
                             </StackPanel>
                         </Border>
@@ -306,6 +315,7 @@
                 <DataTemplate DataType="{x:Type map:MapViewModel}"><map:MapView /></DataTemplate>
                 <DataTemplate DataType="{x:Type profiles:ProfilesViewModel}"><profiles:ProfilesView /></DataTemplate>
                 <DataTemplate DataType="{x:Type configurations:ConfigurationsViewModel}"><configurations:ConfigurationsView /></DataTemplate>
+                <DataTemplate DataType="{x:Type topics:TopicsViewModel}"><topics:TopicsView /></DataTemplate>
                 <DataTemplate DataType="{x:Type settings:SettingsViewModel}"><settings:SettingsView /></DataTemplate>
             </ContentControl.DataTemplates>
         </ContentControl>

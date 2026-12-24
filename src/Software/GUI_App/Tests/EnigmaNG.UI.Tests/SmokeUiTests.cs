@@ -12,6 +12,7 @@ using ThePinkMile.Enigmatic.Slices.Map;
 using ThePinkMile.Enigmatic.Slices.Profiles;
 using ThePinkMile.Enigmatic.Slices.Settings;
 using ThePinkMile.Enigmatic.Slices.Timeline;
+using ThePinkMile.Enigmatic.Slices.Topics;
 using Xunit;
 
 // xunit.v3 extensibility pattern used by Avalonia.Headless.XUnit 12.x:
@@ -72,6 +73,7 @@ public class SmokeUiTests
             new MapViewModel(),
             new ProfilesViewModel(),
             new ConfigurationsViewModel(),
+            new TopicsViewModel(),
             new SettingsViewModel());
     }
 
@@ -118,13 +120,15 @@ public class SmokeUiTests
         // No-Hardware mode too.
         shell.Navigate(SliceId.History);
         Assert.Equal(SliceId.History, shell.ActiveSlice);
-        Assert.Equal("Hardware — History", shell.HeaderTitle);
+        // Dynamic "Hardware — <machine>" header: the active machine configuration defaults
+        // to the Enigma I — Wehrmacht catalog entry.
+        Assert.Equal("Hardware — Enigma I — Wehrmacht", shell.HeaderTitle);
 
         // Live Model runs the pure software model in No-Hardware mode (the owner's
         // exploded-view / signal-path visualisation target), so it stays available.
         shell.Navigate(SliceId.LiveModel);
         Assert.Equal(SliceId.LiveModel, shell.ActiveSlice);
-        Assert.Equal("Hardware — Live Model", shell.HeaderTitle);
+        Assert.Equal("Hardware — Enigma I — Wehrmacht", shell.HeaderTitle);
 
         // Educational slices stay available in No-Hardware mode.
         shell.Navigate(SliceId.Timeline);

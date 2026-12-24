@@ -12,6 +12,7 @@ using ThePinkMile.Enigmatic.Slices.Map;
 using ThePinkMile.Enigmatic.Slices.Profiles;
 using ThePinkMile.Enigmatic.Slices.Settings;
 using ThePinkMile.Enigmatic.Slices.Timeline;
+using ThePinkMile.Enigmatic.Slices.Topics;
 
 namespace ThePinkMile.Enigmatic.Shell;
 
@@ -26,6 +27,7 @@ public enum SliceId
     Map,
     Profiles,
     Configurations,
+    Topics,
     Settings,
 }
 
@@ -133,6 +135,7 @@ public sealed partial class ShellViewModel : ObservableObject
         MapViewModel map,
         ProfilesViewModel profiles,
         ConfigurationsViewModel configurations,
+        TopicsViewModel topics,
         SettingsViewModel settings)
     {
         _hardware = hardware;
@@ -147,6 +150,7 @@ public sealed partial class ShellViewModel : ObservableObject
             [SliceId.Map] = map,
             [SliceId.Profiles] = profiles,
             [SliceId.Configurations] = configurations,
+            [SliceId.Topics] = topics,
             [SliceId.Settings] = settings,
         };
         CurrentSlice = dashboard;
@@ -162,6 +166,46 @@ public sealed partial class ShellViewModel : ObservableObject
             {
                 configuration.LoadDefinition(config.Definition);
                 Navigate(SliceId.Configuration);
+            }
+        };
+
+        // Topics deep-link chips: route to the slice the reference resolves to; topic→topic
+        // links stay on the Topics slice and select the referenced study. Unresolvable
+        // links never fire (the view disables unresolvable chips).
+        topics.RelatedLinkActivation = link =>
+        {
+            switch (link.Kind)
+            {
+                case "profile":
+                    Navigate(SliceId.Profiles);
+                    break;
+                case "configuration":
+                    Navigate(SliceId.Configurations);
+                    break;
+                case "timeline":
+                    Navigate(SliceId.Timeline);
+                    break;
+                case "topic":
+                    var target = topics.Topics.FirstOrDefault(t =>
+                        string.Equals(t.Id, link.Target, StringComparison.OrdinalIgnoreCase));
+                    if (target is not null)
+                    {
+                        topics.Selected = target;
+                    }
+
+                    break;
+            }
+        };
+
+        // Wireframe 02/04 headers are dynamic ("Hardware — <machine>"): keep the History /
+        // Live Model header in sync with the active machine configuration (the Hardware
+        // Configuration catalog selection / Configurations-slice handoff state).
+        _configuration.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(ConfigurationViewModel.ConfigName) &&
+                ActiveSlice is SliceId.History or SliceId.LiveModel)
+            {
+                HeaderTitle = HardwareMachineHeader(ActiveSlice);
             }
         };
 
@@ -243,15 +287,16 @@ public sealed partial class ShellViewModel : ObservableObject
         (HeaderTitle, HeaderTagline) = slice switch
         {
             SliceId.Dashboard => ("Dashboard", "System power, telemetry and hardware status"),
-            // "Hardware — …" header prefix per wireframe 02-hardware-history /
-            // 04-hardware-live-model (History and Live Model live under Hardware).
-            SliceId.History => ("Hardware — History", "Machine dossiers — wiring, rotor specifications and references"),
+            // Dynamic "Hardware — <machine>" headers per wireframe 02-hardware-history /
+            // 04-hardware-live-model; the static prefix is the no-machine fallback.
+            SliceId.History => (HardwareMachineHeader(SliceId.History), "Machine dossiers — wiring, rotor specifications and references"),
             SliceId.Configuration => ("Hardware — Configuration", "Configure rotors, plugboard and reflector for your Enigmatic build"),
-            SliceId.LiveModel => ("Hardware — Live Model", "Interactive Enigma simulator — mirrors the machine when connected"),
+            SliceId.LiveModel => (HardwareMachineHeader(SliceId.LiveModel), "Interactive Enigma simulator — mirrors the machine when connected"),
             SliceId.Timeline => ("Educational — Timeline", "The history of cipher machines, era by era"),
             SliceId.Map => ("Educational — Map", "Where the machines were built, used and broken"),
             SliceId.Profiles => ("Educational — Profiles", "The people and operators behind the machines"),
             SliceId.Configurations => ("Educational — Configurations", "Pre-canned machine configurations to explore"),
+            SliceId.Topics => ("Educational — Topics", "Prepared topic studies with deep-links into profiles, machines and the timeline"),
             SliceId.Settings => ("Settings", "Application, display and hardware connection settings"),
             _ => (slice.ToString(), string.Empty),
         };
@@ -261,10 +306,24 @@ public sealed partial class ShellViewModel : ObservableObject
             HardwareSectionOpen = true;
         }
 
-        if (slice is SliceId.Timeline or SliceId.Map or SliceId.Profiles or SliceId.Configurations)
+        if (slice is SliceId.Timeline or SliceId.Map or SliceId.Profiles or SliceId.Configurations or SliceId.Topics)
         {
             EducationalSectionOpen = true;
         }
+    }
+
+    /// <summary>
+    /// Dynamic "Hardware — &lt;machine&gt;" header title for the History and Live Model
+    /// screens (wireframes 02-hardware-history / 04-hardware-live-model). The machine name
+    /// comes from the active machine-configuration state (<see cref="ConfigurationViewModel.ConfigName"/>,
+    /// updated by the Hardware Configuration catalog selection and the Configurations-slice
+    /// handoff); falls back to the static screen prefix when no machine is configured.
+    /// </summary>
+    private string HardwareMachineHeader(SliceId slice)
+    {
+        var fallback = slice == SliceId.History ? "Hardware — History" : "Hardware — Live Model";
+        var machine = _configuration.ConfigName;
+        return string.IsNullOrWhiteSpace(machine) ? fallback : $"Hardware — {machine}";
     }
 
     /// <summary>

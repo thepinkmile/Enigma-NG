@@ -16,6 +16,8 @@ using ThePinkMile.Enigmatic.Slices.Map;
 using ThePinkMile.Enigmatic.Slices.Profiles;
 using ThePinkMile.Enigmatic.Slices.Settings;
 using ThePinkMile.Enigmatic.Slices.Timeline;
+using ThePinkMile.Enigmatic.Slices.Topics;
+using ThePinkMile.Enigmatic.Content;
 using Xunit;
 
 namespace ThePinkMile.Enigmatic.UI.Tests;
@@ -77,6 +79,7 @@ public class RailFlyoutTests
             new MapViewModel(),
             new ProfilesViewModel(),
             new ConfigurationsViewModel(),
+            new TopicsViewModel(),
             new SettingsViewModel());
     }
 
@@ -162,7 +165,7 @@ public class RailFlyoutTests
             Assert.NotNull(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutCustom"));
             Assert.NotNull(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutLiveModel"));
             Assert.Equal(4, CountFlyoutItems(hardwareFlyout));
-            Assert.Equal(4, CountFlyoutItems(educationalFlyout)); // Timeline, Map, Profiles, Configurations
+            Assert.Equal(5, CountFlyoutItems(educationalFlyout)); // Timeline, Map, Profiles, Configurations, Topics
         }
         finally
         {
@@ -288,7 +291,8 @@ public class RailFlyoutTests
 
             Click(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutHistory"));
             Assert.Equal(SliceId.History, shell.ActiveSlice);
-            Assert.Equal("Hardware — History", shell.HeaderTitle);
+            // Dynamic "Hardware — <machine>" header (wireframe 02); default active machine.
+            Assert.Equal("Hardware — Enigma I — Wehrmacht", shell.HeaderTitle);
             Assert.False(hardwareFlyout.IsOpen);
 
             // Hardware flyout → Configuration (available because hardware is detected).
@@ -387,5 +391,82 @@ public class RailFlyoutTests
         shell.Navigate(SliceId.Profiles);
         shell.Navigate(SliceId.Configurations);
         Assert.True(shell.EducationalSectionOpen);
+    }
+
+    [AvaloniaFact]
+    public void History_And_LiveModel_Headers_Track_Active_Machine_With_Fallback()
+    {
+        var shell = CreateShell(hardwareDetected: true);
+
+        // Default active machine (ConfigurationViewModel.ConfigName).
+        shell.Navigate(SliceId.History);
+        Assert.Equal("Hardware — Enigma I — Wehrmacht", shell.HeaderTitle);
+
+        // Switch the active machine on the Hardware Configuration page, then revisit: the
+        // header follows the active machine (wireframe 02: "Hardware — <machine>").
+        shell.Navigate(SliceId.Configuration);
+        var config = Assert.IsType<ConfigurationViewModel>(shell.CurrentSlice);
+        var m4 = config.CatalogOptions.First(o => o.Definition is not null && o.Definition.Name.Contains("M4"));
+        config.LoadDefinition(m4.Definition!);
+
+        shell.Navigate(SliceId.History);
+        Assert.Equal($"Hardware — {m4.Definition!.Name}", shell.HeaderTitle);
+
+        // Live update while on the screen: loading another definition refreshes the header
+        // without navigation.
+        var other = config.CatalogOptions.First(o => o.Definition is not null && o.Definition.Name != m4.Definition!.Name);
+        config.LoadDefinition(other.Definition!);
+        Assert.Equal($"Hardware — {other.Definition!.Name}", shell.HeaderTitle);
+
+        // No machine configured: the static screen prefix is the fallback.
+        config.ConfigName = string.Empty;
+        Assert.Equal("Hardware — History", shell.HeaderTitle);
+        shell.Navigate(SliceId.LiveModel);
+        Assert.Equal("Hardware — Live Model", shell.HeaderTitle);
+    }
+
+    [AvaloniaFact]
+    public void Topics_Is_Wired_Under_Educational_And_Routes_Deep_Links()
+    {
+        var (window, shell) = ShowShell(hardwareDetected: true);
+        try
+        {
+            var educationalButton = FindButton(window, "EducationalRailButton");
+            var educationalFlyout = GetRailFlyout(educationalButton);
+            Click(educationalButton);
+            Assert.True(educationalFlyout.IsOpen);
+
+            Click(FindFlyoutItem(educationalFlyout, "EducationalFlyoutTopics"));
+            Assert.Equal(SliceId.Topics, shell.ActiveSlice);
+            Assert.True(shell.EducationalSectionOpen);
+            Assert.Equal("Educational — Topics", shell.HeaderTitle);
+            Assert.False(educationalFlyout.IsOpen);
+
+            var topics = Assert.IsType<TopicsViewModel>(shell.CurrentSlice);
+
+            // Deep-link chips route to the slice the reference resolves to.
+            topics.ActivateRelatedLink(new TopicLink("Marian Rejewski", "marian-rejewski", "profile"));
+            Assert.Equal(SliceId.Profiles, shell.ActiveSlice);
+
+            shell.Navigate(SliceId.Topics);
+            topics.ActivateRelatedLink(new TopicLink("Enigma I", "enigma-i-wehrmacht", "configuration"));
+            Assert.Equal(SliceId.Configurations, shell.ActiveSlice);
+
+            shell.Navigate(SliceId.Topics);
+            topics.ActivateRelatedLink(new TopicLink("Battle of the Atlantic", "1942-atlantic", "timeline"));
+            Assert.Equal(SliceId.Timeline, shell.ActiveSlice);
+
+            // topic→topic links stay on the slice and select the referenced study.
+            shell.Navigate(SliceId.Topics);
+            Assert.NotEmpty(topics.Topics);
+            var target = topics.Topics.First(t => !string.Equals(t.Id, topics.Selected?.Id, StringComparison.OrdinalIgnoreCase));
+            topics.ActivateRelatedLink(new TopicLink(target.Title, target.Id, "topic"));
+            Assert.Equal(SliceId.Topics, shell.ActiveSlice);
+            Assert.Equal(target.Id, topics.Selected?.Id);
+        }
+        finally
+        {
+            window.Close();
+        }
     }
 }
