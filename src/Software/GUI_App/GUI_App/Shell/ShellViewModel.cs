@@ -30,13 +30,35 @@ public enum SliceId
 }
 
 /// <summary>
+/// One saved configuration listed inline in the expanded Hardware rail (wireframe
+/// 00-app-shell: "Nav rail shows saved configs"), sourced from the educational
+/// Configurations slice's configuration catalog. <see cref="CanOpen"/> is false for
+/// machines whose wiring is not in the content library yet — they stay listed (the
+/// wireframe lists them) but cannot be handed to the hardware Configuration page.
+/// </summary>
+public sealed record SavedConfigurationItem(MachineConfiguration Config)
+{
+    public string Label => Config.Name;
+
+    public bool CanOpen => Config.Definition is not null;
+
+    public string ToolTip => CanOpen
+        ? $"Open {Config.Name} in Hardware Configuration"
+        : $"{Config.Name} — wiring pending in the content library";
+}
+
+/// <summary>
 /// Shell state: collapsible nav rail, splash → hardware-detection → dashboard flow,
 /// No-Hardware (educational-only) mode, header and status-bar content. Screens are
 /// stand-alone vertical slices under Slices/&lt;Name&gt;/; the shell only routes to them.
+/// Per wireframe 00-app-navigation-flow, Hardware carries History, Configuration and
+/// Live Model (plus the saved-config list); Educational carries Timeline, Map, Profiles
+/// and Configurations.
 /// </summary>
 public sealed partial class ShellViewModel : ObservableObject
 {
     private readonly IHardwareClient _hardware;
+    private readonly ConfigurationViewModel _configuration;
     private readonly Dictionary<SliceId, object> _slices;
     private readonly DispatcherTimer _clockTimer;
 
@@ -66,14 +88,23 @@ public sealed partial class ShellViewModel : ObservableObject
     /// <summary>Rail width: 72 px collapsed, 240 px expanded (wireframe 00-app-shell).</summary>
     public double RailWidth => IsRailExpanded ? 240 : 72;
 
-    /// <summary>Hardware nav is locked in No-Hardware mode (educational-only).</summary>
+    /// <summary>Hardware nav items that require the physical machine (Configuration and the
+    /// saved-config list) are locked in No-Hardware mode (educational-only).</summary>
     public bool IsHardwareNavEnabled => !IsNoHardwareMode;
 
-    public bool HardwareSubNavVisible => IsRailExpanded && HardwareSectionOpen && IsHardwareNavEnabled;
+    /// <summary>History, Configuration and Live Model all live under Hardware (wireframe
+    /// 00-app-navigation-flow), and History / Live Model stay available in No-Hardware
+    /// mode — so the section itself must remain openable without hardware; only the
+    /// Configuration items gate on <see cref="IsHardwareNavEnabled"/>.</summary>
+    public bool HardwareSubNavVisible => IsRailExpanded && HardwareSectionOpen;
 
     public bool EducationalSubNavVisible => IsRailExpanded && EducationalSectionOpen;
 
     public string VersionText { get; } = FormatVersion();
+
+    /// <summary>Saved configurations shown inline in the expanded Hardware rail, sourced
+    /// from the same configuration catalog the educational Configurations slice uses.</summary>
+    public IReadOnlyList<SavedConfigurationItem> SavedConfigurations { get; }
 
     partial void OnIsRailExpandedChanged(bool value)
     {
@@ -105,6 +136,7 @@ public sealed partial class ShellViewModel : ObservableObject
         SettingsViewModel settings)
     {
         _hardware = hardware;
+        _configuration = configuration;
         _slices = new Dictionary<SliceId, object>
         {
             [SliceId.Dashboard] = dashboard,
@@ -118,10 +150,12 @@ public sealed partial class ShellViewModel : ObservableObject
             [SliceId.Settings] = settings,
         };
         CurrentSlice = dashboard;
+        SavedConfigurations = configurations.Configurations.Select(c => new SavedConfigurationItem(c)).ToList();
 
         // Wire "Set as Current Configuration" from the educational Configurations slice:
         // hand the chosen definition to the hardware Configuration page and navigate there
-        // (owner-specified flow — the configuration arrives ready to apply).
+        // (owner-specified flow — the configuration arrives ready to apply). The expanded
+        // Hardware rail's saved-config list (wireframe 00-app-shell) reuses this same flow.
         configurations.SetCurrentAction = config =>
         {
             if (config.Definition is not null)
@@ -193,7 +227,9 @@ public sealed partial class ShellViewModel : ObservableObject
     /// dossiers), Live Model and the educational slices are available in both modes — Live
     /// Model mirrors the machine when connected and runs the pure software model
     /// (the owner's exploded-view / signal-path visualisation) in No-Hardware mode, per the
-    /// owner's request and the LiveModelViewModel design note.
+    /// owner's request and the LiveModelViewModel design note. Section expansion follows
+    /// the wireframe grouping: Hardware = History / Configuration / Live Model,
+    /// Educational = Timeline / Map / Profiles / Configurations.
     /// </summary>
     public void Navigate(SliceId slice)
     {
@@ -218,15 +254,32 @@ public sealed partial class ShellViewModel : ObservableObject
             _ => (slice.ToString(), string.Empty),
         };
 
-        if (slice is SliceId.Configuration)
+        if (slice is SliceId.Configuration or SliceId.History or SliceId.LiveModel)
         {
             HardwareSectionOpen = true;
         }
 
-        if (slice is SliceId.History or SliceId.Timeline or SliceId.Map or SliceId.Profiles or SliceId.Configurations or SliceId.LiveModel)
+        if (slice is SliceId.Timeline or SliceId.Map or SliceId.Profiles or SliceId.Configurations)
         {
             EducationalSectionOpen = true;
         }
+    }
+
+    /// <summary>
+    /// Opens a saved configuration from the expanded Hardware rail (wireframe 00-app-shell)
+    /// in Hardware Configuration with that configuration selected. Reuses the educational
+    /// Configurations slice's "Set as Current Configuration" handoff; machines whose wiring
+    /// is not in the content library yet are listed but not openable.
+    /// </summary>
+    public void OpenSavedConfiguration(SavedConfigurationItem item)
+    {
+        if (!IsHardwareNavEnabled || item.Config.Definition is not { } definition)
+        {
+            return;
+        }
+
+        _configuration.LoadDefinition(definition);
+        Navigate(SliceId.Configuration);
     }
 
     /// <summary>

@@ -96,7 +96,7 @@ public class RailFlyoutTests
         root.GetLogicalDescendants().OfType<Button>().Single(b => b.Name == name);
 
     private static Flyout GetRailFlyout(Button button) =>
-        Assert.IsType<Flyout>(button.Flyout);
+        Assert.IsType<Flyout>(button.Flyout!);
 
     private static Control FlyoutContent(Flyout flyout) =>
         (Control)flyout.Content;
@@ -106,6 +106,9 @@ public class RailFlyoutTests
 
     private static int CountFlyoutItems(Flyout flyout) =>
         FlyoutContent(flyout).GetLogicalDescendants().OfType<Button>().Count();
+
+    private static ItemsControl FindNamedItemsControl(ILogical root, string name) =>
+        root.GetLogicalDescendants().OfType<ItemsControl>().Single(ic => ic.Name == name);
 
     /// <summary>
     /// Raises a button click. The headless platform has no IPopupImpl, so showing a
@@ -150,9 +153,62 @@ public class RailFlyoutTests
             var hardwareFlyout = GetRailFlyout(FindButton(window, "HardwareRailButton"));
             var educationalFlyout = GetRailFlyout(FindButton(window, "EducationalRailButton"));
 
-            // The flyouts reuse the existing sub-nav items (rail + educational sections).
-            Assert.Equal(2, CountFlyoutItems(hardwareFlyout));    // Configuration + Custom...
-            Assert.Equal(6, CountFlyoutItems(educationalFlyout)); // History, Timeline, Map, Profiles, Configurations, Live Model
+            // Wireframe 00-app-navigation-flow grouping: Hardware = History, Configuration,
+            // Custom..., Live Model (+ saved-config list); Educational = Timeline, Map,
+            // Profiles, Configurations. The saved-config items materialise when the flyout
+            // is measured, so only the static buttons are counted here.
+            Assert.NotNull(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutHistory"));
+            Assert.NotNull(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutConfiguration"));
+            Assert.NotNull(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutCustom"));
+            Assert.NotNull(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutLiveModel"));
+            Assert.Equal(4, CountFlyoutItems(hardwareFlyout));
+            Assert.Equal(4, CountFlyoutItems(educationalFlyout)); // Timeline, Map, Profiles, Configurations
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void Hardware_Flyout_And_Rail_Carry_Saved_Configurations_List()
+    {
+        var (window, shell) = ShowShell(hardwareDetected: true);
+        try
+        {
+            Assert.NotEmpty(shell.SavedConfigurations);
+
+            var hardwareFlyout = GetRailFlyout(FindButton(window, "HardwareRailButton"));
+            var flyoutList = FindNamedItemsControl(FlyoutContent(hardwareFlyout), "HardwareFlyoutSavedConfigs");
+            var railList = FindNamedItemsControl(window, "HardwareRailSavedConfigs");
+
+            // Both lists mirror the configurations data source the Configurations view uses.
+            Assert.Equal(shell.SavedConfigurations.Count, flyoutList.Items.Count);
+            Assert.Equal(shell.SavedConfigurations.Count, railList.Items.Count);
+            Assert.Same(shell.SavedConfigurations, flyoutList.ItemsSource);
+            Assert.Same(shell.SavedConfigurations, railList.ItemsSource);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void Educational_Flyout_No_Longer_Lists_History_Or_LiveModel()
+    {
+        var (window, _) = ShowShell(hardwareDetected: true);
+        try
+        {
+            var educationalFlyout = GetRailFlyout(FindButton(window, "EducationalRailButton"));
+            var hardwareFlyout = GetRailFlyout(FindButton(window, "HardwareRailButton"));
+
+            // History and Live Model moved under Hardware (wireframe tab row:
+            // History | Configuration | Live Model).
+            Assert.NotNull(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutHistory"));
+            Assert.NotNull(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutLiveModel"));
+            Assert.DoesNotContain(FlyoutContent(educationalFlyout).GetLogicalDescendants().OfType<Button>(),
+                b => b.Name is "EducationalFlyoutHistory" or "EducationalFlyoutLiveModel");
         }
         finally
         {
@@ -213,23 +269,31 @@ public class RailFlyoutTests
         var (window, shell) = ShowShell(hardwareDetected: true);
         try
         {
-            // Educational flyout → History.
+            // Educational flyout → Timeline (History moved under Hardware).
             var educationalButton = FindButton(window, "EducationalRailButton");
             var educationalFlyout = GetRailFlyout(educationalButton);
             Click(educationalButton);
             Assert.True(educationalFlyout.IsOpen);
 
-            Click(FindFlyoutItem(educationalFlyout, "EducationalFlyoutHistory"));
-            Assert.Equal(SliceId.History, shell.ActiveSlice);
-            Assert.Equal("History", shell.HeaderTitle);
+            Click(FindFlyoutItem(educationalFlyout, "EducationalFlyoutTimeline"));
+            Assert.Equal(SliceId.Timeline, shell.ActiveSlice);
+            Assert.Equal("Educational — Timeline", shell.HeaderTitle);
             Assert.False(educationalFlyout.IsOpen);
 
-            // Hardware flyout → Configuration (available because hardware is detected).
+            // Hardware flyout → History (now grouped under Hardware per the wireframe).
             var hardwareButton = FindButton(window, "HardwareRailButton");
             var hardwareFlyout = GetRailFlyout(hardwareButton);
             Click(hardwareButton);
             Assert.True(hardwareFlyout.IsOpen);
 
+            Click(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutHistory"));
+            Assert.Equal(SliceId.History, shell.ActiveSlice);
+            Assert.Equal("History", shell.HeaderTitle);
+            Assert.False(hardwareFlyout.IsOpen);
+
+            // Hardware flyout → Configuration (available because hardware is detected).
+            Click(hardwareButton);
+            Assert.True(hardwareFlyout.IsOpen);
             Click(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutConfiguration"));
             Assert.Equal(SliceId.Configuration, shell.ActiveSlice);
             Assert.False(hardwareFlyout.IsOpen);
@@ -238,5 +302,90 @@ public class RailFlyoutTests
         {
             window.Close();
         }
+    }
+
+    [AvaloniaFact]
+    public void Saved_Configuration_Opens_Hardware_Configuration_With_That_Config_Selected()
+    {
+        var shell = CreateShell(hardwareDetected: true);
+        shell.InitializeAsync().GetAwaiter().GetResult();
+
+        // A library-wired machine (e.g. the M4) hands its definition to the hardware
+        // Configuration page — same flow as the Configurations slice handoff.
+        var loadable = shell.SavedConfigurations.Single(s => s.CanOpen && s.Config.Name.Contains("M4"));
+        shell.OpenSavedConfiguration(loadable);
+
+        Assert.Equal(SliceId.Configuration, shell.ActiveSlice);
+        Assert.True(shell.HardwareSectionOpen);
+        var hardwareConfig = Assert.IsType<ConfigurationViewModel>(shell.CurrentSlice);
+        Assert.True(hardwareConfig.HasCatalogBase);
+        Assert.Equal(loadable.Config.Name, hardwareConfig.ConfigName);
+    }
+
+    [AvaloniaFact]
+    public void Descriptive_Saved_Configuration_Is_Listed_But_Not_Openable()
+    {
+        var shell = CreateShell(hardwareDetected: true);
+        shell.InitializeAsync().GetAwaiter().GetResult();
+
+        // TypeX/SIGABA/NEMA stay listed in the rail (the wireframe lists them) but have no
+        // content-library wiring yet, so opening them is a no-op.
+        var descriptive = shell.SavedConfigurations.Single(s => s.Config.Name.StartsWith("TypeX"));
+        Assert.False(descriptive.CanOpen);
+
+        shell.Navigate(SliceId.Dashboard);
+        shell.OpenSavedConfiguration(descriptive);
+        Assert.Equal(SliceId.Dashboard, shell.ActiveSlice);
+    }
+
+    [AvaloniaFact]
+    public void NoHardware_Mode_Hardware_Section_Still_Reachable_For_History_And_LiveModel()
+    {
+        var shell = CreateShell(hardwareDetected: false);
+        shell.InitializeAsync().GetAwaiter().GetResult();
+
+        Assert.True(shell.IsNoHardwareMode);
+        Assert.False(shell.IsHardwareNavEnabled);
+
+        // History and Live Model live under Hardware but stay available educational-only.
+        shell.Navigate(SliceId.History);
+        Assert.Equal(SliceId.History, shell.ActiveSlice);
+        Assert.True(shell.HardwareSectionOpen);
+
+        shell.Navigate(SliceId.LiveModel);
+        Assert.Equal(SliceId.LiveModel, shell.ActiveSlice);
+        Assert.True(shell.HardwareSectionOpen);
+
+        // Configuration still requires the machine; saved configs cannot open either.
+        shell.Navigate(SliceId.Configuration);
+        Assert.Equal(SliceId.LiveModel, shell.ActiveSlice);
+
+        var loadable = shell.SavedConfigurations.First(s => s.CanOpen);
+        shell.OpenSavedConfiguration(loadable);
+        Assert.Equal(SliceId.LiveModel, shell.ActiveSlice);
+    }
+
+    [AvaloniaFact]
+    public void Navigate_Expands_Wireframe_Section_For_Each_Slice()
+    {
+        var shell = CreateShell(hardwareDetected: true);
+
+        // Wireframe 00-app-navigation-flow: HARDWARE = History, Configuration, Live Model;
+        // EDUCATIONAL = Timeline, Map, Profiles, Configurations. (Sections are independent
+        // toggles: visiting a Hardware slice does not close Educational, and vice versa.)
+        shell.Navigate(SliceId.History);
+        Assert.True(shell.HardwareSectionOpen);
+        Assert.False(shell.EducationalSectionOpen);
+
+        shell.Navigate(SliceId.LiveModel);
+        Assert.True(shell.HardwareSectionOpen);
+
+        shell.Navigate(SliceId.Timeline);
+        Assert.True(shell.EducationalSectionOpen);
+
+        shell.Navigate(SliceId.Map);
+        shell.Navigate(SliceId.Profiles);
+        shell.Navigate(SliceId.Configurations);
+        Assert.True(shell.EducationalSectionOpen);
     }
 }
