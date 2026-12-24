@@ -20,10 +20,17 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Avalonia.Headless.XUnit" Version="12.2.2" />
+    <!-- The core library excludes TinyFFR native assets (PER_OS_BUILD_PLAN.md head/core
+         split), so the test host supplies the native runtimes directly — mirroring what
+         the EnigmaNG.Desktop head does — for the MachineScene smoke test. NuGet selects
+         the native for the host RID (win-x64 on dev/CI Windows). -->
+    <PackageReference Include="Egodystonic.TinyFFR.Avalonia" Version="1.0.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\GUI_App\EnigmaNG.Desktop.csproj" />
+    <!-- Headless UI tests exercise the platform-agnostic core (App, Shell, slices, controls);
+         the thin EnigmaNG.Desktop head (Avalonia.Desktop/Velopack/entry point) is not needed. -->
+    <ProjectReference Include="..\..\EnigmaNG.App\EnigmaNG.App.csproj" />
   </ItemGroup>
 
 </Project>

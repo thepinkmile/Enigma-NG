@@ -67,7 +67,7 @@ public sealed class LibraryProfile
 /// </summary>
 public static class ProfileLibrary
 {
-    private const string ResourceUri = "avares://Enigmatic/Content/profiles.json";
+    private const string ResourceUri = "avares://EnigmaNG.App/Content/profiles.json";
     private static IReadOnlyList<LibraryProfile>? _cache;
 
     public static IReadOnlyList<LibraryProfile> Load()

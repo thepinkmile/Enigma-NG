@@ -17,7 +17,9 @@ public sealed class EmbeddedImageConverter : IValueConverter
 {
     public static readonly EmbeddedImageConverter Instance = new();
 
-    private const string AvaresPrefix = "avares://Enigmatic/Assets/Images/";
+    // Assembly-qualified: embedded educational images live in the EnigmaNG.App core library
+    // (PER_OS_BUILD_PLAN.md split); the head exe (Enigmatic.exe) carries no Avalonia resources.
+    private const string AvaresPrefix = "avares://EnigmaNG.App/Assets/Images/";
     private static readonly ConcurrentDictionary<string, Bitmap> Cache = new();
 
     /// <summary>Filenames whose asset could not be loaded. ConcurrentDictionary cannot store

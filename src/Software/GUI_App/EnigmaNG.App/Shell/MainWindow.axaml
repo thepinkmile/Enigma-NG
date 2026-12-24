@@ -14,7 +14,7 @@
         x:Class="ThePinkMile.Enigmatic.Shell.MainWindow"
         x:DataType="shell:ShellViewModel"
         Title="Enigmatic"
-        Icon="avares://Enigmatic/Assets/icon-256.png"
+        Icon="avares://EnigmaNG.App/Assets/icon-256.png"
         Width="1280" Height="720" MinWidth="960" MinHeight="600"
         Background="{StaticResource CanvasBg}">
 

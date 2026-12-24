@@ -1,0 +1,73 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Platform-agnostic Enigmatic core (docs\PER_OS_BUILD_PLAN.md): App shell, views,
+         view-models, controls and the TinyFFR visualization — everything except the desktop
+         entry point. The thin head project (GUI_App\EnigmaNG.Desktop.csproj) supplies
+         Avalonia.Desktop + Velopack and re-references TinyFFR WITHOUT ExcludeAssets so the
+         native runtimes/<rid> libs ride into per-OS publishes (the APP-CodeBreakers pattern).
+         Namespaces remain ThePinkMile.Enigmatic.* — zero source churn from the split. -->
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>EnigmaNG.App</AssemblyName>
+    <RootNamespace>ThePinkMile.Enigmatic</RootNamespace>
+    <Product>Enigmatic</Product>
+    <Company>ThePinkMile</Company>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- AVLN3001: shell windows are constructed via DI (constructor-injected view-models),
+         never through the avares runtime XAML loader, so the missing parameterless
+         constructor is intentional.
+         AVA2002: the analyzer flags Bitmap("avares://...") initialisation, but the runtime
+         resolves avares through AssetLoader (proven by EmbeddedImageTests); the warning is
+         a false positive for embedded resources. -->
+    <NoWarn>$(NoWarn);AVLN3001;AVA2002</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.0" />
+    <PackageReference Include="Material.Avalonia" Version="3.22.1" />
+    <PackageReference Include="Material.Icons.Avalonia" Version="3.0.2" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
+    <!-- TinyFFR 3D machine scene: the core library EXCLUDES the native assets (CodeBreakers
+         pattern) — the EnigmaNG.Desktop head re-references the package without the exclusion
+         so runtimes/<rid>/native lands only in per-OS publishes. -->
+    <PackageReference Include="Egodystonic.TinyFFR.Avalonia" Version="1.0.0" ExcludeAssets="native" />
+    <!-- NOTE: Avalonia.Diagnostics has no 12.x release (latest 11.3.24), so the
+         DevTools conditional reference from the placeholder project is dropped. -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EnigmaNG.Models\EnigmaNG.Models.csproj" />
+    <ProjectReference Include="..\EnigmaNG.HardwareContracts\EnigmaNG.HardwareContracts.csproj" />
+  </ItemGroup>
+
+  <!-- Generated low-poly OBJ meshes for the TinyFFR MachineScene (copied from
+       APP-CodeBreakers). Explicit None items with copy-to-output/publish so TinyFFR's
+       file-based AssetLoader finds them next to the head app at runtime
+       (AppContext.BaseDirectory\Assets\Models); deliberately NOT AvaloniaResources and
+       flowed transitively from this library to the head's output. -->
+  <ItemGroup>
+    <None Include="Assets\Models\*.obj" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Educational image assets (portraits, machine photos, locations) live in the shared
+       content library at src\Data\images and are embedded as Avalonia resources (linked, not
+       copied) so the app can show them via avares:// without a runtime file dependency.
+       Only PD / CC / CC0 / OGL licensed files are present (see src\Data\images\manifest.md).
+       NOTE: avares URIs are assembly-qualified — code loads these via
+       avares://EnigmaNG.App/... (see EmbeddedImageConverter, ProfileLibrary, TopicLibrary). -->
+  <ItemGroup>
+    <AvaloniaResource Include="..\..\..\Data\images\*.jpg" Link="Assets/Images/%(Filename)%(Extension)" />
+    <AvaloniaResource Include="..\..\..\Data\images\*.png" Link="Assets/Images/%(Filename)%(Extension)" />
+    <!-- Educational content extracted from the src\Data library (generate_profiles.py / generate_topics.py). -->
+    <AvaloniaResource Include="Content\profiles.json" />
+    <AvaloniaResource Include="Content\topics.json" />
+    <!-- App icon (generated; amber rotor ring on the Enigmatic dark palette). -->
+    <AvaloniaResource Include="Assets\icon-256.png" />
+  </ItemGroup>
+
+</Project>

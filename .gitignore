@@ -88,8 +88,9 @@ StyleCopReport.xml
 *.meta
 *.obj
 # Exception: TinyFFR 3D meshes for the Live Model are generated source assets
-# referenced by EnigmaNG.Desktop.csproj and required at runtime (review round 2, finding #1).
-!src/Software/GUI_App/GUI_App/Assets/Models/*.obj
+# referenced by EnigmaNG.App.csproj (None items copied to the head app output) and
+# required at runtime (review round 2, finding #1; path moved by the per-OS build split).
+!src/Software/GUI_App/EnigmaNG.App/Assets/Models/*.obj
 *.idb
 *.iobj
 *.pch

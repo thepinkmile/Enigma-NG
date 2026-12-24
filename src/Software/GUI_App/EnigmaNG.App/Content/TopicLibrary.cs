@@ -42,7 +42,7 @@ public sealed class TopicDoc
 /// </summary>
 public static class TopicLibrary
 {
-    private const string ResourceUri = "avares://Enigmatic/Content/topics.json";
+    private const string ResourceUri = "avares://EnigmaNG.App/Content/topics.json";
     private static IReadOnlyList<TopicDoc>? _cache;
 
     public static IReadOnlyList<TopicDoc> Load()
