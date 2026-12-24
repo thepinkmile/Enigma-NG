@@ -43,6 +43,14 @@ dotnet run --project .\src\Software\GUI_App\GUI_App\EnigmaNG.Desktop.csproj
 dotnet publish .\src\Software\GUI_App\GUI_App\EnigmaNG.Desktop.csproj /p:PublishProfile=Properties\PublishProfiles\linux-arm64.pubxml
 ```
 
+The solution is split per-OS (`docs\PER_OS_BUILD_PLAN.md`): **`EnigmaNG.App`** is the
+platform-agnostic core (App shell, slices, controls, visualization, embedded content) and
+**`EnigmaNG.Desktop`** is the thin desktop head (entry point, Avalonia.Desktop, Velopack,
+publish profiles) that carries the TinyFFR native libraries into each RID's publish output.
+TinyFFR 3D natives ship for **win-x64, linux-x64 and osx-arm64 only**; win-arm64, linux-arm64
+and osx-x64 builds publish fine and the Live Model slice falls back to the 2D view with an
+on-screen notice.
+
 Tests (three projects, two runner styles):
 
 ```powershell

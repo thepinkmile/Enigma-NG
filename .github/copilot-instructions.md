@@ -15,13 +15,15 @@ Please load session state from the repo-local `.copilot` directory by reading
 ## Build, test, and lint
 
 - From the repo root, lint Markdown with `.\node_modules\.bin\markdownlint.cmd "design/**/*.md"`. To lint a single file, run `.\node_modules\.bin\markdownlint.cmd .\README.md`.
-- Build the only executable project with `dotnet build .\src\Software\GUI_App\Enigmatic.slnx`.
+- Build the solution with `dotnet build .\src\Software\GUI_App\Enigmatic.slnx`.
+  The app is split per-OS (see `src\Software\GUI_App\docs\PER_OS_BUILD_PLAN.md`):
+  `EnigmaNG.App` is the platform-agnostic core class library and
+  `GUI_App\EnigmaNG.Desktop.csproj` is the thin desktop head (the only executable).
 - Run the desktop app with `dotnet run --project .\src\Software\GUI_App\GUI_App\EnigmaNG.Desktop.csproj`.
-- Publish the CM5-targeted Linux build with `dotnet publish .\src\Software\GUI_App\GUI_App\EnigmaNG.Desktop.csproj /p:PublishProfile=Properties\PublishProfiles\linux-arm64.pubxml`.
-- There are currently no automated test projects in the repository.
-  `dotnet test .\src\Software\GUI_App\Enigmatic.slnx` restores and builds the
-  solution, but there is no single-test command yet because no test assembly
-  exists.
+- Publish a per-OS build with `dotnet publish .\src\Software\GUI_App\GUI_App\EnigmaNG.Desktop.csproj /p:PublishProfile=Properties\PublishProfiles\<rid>.pubxml`
+  (profiles: win-x64, win-arm64, linux-x64, linux-arm64, osx-x64, osx-arm64; the CM5 target is linux-arm64).
+- Run the test projects with `dotnet test` on each of
+  `.\src\Software\GUI_App\Tests\EnigmaNG.{Models,UI,Integration}.Tests`.
 
 ## High-level architecture
 

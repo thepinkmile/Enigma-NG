@@ -2,16 +2,44 @@
 
 | | |
 |---|---|
-| **Status** | Proposal — pending owner dispatch after Jordan's `EnigmaNG.Desktop` rename lands |
+| **Status** | **Implemented** (migration executed 2026-12-24, commit `750c908`) |
 | **Project** | Enigma-NG desktop app (`src\Software\GUI_App`) |
 | **Author** | Taylor (Firmware Engineer), Enigma-NG Squad |
-| **Version** | 1.0 |
-| **Last Updated** | 2026-12-23 |
+| **Version** | 1.1 |
+| **Last Updated** | 2026-12-24 |
 | **Modelled on** | `src\Software\APP-CodeBreakers` (core/head split with TinyFFR + Velopack) |
 
 Goal: specific Linux and macOS desktop builds (x64 + arm64, plus Windows x64/arm64)
 produced from a thin per-platform head project, mirroring how APP-CodeBreakers separates
 a platform-agnostic core class library from thin platform head projects.
+
+### Implementation outcome (2026-12-24)
+
+Executed as planned with these deviations/additions:
+
+- **Core library** created as `EnigmaNG.App\EnigmaNG.App.csproj` (assembly `EnigmaNG.App`,
+  `RootNamespace ThePinkMile.Enigmatic` — zero source churn). The four hardcoded
+  `avares://Enigmatic/...` strings were re-pointed to `avares://EnigmaNG.App/...`
+  (MainWindow icon, `EmbeddedImageConverter`, `ProfileLibrary`, `TopicLibrary`).
+- **Head** stays at `GUI_App\GUI_App\EnigmaNG.Desktop.csproj` — the *folder* rename
+  (`GUI_App\GUI_App` → `EnigmaNG.Desktop`) was **not** folded in: the directory rename was
+  denied by an external file handle during the migration (file-level `git mv` used instead).
+  Fast-follow: rename the folder once nothing holds a handle; only `.slnx`, docs and
+  `.gitignore` reference the path.
+- **UI tests** reference `EnigmaNG.App` and additionally reference
+  `Egodystonic.TinyFFR.Avalonia` **without** the native exclusion, because the
+  `MachineScene` smoke test constructs a real TinyFFR scene and needs the native library
+  in the test output (the core excludes natives by design).
+- **Graceful 2D fallback** (§6.4) was already implemented in `LiveModelView`
+  (TinyFFR port commit `03fc336`): native-load failures latch `_capabilityUnavailable`,
+  hide the 3D view and show the on-screen-keyboard fallback message.
+- **Verification** (2026-12-24, Windows host): solution builds 0 warnings; Models 70/70,
+  Integration 22/22, UI 88/88; six-RID publish smoke via the existing profiles —
+  `win-x64`, `linux-x64`, `osx-arm64` publishes carry `TinyFFR.Native.*`;
+  `linux-arm64`, `win-arm64`, `osx-x64` publish cleanly without natives (fallback applies);
+  all 13 OBJ meshes flow into every RID's publish output via the core's `None` items.
+- Velopack `vpk` repack flags were already documented in `docs\USAGE.md` §9 (portable
+  `vpk` CLI); the `.config\dotnet-tools.json` proposal remains optional.
 
 ---
 
