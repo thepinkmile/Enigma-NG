@@ -35,8 +35,8 @@
   (timeline/hebern-rotor-1921, profile/edward-hebern, profile/william-friedman, configuration/sigaba);
   first image + caption extracted; 4 body sections with `## Sources` correctly excluded from sections and
   emitted as 5 sources. All six topics carry non-empty sections/sources/related (verified over the JSON).
-  The regex guards (Field-header/separator-row skip, `in_meta_table` reset at `##`) handle the one
-  metadata table these docs actually contain.
+  The regex guards (Field-header/separator-row skip, `in_meta_table` reset at an `##` heading) handle
+  the one metadata table these docs actually contain.
 - **TopicLibrary**: mirrors `ProfileLibrary` — `avares://Enigmatic/Content/topics.json` matches the new
   `AvaloniaResource Include="Content\topics.json"` csproj line; process-lifetime cache; case-insensitive
   deserialisation with `[JsonPropertyName]` pinning the wire shape.
@@ -79,7 +79,7 @@ No blockers, no majors, no minors. Nits only:
 | # | Severity | File | Description | Suggested fix |
 | - | -------- | ---- | ----------- | ------------- |
 | 1 | nit | `Tests/EnigmaNG.UI.Tests/TopicsLibraryTests.cs` | The timeline-chip resolution rule (year + token, unambiguous-only) has no test — the profile-chip path is covered but the heuristic itself is unverified. | Add a test asserting `hebern-lineage-and-esa`'s timeline chip resolves and an ambiguous slug does not. |
-| 2 | nit | `GUI_App/Content/generate_topics.py` | The metadata-table regex would misread body table rows as metadata if a future study gained a table before its first `## ` section (none do today). | Stop table parsing at the first blank line after the table, or require the metadata block to precede any `## `. |
+| 2 | nit | `GUI_App/Content/generate_topics.py` | The metadata-table regex would misread body table rows as metadata if a future study gained a table before its first `##` heading (none do today). | Stop table parsing at the first blank line after the table, or require the metadata block to precede any heading. |
 | 3 | nit | `GUI_App/Slices/Topics/TopicsViewModel.cs`, `Content/TopicLibrary.cs` | `TopicLibrary._cache` is not thread-safe (fine today — UI-thread only, same as `ProfileLibrary`). | No action unless background loading lands. |
 | 4 | nit | `TopicsLibraryTests.cs` | Missing trailing newline (end-of-file marker in the diff). | Add trailing newline. |
 
