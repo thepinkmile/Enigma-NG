@@ -99,7 +99,7 @@ public class RailFlyoutTests
         Assert.IsType<Flyout>(button.Flyout!);
 
     private static Control FlyoutContent(Flyout flyout) =>
-        (Control)flyout.Content;
+        (Control)flyout.Content!;
 
     private static Button FindFlyoutItem(Flyout flyout, string name) =>
         FindButton(FlyoutContent(flyout), name);

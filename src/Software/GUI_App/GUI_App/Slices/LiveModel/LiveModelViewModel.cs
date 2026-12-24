@@ -57,8 +57,9 @@ public sealed partial class LiveModelViewModel : ObservableObject
         PlaintextLog += upper;
         CiphertextLog += stroke.Output;
         LitLamp = stroke.Output.ToString();
-        RotorPositions = new string(_machine.Simulator.Pipeline.Rotors
-            .Select(static rotor => PositionToLetter(rotor.Position)).ToArray());
+        // Scene order (rotor I first) — the same convention as KeyStroke.Before/After and
+        // the 3D scene's rotor labels (review round 2, finding #3).
+        RotorPositions = _machine.Positions;
         ActiveTrace = SignalTraceOn ? FormatTrace(stroke) : string.Empty;
     }
 
@@ -71,7 +72,7 @@ public sealed partial class LiveModelViewModel : ObservableObject
         ActiveTrace = string.Empty;
         LastStroke = null;
         _machine.Simulator.ResetRotorPositions(0, 0, 0);
-        RotorPositions = "AAA";
+        RotorPositions = _machine.Positions;
     }
 
     public void ToggleExploded() => IsExploded = !IsExploded;
@@ -99,7 +100,10 @@ public sealed partial class LiveModelViewModel : ObservableObject
         LitLamp = string.Empty;
         ActiveTrace = string.Empty;
         LastStroke = null;
-        RotorPositions = "AAA";
+        // Derive the window readout from the configured machine: a loaded configuration may
+        // carry non-A initial windows (review round 2, finding #2). The hosted 3D scene is
+        // only rebuilt on navigation (Loaded), so its rotor labels refresh on the next stroke.
+        RotorPositions = _machine.Positions;
     }
 
     /// <summary>

@@ -151,7 +151,7 @@ public class DashboardConfigurationTests
         public Task<bool> ProbeAsync(CancellationToken cancellationToken = default) => Task.FromResult(false);
 
         public Task<HardwareStatus?> GetStatusAsync(CancellationToken cancellationToken = default) =>
-            Task.FromResult<HardwareStatus?>(new HardwareStatus(false, [], null, IsSimulated: false));
+            Task.FromResult<HardwareStatus?>(new HardwareStatus(false, [], null!, IsSimulated: false));
 
         public Task<IReadOnlyList<TelemetryReading>> GetTelemetryAsync(CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyList<TelemetryReading>>(Array.Empty<TelemetryReading>());

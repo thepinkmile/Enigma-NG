@@ -58,7 +58,14 @@ public partial class LiveModelView : UserControl
         if (_scene is null && !_sceneFailed && !_capabilityUnavailable) InitializeScene();
     }
 
-    private void OnUnloaded(object? sender, EventArgs e) => ReleaseScene();
+    private void OnUnloaded(object? sender, EventArgs e)
+    {
+        // Clear the per-instance failure latch so re-navigation retries a transient
+        // scene-init failure; genuine native-load failures stay latched via
+        // _capabilityUnavailable (review round 2, finding #4).
+        _sceneFailed = false;
+        ReleaseScene();
+    }
 
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
