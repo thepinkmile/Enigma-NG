@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -35,10 +36,15 @@ public partial class MapView : UserControl
 
     private const double ZoomStep = 1.15;
 
+    /// <summary>Screen-space merge radius: locations whose projected positions fall within
+    /// this many pixels of a cluster centroid share one cluster marker at the current zoom.</summary>
+    private const double ClusterRadius = 56;
+
     private readonly ScaleTransform _scale = new(1, 1);
     private readonly TranslateTransform _translate = new();
     private readonly Canvas _pinOverlay = new();
     private readonly List<PinEntry> _pins = [];
+    private readonly List<ClusterEntry> _clusters = [];
 
     private bool _subscribed;
     private bool _panning;
@@ -47,6 +53,10 @@ public partial class MapView : UserControl
     private double _maxScale = 20;
     private bool _cameraReady;
 
+    /// <summary>Scale at which the current markers were clustered; a different scale means
+    /// markers must be rebuilt (clustering is a pure function of zoom, never of pan).</summary>
+    private double _clusterScale = double.NaN;
+
     private sealed record PinEntry(
         MachineLocation Location,
         Button Pin,
@@ -54,8 +64,16 @@ public partial class MapView : UserControl
         TextBlock Count,
         Border? Glow);
 
-    /// <summary>Test hook: number of pins currently placed on the overlay.</summary>
+    private sealed record ClusterEntry(MapCluster Cluster, Button Badge);
+
+    /// <summary>Test hook: number of individual pins currently placed on the overlay.</summary>
     public int PinCountForTest => _pins.Count;
+
+    /// <summary>Test hook: number of cluster markers currently placed on the overlay.</summary>
+    public int ClusterCountForTest => _clusters.Count;
+
+    /// <summary>Test hook: locations absorbed into cluster markers (pins + these equals the visible count).</summary>
+    public int ClusteredMemberCountForTest => _clusters.Sum(c => c.Cluster.Members.Count);
 
     public MapView()
     {
@@ -111,8 +129,9 @@ public partial class MapView : UserControl
         FitCameraIfNeeded();
     }
 
-    /// <summary>Recentres the camera on the selected pin (keeping the current zoom),
-    /// so list/pin selection brings the location into view.</summary>
+    /// <summary>Recentres the camera on the selected pin, zooming in just far enough to
+    /// break it out of any cluster it currently sits in, so list/pin selection always
+    /// brings the individual pin into view.</summary>
     private void CentreOnSelected()
     {
         if (!_cameraReady || DataContext is not MapViewModel viewModel || viewModel.Selected is null)
@@ -120,9 +139,6 @@ public partial class MapView : UserControl
             return;
         }
 
-        var scale = _scale.ScaleX;
-        var screenX = viewModel.WorldX(viewModel.Selected.Longitude) * scale + _translate.X;
-        var screenY = viewModel.WorldY(viewModel.Selected.Latitude) * scale + _translate.Y;
         var viewportWidth = MapCanvas.Bounds.Width;
         var viewportHeight = MapCanvas.Bounds.Height;
         if (viewportWidth <= 1 || viewportHeight <= 1)
@@ -130,7 +146,80 @@ public partial class MapView : UserControl
             return;
         }
 
-        ApplyCamera(scale, viewportWidth / 2 - (screenX - _translate.X), viewportHeight / 2 - (screenY - _translate.Y));
+        var scale = Math.Min(SeparationScaleFor(viewModel.Selected), _maxScale);
+        var screenX = viewModel.WorldX(viewModel.Selected.Longitude) * scale;
+        var screenY = viewModel.WorldY(viewModel.Selected.Latitude) * scale;
+
+        ApplyCamera(scale, viewportWidth / 2 - screenX, viewportHeight / 2 - screenY);
+    }
+
+    /// <summary>Smallest camera scale at which <paramref name="location"/> is more than
+    /// <see cref="ClusterRadius"/> screen pixels from every other visible location (i.e.
+    /// renders as an individual pin rather than inside a cluster).</summary>
+    private double SeparationScaleFor(MachineLocation location)
+    {
+        if (DataContext is not MapViewModel vm)
+        {
+            return _scale.ScaleX;
+        }
+
+        var x = vm.WorldX(location.Longitude);
+        var y = vm.WorldY(location.Latitude);
+        var minDistance = double.PositiveInfinity;
+        foreach (var other in vm.VisibleLocations)
+        {
+            if (ReferenceEquals(other, location))
+            {
+                continue;
+            }
+
+            var dx = vm.WorldX(other.Longitude) - x;
+            var dy = vm.WorldY(other.Latitude) - y;
+            minDistance = Math.Min(minDistance, Math.Sqrt(dx * dx + dy * dy));
+        }
+
+        if (double.IsPositiveInfinity(minDistance) || minDistance < 1e-9)
+        {
+            return _scale.ScaleX;
+        }
+
+        return Math.Max(_scale.ScaleX, ClusterRadius / minDistance * 1.05);
+    }
+
+    /// <summary>Zooms into a cluster's region: centres the camera on the cluster centroid
+    /// and raises the zoom until the members separate into individual pins.</summary>
+    private void ZoomToCluster(MapCluster cluster)
+    {
+        if (DataContext is not MapViewModel vm)
+        {
+            return;
+        }
+
+        // Scale needed to separate the cluster's closest pair, plus one zoom step of margin.
+        double required = _scale.ScaleX * ZoomStep;
+        for (var i = 0; i < cluster.Members.Count; i++)
+        {
+            for (var j = i + 1; j < cluster.Members.Count; j++)
+            {
+                var dx = vm.WorldX(cluster.Members[j].Longitude) - vm.WorldX(cluster.Members[i].Longitude);
+                var dy = vm.WorldY(cluster.Members[j].Latitude) - vm.WorldY(cluster.Members[i].Latitude);
+                var distance = Math.Sqrt(dx * dx + dy * dy);
+                if (distance > 1e-9)
+                {
+                    required = Math.Max(required, ClusterRadius / distance * 1.05);
+                }
+            }
+        }
+
+        var scale = Math.Clamp(required, _minScale, _maxScale);
+        var viewportWidth = MapCanvas.Bounds.Width;
+        var viewportHeight = MapCanvas.Bounds.Height;
+        if (viewportWidth <= 1 || viewportHeight <= 1)
+        {
+            return;
+        }
+
+        ApplyCamera(scale, viewportWidth / 2 - cluster.CenterX, viewportHeight / 2 - cluster.CenterY);
     }
 
     /// <summary>Fits the European-theatre window (VM constants) to the viewport once.</summary>
@@ -168,7 +257,17 @@ public partial class MapView : UserControl
         _scale.ScaleX = _scale.ScaleY = scale;
         _translate.X = translationX;
         _translate.Y = translationY;
-        UpdatePinPositions();
+
+        // Cluster membership depends only on zoom: pan moves markers without rebuilding,
+        // a scale change re-clusters.
+        if (Math.Abs(scale - _clusterScale) > 1e-9)
+        {
+            BuildPins();
+        }
+        else
+        {
+            UpdatePinPositions();
+        }
     }
 
     private void OnWheel(object? sender, PointerWheelEventArgs e)
@@ -256,62 +355,111 @@ public partial class MapView : UserControl
 
         _pinOverlay.Children.Clear();
         _pins.Clear();
+        _clusters.Clear();
+        _clusterScale = _scale.ScaleX;
 
-        foreach (var location in vm.VisibleLocations)
+        // Filter first (VisibleLocations honours the theatre chips), then cluster the
+        // surviving locations in screen space at the current zoom.
+        foreach (var cluster in MapClusterer.Cluster(
+                     vm.VisibleLocations, _scale.ScaleX, ClusterRadius, vm.WorldX, vm.WorldY))
         {
-            var isSelected = vm.Selected == location;
-            var (theatreFill, theatreStroke) = TheatreColors(location.Theatre);
-            var fill = isSelected ? SelectedFill : theatreFill;
-            var stroke = isSelected ? SelectedStroke : theatreStroke;
-
-            Border? glow = null;
-            if (isSelected)
+            if (cluster.IsSingle)
             {
-                glow = new Border
-                {
-                    Width = 34,
-                    Height = 34,
-                    CornerRadius = new CornerRadius(17),
-                    Background = Brushes.Transparent,
-                    BorderBrush = SelectedFill,
-                    BorderThickness = new Thickness(2),
-                    Opacity = 0.5,
-                    IsHitTestVisible = false,
-                };
-                _pinOverlay.Children.Add(glow);
+                AddSinglePin(vm, cluster.Members[0]);
             }
-
-            var diamond = new Border
+            else
             {
-                Width = 12,
-                Height = 12,
-                Background = fill,
-                BorderBrush = stroke,
-                BorderThickness = new Thickness(1.5),
-                RenderTransform = new RotateTransform(45),
-            };
-            var pin = new Button
-            {
-                Content = diamond,
-                Background = Brushes.Transparent,
-                BorderThickness = new Thickness(0),
-                Padding = new Thickness(0),
-                Width = 22,
-                Height = 22,
-            };
-            ToolTip.SetTip(pin, $"{location.Name}, {location.Country}");
-            pin.Click += (_, _) => vm.Selected = location;
-            _pinOverlay.Children.Add(pin);
-
-            var name = AddLabel($"{location.Name}", fill, 10, bold: true);
-            var count = AddLabel(
-                location.EventCount == 1 ? "1 event" : $"{location.EventCount} events",
-                Brush.Parse("#78909C"), 8);
-
-            _pins.Add(new PinEntry(location, pin, name, count, glow));
+                AddClusterBadge(vm, cluster);
+            }
         }
 
         UpdatePinPositions();
+    }
+
+    /// <summary>Places the individual diamond pin + labels for a lone (unclustered) location.</summary>
+    private void AddSinglePin(MapViewModel vm, MachineLocation location)
+    {
+        var isSelected = vm.Selected == location;
+        var (theatreFill, theatreStroke) = TheatreColors(location.Theatre);
+        var fill = isSelected ? SelectedFill : theatreFill;
+        var stroke = isSelected ? SelectedStroke : theatreStroke;
+
+        Border? glow = null;
+        if (isSelected)
+        {
+            glow = new Border
+            {
+                Width = 34,
+                Height = 34,
+                CornerRadius = new CornerRadius(17),
+                Background = Brushes.Transparent,
+                BorderBrush = SelectedFill,
+                BorderThickness = new Thickness(2),
+                Opacity = 0.5,
+                IsHitTestVisible = false,
+            };
+            _pinOverlay.Children.Add(glow);
+        }
+
+        var diamond = new Border
+        {
+            Width = 12,
+            Height = 12,
+            Background = fill,
+            BorderBrush = stroke,
+            BorderThickness = new Thickness(1.5),
+            RenderTransform = new RotateTransform(45),
+        };
+        var pin = new Button
+        {
+            Content = diamond,
+            Background = Brushes.Transparent,
+            BorderThickness = new Thickness(0),
+            Padding = new Thickness(0),
+            Width = 22,
+            Height = 22,
+        };
+        ToolTip.SetTip(pin, $"{location.Name}, {location.Country}");
+        pin.Click += (_, _) => vm.Selected = location;
+        _pinOverlay.Children.Add(pin);
+
+        var name = AddLabel($"{location.Name}", fill, 10, bold: true);
+        var count = AddLabel(
+            location.EventCount == 1 ? "1 event" : $"{location.EventCount} events",
+            Brush.Parse("#78909C"), 8);
+
+        _pins.Add(new PinEntry(location, pin, name, count, glow));
+    }
+
+    /// <summary>Places the amber count badge for a merged cluster; clicking it zooms into
+    /// the cluster region (centred, zoomed until the members separate).</summary>
+    private void AddClusterBadge(MapViewModel vm, MapCluster cluster)
+    {
+        var names = string.Join(", ", cluster.Members.Select(m => m.Name));
+        var badge = new Button
+        {
+            Width = 30,
+            Height = 30,
+            CornerRadius = new CornerRadius(15),
+            Background = Brush.Parse("#003D33"),
+            BorderBrush = SelectedFill,
+            BorderThickness = new Thickness(2),
+            Padding = new Thickness(0),
+            Content = new TextBlock
+            {
+                Text = cluster.Members.Count.ToString(),
+                FontSize = 11,
+                FontWeight = FontWeight.Bold,
+                Foreground = SelectedFill,
+                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
+                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+            },
+        };
+        ToolTip.SetTip(badge, $"{cluster.Members.Count} locations — {names}. Click to zoom in.");
+        badge.Click += (_, _) => ZoomToCluster(cluster);
+        _pinOverlay.Children.Add(badge);
+
+        _clusters.Add(new ClusterEntry(cluster, badge));
     }
 
     private TextBlock AddLabel(string text, IBrush foreground, double fontSize, bool bold = false)
@@ -360,6 +508,14 @@ public partial class MapView : UserControl
                 Canvas.SetLeft(entry.Glow, screenX - 17);
                 Canvas.SetTop(entry.Glow, screenY - 17);
             }
+        }
+
+        foreach (var cluster in _clusters)
+        {
+            // Centroids were computed in scaled screen pixels at cluster time; panning only
+            // adds the translation (scale changes rebuild the markers instead).
+            Canvas.SetLeft(cluster.Badge, cluster.Cluster.CenterX + translationX - 15);
+            Canvas.SetTop(cluster.Badge, cluster.Cluster.CenterY + translationY - 15);
         }
     }
 }

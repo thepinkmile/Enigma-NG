@@ -137,8 +137,10 @@ public class MapProjectionTests
         };
         window.Show();
 
-        // One pin per visible location in the screen-space overlay.
-        Assert.Equal(vm.VisibleLocations.Count, view.PinCountForTest);
+        // Every visible location is represented either as an individual pin or inside a
+        // cluster marker (nearby pins merge at the fitted zoom).
+        Assert.Equal(vm.VisibleLocations.Count, view.PinCountForTest + view.ClusteredMemberCountForTest);
+        Assert.True(view.ClusterCountForTest >= 0);
 
         window.Close();
     }
