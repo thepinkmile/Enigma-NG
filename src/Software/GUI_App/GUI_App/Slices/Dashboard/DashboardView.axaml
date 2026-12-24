@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:ThePinkMile.Enigmatic.Slices.Dashboard"
              xmlns:controls="using:ThePinkMile.Enigmatic.Controls"
+             xmlns:dashboard="using:ThePinkMile.Enigmatic.Slices.Dashboard"
              x:Class="ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView"
              x:DataType="vm:DashboardViewModel"
              Loaded="OnLoaded"
@@ -39,7 +40,10 @@
                         <Border Background="{StaticResource CanvasBg}" CornerRadius="6" Padding="12" Margin="0,0,8,0">
                             <StackPanel Spacing="4">
                                 <TextBlock Text="PoE+ 802.3bt" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" />
-                                <TextBlock Text="48V — primary supply" FontSize="11" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
+                                <!-- Dynamic readout (wireframe 01 "48V / 0.8A = 38.4W"):
+                                     telemetry-driven in hardware mode, demo-synthesised
+                                     in demo mode, honest fallback otherwise. -->
+                                <TextBlock Text="{Binding PoeDetailText}" FontSize="11" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
                                 <TextBlock Text="{Binding PoeStateText}" FontSize="11" FontWeight="Bold"
                                            Foreground="{Binding HasHardware, Converter={x:Static controls:SocketPaletteConverter.Instance}, ConverterParameter=text}"
                                            HorizontalAlignment="Center" />
@@ -149,6 +153,14 @@
                             <TextBlock Grid.Column="0" Text="Last encode" FontSize="11" Foreground="{StaticResource MutedText}" />
                             <TextBlock Grid.Column="1" Text="{Binding LastEncode}" FontSize="11" Foreground="{StaticResource NavText}" />
                         </Grid>
+                        <!-- Wireframe 01: JTAG device-count row + scan line. -->
+                        <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,2,0,0">
+                            <TextBlock Grid.Column="0" Text="JTAG Devices" FontSize="12" Foreground="{StaticResource NavText}" />
+                            <TextBlock Grid.Column="2" Text="{Binding JtagDeviceText}" FontSize="11" FontWeight="Bold"
+                                       Foreground="#A5D6A7" />
+                        </Grid>
+                        <TextBlock Text="{Binding JtagScanText}" FontSize="10"
+                                   Foreground="{StaticResource MutedText}" Margin="0,2,0,0" TextWrapping="Wrap" />
                         <!-- Signal flow: KBD -> CPLD -> Rotors -> LAMP -->
                         <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,6,0,0">
                             <Border Background="{StaticResource CanvasBg}" BorderBrush="{StaticResource Divider}" BorderThickness="1" CornerRadius="10" Padding="8,4">
@@ -175,9 +187,14 @@
             <Grid ColumnDefinitions="3*,2*">
                 <Border Grid.Column="0" Classes="panel" Margin="0,0,8,0">
                     <StackPanel>
-                        <Grid ColumnDefinitions="*,Auto">
-                            <TextBlock Classes="panelTitle" Text="System Health" />
-                            <TextBlock Grid.Column="1" Text="{Binding ThermalSummary}" FontSize="11"
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <TextBlock Classes="panelTitle" Text="Thermal Monitor" />
+                            <!-- Wireframe 01 status chip: ● NOMINAL / ⚠ WARM — Monitor
+                                 temperatures (amber when warm). -->
+                            <TextBlock Grid.Column="1" Text="{Binding ThermalStatusChip}" FontSize="10"
+                                       FontWeight="Bold" Margin="10,0,0,10" VerticalAlignment="Bottom"
+                                       Foreground="{Binding IsThermalWarm, Converter={x:Static dashboard:ThermalWarmBrushConverter.Instance}}" />
+                            <TextBlock Grid.Column="2" Text="{Binding ThermalSummary}" FontSize="11"
                                        Foreground="{StaticResource Accent}" HorizontalAlignment="Right" />
                         </Grid>
 
@@ -231,13 +248,26 @@
                 <Border Grid.Column="1" Classes="panel">
                     <StackPanel>
                         <TextBlock Classes="panelTitle" Text="Recent Activity" />
-                        <ItemsControl ItemsSource="{Binding ActivityEntries}">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate DataType="{x:Type x:String}">
-                                    <TextBlock Text="{Binding .}" FontSize="11" Foreground="{StaticResource NavText}" Margin="0,2" />
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                        <!-- Wireframe 01: two-column activity feed (first half left,
+                             second half right; re-split on every change). -->
+                        <Grid ColumnDefinitions="*,16,*">
+                            <ItemsControl Grid.Column="0" ItemsSource="{Binding ActivityLeft}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type x:String}">
+                                        <TextBlock Text="{Binding .}" FontSize="11" Foreground="{StaticResource NavText}" Margin="0,2"
+                                                   TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <ItemsControl Grid.Column="2" ItemsSource="{Binding ActivityRight}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type x:String}">
+                                        <TextBlock Text="{Binding .}" FontSize="11" Foreground="{StaticResource NavText}" Margin="0,2"
+                                                   TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
                     </StackPanel>
                 </Border>
             </Grid>

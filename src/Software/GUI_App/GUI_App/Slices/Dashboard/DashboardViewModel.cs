@@ -34,6 +34,15 @@ public sealed partial class DashboardViewModel : ObservableObject
     [ObservableProperty] private string _encoderMessages = "— messages";
     [ObservableProperty] private string _lastEncode = "—";
 
+    // Wireframe 01: dynamic PoE+ readout ("48V / 0.8A = 38.4W"), JTAG device-count rows
+    // ("JTAG Devices — N connected" + "JTAG scan: N devices ← Link-Beta") and the
+    // Thermal Monitor status chip (● NOMINAL / ⚠ WARM — Monitor temperatures).
+    [ObservableProperty] private string _poeDetailText = "awaiting telemetry";
+    [ObservableProperty] private string _jtagDeviceText = "—";
+    [ObservableProperty] private string _jtagScanText = "JTAG scan: — ← Link-Beta";
+    [ObservableProperty] private string _thermalStatusChip = "○ Awaiting thermal data";
+    [ObservableProperty] private bool _isThermalWarm;
+
     // System-health gauges (thermal / CPU / RAM), driven by /api/system.
     [ObservableProperty] private string _thermalSummary = "No thermal data (stand-in API)";
     [ObservableProperty] private string _cpuTempText = "—";
@@ -68,10 +77,33 @@ public sealed partial class DashboardViewModel : ObservableObject
         "—  No device events yet",
     };
 
+    // Wireframe 01 lays Recent Activity out in two columns; the feed is split across
+    // them (first half left, second half right) and re-split on every change.
+    public ObservableCollection<string> ActivityLeft { get; } = new();
+    public ObservableCollection<string> ActivityRight { get; } = new();
+
     public DashboardViewModel(IHardwareClient hardware, HardwareConnectionSettings? connection = null)
     {
         _hardware = hardware;
         _connection = connection;
+        ActivityEntries.CollectionChanged += (_, _) => RebuildActivityColumns();
+        RebuildActivityColumns();
+    }
+
+    private void RebuildActivityColumns()
+    {
+        var half = (ActivityEntries.Count + 1) / 2;
+        ActivityLeft.Clear();
+        foreach (var entry in ActivityEntries.Take(half))
+        {
+            ActivityLeft.Add(entry);
+        }
+
+        ActivityRight.Clear();
+        foreach (var entry in ActivityEntries.Skip(half))
+        {
+            ActivityRight.Add(entry);
+        }
     }
 
     /// <summary>Pulls status + telemetry + system stats once; safe to call repeatedly on a timer.</summary>
@@ -100,9 +132,14 @@ public sealed partial class DashboardViewModel : ObservableObject
                 PoeStateText = "○ No input";
                 UsbStateText = "○ Unavailable";
                 BatteryStateText = "○ Not connected";
+                PoeDetailText = "— unavailable";
                 RotorStackPower = "—";
                 RotorStackDetail = "awaiting telemetry";
                 PowerModuleDetail = "awaiting telemetry";
+                JtagDeviceText = "—";
+                JtagScanText = "JTAG scan: — ← Link-Beta";
+                ThermalStatusChip = "○ No thermal data";
+                IsThermalWarm = false;
             }
 
             return;
@@ -135,6 +172,16 @@ public sealed partial class DashboardViewModel : ObservableObject
                 PowerModulePercent = Math.Clamp(powerModule.CurrentAmps / PowerModuleFullScaleAmps * 100, 0, 100);
                 PowerModuleValueText = $"{PowerModulePercent:0}%";
             }
+
+            // Dynamic PoE+ readout (wireframe 01: "48V / 0.8A = 38.4W"): driven by a PoE
+            // telemetry sensor once the device API exposes one; an honest fallback until
+            // then (the stand-in API currently carries rotor-stack + power-module only).
+            var poe = telemetry.FirstOrDefault(t =>
+                t.SensorId.Contains("poe", StringComparison.OrdinalIgnoreCase) ||
+                t.Rail.Contains("48", StringComparison.Ordinal));
+            PoeDetailText = poe is null
+                ? "48V nominal — no PoE telemetry sensor"
+                : $"{poe.VoltageVolts:0.0}V / {poe.CurrentAmps:0.00}A = {poe.PowerWatts:0.0}W";
         }
         catch
         {
@@ -149,6 +196,12 @@ public sealed partial class DashboardViewModel : ObservableObject
                 CpuTempText = $"{stats.CpuTempC:0.0} °C";
                 EfuseTempText = $"{stats.EfuseTempC:0.0} °C";
                 ThermalSummary = $"CPU {stats.CpuTempC:0.0} °C  ·  eFuse {stats.EfuseTempC:0.0} °C";
+                // Wireframe 01 "Thermal Monitor" chip: ⚠ WARM once temperatures approach
+                // the envelope (CPU ≥ 60 °C — the event-log threshold — or eFuse ≥ 55 °C).
+                IsThermalWarm = stats.CpuTempC >= 60 || stats.EfuseTempC >= 55;
+                ThermalStatusChip = IsThermalWarm
+                    ? "⚠ WARM — Monitor temperatures"
+                    : "● NOMINAL — temperatures in range";
                 AppendThermalSample(stats.CpuTempC, stats.EfuseTempC);
                 CpuUsagePercent = stats.CpuUsagePercent;
                 CpuUsageText = $"{stats.CpuUsagePercent:0.#}%";
@@ -176,6 +229,22 @@ public sealed partial class DashboardViewModel : ObservableObject
         catch
         {
             // Encoder status unavailable: keep last-known values.
+        }
+
+        try
+        {
+            // JTAG device rows (wireframe 01: "JTAG Devices — N connected" +
+            // "JTAG scan: N devices ← Link-Beta"): the component-identification scan
+            // doubles as the JTAG/link inventory count. Clients without the endpoint
+            // throw NotSupportedException (IHardwareClient default) — keep the placeholder.
+            var components = await _hardware.IdentifyComponentsAsync(cancellationToken);
+            var present = components.Count(c => c.Present);
+            JtagDeviceText = $"{present} connected";
+            JtagScanText = $"JTAG scan: {present} devices ← Link-Beta";
+        }
+        catch
+        {
+            // Component identification unavailable: keep last-known values.
         }
 
         try

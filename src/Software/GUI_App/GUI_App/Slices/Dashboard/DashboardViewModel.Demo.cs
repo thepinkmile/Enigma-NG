@@ -20,6 +20,15 @@ public sealed partial class DashboardViewModel
         // (no machine is applied), consistent with the other demo readouts.
         ActiveConfiguration = "No configuration applied (demo)";
         PoeStateText = "● ACTIVE (demo)";
+
+        // Dynamic PoE+ readout (wireframe 01 "48V / 0.8A = 38.4W"), demo-synthesised.
+        var poeVolts = 48.0 + 0.1 * Math.Sin(t / 13.0);
+        var poeAmps = 0.78 + 0.06 * Math.Sin(t / 8.0);
+        PoeDetailText = $"{poeVolts:0.0}V / {poeAmps:0.00}A = {poeVolts * poeAmps:0.0}W (demo)";
+
+        // JTAG device rows (wireframe 01), demo-synthesised like the other readouts.
+        JtagDeviceText = "3 connected (demo)";
+        JtagScanText = "JTAG scan: 3 devices ← Link-Beta (demo)";
         UsbStateText = "○ Standby (demo)";
         BatteryStateText = "○ Not connected (demo)";
 
@@ -40,6 +49,10 @@ public sealed partial class DashboardViewModel
         CpuTempText = $"{cpuTemp:0.0} °C (demo)";
         EfuseTempText = $"{efuseTemp:0.0} °C (demo)";
         ThermalSummary = $"CPU {cpuTemp:0.0} °C · eFuse {efuseTemp:0.0} °C (demo)";
+        IsThermalWarm = cpuTemp >= 60;
+        ThermalStatusChip = IsThermalWarm
+            ? "⚠ WARM — Monitor temperatures (demo)"
+            : "● NOMINAL — temperatures in range (demo)";
         AppendThermalSample(cpuTemp, efuseTemp);
 
         var cpuUsage = 24 + 10 * Math.Sin(t / 6.0);

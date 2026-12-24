@@ -1,0 +1,235 @@
+using Avalonia.Headless.XUnit;
+using Avalonia.LogicalTree;
+using Avalonia.Threading;
+using ThePinkMile.Enigmatic.HardwareContracts;
+using ThePinkMile.Enigmatic.Slices.Dashboard;
+using ThePinkMile.Enigmatic.Slices.Hardware;
+using Xunit;
+
+namespace ThePinkMile.Enigmatic.UI.Tests;
+
+/// <summary>
+/// Wireframe-01 dashboard fidelity (WIREFRAME_FIDELITY_AUDIT GAP #5): dynamic PoE+
+/// readout, JTAG device-count/scan rows, the Thermal Monitor status chip and the
+/// two-column Recent Activity split.
+/// </summary>
+public sealed class DashboardFidelityTests
+{
+    /// <summary>Configurable hardware stub: detected hardware with canned telemetry,
+    /// stats and component inventory (or a NotSupportedException like the
+    /// IHardwareClient default when the endpoint is unavailable).</summary>
+    private sealed class FidelityStubClient : IHardwareClient
+    {
+        public IReadOnlyList<TelemetryReading> Telemetry { get; set; } = Array.Empty<TelemetryReading>();
+        public SystemStats? Stats { get; set; }
+        public IReadOnlyList<HardwareComponentInfo>? Components { get; set; }
+
+        public Task<bool> ProbeAsync(CancellationToken cancellationToken = default) => Task.FromResult(true);
+
+        public Task<HardwareStatus?> GetStatusAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<HardwareStatus?>(new HardwareStatus(true, ["PoE+"], "stub-0.1", IsSimulated: true));
+
+        public Task<IReadOnlyList<TelemetryReading>> GetTelemetryAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult(Telemetry);
+
+        public Task<SystemStats?> GetSystemStatsAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult(Stats);
+
+        public Task<EncoderStatus?> GetEncoderStatusAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<EncoderStatus?>(null);
+
+        public Task<IReadOnlyList<DeviceEvent>> GetRecentEventsAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<DeviceEvent>>(Array.Empty<DeviceEvent>());
+
+        public Task<string?> GetConfigurationAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<string?>(null);
+
+        public Task<bool> SetConfigurationAsync(string definitionJson, CancellationToken cancellationToken = default) =>
+            Task.FromResult(true);
+
+        public Task<HardwareHealth?> GetHealthAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<HardwareHealth?>(null);
+
+        public Task<IReadOnlyList<HardwareComponentInfo>> IdentifyComponentsAsync(CancellationToken cancellationToken = default) =>
+            Components is null
+                ? throw new NotSupportedException("endpoint unavailable")
+                : Task.FromResult(Components);
+
+        public Task<ProgrammingStatus> GetProgrammingStatusAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult(new ProgrammingStatus(false, 0, null));
+
+        public Task<ProgrammingStatus> StartProgrammingAsync(string target, CancellationToken cancellationToken = default) =>
+            Task.FromResult(new ProgrammingStatus(false, 0, null));
+    }
+
+    private static TelemetryReading Reading(string sensorId, string rail, double volts, double amps) =>
+        new(sensorId, "0x40", rail, volts, amps, volts * amps, DateTime.UtcNow);
+
+    private static HardwareComponentInfo Component(bool present) =>
+        new("c1", "Board", "cipher", "rev", "0x30", present, null);
+
+    [AvaloniaFact]
+    public void Poe_Readout_Is_Dynamic_From_Telemetry_With_Honest_Fallback()
+    {
+        var client = new FidelityStubClient
+        {
+            Telemetry = [Reading("ina219-poe-input", "48V PoE input", 48.0, 0.80)],
+        };
+        var vm = new DashboardViewModel(client);
+        vm.RefreshAsync().GetAwaiter().GetResult();
+        Assert.Equal("48.0V / 0.80A = 38.4W", vm.PoeDetailText);
+
+        // Without a PoE sensor the card says so instead of faking a readout.
+        var fallback = new DashboardViewModel(new FidelityStubClient());
+        fallback.RefreshAsync().GetAwaiter().GetResult();
+        Assert.Contains("no PoE telemetry sensor", fallback.PoeDetailText);
+    }
+
+    [AvaloniaFact]
+    public void Jtag_Rows_Show_Identified_Component_Count_Or_Placeholder()
+    {
+        var client = new FidelityStubClient
+        {
+            Components = [Component(true), Component(true), Component(false)],
+        };
+        var vm = new DashboardViewModel(client);
+        vm.RefreshAsync().GetAwaiter().GetResult();
+        Assert.Equal("2 connected", vm.JtagDeviceText);
+        Assert.Equal("JTAG scan: 2 devices ← Link-Beta", vm.JtagScanText);
+
+        // No identify endpoint (client default throws): keep the honest placeholder.
+        var placeholder = new DashboardViewModel(new FidelityStubClient());
+        placeholder.RefreshAsync().GetAwaiter().GetResult();
+        Assert.Equal("—", placeholder.JtagDeviceText);
+        Assert.Contains("—", placeholder.JtagScanText);
+    }
+
+    [AvaloniaFact]
+    public void Thermal_Monitor_Chip_Flips_Warm_At_The_Threshold()
+    {
+        var cool = new FidelityStubClient
+        {
+            Stats = new SystemStats(52, 44, 20, 8192, 16384, DateTime.UtcNow),
+        };
+        var coolVm = new DashboardViewModel(cool);
+        coolVm.RefreshAsync().GetAwaiter().GetResult();
+        Assert.False(coolVm.IsThermalWarm);
+        Assert.Contains("NOMINAL", coolVm.ThermalStatusChip);
+
+        var warm = new FidelityStubClient
+        {
+            Stats = new SystemStats(64, 44, 20, 8192, 16384, DateTime.UtcNow),
+        };
+        var warmVm = new DashboardViewModel(warm);
+        warmVm.RefreshAsync().GetAwaiter().GetResult();
+        Assert.True(warmVm.IsThermalWarm);
+        Assert.Contains("WARM", warmVm.ThermalStatusChip);
+    }
+
+    [AvaloniaFact]
+    public void Recent_Activity_Splits_Across_Two_Columns_And_Resplits()
+    {
+        var vm = new DashboardViewModel(new FidelityStubClient());
+
+        // Initial stand-in entries: 3 entries → 2 left, 1 right.
+        Assert.Equal(2, vm.ActivityLeft.Count);
+        Assert.Equal(1, vm.ActivityRight.Count);
+        Assert.Equal(vm.ActivityEntries.Count, vm.ActivityLeft.Count + vm.ActivityRight.Count);
+
+        for (var i = 0; i < 5; i++)
+        {
+            vm.ActivityEntries.Add($"entry {i}");
+        }
+
+        Assert.Equal(vm.ActivityEntries.Count, vm.ActivityLeft.Count + vm.ActivityRight.Count);
+        Assert.Equal((vm.ActivityEntries.Count + 1) / 2, vm.ActivityLeft.Count);
+    }
+
+    [AvaloniaFact]
+    public void Demo_Mode_Labels_Poe_Jtag_And_Thermal_Chip()
+    {
+        DemoTelemetry.Enabled = true;
+        try
+        {
+            // The demo path runs when no hardware is detected.
+            var noHardware = new DashboardViewModel(new NoHardwareClient());
+            noHardware.RefreshAsync().GetAwaiter().GetResult();
+            Assert.Contains("(demo)", noHardware.PoeDetailText);
+            Assert.Contains("(demo)", noHardware.JtagDeviceText);
+            Assert.Contains("(demo)", noHardware.JtagScanText);
+            Assert.Contains("(demo)", noHardware.ThermalStatusChip);
+        }
+        finally
+        {
+            DemoTelemetry.Enabled = false;
+        }
+    }
+
+    [AvaloniaFact]
+    public void DashboardView_Renders_Thermal_Monitor_Title_And_Jtag_Rows()
+    {
+        var vm = new DashboardViewModel(new FidelityStubClient
+        {
+            Components = [Component(true), Component(true)],
+        });
+        vm.RefreshAsync().GetAwaiter().GetResult();
+
+        var view = new DashboardView { DataContext = vm };
+        var window = new Avalonia.Controls.Window { Content = view, Width = 1280, Height = 720 };
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+
+        try
+        {
+            var texts = view.GetLogicalDescendants().OfType<Avalonia.Controls.TextBlock>().Select(t => t.Text).ToList();
+            Assert.Contains("Thermal Monitor", texts);
+            Assert.DoesNotContain("System Health", texts);
+            Assert.Contains("JTAG Devices", texts);
+            Assert.Contains(vm.JtagScanText, texts);
+            Assert.Contains(vm.PoeDetailText, texts);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    /// <summary>Stub reporting no hardware so the demo-telemetry path runs.</summary>
+    private sealed class NoHardwareClient : IHardwareClient
+    {
+        public Task<bool> ProbeAsync(CancellationToken cancellationToken = default) => Task.FromResult(false);
+
+        public Task<HardwareStatus?> GetStatusAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<HardwareStatus?>(new HardwareStatus(false, [], null, IsSimulated: false));
+
+        public Task<IReadOnlyList<TelemetryReading>> GetTelemetryAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<TelemetryReading>>(Array.Empty<TelemetryReading>());
+
+        public Task<SystemStats?> GetSystemStatsAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<SystemStats?>(null);
+
+        public Task<EncoderStatus?> GetEncoderStatusAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<EncoderStatus?>(null);
+
+        public Task<IReadOnlyList<DeviceEvent>> GetRecentEventsAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<DeviceEvent>>(Array.Empty<DeviceEvent>());
+
+        public Task<string?> GetConfigurationAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<string?>(null);
+
+        public Task<bool> SetConfigurationAsync(string definitionJson, CancellationToken cancellationToken = default) =>
+            Task.FromResult(true);
+
+        public Task<HardwareHealth?> GetHealthAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<HardwareHealth?>(null);
+
+        public Task<IReadOnlyList<HardwareComponentInfo>> IdentifyComponentsAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<HardwareComponentInfo>>(Array.Empty<HardwareComponentInfo>());
+
+        public Task<ProgrammingStatus> GetProgrammingStatusAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult(new ProgrammingStatus(false, 0, null));
+
+        public Task<ProgrammingStatus> StartProgrammingAsync(string target, CancellationToken cancellationToken = default) =>
+            Task.FromResult(new ProgrammingStatus(false, 0, null));
+    }
+}
