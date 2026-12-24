@@ -278,6 +278,118 @@ Decisions:
 - **Why:** Owner request 2026-12-19 — the folder accumulated one-shot scripts from the library fix work.
 - **Queue position:** Runs after Jordan's import report, parallel-safe with Sam's 7499111121A fix-all task (different file scopes: `.copilot/agent-scripts/` vs `src/Electronics/Library/`). Owner: Jamie (author of the prior audit + index.md conventions), dispatched when his launcher-task follow-up completes. QUATERNARY applies — moves only, never delete. Established library scripts (`import_kicad_part.py`, `repair_kicad_library.py`, `repair_kicad_sym.py`, `sym_sync_lib_to_kicad_sym.py`, `test_import_kicad_part.py`) are expected KEEP + indexed; classification is evidence-based, not assumed.
 
+### Rotor fast/slow convention: III-fast standardised in Enigmatic (wireframe audit gap #1)
+
+**Author:** Alex (Systems Integration Engineer / Lead)
+**Date:** 2026-12-23
+
+#### Context
+
+Wireframe-fidelity audit gap #1 verification (`docs/WIREFRAME_FIDELITY_AUDIT.md` → Correction section, commit `7a6f0a1`).
+
+#### Decision
+
+The Enigmatic app **standardises the "III-fast" rotor convention**: in the
+signal-order pipeline (slot 0 = fastest, first rotor the signal meets), the
+classic Enigma I arrangement is **[III (fast), II (middle), I (slow)]** — i.e.
+physically, rotor I sits in the right-hand (fast) slot only under the opposite
+convention; this codebase names the fast slot's classic wiring "III".
+
+Concretely, the following are aligned on III-fast and must stay aligned:
+
+- `ConfigurationCatalog.EnigmaIWehrmacht()` — stages listed III → II → I
+  (signal order), labelled "(fast)"/"(middle)"/"(slow)" accordingly.
+- `ConfigurationViewModel` defaults — `FastRotor = "III"`, `SlowRotor = "I"`.
+- `ConfigurationView.axaml` rotor cards — BLATT I — SLOW … BLATT III — FAST.
+- `SteppingEngineTests` / `SimulatorTests` "classic" arrangements.
+- `VariantCatalogTests.EnigmaI_Definition_Loads_To_The_Golden_Vector` —
+  `AAAAA → BDZGO`.
+
+#### Rationale
+
+1. **Walzenlage is a historical convention, not a fact.** The daily German key
+   sheet prescribed rotor placement each day; there was no fixed "historical
+   default" making rotor I unambiguously the fast rotor. Any teaching claim of
+   the form "Rotor I is historically FAST" is therefore unsupportable.
+2. **The golden vector depends on the convention.** Cross-verified against the
+   independent PyEnigma reference library and a throwaway probe on
+   `EnigmaNG.Models`: fast rotor = I yields `FTZMG`; fast rotor = III yields
+   `BDZGO`. The canonical, widely-reproduced test vector `AAAAA → BDZG…`
+   corresponds to **III in the fast slot**, which is the arrangement this
+   codebase's oracle-verified tests pin.
+3. **Engine physics is independent of the convention.** German Wikipedia
+   (*Enigma Maschine → Funktion*) confirms the current enters the right-hand
+   (fast) rotor first, traverses right → middle → left, reflects and returns —
+   matching `MachinePipeline`'s documented "slot 0 = fastest" contract. Only
+   the *naming* of which classic wiring occupies the fast slot is conventional.
+4. **Flipping to the wireframe's I-fast labelling would regress verified
+   behaviour** (golden vector + oracle trace alignment) for zero technical gain.
+
+#### Consequences / follow-ups
+
+- Wireframe 03's "SLOT 1 — FAST = ROTOR I" labels use the opposite convention;
+  recommend amending the wireframe (or annotating it) rather than changing UI.
+- Any future rotor-order UI work must keep catalog, VM defaults, XAML labels and
+  tests on the same convention (see audit Correction section for the evidence
+  trail).
+
+### Shell nav grouping: History + Live Model under Hardware (wireframe gap #4)
+
+**Author:** Jordan (Senior Software Engineer)
+**Date:** 2026-12-23
+**Branch:** feature/ai-app-gen
+
+#### Context
+
+`src\Software\GUI_App\docs\WIREFRAME_FIDELITY_AUDIT.md` gap #4 flagged a structural
+nav deviation: the app nested History and Live Model under **Educational**, while the
+wireframes group them under **HARDWARE**.
+
+Wireframe evidence (design\Software\GUI_App\Wireframes\):
+
+- `00-app-navigation-flow.drawio` — HARDWARE section (`nav-hw-hist`, `nav-hw-cfg`,
+  `nav-hw-lm`) contains **History, Configuration, Live Model**; EDUCATIONAL
+  (`nav-edu-tl`, `nav-edu-map`, `nav-edu-prof`, `nav-edu-cfgs`) contains **Timeline,
+  Map, Profiles, Configurations**. Note `nav-hw-sub-note`: "Nav rail shows saved
+  configs: Custom, Enigma I, M4, TypeX…".
+- `00-app-shell.drawio` — expanded Hardware sub-nav lists `Custom...`, a separator,
+  then saved configs (`Enigma I — Wehrmacht`, `Enigma M4 — Kriegsmarine`,
+  `TypeX — RAF`, `SIGABA — US Army/Navy`, "…scroll for more"); tab row confirms the
+  Hardware grouping (History | Configuration | Live Model).
+- `02-hardware-history.drawio` — diagram name "Hardware — History", tab row
+  History | … | Live Model.
+
+#### Decision
+
+Follow the wireframes (owner's standing directive: "everything matches the wireframes
+as closely as possible"):
+
+1. **Hardware** rail section now contains History, Configuration (+ Custom…), Live
+   Model, plus the saved-configurations list from the same catalog data source the
+   educational Configurations slice uses (`ConfigurationsViewModel.Configurations`).
+2. **Educational** keeps Timeline, Map, Profiles, Configurations.
+3. Selecting a saved configuration opens Hardware Configuration with that definition
+   loaded (reuses the existing educational → hardware "Set as Current Configuration"
+   handoff flow). Machines whose wiring is not in the content library yet (TypeX,
+   SIGABA, NEMA, descriptive entries) stay **listed but disabled** with an explanatory
+   tooltip — honest labelling until their wirings are modelled.
+4. The Hardware section header stays enabled in No-Hardware mode (History and Live
+   Model remain educational-only-available per the existing contract); only
+   Configuration and the saved-config list gate on hardware detection.
+5. Collapsed-rail flyouts mirror the new grouping.
+
+#### Consequences
+
+- `ShellViewModel`: section-expansion routing in `Navigate`, `HardwareSubNavVisible`
+  no longer gated on hardware, new `SavedConfigurations` /
+  `SavedConfigurationItem` / `OpenSavedConfiguration`.
+- `MainWindow.axaml(.cs)`: regrouped Hardware/Educational flyouts and sub-navs,
+  saved-config `ItemsControl`s, `OnNavSavedConfig` handler.
+- `RailFlyoutTests.cs`: updated counts/flow, new grouping + saved-config tests.
+- Header titles for History/Live Model left as-is (out of gap #4 scope; wireframe 02
+  shows a dynamic "Hardware — <machine>" title which belongs with the History
+  technical-section work, gap #2).
+
 ## Governance
 
 - All meaningful changes require team consensus
