@@ -156,30 +156,25 @@ public sealed class TimelineFidelityTests
             // Low zoom: plain dots (single-element marker stacks).
             vm.PixelsPerYear = TimelineViewModel.MinPixelsPerYear;
             Dispatcher.UIThread.RunJobs();
-            var lowMarkers = view.GetLogicalDescendants()
-                .OfType<Button>()
-                .Where(b => b.Content is StackPanel)
-                .ToList();
+            var lowMarkers = MarkerStacks();
             Assert.NotEmpty(lowMarkers);
-            Assert.All(lowMarkers, m => Assert.Single(((StackPanel)m.Content).Children));
+            Assert.All(lowMarkers, stack => Assert.Single(stack.Children));
 
             // Mid zoom: year label + stem + dot.
             vm.PixelsPerYear = 30;
             Dispatcher.UIThread.RunJobs();
-            var midMarkers = view.GetLogicalDescendants()
-                .OfType<Button>()
-                .Where(b => b.Content is StackPanel)
-                .ToList();
-            Assert.All(midMarkers, m => Assert.Equal(3, ((StackPanel)m.Content).Children.Count));
+            Assert.All(MarkerStacks(), stack => Assert.Equal(3, stack.Children.Count));
 
             // Card zoom (>= 60 px/yr): the title joins the marker.
             vm.PixelsPerYear = 70;
             Dispatcher.UIThread.RunJobs();
-            var cardMarkers = view.GetLogicalDescendants()
-                .OfType<Button>()
-                .Where(b => b.Content is StackPanel)
-                .ToList();
-            Assert.All(cardMarkers, m => Assert.Equal(4, ((StackPanel)m.Content).Children.Count));
+            Assert.All(MarkerStacks(), stack => Assert.Equal(4, stack.Children.Count));
+
+            IEnumerable<StackPanel> MarkerStacks() =>
+                view.GetLogicalDescendants()
+                    .OfType<Button>()
+                    .Select(b => b.Content as StackPanel)
+                    .OfType<StackPanel>();
         }
         finally
         {

@@ -133,7 +133,7 @@ public sealed class DashboardFidelityTests
 
         // Initial stand-in entries: 3 entries → 2 left, 1 right.
         Assert.Equal(2, vm.ActivityLeft.Count);
-        Assert.Equal(1, vm.ActivityRight.Count);
+        Assert.Single(vm.ActivityRight);
         Assert.Equal(vm.ActivityEntries.Count, vm.ActivityLeft.Count + vm.ActivityRight.Count);
 
         for (var i = 0; i < 5; i++)
@@ -200,7 +200,9 @@ public sealed class DashboardFidelityTests
         public Task<bool> ProbeAsync(CancellationToken cancellationToken = default) => Task.FromResult(false);
 
         public Task<HardwareStatus?> GetStatusAsync(CancellationToken cancellationToken = default) =>
-            Task.FromResult<HardwareStatus?>(new HardwareStatus(false, [], null, IsSimulated: false));
+            // FirmwareVersion is non-nullable on the wire contract; the dashboard never
+            // reads it, so keep the null payload but silence the nullable literal warning.
+            Task.FromResult<HardwareStatus?>(new HardwareStatus(false, [], null!, IsSimulated: false));
 
         public Task<IReadOnlyList<TelemetryReading>> GetTelemetryAsync(CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyList<TelemetryReading>>(Array.Empty<TelemetryReading>());
