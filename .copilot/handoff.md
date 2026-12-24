@@ -7,6 +7,22 @@ keep near the design docs but is **not** itself a source of design truth.
 
 ## ⏭️ Next Session — Start Here
 
+**2026-12-24 - checkpoint 227.** Follow `.copilot\SESSION_START.md`, then read the current section
+of `.copilot\plan.md` and `.copilot\checkpoints\227-squad-routed-rebuild-arc.md`. The owner's GUI
+rebuild brief on `feature/ai-app-gen` is being executed by the Squad team as bounded parallel
+assignments in one shared worktree (deadline 2026-12-30 09:00 UTC, local commits only). Latest
+state: TinyFFR 3D port with 2D fallback, per-OS build split (`EnigmaNG.App` core + thin
+`EnigmaNG.Desktop` head), map geography/theatre/clustering, wireframe-fidelity rounds (dark-text
+sweep, rail flyouts, timeline, dashboard), hardware config-apply + fault simulation, educational
+Topics in-app, review rounds 1–4 merged. Suite green: Models 70 / UI 88 / Integration 22; UI
+project 0 warnings. Remaining: packaging-gate round (screenshots/Velopack/Doxygen), dashboard
+fault surface (in flight), review round 5 (in flight), folder-rename fast-follow, optional globe
+stretch. **Shared-worktree rule:** commit with explicit pathspecs (`git commit -- <paths>`),
+never `git add -A`; do not leave files staged across long intervals; report (don't fix)
+out-of-scope build breakage.
+
+### Prior handoff (2026-12-22 - checkpoint 210)
+
 **2026-12-22 - checkpoint 210.** Follow `.copilot\SESSION_START.md`, then read the current section
 of `.copilot\plan.md` and `.copilot\checkpoints\210-strata-0189-launcher-fixes-local-session-ready.md`.
 The local AI launchers are FIXED and proven end to end (do NOT redo or re-test them from a local

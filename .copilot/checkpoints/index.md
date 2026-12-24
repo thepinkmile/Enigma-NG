@@ -231,3 +231,4 @@ Checkpoints are listed in chronological order. Checkpoint 1 is the oldest, highe
 | 224 | Polish + platform verification (rounds 41–45) | 224-polish-and-platform-verification.md |
 | 225 | Refactors, CLI help, platform checks (rounds 46–49) | 225-refactors-and-cli.md |
 | 226 | Content expansion: Rowlett + Hebern (rounds 50–52) | 226-content-expansion.md |
+| 227 | Squad-routed rebuild arc: TinyFFR port, map/theatre, fidelity rounds, Topics in-app, per-OS build split | 227-squad-routed-rebuild-arc.md |
