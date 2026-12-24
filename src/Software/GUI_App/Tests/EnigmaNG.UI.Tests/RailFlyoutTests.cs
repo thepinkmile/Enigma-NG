@@ -288,7 +288,7 @@ public class RailFlyoutTests
 
             Click(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutHistory"));
             Assert.Equal(SliceId.History, shell.ActiveSlice);
-            Assert.Equal("History", shell.HeaderTitle);
+            Assert.Equal("Hardware — History", shell.HeaderTitle);
             Assert.False(hardwareFlyout.IsOpen);
 
             // Hardware flyout → Configuration (available because hardware is detected).

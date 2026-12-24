@@ -243,9 +243,11 @@ public sealed partial class ShellViewModel : ObservableObject
         (HeaderTitle, HeaderTagline) = slice switch
         {
             SliceId.Dashboard => ("Dashboard", "System power, telemetry and hardware status"),
-            SliceId.History => ("History", "Machine dossiers — wiring, rotor specifications and references"),
+            // "Hardware — …" header prefix per wireframe 02-hardware-history /
+            // 04-hardware-live-model (History and Live Model live under Hardware).
+            SliceId.History => ("Hardware — History", "Machine dossiers — wiring, rotor specifications and references"),
             SliceId.Configuration => ("Hardware — Configuration", "Configure rotors, plugboard and reflector for your Enigmatic build"),
-            SliceId.LiveModel => ("Live Model", "Interactive Enigma simulator — mirrors the machine when connected"),
+            SliceId.LiveModel => ("Hardware — Live Model", "Interactive Enigma simulator — mirrors the machine when connected"),
             SliceId.Timeline => ("Educational — Timeline", "The history of cipher machines, era by era"),
             SliceId.Map => ("Educational — Map", "Where the machines were built, used and broken"),
             SliceId.Profiles => ("Educational — Profiles", "The people and operators behind the machines"),

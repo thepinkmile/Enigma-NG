@@ -118,13 +118,13 @@ public class SmokeUiTests
         // No-Hardware mode too.
         shell.Navigate(SliceId.History);
         Assert.Equal(SliceId.History, shell.ActiveSlice);
-        Assert.Equal("History", shell.HeaderTitle);
+        Assert.Equal("Hardware — History", shell.HeaderTitle);
 
         // Live Model runs the pure software model in No-Hardware mode (the owner's
         // exploded-view / signal-path visualisation target), so it stays available.
         shell.Navigate(SliceId.LiveModel);
         Assert.Equal(SliceId.LiveModel, shell.ActiveSlice);
-        Assert.Equal("Live Model", shell.HeaderTitle);
+        Assert.Equal("Hardware — Live Model", shell.HeaderTitle);
 
         // Educational slices stay available in No-Hardware mode.
         shell.Navigate(SliceId.Timeline);
