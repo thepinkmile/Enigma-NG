@@ -1,0 +1,555 @@
+{
+  "topics": [
+    {
+      "id": "allied-rotor-machines-typex-sigaba",
+      "title": "Typex and SIGABA — The Allied Rotor Machines That Were Never Broken",
+      "summary": "Topic study: the British Typex and American SIGABA — rotor cipher machines developed independently of Enigma's lineage, never broken by the Axis, and the interoperability adapter (CCM) that let the Anglo-American alliance run both",
+      "when": "1936–1950s",
+      "where": "United Kingdom and Commonwealth; United States",
+      "related": [
+        {
+          "label": "TypeX machine configuration",
+          "target": "typex",
+          "kind": "configuration"
+        },
+        {
+          "label": "SIGABA configuration",
+          "target": "sigaba",
+          "kind": "configuration"
+        },
+        {
+          "label": "Combined Cipher Machine",
+          "target": "combined-cipher-machine",
+          "kind": "configuration"
+        },
+        {
+          "label": "TypeX enters service",
+          "target": "typex-enters-service-1937",
+          "kind": "timeline"
+        },
+        {
+          "label": "SIGABA enters service",
+          "target": "sigaba-enters-service-1941",
+          "kind": "timeline"
+        },
+        {
+          "label": "Frank Rowlett",
+          "target": "frank-rowlett",
+          "kind": "profile"
+        },
+        {
+          "label": "William Friedman",
+          "target": "william-friedman",
+          "kind": "profile"
+        }
+      ],
+      "image": "typex-machine.jpg",
+      "imageCaption": "Typex machine (representative)",
+      "sections": [
+        {
+          "heading": "Why the Allies Built Their Own",
+          "paragraphs": [
+            "Once Poland and Britain had broken military Enigma's wiring, the Allies faced a choice: copy the German machine, or build something better. Both paths were taken — British and French workshops produced working Enigma clones for crib-running — but the services also fielded machines of their own design. Neither Typex nor SIGABA was ever broken by the Axis powers, and no confirmed capture of either in working condition with current keys is known."
+          ]
+        },
+        {
+          "heading": "Typex — The British Machine",
+          "paragraphs": [
+            "Typex grew out of pre-war work connecting cipher machinery to the teleprinter networks that carried government and military traffic; it entered RAF service in early 1937 (Mark I). Its design shared the rotor-and- plugboard family resemblance with Enigma — the German press and Allied intelligence often described it loosely as \"an Enigma\" — but diverged in the details that mattered:",
+            "• No reflector. Typex's stepping and exit circuitry differ from Enigma's;",
+            "the machine is not enciphered by the no-self-encipherment property that handed the Poles their first insight.",
+            "• Multiple independent rotor wirings with stop-pin arrangements that gave a",
+            "far larger key space than the three-rotor military Enigma.",
+            "• Lamp banks and test keys letting operators verify settings — a practical",
+            "answer to the setup errors that plagued Enigma nets.",
+            "• Later marks added plugboard stages and grew rotor counts through the war",
+            "(Marks I–VI across the period).",
+            "Typex became the workhorse of imperial communications: British forces, the Commonwealth, and the diplomatic service ran their most sensitive traffic on it, and American officers attached to the Allied cause trained on and exchanged keying with it. Machine details for this project: configurations/typex.md."
+          ]
+        },
+        {
+          "heading": "SIGABA — The American Machine",
+          "paragraphs": [
+            "SIGABA (ECM Mark II; the Navy's equivalent designation followed Army development) was the Signal Intelligence Service's answer to the problem of protecting Washington's most sensitive traffic against the cryptanalytic pressure the Japanese had shown against PURPLE. Under William Friedman's Signal Intelligence Service — with Frank Rowlett among the designers — the machine reached an unusual complexity:",
+            "• Fifteen rotor cylinders: ten cipher wheels, five enciphering wheels, and",
+            "reflector-like cycling stages whose interaction made the stepping effectively non-capturable — irregular cycling driven by star-wheels, so that the stepping sequence could not be predicted or recreated from captured gear.",
+            "• No reflector path of the Enigma kind, and no letter-fixed property to exploit.",
+            "• Adopted for joint Army–Navy service in 1940–41 and used throughout the",
+            "war for diplomatic and high-value military traffic; the PURPLE break and the \"Magic\" intercept programme ran alongside it, not on it.",
+            "Machine details: configurations/sigaba.md."
+          ]
+        },
+        {
+          "heading": "The Combined Cipher Machine",
+          "paragraphs": [
+            "Anglo-American operational overlap produced the **Combined Cipher Machine (CCM)** — an adapter that let a Typex and a SIGABA (and, in some accounts, other allied machines) exchange enciphered traffic without shared keys, so that Washington and London could talk in depth without exposing either machine's native keying. It is the clearest hardware symbol of the intelligence alliance that Ultra and Magic fed. Details: configurations/combined-cipher-machine.md."
+          ]
+        },
+        {
+          "heading": "Assessment",
+          "paragraphs": [
+            "The Axis never read Typex or SIGABA traffic at the scale — or perhaps at all — that Enigma traffic was read by the Allies. Both machines traded Enigma's portability and simplicity for key space and stepping irregularity, and the wartime traffic volumes they carried (commonwealth command, US diplomatic and theatre traffic) make them the strongest evidence that the family of rotor machines could be made operationally secure — if the procedure and the engineering allowed it."
+          ]
+        }
+      ],
+      "sources": [
+        "• Wikipedia: Typex — https://en.wikipedia.org/wiki/Typex (CC BY-SA 4.0)",
+        "• Wikipedia: SIGABA — https://en.wikipedia.org/wiki/SIGABA (CC BY-SA 4.0)",
+        "• NSA Cryptologic Museum / SIGABA: A History and Statistical Analysis lineage of published NSA histories (copyright; cited by title only)",
+        "• Deavours, Cipher A., and Kruh, Louis, Machine Cryptography and Modern Cryptanalysis (Artech House, 1985) (copyright; cited)",
+        "• Bletchley Park Trust — https://www.bletchleypark.org.uk/ (factual reference)"
+      ]
+    },
+    {
+      "id": "bletchley-park-and-gccs",
+      "title": "Bletchley Park and GC&CS — The British Codebreaking Enterprise",
+      "summary": "Topic study: the organisation behind British signals intelligence from 1919 to 1946 — Government Code and Cypher School (GC&CS), its move to Bletchley Park (\"Station X\"), its hut structure, its workforce, and its post-war transformation into GCHQ",
+      "when": "1919–1946 (with legacy to the present day)",
+      "where": "London (Broadway Buildings) → Bletchley Park, Buckinghamshire, England (51.9975°N, 0.7406°W); post-war: Eastcote, Middlesex",
+      "related": [
+        {
+          "label": "Bletchley Park established",
+          "target": "bletchley-park-1939",
+          "kind": "timeline"
+        },
+        {
+          "label": "GC&CS becomes GCHQ",
+          "target": "gccs-becomes-gchq-1946",
+          "kind": "timeline"
+        },
+        {
+          "label": "Alastair Denniston",
+          "target": "alastair-denniston",
+          "kind": "profile"
+        },
+        {
+          "label": "Edward Travis",
+          "target": "edward-travis",
+          "kind": "profile"
+        },
+        {
+          "label": "Alan Turing",
+          "target": "alan-turing",
+          "kind": "profile"
+        },
+        {
+          "label": "Ultra declassified",
+          "target": "ultra-declassification-1974",
+          "kind": "timeline"
+        }
+      ],
+      "image": "bletchley-park-mansion.jpg",
+      "imageCaption": "Bletchley Park mansion — headquarters of GC&CS from 1939 (CC BY-SA)",
+      "sections": [
+        {
+          "heading": "Origins: GC&CS Before Bletchley",
+          "paragraphs": [
+            "The Government Code and Cypher School was founded in January 1919 as a joint committee of the Secret Intelligence Service (MI6) and the General Post Office — the GPO owned the international telegraph infrastructure through which the signals passed, so the two institutions had a shared interest in communications security. Its early years were lean: staff numbered in the dozens, and the section concentrated on Russian diplomatic codes and commercial cipher systems. In the 1920s it moved to Broadway Buildings in Westminster, and its people included the classical scholar Dilly Knox, who would later break Italian naval Enigma."
+          ]
+        },
+        {
+          "heading": "Station X",
+          "paragraphs": [
+            "In August 1939, as war became unavoidable, GC&CS relocated to Bletchley Park — a Victorian mansion and estate in Buckinghamshire, roughly 50 miles north of London, acquired as an emergency signals-intelligence base. The site was codenamed Station X (the tenth in a series of MI6 properties). The move put the school on the main Oxford–Cambridge rail line — crucial for the academic recruitment that followed — and adjacent to Post Office trunk telecommunications links.",
+            "By 1945 the establishment had grown from roughly 150 staff to over 10,000, the great majority of them women serving in the WRNS, ATS and WAAF. The site operated under the Official Secrets Act with a loyalty risk classification system: even staff cleared to work on Enigma could not always read the decrypts derived from them (\"need to know\" was enforced section by section)."
+          ]
+        },
+        {
+          "heading": "The Huts",
+          "paragraphs": [
+            "Work was organised into huts and sections. The core wartime structure:",
+            "The physical layout enforced security: Hut 6 and Hut 8 sat apart from the translation huts, and the Bombe huts (which housed the most sensitive machinery) had restricted access."
+          ]
+        },
+        {
+          "heading": "Leadership and the 1942 Change",
+          "paragraphs": [
+            "Alastair Denniston, the school's director throughout the relocation, was replaced in early 1942 by Edward Travis, a career Post Office engineer, after Hut 6 leaders (Turing, Welchman, Alexander and Milner-Barry) delivered their famous memorandum — the \"Geese letter\" — complaining that administrative leadership was throttling cryptanalytic output. The change accelerated Bletchley's industrial expansion: more Bombes, more huts, more operators, and closer integration with the US Army's Signal Intelligence Service, whose officers worked at Bletchley from 1940 until the US entry into the war in December 1941."
+          ]
+        },
+        {
+          "heading": "Ultra and Its Distribution",
+          "paragraphs": [
+            "Decrypts derived from broken ciphers were classified ULTRA (a term coined in 1941 to cover signals intelligence broadly). Distribution was tightly controlled: selected decrypts went to Churchill via the \"Ultra\" secretarial channel, to the Joint Intelligence Sub-Committee, and to field commanders under strict rules. Historians continue to debate how much the intelligence changed operational decisions — the official history (Hinsley) and later work such as Michael Howard's argue for direct battlefield influence at points like Matapan and the U-boat war, while others stress the intelligence war's cumulative value. The Bletchley Park Trust's education service presents both sides."
+          ]
+        },
+        {
+          "heading": "Secrecy, Forgetting, and Return",
+          "paragraphs": [
+            "The secret held for nearly thirty years. When Winterbotham's The Ultra Secret appeared in 1974 the wartime work became public, and veterans who had told no one — not wives, not children — saw their life's work acknowledged. Bletchley Park itself fell into decay in the 1980s until a volunteer restoration campaign, now the Bletchley Park Trust, rebuilt the huts and opened the site as a museum and research centre. GC&CS itself became GCHQ in 1946, moving to Eastcote and later Cheltenham."
+          ]
+        }
+      ],
+      "sources": [
+        "• Wikipedia: Bletchley Park — https://en.wikipedia.org/wiki/Bletchley_Park (CC BY-SA 4.0)",
+        "• Wikipedia: Government Communications Headquarters — https://en.wikipedia.org/wiki/Government_Communications_Headquarters (CC BY-SA 4.0)",
+        "• Bletchley Park Trust (museum and education charity) — https://www.bletchleypark.org.uk/ (site content © Trust; used as factual reference)",
+        "• Hinsley, F.H. et al., British Intelligence in the Second World War, 5 vols (HMSO, 1979–2002) — official history (Crown Copyright; cited, not quoted)",
+        "• Smith, Michael, Station X: The Codebreakers of Bletchley Park (Channel 4 Books, 1998) (copyright; cited)",
+        "• Roberts, David, The Enigma Files (Sidgwick & Jackson, 1980) (copyright; cited)"
+      ]
+    },
+    {
+      "id": "enigma-in-operational-use",
+      "title": "Enigma in Operational Use — Keys, Shuffles, and the Wars Around the Machine",
+      "summary": "Topic study: how the German services actually ran Enigma day to day — daily key sheets, the periodic \"shuffle\" changes, the U-boat war's procedures and the captures that exposed them, the M4 blackout, and the cipher-security arrangements around D-Day deception",
+      "when": "1926–1945",
+      "where": "Germany and occupied Europe; Atlantic U-boat patrol lines; Western Europe (1944)",
+      "related": [
+        {
+          "label": "Enigma I",
+          "target": "enigma-i-Wehrmacht",
+          "kind": "configuration"
+        },
+        {
+          "label": "Enigma M3/M4",
+          "target": "enigma-m4-naval",
+          "kind": "configuration"
+        },
+        {
+          "label": "U-110 capture",
+          "target": "u110-capture-1941",
+          "kind": "timeline"
+        },
+        {
+          "label": "U-559 capture",
+          "target": "u559-capture-1942",
+          "kind": "timeline"
+        },
+        {
+          "label": "M4 blackout",
+          "target": "m4-blackout-1942",
+          "kind": "timeline"
+        },
+        {
+          "label": "D-Day and Fortitude",
+          "target": "dday-1944",
+          "kind": "timeline"
+        },
+        {
+          "label": "Abwehr Enigma broken",
+          "target": "abwehr-enigma-broken-1941",
+          "kind": "timeline"
+        }
+      ],
+      "image": null,
+      "imageCaption": null,
+      "sections": [
+        {
+          "heading": "The Daily Key — M-Blocks, Ring Settings, and Plugboards",
+          "paragraphs": [
+            "An Enigma message was only as secure as its day's key. Each operator worked from a key sheet issued for a defined period (typically a month, with daily sub-keys). The key specified:",
+            "• the rotor order (three of the available rotors, in order),",
+            "• each rotor's ring setting (Ringierung) — an offset that decoupled the",
+            "rotor's internal wiring from the alphabet drum,",
+            "• the plugboard (Steckerbrett) wiring — typically 10 letter pairs swapped",
+            "before and after the rotors, and",
+            "• the day's indicator procedure for setting the machines' start position",
+            "(Grundstellung) for each message.",
+            "Messages were normally enciphered twice (double encipherment): the message was run through the machine, and then the result was run through again with the next indicator settings. This doubled the work and was meant to defeat traffic analysis — but it also produced the repeated indicator patterns that first handed Rejewski the Polish breakthrough."
+          ]
+        },
+        {
+          "heading": "\"Shuffles\" — The Rhythm of Key Changes",
+          "paragraphs": [
+            "The Allied cryptanalysts' literature speaks of shuffles: the scheduled changes of ring settings, plugboard wirings and rotor orders that reset each network's keys at day, week or month boundaries. Every shuffle changed the security landscape; every missed or rushed change created the anomalies — repeated letters, predictable indicators — that cribs and bombes fed on. Two shuffles reshaped the intelligence war:",
+            "• The captures of U-110 (May 1941) and U-559 (October 1942) handed",
+            "Hut 8 the current U-boat key documents and procedures outright. U-110's materials let British readers back into the shortened naval signal procedure; U-559's codebooks — at the cost of Fasson's and Grazier's lives — supplied the February 1942 Shark keys Hut 8 had not had since the M4 blackout began.",
+            "• The move to the four-rotor M4 for U-boats on 1 February 1942, paired",
+            "with the four-encipherment procedure, blacked out Atlantic U-boat intelligence for most of 1942 — the deepest crisis of the war for Hut 8."
+          ]
+        },
+        {
+          "heading": "The U-Boat War's Procedure",
+          "paragraphs": [
+            "U-boat radio discipline shaped what the codebreakers saw. Weather and supply reports travelled as short signals — brief, formulaic messages whose repetitive structure was ideal crib material when the current keys were known. The Kriegsmarine periodically tightened procedure (shorter signals, one-time Spilltag keys for special traffic), and each tightening forced Hut 8 to re-solve the puzzle. The human factor mattered as much as the machines: the same captures that yielded key documents came from boarding actions in which Royal Navy volunteers went into the water under fire."
+          ]
+        },
+        {
+          "heading": "Deception and Cipher Security, 1944",
+          "paragraphs": [
+            "By 1944 the security argument had come full circle: the Allies now had to protect their own Enigma-era traffic while running the greatest deception in history. Operation Bodyguard — the overall plan to convince Germany that the invasion of Europe would come at Pas-de-Calais (Fortitude North) and not Normandy (Fortitude South) — required that the fabricated reinforcement traffic conveyed through the Double-C system not be decrypted by the Germans, and that real plans be kept out of Ultra's reach where deception depended on secrecy. Published Ultra histories describe dedicated cipher arrangements devised for this purpose — the protection systems usually referred to as Mammoth and Biggram — separate key structures under which the deception traffic was enciphered so that a German reader of normal networks could not reconstruct it. (These arrangements are documented in the print Ultra literature — Sebag- Montefiore and Welchman below — rather than in released files, and the details remain thinly sourced; treat specifics with caution.) What is well documented is the discipline around it: Hut 6's analysis of German reaction to Fortitude traffic — the \"Q-branch\" interest in the fake Fourth Army — was itself read as confirmation that the deception was working."
+          ]
+        },
+        {
+          "heading": "Other Theatres, Same Machine",
+          "paragraphs": [
+            "The same key-sheet discipline ran across every German user:",
+            "• Luftwaffe networks — broken regularly from May 1940 (the \"Red\" key era),",
+            "giving Bomber Command and the desert air war a steady Ultra diet.",
+            "• Abwehr used a plugboard-less G-Enigma; when Knox broke it in December",
+            "1941, the Double-C system's traffic with turned agents became readable — the ISOS decrypts that fed the controls on German double agents in Britain.",
+            "• Italians and Spaniards ran commercial variants; the Spanish Civil War",
+            "break (Knox, 1937) and the Italian naval break (Matapan, 1941) both turned on the absence of a plugboard."
+          ]
+        },
+        {
+          "heading": "Why Enigma Failed Operators, Not Mathematics",
+          "paragraphs": [
+            "Enigma's design choices — the reflector's no-self-encipherment property, the tedium that bred procedural shortcuts, the indicator repeats, the reliance on discipline across thousands of operators — created the attack surface. The operational record suggests the machine was rarely broken by a single brilliant insight alone; it stayed broken because German procedure kept generating the same exploitable patterns, and because Allied organisation (cribs, bombes, banburismus, statistical sections) industrialised the search for them."
+          ]
+        }
+      ],
+      "sources": [
+        "• Wikipedia: Enigma machine — https://en.wikipedia.org/wiki/Enigma_machine (CC BY-SA 4.0)",
+        "• Wikipedia: Cryptanalysis of the Enigma — https://en.wikipedia.org/wiki/Cryptanalysis_of_the_Enigma (CC BY-SA 4.0)",
+        "• Wikipedia: Operation Bodyguard — https://en.wikipedia.org/wiki/Operation_Bodyguard (CC BY-SA 4.0)",
+        "• Sebag-Montefiore, Hugh, Enigma: The Battle for the Code (Weidenfeld & Nicolson, 2000) — includes the Bodyguard cipher-protection arrangements (copyright; cited)",
+        "• Welchman, Gordon, The Hut Six Story: Breaking the Enigma Codes (McGraw-Hill, 1982) (copyright; cited)",
+        "• Bletchley Park Trust — https://www.bletchleypark.org.uk/ (factual reference)",
+        "• Topologika (Enigma study group) — https://www.topologika.org.uk/ (factual reference)"
+      ]
+    },
+    {
+      "id": "hebern-lineage-and-esa",
+      "title": "The Hebern Lineage — From ECVM to ESA and the American Rotor Tradition",
+      "summary": "Topic study: Edward Hebern's rotor-machine invention and the American machine tradition it seeded — the Navy's ECVMs, the commercial struggles of Hebern Electric Code, the post-war ESA-branded successors, and the Stecker-free Stepping line (Secor, NL/SS) that carried his ideas into the Cold War",
+      "when": "1917–1960s",
+      "where": "Oakland and San Francisco, California; Washington, D.C.",
+      "related": [
+        {
+          "label": "Hebern rotor patents",
+          "target": "hebern-rotor-1921",
+          "kind": "timeline"
+        },
+        {
+          "label": "Edward Hebern",
+          "target": "edward-hebern",
+          "kind": "profile"
+        },
+        {
+          "label": "William Friedman",
+          "target": "william-friedman",
+          "kind": "profile"
+        },
+        {
+          "label": "SIGABA",
+          "target": "sigaba",
+          "kind": "configuration"
+        }
+      ],
+      "image": "enigma-rotor-stack.jpg",
+      "imageCaption": "Enigma rotor stack for comparison — the American machines shared the stepping idea, not the wiring",
+      "sections": [
+        {
+          "heading": "The Invention (1917–1921)",
+          "paragraphs": [
+            "Edward Hebern, a California telephone engineer, conceived the idea of an electromechanical rotor cipher machine in 1917 — the first such machine, predating Scherbius's Enigma patent by a year. His key insight was a **keyboard- to-lamp rotor permutation**: keying a letter lit a lamp through a stepping rotor stack, and the machine enciphered both ways (no reflector). Hebern received US Patent 1,392,305 in 1921 — the founding patent of the entire American rotor-machine tradition, and the subject of the timeline entry Hebern patents the first rotor cipher machine."
+          ]
+        },
+        {
+          "heading": "The Navy's ECVMs (1920s–1930s)",
+          "paragraphs": [
+            "The US Navy saw immediate value. Hebern's design became the basis of the Navy's Enemy Code and Cipher Machine (ECVM) series through the 1920s — among the first government rotor machines anywhere. The Navy's cryptologic establishment of the period (Friedman's circle, and the Navy's own codebreakers such as Agnes Meyer Driscoll) worked in an ecosystem where machine ciphers and their weaknesses evolved together. Hebern's commercial company, **Hebern Electric Code, Inc.**, pursued civilian and military sales through the 1920s and 1930s, including litigation-era competition with the Army's own cipher-machine programmes."
+          ]
+        },
+        {
+          "heading": "Post-War Successors and the ESA Name",
+          "paragraphs": [
+            "Hebern's firm continued building rotor machines after the war under the ESA branding — the acronym's expansion varies between secondary sources, so this library cites the machines rather than the expanded name. The ESA line carried Hebern's stepping concepts into the late 1940s and early 1950s commercial and government market, alongside the machines that would become the Secor and then the NL/SS series developed through North American aviation interests. The scholarly account in Deavours & Kruh (1985) traces this lineage — Hebern → ESA → Secor → NL/SS — as the continuous American rotor tradition running parallel to (and technically distinct from) the SIGABA line."
+          ]
+        },
+        {
+          "heading": "Why the Lineage Matters to This Project",
+          "paragraphs": [
+            "Three reasons the Hebern tradition earns its place beside Enigma in an educational machine simulator:",
+            "1. Priority: the electromechanical rotor cipher was invented in California before Berlin. Telling the Enigma story without Hebern inverts the chronology. 2. Design contrast: Hebern's no-reflector, keyboard-to-lamp architecture is the clearest comparison point for teaching why Enigma's reflector choice created its fatal symmetry (a letter never enciphers to itself). 3. Institutional contrast: where Enigma was a commercial machine conscripted into military service, the Hebern line grew inside government procurement — Navy ECVMs, Army programmes, Cold War contractors — a pattern that repeats through SIGABA and beyond."
+          ]
+        }
+      ],
+      "sources": [
+        "• Wikipedia: Hebern rotor machine — https://en.wikipedia.org/wiki/Hebern_rotor_machine (CC BY-SA 4.0)",
+        "• Wikipedia: Edward Hebern — https://en.wikipedia.org/wiki/Edward_Hebern (CC BY-SA 4.0)",
+        "• Deavours, Cipher A., and Kruh, Louis, Machine Cryptography and Modern Cryptanalysis (Artech House, 1985) — standard technical history including the Hebern→Secor→NL/SS lineage (copyright; cited)",
+        "• Crypto Museum (machine histories and photographs) — https://www.cryptomuseum.com/ (site content © Crypto Museum; used as factual reference)",
+        "• US Patent 1,392,305 (1921) — public-domain patent text, searchable via https://patents.google.com/"
+      ]
+    },
+    {
+      "id": "home-front-and-civilian-context",
+      "title": "The Home Front — Women, Conservation, and Life Inside the Secret",
+      "summary": "Topic study: the civilian context of Britain's codebreaking effort — the women's services that staffed Bletchley Park, how people were recruited and kept secret, and the conservation and austerity campaigns (blackout, rationing, Dig for Victory) that formed the backdrop to Station X",
+      "when": "1939–1945 (with post-war legacy)",
+      "where": "United Kingdom, principally Buckinghamshire and London",
+      "related": [
+        {
+          "label": "Bletchley Park established",
+          "target": "bletchley-park-1939",
+          "kind": "timeline"
+        },
+        {
+          "label": "Alan Turing",
+          "target": "alan-turing",
+          "kind": "profile"
+        },
+        {
+          "label": "Mavis Lever Batey",
+          "target": "mavis-lever-batey",
+          "kind": "profile"
+        },
+        {
+          "label": "Ultra declassified",
+          "target": "ultra-declassification-1974",
+          "kind": "timeline"
+        }
+      ],
+      "image": "bletchley-park-mansion.jpg",
+      "imageCaption": "Bletchley Park mansion at dusk — the estate that became Station X",
+      "sections": [
+        {
+          "heading": "The Women of Station X",
+          "paragraphs": [
+            "The workforce that kept Bletchley Park running was overwhelmingly female — at its peak, several thousand of the estate's ten thousand-plus staff served in the WRNS (Royal Navy), ATS (Army) or WAAF (Air Force). Their roles spanned the whole pipeline:",
+            "• Machine operators — running Bombes, Typex and card indexes through",
+            "twelve-hour shifts in heated huts through winter.",
+            "• Linguists and translators — converting German text into usable",
+            "intelligence in Hut 3 and its annexes; many had read classics or modern languages at university.",
+            "• Clerical and signals staff — routing intercepts, keying, and guarding the",
+            "flow between huts under the need-to-know system.",
+            "• Cryptanalysts — a smaller number, but women such as Mavis Lever",
+            "(later Batey) worked directly on the Enigma problems, including the Italian naval keys behind the Matapan victory."
+          ]
+        },
+        {
+          "heading": "Recruitment: Crosswords, Classics, and Vacations",
+          "paragraphs": [
+            "Recruitment leaned on the assumptions of the day. Mathematicians were sought during Oxford and Cambridge university vacations — the so-called \"Barker's vacations\", after Sam Barker of the Post Office research station who spotted the talent pipeline. The famous Daily Telegraph crossword (set by Dennis de Sola, whom the network's staff nicknamed \"Cryptic\") became a recruiting screen from 1942; classicists were valued for the discipline their papyrology training gave them — Dilly Knox and Mavis Lever both came from Classics. Secrecy shaped even courting: staff were taught to assume they would never explain their work to anyone, including sweethearts and spouses."
+          ]
+        },
+        {
+          "heading": "Life Under the Official Secrets Act",
+          "paragraphs": [
+            "For the staff, daily life was a paradox: work of historic importance conducted in a country house, with tea breaks and dart competitions, under a seal that outlived the war by three decades. Families were told staff worked \"on ciphers\" or nowhere at all. The culture combined class barriers (officers and servants' rooms, WRNS ranks) with intense informal solidarity — the hut newsletters, the crossword clubs, and the shared risk of the U-boat war in the Atlantic that the naval sections lived with."
+          ]
+        },
+        {
+          "heading": "The Backdrop: Blackout, Rationing, Conservation",
+          "paragraphs": [
+            "Station X existed inside a total-war society:",
+            "• Blackout — from September 1939 every window in Britain was masked; the",
+            "same lights-out discipline that protected cities from Luftwaffe night bombing shaped life at Bletchley, where hut lighting and light discipline were themselves security matters.",
+            "• Rationing — from January 1940, food, clothing and fuel were rationed by",
+            "points; the estate kept its own larder and the canteen became a social hub.",
+            "• Dig for Victory — the Ministry of Agriculture's campaign (restarted at",
+            "scale from 1940, with \"Vegetable Victories\" from 1943) turned parks, playing fields and gardens into allotments. Bletchley Park's ornamental grounds and the village plots followed the pattern: the estate grew its own spuds, and the \"victory garden\" became the emblem of a civilian population knitting itself into the logistics of survival.",
+            "• The Women's Land Army — revived in 1939, the WLA put tens of thousands of",
+            "women onto farms, the rural counterpart to the women filling staff jobs everywhere else; the same social current that made a woman Bombe operator unremarkable by 1941."
+          ]
+        },
+        {
+          "heading": "Why It Matters to the Story",
+          "paragraphs": [
+            "The Enigma story is often told as a gallery of solitary geniuses. The home- front record corrects the picture: Ultra was an industrial achievement built on thousands of routine, disciplined, mostly female operators — and it ran inside a society that was itself rationing, digging, and blacked out. When the secret broke in 1974, what the public met was not just Turing's genius but a whole civilian workforce that had never been allowed to mention its existence."
+          ]
+        }
+      ],
+      "sources": [
+        "• Imperial War Museum — https://www.iwm.org.uk/ (WW2 home-front collections; site content © IWM; factual reference)",
+        "• The National Archives (UK) — https://www.nationalarchives.gov.uk/ (wartime records; Crown Copyright; factual reference)",
+        "• Wikipedia: Women's Land Army — https://en.wikipedia.org/wiki/Women%27s_Land_Army (CC BY-SA 4.0)",
+        "• Wikipedia: Dig for Victory — https://en.wikipedia.org/wiki/Dig_for_Victory (CC BY-SA 4.0)",
+        "• Wikipedia: British blackout — https://en.wikipedia.org/wiki/Blackout_in_the_United_Kingdom (CC BY-SA 4.0)",
+        "• Bletchley Park Trust — https://www.bletchleypark.org.uk/ (factual reference)",
+        "• Batey, Mavis, Dilly: The Man Who Broke Enigma (Biteback Publishing, 2009) (copyright; cited)"
+      ]
+    },
+    {
+      "id": "polish-cipher-bureau",
+      "title": "The Polish Cipher Bureau — Where Enigma First Fell",
+      "summary": "Topic study: Poland's Biuro Szyfrów (Cipher Bureau) — the first organisation to break military Enigma (1932), the machine and methods it built to keep it broken (bomba, cyclometer, Zygalski sheets), the German key changes that ended the first window, and the Pyry handover of 1939 that seeded British and French codebreaking",
+      "when": "1919–1945 (breakthrough 1932; handover July 1939)",
+      "where": "Warsaw and Poznań, Poland (52.2297°N, 21.0122°E); handover at Pyry near Warsaw (50.0614°N, 19.8824°E)",
+      "related": [
+        {
+          "label": "Polish break of Enigma",
+          "target": "polish-enigma-break-1932",
+          "kind": "timeline"
+        },
+        {
+          "label": "Pyry conference",
+          "target": "pyry-conference-1939",
+          "kind": "timeline"
+        },
+        {
+          "label": "Marian Rejewski",
+          "target": "marian-rejewski",
+          "kind": "profile"
+        },
+        {
+          "label": "Jerzy Różycki",
+          "target": "jerzy-rozycki",
+          "kind": "profile"
+        },
+        {
+          "label": "Henryk Zygalski",
+          "target": "henryk-zygalski",
+          "kind": "profile"
+        },
+        {
+          "label": "Gustave Bertrand",
+          "target": "gustave-bertrand",
+          "kind": "profile"
+        },
+        {
+          "label": "Zygalski sheets",
+          "target": "enigma-i-Wehrmacht",
+          "kind": "configuration"
+        }
+      ],
+      "image": "enigma-rotor-stack.jpg",
+      "imageCaption": "Enigma rotor stack of the period (representative)",
+      "sections": [
+        {
+          "heading": "The Bureau and Its Chance",
+          "paragraphs": [
+            "Poland's Biuro Szyfrów (Cipher Bureau) was formed in the early 1920s inside the General Staff of the newly independent Second Polish Republic, with a signals-intelligence section (Sections II and b) tasked against Soviet and German traffic. Its extraordinary opportunity came through Hans-Thilo Schmidt (codename \"Asche\"), a German telephone inspector in the cipher administration who sold secrets to French intelligence for years; the documentation reached Paris and, from 1931, Warsaw. Among the treasure was access to material describing how the German military Enigma was set up daily — the raw material from which the Polish breakthrough was built."
+          ]
+        },
+        {
+          "heading": "1932: The Rejewski Breakthrough",
+          "paragraphs": [
+            "In December 1932 the 26-year-old mathematician Marian Rejewski, working in the cipher bureau's German section (BS-4), used permutation theory — a branch of group theory then rarely applied to real ciphers — to reconstruct the wiring of the Enigma's rotor system without ever having seen a machine. His method exploited the fact that the daily indicator procedure repeated letter triples in predictable positions, letting him derive the pairwise rotor permutations from intercepted traffic alone. With Jerzy Różycki and Henryk Zygalski joining the effort, the trio turned a mathematical curiosity into a working intelligence capability."
+          ]
+        },
+        {
+          "heading": "Keeping It Broken: The Polish Machines",
+          "paragraphs": [
+            "Reconstructing the wiring was not enough — the daily keys still had to be found for every message. The bureau responded with tools that were, in effect, the first \"computers\" of cryptanalysis:",
+            "• The cyclometer — a small electro-mechanical device for verifying",
+            "permutations quickly.",
+            "• The bomba kryptologiczna (\"cryptological bombe\", from 1938) — an",
+            "electro-mechanical machine, named for the \"bombka\" (swelling) of its rotating drums, that tested thousands of rotor-order hypotheses per day against cribs. Several bombas were built and operated from a training ground near Warsaw.",
+            "• Zygalski sheets (from 1936, improved through 1938) — perforated sheets",
+            "indexed by message position that revealed the possible rotor starting positions by overlay; a low-tech but reliable method used when bombas were unavailable or overwhelmed."
+          ]
+        },
+        {
+          "heading": "The Door Slams: December 1938",
+          "paragraphs": [
+            "On 1 December 1938 the Germans altered the military Enigma's setup — new rotors and a thinner reflector entering service — and the Polish method lost its purchase. The bureau had for a time read a share of German military traffic; now the window closed. Rejewski later estimated the Bureau had been reading a significant fraction of German military Enigma communications during the window years."
+          ]
+        },
+        {
+          "heading": "Pyry: Handing the Keys to History (July 1939)",
+          "paragraphs": [
+            "With Germany threatening Poland, the French and British military missions asked Warsaw for everything it knew. At the Pyry conference near Warsaw on 25–26 July 1939, Polish officers demonstrated their techniques and handed over Enigma machines, duplicate documentation of German procedures, and sets of Zygalski sheets. The handover gave Bletchley Park and the French station a head start that shaped the wartime effort — though the British would need Rejewski's methods again, in modified form, once German procedures changed once more in 1940."
+          ]
+        },
+        {
+          "heading": "The Bureau in War",
+          "paragraphs": [
+            "Polish codebreaking staff scattered when the campaign of 1939 ended. Rejewski worked for the French interservice intelligence effort; Różycki died at sea in 1942 when the ship carrying him from occupied Europe to Algeria foundered; Zygalski survived in Warsaw by low-profile civilian work. Under the post-war communist regime the Polish achievement was deliberately downplayed — the state promoted its own Soviet-aligned intelligence narrative — and full recognition in Poland came only after 1989. Rejewski lived to see the story widely told before his death in 1980; his permute-tables memoir and the bureau's legacy are now central to the accepted history of Enigmabreaking."
+          ]
+        }
+      ],
+      "sources": [
+        "• Wikipedia: Cipher Bureau (Poland) — https://en.wikipedia.org/wiki/Cipher_Bureau_(Poland) (CC BY-SA 4.0)",
+        "• Wikipedia: Zygalski sheets — https://en.wikipedia.org/wiki/Zygalski_sheets (CC BY-SA 4.0)",
+        "• Wikipedia: Marian Rejewski — https://en.wikipedia.org/wiki/Marian_Rejewski (CC BY-SA 4.0)",
+        "• Kozaczuk, Władysław, *Enigma: How the German Machine Cipher Was Broken, and",
+        "How It Was Read by the Allies in World War II* (Carroll & Graf, 1984; from the German original) — the standard scholarly account (copyright; cited, not quoted)",
+        "• Bletchley Park Trust — https://www.bletchleypark.org.uk/ (factual reference)"
+      ]
+    }
+  ]
+}

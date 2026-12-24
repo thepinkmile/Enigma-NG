@@ -16,7 +16,8 @@ public sealed class ProfilesLibraryTests
     {
         var vm = new ProfilesViewModel();
 
-        Assert.Equal(35, vm.Profiles.Count);
+        // 36: the library grew with the Oliver Strachey profile (content-library commit).
+        Assert.Equal(36, vm.Profiles.Count);
         Assert.All(vm.Profiles, p =>
         {
             Assert.NotEmpty(p.Name);

@@ -61,6 +61,7 @@
     <AvaloniaResource Include="..\..\..\Data\images\*.png" Link="Assets/Images/%(Filename)%(Extension)" />
     <!-- Educational content extracted from the src\Data library (generate_profiles.py). -->
     <AvaloniaResource Include="Content\profiles.json" />
+    <AvaloniaResource Include="Content\topics.json" />
     <!-- App icon (generated; amber rotor ring on the Enigmatic dark palette). -->
     <AvaloniaResource Include="Assets\icon-256.png" />
   </ItemGroup>

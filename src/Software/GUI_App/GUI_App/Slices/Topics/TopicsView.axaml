@@ -1,0 +1,146 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ThePinkMile.Enigmatic.Slices.Topics"
+             xmlns:content="using:ThePinkMile.Enigmatic.Content"
+             xmlns:controls="using:ThePinkMile.Enigmatic.Controls"
+             x:Class="ThePinkMile.Enigmatic.Slices.Topics.TopicsView"
+             x:DataType="vm:TopicsViewModel">
+
+  <UserControl.Styles>
+    <Style Selector="Border.panel">
+      <Setter Property="Background" Value="#003D33" />
+      <Setter Property="BorderBrush" Value="#004D40" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="16" />
+    </Style>
+    <Style Selector="TextBlock.sectionTitle">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="#80CBC4" />
+      <Setter Property="Margin" Value="0,12,0,6" />
+    </Style>
+    <Style Selector="TextBlock.fieldLabel">
+      <Setter Property="FontSize" Value="10" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="#80CBC4" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="Margin" Value="0,0,10,0" />
+    </Style>
+    <Style Selector="Button.linkChip">
+      <Setter Property="Padding" Value="10,3" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Margin" Value="0,2,6,2" />
+    </Style>
+    <Style Selector="ListBox.topicCard">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="#004D40" />
+    </Style>
+  </UserControl.Styles>
+
+  <!-- Educational Topics ("Learn"): reading card detail left, topic list rail right
+       (same wireframe family as History/Profiles/Configurations). -->
+  <Grid ColumnDefinitions="*,360" Margin="20,16">
+
+    <!-- ============ Reading card (selected topic) ============ -->
+    <Border Grid.Column="0" Classes="panel" Margin="0,0,12,0">
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+          <TextBlock Text="{Binding Selected.Title}" FontSize="20" FontWeight="Bold"
+                       Foreground="White" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding Selected.Summary}" FontSize="12" Foreground="#AAAAAA"
+                       Margin="0,6,0,10" TextWrapping="Wrap" />
+
+          <!-- Representative photograph (when the study references one) -->
+          <Border Height="170" Margin="0,0,0,10" CornerRadius="6" ClipToBounds="True"
+                  Background="#001A12"
+                  IsVisible="{Binding Selected.Image, Converter={x:Static controls:StringToBoolConverter.Instance}}">
+            <Grid>
+              <Image Source="{Binding Selected.Image, Converter={x:Static controls:EmbeddedImageConverter.Instance}}"
+                     Stretch="UniformToFill" />
+              <Border VerticalAlignment="Bottom" Background="#CC001410" Padding="8,4" CornerRadius="0,0,5,5">
+                <TextBlock Text="{Binding Selected.ImageCaption}" FontSize="9" FontStyle="Italic"
+                           Foreground="#80CBC4" />
+              </Border>
+            </Grid>
+          </Border>
+
+          <!-- Metadata (project / date / scope) -->
+          <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,4" IsVisible="{Binding Selected.When, Converter={x:Static controls:StringToBoolConverter.Instance}}">
+            <TextBlock Classes="fieldLabel" Text="WHEN" />
+            <TextBlock Grid.Column="1" Text="{Binding Selected.When}" FontSize="11"
+                       Foreground="#E0E0E0" TextWrapping="Wrap" />
+          </Grid>
+          <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding Selected.Where, Converter={x:Static controls:StringToBoolConverter.Instance}}">
+            <TextBlock Classes="fieldLabel" Text="WHERE" />
+            <TextBlock Grid.Column="1" Text="{Binding Selected.Where}" FontSize="11"
+                       Foreground="#E0E0E0" TextWrapping="Wrap" />
+          </Grid>
+
+          <!-- Deep-links to existing app content (Profiles / Machines / Topics / Timeline) -->
+          <ItemsControl ItemsSource="{Binding ResolvedRelated}" Margin="0,8,0,0">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate DataType="{x:Type vm:ResolvedTopicLink}">
+                <Button Classes="linkChip" Content="{Binding DisplayLabel}"
+                        IsEnabled="{Binding IsResolvable}" Click="OnLinkChipClick"
+                        ToolTip.Tip="{Binding Link.Target, StringFormat='Library reference: {0}'}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <!-- Body sections -->
+          <ItemsControl ItemsSource="{Binding Selected.Sections}" Margin="0,6,0,0">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate DataType="{x:Type content:TopicSection}">
+                <StackPanel>
+                  <TextBlock Text="{Binding Heading}" FontSize="13" FontWeight="Bold"
+                             Foreground="#80CBC4" Margin="0,12,0,4" />
+                  <ItemsControl ItemsSource="{Binding Paragraphs}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate DataType="{x:Type x:String}">
+                        <TextBlock Text="{Binding .}" FontSize="12" Foreground="#B0BEC5"
+                                   Margin="0,0,0,6" TextWrapping="Wrap" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <!-- Sources & licence -->
+          <TextBlock Classes="sectionTitle" Text="SOURCES &amp; LICENCE" />
+          <ItemsControl ItemsSource="{Binding Selected.Sources}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate DataType="{x:Type x:String}">
+                <TextBlock Text="{Binding .}" FontSize="11" Foreground="{StaticResource NavText}"
+                           Margin="0,2" TextWrapping="Wrap" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+
+    <!-- ============ Topic list rail ============ -->
+    <ListBox Classes="topicCard" Grid.Column="1" ItemsSource="{Binding Topics}"
+             SelectedItem="{Binding Selected}">
+      <ListBox.ItemTemplate>
+        <DataTemplate DataType="{x:Type content:TopicDoc}">
+          <StackPanel Margin="0,4">
+            <TextBlock Text="{Binding Title}" FontSize="12" FontWeight="Bold"
+                       Foreground="#80CBC4" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding Summary}" FontSize="9" Foreground="#6E9C8E"
+                       MaxLines="3" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" Margin="0,2,0,0" />
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </Grid>
+</UserControl>
