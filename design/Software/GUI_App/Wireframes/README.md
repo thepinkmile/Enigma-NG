@@ -11,13 +11,21 @@ and the **"Digital Museum" theme** (Enigma Green #004D40, Slate Grey, Amber #FFB
 | `00-app-navigation-flow.drawio` | Full application navigation flowchart — startup flow, hardware detection, all screens, modal flows, and nav rail transitions | `renders/00-app-navigation-flow.png` |
 | `00-app-shell.drawio` | App shell — nav rail collapsed and expanded states, header bar, status bar, content area placeholder | `renders/00-app-shell-collapsed.png`, `renders/00-app-shell-expanded.png` |
 | `01-main-dashboard.drawio` | Main Dashboard — virtual Enigma machine panel, live telemetry cards, power source indicators, connection status | `renders/01-main-dashboard.png` |
-| `02-hardware-history.drawio` | Hardware History tab — session history list, encryption log table, export controls | `renders/02-hardware-history.png` |
+| `02-hardware-history.drawio` | Hardware History tab — machine dossier for the selected machine (title + subtitle, period photograph, DESCRIPTION, REFERENCES & FURTHER READING, ROTOR SPECIFICATIONS table, TECHNICAL DIAGRAMS & MATHEMATICAL NOTATION) with the machine list rail on the right | `renders/02-hardware-history.png` |
 | `03-hardware-configuration.drawio` | Hardware Configuration tab — Historical mode (read-only saved config) and Custom mode with Saved Components drawer | `renders/03-hardware-configuration-historical.png`, `renders/03-hardware-configuration-custom.png` |
 | `04-hardware-live-model.drawio` | Hardware Live Model tab — live rotor position display, signal path visualisation, current settings summary | `renders/04-hardware-live-model.png` |
 | `05-educational-timeline.drawio` | Educational Timeline tab — scrollable chronological timeline with era bands, event cards, filter bar, and resizable detail pane | `renders/05-timeline-start.png`, `renders/05-timeline-middle.png`, `renders/05-timeline-end.png` |
-| `06-educational-map.drawio` | Educational Map tab — map tile placeholder, location pins, detail pane in no-selection and selected states | `renders/06-map-no-selection.png`, `renders/06-map-selected.png` |
+| `06-educational-map.drawio` | Educational Map tab — map surface, location pins, theatre filter chips, legend, detail pane in no-selection and selected states (the render's tile placeholder is superseded: the app draws an embedded public-domain Natural Earth vector coastline layer) | `renders/06-map-no-selection.png`, `renders/06-map-selected.png` |
 | `07-educational-profiles.drawio` | Educational Profiles tab — profile card grid, filter/search bar, inline detail panel | `renders/07-profiles.png` |
 | `08-educational-configurations.drawio` | Educational Configurations tab — configuration list with column headers, status chips, filter bar, inline detail panel | `renders/08-configurations.png` |
+
+> **Note — app enrichments and amendments:** several UI elements have landed in the app
+> since these wireframes were drawn (profiles search, key-space panel, dashboard active-
+> configuration strip, timeline right-side detail pane, map theatre chips, collapsed-rail
+> flyouts, hardware fault/health surfaces, and the rotor fast/slow convention annotation for
+> wireframe 03). They are catalogued — each with its implementing commit — in the
+> **Wireframe Amendments** section of `src\Software\GUI_App\docs\WIREFRAME_FIDELITY_AUDIT.md`,
+> which is authoritative for those elements; the PNG renders are superseded there.
 
 ## Component Conventions
 

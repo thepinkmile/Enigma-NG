@@ -215,7 +215,40 @@ historically the FAST rotor; wireframe agrees."* That historical claim was
    catalog definition.
 
 **Disposition:** gap withdrawn. Recommended follow-ups (separate rounds,
-owner-gated): (a) record the III-fast convention in a `DEC-NNN` entry;
-(b) optionally amend wireframe 03's SLOT labels to match; (c) if strict visual
-parity is wanted, move the UKW reflector card to the leading position in
-`ConfigurationView.axaml` — cosmetic only, no semantics change.
+owner-gated): (a) record the III-fast convention in a `DEC-NNN` entry —
+**done 2026-12-23**: proposal in `.squad\decisions\inbox\
+alex-rotor-speed-convention.md` for the Scribe to merge; (b) optionally amend
+wireframe 03's SLOT labels to match — **folded back below** (Amendments
+table, row 9); (c) if strict visual parity is wanted, move the UKW reflector
+card to the leading position in `ConfigurationView.axaml` — cosmetic only, no
+semantics change, still optional.
+
+---
+
+## Wireframe Amendments (app enrichments folded back, 2026-12-24)
+
+The wireframe renders predate several deliberate app enrichments. Editing the
+drawio XML without re-rendering the PNGs (no draw.io CLI in this environment)
+would desynchronise source from renders, so these amendments are recorded
+here instead — **this section is authoritative for the listed elements, and
+the wireframe renders are SUPERSEDED for them** in future fidelity rounds.
+The wireframe README carries a pointer to this section.
+
+| # | Element (folded back into the target) | Wireframe file | Implemented in | Notes |
+| - | ------------------------------------- | -------------- | -------------- | ----- |
+| 1 | Profiles search filter (name/role) above the list rail | `07-educational-profiles` | `4c0a15e` | Render shows a bare list; app adds a search box — keep. |
+| 2 | Key-space calculation panel (Hardware Configuration) | `03-hardware-configuration` | `79df928` | Render places key space only in wireframe 02's technical section; the app's dedicated panel stays. |
+| 3 | Interactive Steckerbrett socket grid (click-to-cable plugboard editing) | `03-hardware-configuration` | `34cd73f`, `79df928` | Render's plugboard is a static pair table; app's grid is interactive. |
+| 4 | Dashboard Active-Configuration strip | `01-main-dashboard` | `0b34f73` | Adds the wireframe-shell status concept into the dashboard panel row. |
+| 5 | Dashboard CPU/RAM ring gauges under the thermal graph | `01-main-dashboard` | `95237ce` (gauge system: `a920c97`) | Enrichment beyond the render's thermal chart. |
+| 6 | Timeline right-side detail pane, chip filters (All + theatres), zoom-level dots | `05-educational-timeline` | `45892bb` | Brings the app in line with the nav-flow's "resizable right pane"; renders keep the bottom-pane layout. |
+| 7 | Map theatre-category chips (All / German / Asian-Pacific / Allied / Other) + 5-entry legend + "N locations shown" footer count | `06-educational-map` | `bda5736` (basemap: `df2b0a4`) | Also supersedes the render's map-tile placeholder: the app draws the embedded Natural Earth vector coastline layer. |
+| 8 | Collapsed-rail submenu flyouts + dark-theme readability pass | `00-app-shell` | `254ef5b` | Render shows the expanded-rail inline list only; collapsed hover flyouts are now the target. |
+| 9 | **Rotor fast/slow labelling is convention-dependent** — wireframe 03's "SLOT 1 — FAST = ROTOR I" vs the app's "BLATT III — FAST" | `03-hardware-configuration` | n/a (convention decision, see Correction section above + `.squad\decisions\inbox\alex-rotor-speed-convention.md`) | Neither labelling is "historically correct" (the daily *Walzenlage* decided); the app standardises III-fast to keep the oracle-verified golden vector `BDZGO`. Future audits must treat the render's SLOT labels as convention text, not as a fidelity requirement. |
+| 10 | Hardware fault/health surfaces (config-apply endpoint, component identification, simulated failure profiles) — API-side, feeding future shell/dashboard fault UI | n/a (no wireframe; API contract) | `a6ac6ac` (event feed: `17a2aee`) | When a fault UI lands, wireframe 01/00 should be extended rather than the app conforming to the renders. |
+
+Also noted for the record: the **History dossier pattern** (`7236dfd`) and the
+**Configurations set-as-current handoff + stage pipeline** (`2979fbd`,
+`573207c`) already matched or enriched their wireframes; the wireframe README's
+History description was corrected on 2026-12-24 to describe the dossier (the
+drawio renders were always authoritative).
