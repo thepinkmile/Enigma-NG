@@ -172,11 +172,12 @@ coastline dataset (embedded in `Controls\WorldMapData.cs`, drawn by `Controls\Wo
 with a faint 15° graticule) under a scale+translate camera: **scroll wheel zooms around the
 cursor, press-drag pans**, like a web map. Diamond pins project from each location's lat/long
 through the *same* projection as the coastlines, so pins land exactly on the geography they
-represent; pins are colour-coded by alliance (blue = Allied, red = Axis) and the selected pin
-glows amber. Pins live in a screen-space overlay so they stay constant size at any zoom.
-Alliance **filter chips** (All / Allied / Axis) above the map narrow both the pins and the
-location list, and an on-map **legend** explains the pin colours. The detail pane shows the
-location's history and a place photo where available.
+represent; pins are colour-coded by theatre (red = German / Axis heartland, blue = Allied,
+amber-orange = Asia / Pacific, grey = other / neutral) and the selected pin glows amber.
+Pins live in a screen-space overlay so they stay constant size at any zoom.
+Theatre **filter chips** (All / German / Asian / Pacific / Allied / Other) above the map
+narrow both the pins and the location list, and an on-map **legend** explains the pin
+colours. The detail pane shows the location's history and a place photo where available.
 
 ![Map with pins](images/map.png)
 

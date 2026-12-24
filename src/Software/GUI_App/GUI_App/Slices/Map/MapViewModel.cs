@@ -3,11 +3,33 @@ using ThePinkMile.Enigmatic.Controls;
 
 namespace ThePinkMile.Enigmatic.Slices.Map;
 
-/// <summary>Which side a location belonged to (drives pin colour).</summary>
+/// <summary>Which side a location belonged to. Retained as data provenance; the map UI is
+/// theatre-driven (wireframe 06), but the alliance still records the historical polarity.</summary>
 public enum Alliance
 {
     Allied,
     Axis,
+    /// <summary>Wartime neutrals (e.g. Switzerland, Spain's civil-war neutrality framing).</summary>
+    Neutral,
+}
+
+/// <summary>
+/// The map's location category (wireframe 06 legend: German Occupation, Allied Operations,
+/// Asia / Pacific, Other / Neutral). Drives the filter chips, pin colours and legend.
+/// </summary>
+public enum Theatre
+{
+    /// <summary>German / Axis-power heartland and occupied territories.</summary>
+    German,
+
+    /// <summary>Asian / Pacific theatre (Japan, US Navy actions).</summary>
+    AsiaPacific,
+
+    /// <summary>Allied operations and intelligence centres.</summary>
+    Allied,
+
+    /// <summary>Other / neutral contexts.</summary>
+    Other,
 }
 
 /// <summary>A location relevant to Enigma / cipher-machine history.</summary>
@@ -16,7 +38,8 @@ public enum Alliance
 /// <param name="Description">Representative detail (content-library research pass will expand).</param>
 /// <param name="Latitude">Latitude in degrees (positive north).</param>
 /// <param name="Longitude">Longitude in degrees (positive east).</param>
-/// <param name="Alliance">Side of the conflict (pin colour).</param>
+/// <param name="Alliance">Side of the conflict (data provenance).</param>
+/// <param name="Theatre">Map category (wireframe 06 filter chip + pin colour).</param>
 /// <param name="EventCount">Number of associated events (shown under the pin).</param>
 /// <param name="Image">Embedded place photo filename under Assets/Images, or null.</param>
 /// <param name="Events">Timeline event titles associated with the place (detail pane).</param>
@@ -27,6 +50,7 @@ public sealed record MachineLocation(
     double Latitude,
     double Longitude,
     Alliance Alliance,
+    Theatre Theatre,
     int EventCount,
     string? Image = null,
     IReadOnlyList<string>? Events = null)
@@ -40,7 +64,8 @@ public sealed record MachineLocation(
 /// The centre pane is an equirectangular world map (vector Natural Earth coastlines, public
 /// domain) with the European-theatre window (28°N–67°N, 15°W–45°E) fitted on open; pins are
 /// projected from real lat/long through the same equirectangular projection as the coastline
-/// layer (<see cref="WorldMapData"/>), colour-coded by alliance and highlighted when selected.
+/// layer (<see cref="WorldMapData"/>), colour-coded by theatre (wireframe 06) and highlighted
+/// when selected.
 /// Place photos come from <c>src\Data\images</c> where available.
 /// </summary>
 public sealed partial class MapViewModel : ObservableObject
@@ -50,20 +75,27 @@ public sealed partial class MapViewModel : ObservableObject
 
     [ObservableProperty] private MachineLocation? _selected;
 
-    /// <summary>Active alliance filter chip: "All", "Allied" or "Axis" (wireframe 06 filters).</summary>
-    [ObservableProperty] private string _allianceFilter = "All";
+    /// <summary>Active theatre filter chip: "All", "German", "Asian / Pacific", "Allied" or
+    /// "Other" (wireframe 06 filters — "Selected" is the selection state, not a chip).</summary>
+    [ObservableProperty] private string _theatreFilter = "All";
 
-    /// <summary>Locations matching the active alliance filter — drives both the list and the pins.</summary>
-    public IReadOnlyList<MachineLocation> VisibleLocations => AllianceFilter switch
+    /// <summary>Locations matching the active theatre filter — drives both the list and the pins.</summary>
+    public IReadOnlyList<MachineLocation> VisibleLocations => TheatreFilter switch
     {
-        "Allied" => [.. Locations.Where(l => l.Alliance == Alliance.Allied)],
-        "Axis" => [.. Locations.Where(l => l.Alliance == Alliance.Axis)],
+        "German" => [.. Locations.Where(l => l.Theatre == Theatre.German)],
+        "Asian / Pacific" => [.. Locations.Where(l => l.Theatre == Theatre.AsiaPacific)],
+        "Allied" => [.. Locations.Where(l => l.Theatre == Theatre.Allied)],
+        "Other" => [.. Locations.Where(l => l.Theatre == Theatre.Other)],
         _ => Locations,
     };
 
-    partial void OnAllianceFilterChanged(string value)
+    /// <summary>Number of pins currently shown (footer count, wireframe 06 "N locations").</summary>
+    public int VisibleLocationCount => VisibleLocations.Count;
+
+    partial void OnTheatreFilterChanged(string value)
     {
         OnPropertyChanged(nameof(VisibleLocations));
+        OnPropertyChanged(nameof(VisibleLocationCount));
 
         // Keep the selection meaningful: fall back to the first visible location when the
         // current pin is filtered out.
@@ -77,50 +109,64 @@ public sealed partial class MapViewModel : ObservableObject
     [
         new("Bletchley Park", "United Kingdom",
             "Headquarters of Britain's Government Code and Cypher School (GC&CS) from 1939 to 1963; home of the Bombe and the Enigma-breaking effort. At its peak the estate housed some ten thousand staff, and Hut 6 (Army Enigma), Hut 8 (naval Enigma) and the Newman's/Special List sections grew out of its huts. Ultra decrypts were distributed from here to the armies, navies and air forces of the Allies.",
-            51.99, -0.74, Alliance.Allied, 8, "bletchley-park-mansion.jpg",
+            51.99, -0.74, Alliance.Allied, Theatre.Allied, 8, "bletchley-park-mansion.jpg",
             ["Bletchley Park established", "Bletchley Park Bombe", "Geese letter to Churchill"]),
         new("Berlin", "Germany",
             "Centre of Enigma manufacture, distribution and military cipher administration: Chiffriermaschinen AG built the machines and the RSHA/OKW cipher offices issued their key sheets. The city's traffic was a prime target of the bombing campaign and of SIS/MI6 sources later in the war.",
-            52.52, 13.40, Alliance.Axis, 6, null, ["Scherbius patent", "ChiMaAG founded"]),
+            52.52, 13.40, Alliance.Axis, Theatre.German, 6, null, ["Scherbius patent", "ChiMaAG founded"]),
         new("Warsaw", "Poland",
             "The Polish Cipher Bureau (Biuro Szyfrów) achieved the first reconstruction of the Enigma's wiring in the early 1930s. Its mathematicians — Rejewski, Różycki and Zygalski — built the cyclometer and the Polish bomba that read German Army traffic until 1938.",
-            52.23, 21.01, Alliance.Allied, 4, null, ["Polish breakthrough", "Pyry conference"]),
+            52.23, 21.01, Alliance.Allied, Theatre.Allied, 4, null, ["Polish breakthrough", "Pyry conference"]),
         new("Paris", "France",
             "Under occupation, Paris hosted the German military administration's cipher office and the Abwehr/SD stations that handled Enigma traffic for Western Europe. After the war, French services and museums preserved the machine heritage — today an Enigma collection stands in the city.",
-            48.86, 2.35, Alliance.Allied, 5),
+            48.86, 2.35, Alliance.Allied, Theatre.Allied, 5),
         new("Moscow", "USSR",
             "Soviet-side cipher cooperation and Lend-Lease communications during the war; Red Army cipher traffic and the Allied link were both studied by Western services. Soviet cryptographers also worked on Enigma-adjacent systems throughout the conflict.",
-            55.75, 37.62, Alliance.Allied, 3),
+            55.75, 37.62, Alliance.Allied, Theatre.Allied, 3),
+        // Italy was an Axis partner rather than an occupied territory; the wireframe's four
+        // theatre categories fold the Axis heartland sphere into "German".
         new("Rome", "Italy",
             "Regia Marineria cipher machines and Italian Enigma variants across the Mediterranean theatre. Italian naval and diplomatic Enigmas were broken repeatedly by Bletchley Park and by Italian-traffic specialists in Malta and Algiers.",
-            41.90, 12.50, Alliance.Axis, 3),
+            41.90, 12.50, Alliance.Axis, Theatre.German, 3),
         new("Cairo", "Egypt",
             "North African theatre cryptanalysis and signals intelligence from the desert war; Y-branch units in the Middle East read Italian and German air-force Enigma traffic that shaped Rommel's supply crisis.",
-            30.04, 31.24, Alliance.Allied, 2),
+            30.04, 31.24, Alliance.Allied, Theatre.Allied, 2),
         new("Gleiwitz", "Germany",
             "Cipher-machine manufacture and the Abwehr's research establishment in Silesia. The nearby radio station was the site of the staged 'Gleiwitz incident' of 1 September 1939 — a false-flag broadcast used to justify the invasion of Poland.",
-            50.29, 18.67, Alliance.Axis, 1),
+            50.29, 18.67, Alliance.Axis, Theatre.German, 1),
         new("Lorient", "France",
             "Atlantic U-boat base whose Enigma traffic was a primary target of Allied cryptanalysis. The Bay of Biscay boat flows read from Lorient and other Atlantic ports fed the U-boat crisis assessments of 1940–1943.",
-            47.75, -3.37, Alliance.Axis, 4, null, ["Enigma T (Tirpitz)"]),
+            47.75, -3.37, Alliance.Axis, Theatre.German, 4, null, ["Enigma T (Tirpitz)"]),
         new("London", "United Kingdom",
             "Broadway Buildings was GC&CS's home before the move to Bletchley Park; Ultra was distributed from the capital to the armies, navies and air forces of the Allies. The city remained the administrative heart of British signals intelligence throughout the war.",
-            51.51, -0.13, Alliance.Allied, 2),
+            51.51, -0.13, Alliance.Allied, Theatre.Allied, 2),
         new("Cambridge", "United Kingdom",
             "Welchman, Alexander and Milner-Barry — the university men recruited into Bletchley's huts — came via Cambridge; the city's mathematical talent fed Hut 6 and Hut 8 directly. Turing's own pre-war work on the Bombe shaped the machine's design.",
-            52.20, 0.12, Alliance.Allied, 3),
+            52.20, 0.12, Alliance.Allied, Theatre.Allied, 3),
         new("Bydgoszcz", "Poland",
             "Polish Cipher Bureau station where Rejewski, Różycki and Zygalski broke the Enigma in 1932. The station's work — and the French and British handover of the results at Pyry in 1939 — stands as the foundation of all later Enigmabreaking.",
-            53.12, 18.00, Alliance.Allied, 2, null, ["Polish breakthrough"]),
+            53.12, 18.00, Alliance.Allied, Theatre.Allied, 2, null, ["Polish breakthrough"]),
         new("Cape Matapan", "Greece",
             "First naval battle decided by Enigma intelligence (March 1941): decrypts of Italian naval signals let the Mediterranean fleet ambush a superior Italian force. The victory closed the Mediterranean to Axis surface reinforcements for months.",
-            34.90, 22.40, Alliance.Allied, 1, null, ["Cape Matapan decrypts"]),
+            34.90, 22.40, Alliance.Allied, Theatre.Allied, 1, null, ["Cape Matapan decrypts"]),
         new("Dollis Hill", "United Kingdom",
             "Post Office Research Station where Tommy Flowers built Colossus — the first programmable electronic computer — to read the Lorenz 'Tunny' cipher. The machine ran William Tutte's statistical attack on Hitler's teleprinter traffic from December 1943.",
-            51.555, -0.2375, Alliance.Allied, 1, null, ["Colossus reads Tunny"]),
+            51.555, -0.2375, Alliance.Allied, Theatre.Allied, 1, null, ["Colossus reads Tunny"]),
         new("Washington, D.C.", "United States",
             "US Army Signal Intelligence Service broke Japan's PURPLE diplomatic cipher machine here in 1940; 'Magic' decrypts shaped the road to Pearl Harbor. Friedman, Rowlett and Genevieve Grotjan's stepping insight cracked the Fuji cipher that had stalled American cryptanalysis.",
-            38.89, -77.03, Alliance.Allied, 2, null, ["Japanese PURPLE broken", "SIGABA joint adoption"]),
+            38.89, -77.03, Alliance.Allied, Theatre.Allied, 2, null, ["Japanese PURPLE broken", "SIGABA joint adoption"]),
+        new("Tokyo", "Japan",
+            "Seat of the Japanese diplomatic and naval cipher systems — the 'Fuji' PURPLE machine and the JNA-60 attaché cipher — read by US 'Magic' cryptanalysts from 1940 until the war's end. The Pacific-theatre cipher story runs parallel to (and independently of) the European Enigma effort.",
+            35.68, 139.69, Alliance.Axis, Theatre.AsiaPacific, 2, null, ["Pacific War begins"]),
+        new("Midway Atoll", "United States (territory)",
+            "The broken JN-25 fleet cipher plus the 'AF' water-shortage ruse confirmed Midway as the Japanese objective; Ultra intelligence let Nimitz ambush the Mobile Force in June 1942 — the Pacific's turning point, decided by cryptanalysis as much as by carriers.",
+            28.20, -177.38, Alliance.Allied, Theatre.AsiaPacific, 1, null, ["Midway / JN-25"]),
+        new("Bern", "Switzerland",
+            "Neutral wartime hub where the Swiss signal intelligence service studied Enigma K and later NEMA traffic from all sides. Bern's archives and the Swiss cipher-machine industry kept the machine's commercial lineage alive through and after the war.",
+            46.95, 7.44, Alliance.Neutral, Theatre.Other, 1),
+        new("Madrid", "Spain",
+            "During the Spanish Civil War, Dilly Knox broke the table-only Enigma K used by Franco's forces on 24 April 1937 — Britain's first Enigma read, kept secret until 2000. Spain's neutrality made it a listening post for both Allied and Axis cipher work.",
+            40.42, -3.70, Alliance.Axis, Theatre.Other, 1, null, ["Spanish Civil War break"]),
     ];
 
     public MapViewModel() => Selected = Locations[0];

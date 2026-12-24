@@ -18,17 +18,26 @@
     <Grid ColumnDefinitions="*,380" Margin="20,16">
         <!-- Map surface (centre pane): equirectangular European-theatre map with pins -->
         <Grid Grid.Column="0" RowDefinitions="Auto,*,Auto" Margin="0,0,12,0">
-            <!-- Alliance filter chips (wireframe 06) -->
+            <!-- Theatre filter chips (wireframe 06: All + German / Asian-Pacific / Allied / Other;
+                 "Selected" is the selection state shown on the map, not a filter chip) -->
             <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="6" Margin="0,0,0,8">
                 <Button Content="◇ All" Click="OnFilterAll" Padding="10,3" FontSize="11"
                         ToolTip.Tip="Show every location" />
+                <Button Click="OnFilterGerman" Padding="10,3" FontSize="11"
+                        ToolTip.Tip="Show German / Axis-heartland locations only">
+                    <TextBlock Foreground="#CF6679"><Run Text="◇ "/><Run Text="German" Foreground="#E0E0E0" /></TextBlock>
+                </Button>
+                <Button Click="OnFilterAsiaPacific" Padding="10,3" FontSize="11"
+                        ToolTip.Tip="Show Asian / Pacific theatre locations only">
+                    <TextBlock Foreground="#FFB74D"><Run Text="◇ "/><Run Text="Asian / Pacific" Foreground="#E0E0E0" /></TextBlock>
+                </Button>
                 <Button Click="OnFilterAllied" Padding="10,3" FontSize="11"
                         ToolTip.Tip="Show Allied-operation locations only">
                     <TextBlock Foreground="#64B5F6"><Run Text="◇ "/><Run Text="Allied" Foreground="#E0E0E0" /></TextBlock>
                 </Button>
-                <Button Click="OnFilterAxis" Padding="10,3" FontSize="11"
-                        ToolTip.Tip="Show Axis / German-occupied locations only">
-                    <TextBlock Foreground="#CF6679"><Run Text="◇ "/><Run Text="Axis" Foreground="#E0E0E0" /></TextBlock>
+                <Button Click="OnFilterOther" Padding="10,3" FontSize="11"
+                        ToolTip.Tip="Show other / neutral locations only">
+                    <TextBlock Foreground="#B0BEC5"><Run Text="◇ "/><Run Text="Other" Foreground="#E0E0E0" /></TextBlock>
                 </Button>
             </StackPanel>
 
@@ -42,19 +51,35 @@
                             IsHitTestVisible="False">
                         <StackPanel Spacing="4">
                             <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Border Width="8" Height="8" Background="#CF6679" VerticalAlignment="Center" />
+                                <TextBlock Text="German / Axis heartland" FontSize="9" Foreground="#80CBC4" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
                                 <Border Width="8" Height="8" Background="#64B5F6" VerticalAlignment="Center" />
                                 <TextBlock Text="Allied operations" FontSize="9" Foreground="#80CBC4" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <Border Width="8" Height="8" Background="#CF6679" VerticalAlignment="Center" />
-                                <TextBlock Text="Axis / German-occupied" FontSize="9" Foreground="#80CBC4" />
+                                <Border Width="8" Height="8" Background="#FFB74D" VerticalAlignment="Center" />
+                                <TextBlock Text="Asia / Pacific" FontSize="9" Foreground="#80CBC4" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Border Width="8" Height="8" Background="#B0BEC5" VerticalAlignment="Center" />
+                                <TextBlock Text="Other / neutral" FontSize="9" Foreground="#80CBC4" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Border Width="8" Height="8" Background="#FFB300" VerticalAlignment="Center" />
+                                <TextBlock Text="Selected location" FontSize="9" Foreground="#80CBC4" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
                 </Grid>
             </Border>
-            <TextBlock Grid.Row="2" FontSize="11" Foreground="#80CBC4" Margin="4,6,0,0"
-                       Text="Drag to pan  ·  Scroll to zoom  —  European Theater" />
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12" Margin="4,6,0,0">
+                <TextBlock FontSize="11" Foreground="#80CBC4"
+                           Text="Drag to pan  ·  Scroll to zoom  —  European Theater" />
+                <TextBlock FontSize="11" Foreground="#6E9C8E"
+                           Text="{Binding VisibleLocationCount, StringFormat={}{0} locations shown}" />
+            </StackPanel>
             <TextBlock Grid.Row="2" FontSize="9" Foreground="#6E9C8E" Margin="4,6,0,0"
                        HorizontalAlignment="Right" Text="{Binding MapAttribution}" />
         </Grid>
@@ -68,7 +93,7 @@
                     <DataTemplate DataType="{x:Type vm:MachineLocation}">
                         <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,3">
                             <Ellipse Width="10" Height="10" VerticalAlignment="Center"
-                                     Fill="{Binding Alliance, Converter={x:Static vm:AllianceToBrushConverter.Instance}}" />
+                                     Fill="{Binding Theatre, Converter={x:Static vm:TheatreToBrushConverter.Instance}}" />
                             <TextBlock Text="{Binding Name}" FontSize="12" Foreground="#80CBC4" />
                             <TextBlock Text="{Binding Country}" FontSize="10" Foreground="#6E9C8E" />
                         </StackPanel>

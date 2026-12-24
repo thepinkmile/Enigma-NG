@@ -86,6 +86,44 @@ public class MapProjectionTests
         }
     }
 
+    [AvaloniaTheory]
+    [InlineData("German", Theatre.German)]
+    [InlineData("Asian / Pacific", Theatre.AsiaPacific)]
+    [InlineData("Allied", Theatre.Allied)]
+    [InlineData("Other", Theatre.Other)]
+    public void Theatre_Filter_Chips_Narrow_Pins_And_Keep_Selection_Valid(string chip, Theatre expected)
+    {
+        var vm = new MapViewModel();
+
+        vm.TheatreFilter = chip;
+
+        Assert.NotEmpty(vm.VisibleLocations);
+        Assert.All(vm.VisibleLocations, l => Assert.Equal(expected, l.Theatre));
+        Assert.Equal(vm.VisibleLocations.Count, vm.VisibleLocationCount);
+        // Selection falls back into the filtered set (Bletchley starts selected).
+        Assert.NotNull(vm.Selected);
+        Assert.Contains(vm.Selected, vm.VisibleLocations);
+    }
+
+    [AvaloniaFact]
+    public void Every_Location_Covers_A_Wireframe_Theatre_And_Projection_Still_Holds()
+    {
+        var vm = new MapViewModel();
+
+        // Wireframe 06 requires all four theatre categories to carry at least one location,
+        // and every location must project inside the world canvas (pins stay on the map).
+        foreach (Theatre theatre in Enum.GetValues<Theatre>())
+        {
+            Assert.Contains(vm.Locations, l => l.Theatre == theatre);
+        }
+
+        foreach (var location in vm.Locations)
+        {
+            Assert.InRange(vm.WorldX(location.Longitude), 0, MapViewModel.WorldWidth);
+            Assert.InRange(vm.WorldY(location.Latitude), 0, MapViewModel.WorldHeight);
+        }
+    }
+
     [AvaloniaFact]
     public void MapView_Constructs_With_Vector_Base_Layer()
     {

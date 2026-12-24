@@ -13,8 +13,9 @@ namespace ThePinkMile.Enigmatic.Slices.Map;
 /// Educational Map slice view (wireframe 06), Google-maps style: a vector world base map
 /// (Natural Earth 110m coastlines, public domain — see <see cref="WorldMapLayer"/>) is drawn
 /// on a 2048×1024 equirectangular world layer with a scale+translate camera; scroll-wheel
-/// zooms around the cursor and press-drag pans. Alliance-coloured diamond pins live in a
-/// screen-space overlay so they stay a constant size at any zoom, and are repositioned from
+/// zooms around the cursor and press-drag pans. Theatre-coloured diamond pins (wireframe 06
+/// legend) live in a screen-space overlay so they stay a constant size at any zoom, and are
+/// repositioned from
 /// the camera on every change — using the same projection as the coastline layer, so pins
 /// land exactly on the geography they represent.
 /// </summary>
@@ -22,10 +23,15 @@ public partial class MapView : UserControl
 {
     private static readonly IBrush SelectedFill = Brush.Parse("#FFB300");
     private static readonly IBrush SelectedStroke = Brush.Parse("#E65100");
-    private static readonly IBrush AlliedFill = Brush.Parse("#64B5F6");
-    private static readonly IBrush AlliedStroke = Brush.Parse("#1565C0");
-    private static readonly IBrush AxisFill = Brush.Parse("#CF6679");
-    private static readonly IBrush AxisStroke = Brush.Parse("#C62828");
+
+    /// <summary>Pin fill/stroke per theatre (wireframe 06 legend colours).</summary>
+    private static (IBrush Fill, IBrush Stroke) TheatreColors(Theatre theatre) => theatre switch
+    {
+        Theatre.German => (Brush.Parse("#CF6679"), Brush.Parse("#C62828")),
+        Theatre.AsiaPacific => (Brush.Parse("#FFB74D"), Brush.Parse("#E65100")),
+        Theatre.Allied => (Brush.Parse("#64B5F6"), Brush.Parse("#1565C0")),
+        _ => (Brush.Parse("#B0BEC5"), Brush.Parse("#546E7A")),
+    };
 
     private const double ZoomStep = 1.15;
 
@@ -93,7 +99,7 @@ public partial class MapView : UserControl
                     BuildPins();
                     CentreOnSelected();
                 }
-                else if (args.PropertyName == nameof(MapViewModel.AllianceFilter))
+                else if (args.PropertyName == nameof(MapViewModel.TheatreFilter))
                 {
                     BuildPins();
                 }
@@ -214,15 +220,19 @@ public partial class MapView : UserControl
 
     private void OnFilterAll(object? sender, RoutedEventArgs e) => SetFilter("All");
 
+    private void OnFilterGerman(object? sender, RoutedEventArgs e) => SetFilter("German");
+
+    private void OnFilterAsiaPacific(object? sender, RoutedEventArgs e) => SetFilter("Asian / Pacific");
+
     private void OnFilterAllied(object? sender, RoutedEventArgs e) => SetFilter("Allied");
 
-    private void OnFilterAxis(object? sender, RoutedEventArgs e) => SetFilter("Axis");
+    private void OnFilterOther(object? sender, RoutedEventArgs e) => SetFilter("Other");
 
     private void SetFilter(string filter)
     {
         if (DataContext is MapViewModel vm)
         {
-            vm.AllianceFilter = filter;
+            vm.TheatreFilter = filter;
         }
     }
 
@@ -250,8 +260,9 @@ public partial class MapView : UserControl
         foreach (var location in vm.VisibleLocations)
         {
             var isSelected = vm.Selected == location;
-            var fill = isSelected ? SelectedFill : location.Alliance == Alliance.Axis ? AxisFill : AlliedFill;
-            var stroke = isSelected ? SelectedStroke : location.Alliance == Alliance.Axis ? AxisStroke : AlliedStroke;
+            var (theatreFill, theatreStroke) = TheatreColors(location.Theatre);
+            var fill = isSelected ? SelectedFill : theatreFill;
+            var stroke = isSelected ? SelectedStroke : theatreStroke;
 
             Border? glow = null;
             if (isSelected)
