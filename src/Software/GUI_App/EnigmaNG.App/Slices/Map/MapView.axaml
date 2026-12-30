@@ -39,6 +39,14 @@
                         ToolTip.Tip="Show other / neutral locations only">
                     <TextBlock Foreground="#B0BEC5"><Run Text="◇ "/><Run Text="Other" Foreground="#E0E0E0" /></TextBlock>
                 </Button>
+                <!-- Globe view mode toggle (owner stretch goal): orthographic sphere with the
+                     same Natural Earth data and pins; drag rotates, scroll zooms. Default is
+                     the flat equirectangular map. -->
+                <Button x:Name="GlobeToggle" Click="OnToggleGlobe" Padding="10,3" FontSize="11"
+                        HorizontalAlignment="Right" Margin="12,0,0,0"
+                        ToolTip.Tip="Switch between the flat equirectangular map and the globe view">
+                    <TextBlock Foreground="#80CBC4"><Run x:Name="GlobeToggleIcon" Text="◉ "/><Run x:Name="GlobeToggleLabel" Text="Globe" Foreground="#E0E0E0" /></TextBlock>
+                </Button>
             </StackPanel>
 
             <Border Grid.Row="1" Background="#001A12" BorderBrush="#004D40" BorderThickness="1"
@@ -75,8 +83,7 @@
                 </Grid>
             </Border>
             <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12" Margin="4,6,0,0">
-                <TextBlock FontSize="11" Foreground="#80CBC4"
-                           Text="Drag to pan  ·  Scroll to zoom  —  European Theater" />
+                <TextBlock FontSize="11" Foreground="#80CBC4" Text="{Binding ProjectionHint}" />
                 <TextBlock FontSize="11" Foreground="#6E9C8E"
                            Text="{Binding VisibleLocationCount, StringFormat={}{0} locations shown}" />
             </StackPanel>

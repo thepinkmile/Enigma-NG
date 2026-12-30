@@ -42,6 +42,8 @@ public partial class MapView : UserControl
 
     private readonly ScaleTransform _scale = new(1, 1);
     private readonly TranslateTransform _translate = new();
+    private readonly Canvas _worldLayer;
+    private readonly GlobeLayer _globeLayer = new() { IsVisible = false };
     private readonly Canvas _pinOverlay = new();
     private readonly List<PinEntry> _pins = [];
     private readonly List<ClusterEntry> _clusters = [];
@@ -75,20 +77,37 @@ public partial class MapView : UserControl
     /// <summary>Test hook: locations absorbed into cluster markers (pins + these equals the visible count).</summary>
     public int ClusteredMemberCountForTest => _clusters.Sum(c => c.Cluster.Members.Count);
 
+    /// <summary>Test hook: pins currently visible on the overlay (globe mode hides far-side
+    /// pins via back-face culling; flat mode shows all).</summary>
+    public int VisiblePinCountForTest => _pins.Count(p => p.Pin.IsVisible);
+
     public MapView()
     {
         InitializeComponent();
 
         // World layer: the vector coastline map, scaled/translated by the camera.
-        var world = new Canvas { Width = MapViewModel.WorldWidth, Height = MapViewModel.WorldHeight };
-        world.RenderTransform = new TransformGroup { Children = { _scale, _translate } };
-        world.Children.Add(new WorldMapLayer());
-        MapCanvas.Children.Add(world);
+        _worldLayer = new Canvas { Width = MapViewModel.WorldWidth, Height = MapViewModel.WorldHeight };
+        _worldLayer.RenderTransform = new TransformGroup { Children = { _scale, _translate } };
+        _worldLayer.Children.Add(new WorldMapLayer());
+        MapCanvas.Children.Add(_worldLayer);
+
+        // Globe layer (view-mode toggle): orthographic sphere of the SAME geography data;
+        // sized to the canvas and hidden until globe mode is enabled.
+        MapCanvas.Children.Add(_globeLayer);
 
         // Pin overlay: screen-space so pins/labels keep a constant size at any zoom.
         MapCanvas.Children.Add(_pinOverlay);
 
-        MapCanvas.SizeChanged += (_, _) => FitCameraIfNeeded();
+        MapCanvas.SizeChanged += (_, _) =>
+        {
+            FitCameraIfNeeded();
+            _globeLayer.Width = MapCanvas.Bounds.Width;
+            _globeLayer.Height = MapCanvas.Bounds.Height;
+            if (DataContext is MapViewModel { GlobeMode: true })
+            {
+                UpdateGlobeVisuals();
+            }
+        };
         MapCanvas.PointerWheelChanged += OnWheel;
         MapCanvas.PointerPressed += OnPressed;
         MapCanvas.PointerMoved += OnMoved;
@@ -121,6 +140,19 @@ public partial class MapView : UserControl
                 {
                     BuildPins();
                 }
+                else if (args.PropertyName == nameof(MapViewModel.GlobeMode))
+                {
+                    ApplyViewMode();
+                }
+                else if (args.PropertyName is nameof(MapViewModel.GlobeCentreLatitude)
+                    or nameof(MapViewModel.GlobeCentreLongitude)
+                    or nameof(MapViewModel.GlobeZoom))
+                {
+                    if (vm.GlobeMode)
+                    {
+                        UpdateGlobeVisuals();
+                    }
+                }
             };
             _subscribed = true;
         }
@@ -129,11 +161,64 @@ public partial class MapView : UserControl
         FitCameraIfNeeded();
     }
 
+    /// <summary>Swaps between the flat equirectangular world layer and the globe layer and
+    /// rebuilds the pin markers for the active mode (flat: screen-space clustered; globe:
+    /// one pin per visible location, far-side pins hidden).</summary>
+    private void ApplyViewMode()
+    {
+        var globe = DataContext is MapViewModel vm && vm.GlobeMode;
+        _worldLayer.IsVisible = !globe;
+        _globeLayer.IsVisible = globe;
+
+        if (GlobeToggleLabel is not null)
+        {
+            GlobeToggleLabel.Text = globe ? "Map" : "Globe";
+            GlobeToggleIcon.Text = globe ? "▦ " : "◉ ";
+        }
+
+        if (globe)
+        {
+            UpdateGlobeVisuals();
+        }
+
+        BuildPins();
+    }
+
+    /// <summary>Pushes the globe camera state (centre + zoom) into the globe layer and
+    /// repositions the pins through the orthographic projection.</summary>
+    private void UpdateGlobeVisuals()
+    {
+        if (DataContext is not MapViewModel vm)
+        {
+            return;
+        }
+
+        _globeLayer.CentreLatitude = vm.GlobeCentreLatitude;
+        _globeLayer.CentreLongitude = vm.GlobeCentreLongitude;
+        _globeLayer.Zoom = vm.GlobeZoom;
+        UpdatePinPositions();
+    }
+
+    /// <summary>Sphere disc radius in canvas pixels for the current viewport and zoom —
+    /// shared by the globe layer render and the pin projection so pins sit on the sphere.</summary>
+    private double GlobeRadius()
+    {
+        var bounds = MapCanvas.Bounds;
+        return 0.46 * Math.Min(bounds.Width, bounds.Height) * (DataContext is MapViewModel vm ? vm.GlobeZoom : 1);
+    }
+
     /// <summary>Recentres the camera on the selected pin, zooming in just far enough to
     /// break it out of any cluster it currently sits in, so list/pin selection always
     /// brings the individual pin into view.</summary>
     private void CentreOnSelected()
     {
+        // Globe mode recentres through the VM camera (CentreGlobeOn on pin click); the flat
+        // camera is irrelevant there.
+        if (DataContext is MapViewModel { GlobeMode: true })
+        {
+            return;
+        }
+
         if (!_cameraReady || DataContext is not MapViewModel viewModel || viewModel.Selected is null)
         {
             return;
@@ -270,8 +355,25 @@ public partial class MapView : UserControl
         }
     }
 
+    private void OnToggleGlobe(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is MapViewModel vm)
+        {
+            vm.GlobeMode = !vm.GlobeMode;
+        }
+    }
+
     private void OnWheel(object? sender, PointerWheelEventArgs e)
     {
+        // Globe mode: zoom the sphere disc (VM clamps to the Google-Earth-style range).
+        if (DataContext is MapViewModel { GlobeMode: true } globeVm)
+        {
+            var globeFactor = e.Delta.Y > 0 ? ZoomStep : 1 / ZoomStep;
+            globeVm.GlobeZoom = globeVm.GlobeZoom * globeFactor;
+            e.Handled = true;
+            return;
+        }
+
         var current = _scale.ScaleX;
         if (current <= 0)
         {
@@ -313,6 +415,22 @@ public partial class MapView : UserControl
         }
 
         var pointer = e.GetPosition(MapCanvas);
+
+        // Globe mode: drag rotates the sphere (content follows the pointer); degrees-per-
+        // pixel scale with the disc radius so rotation feels 1:1 at any zoom.
+        if (DataContext is MapViewModel { GlobeMode: true } globeVm)
+        {
+            var degreesPerPixel = 90 / Math.Max(GlobeRadius(), 1);
+            var (lat, lon) = GlobeProjection.RotateCentre(
+                globeVm.GlobeCentreLatitude, globeVm.GlobeCentreLongitude,
+                (pointer.Y - _panStart.Y) * degreesPerPixel,
+                -(pointer.X - _panStart.X) * degreesPerPixel);
+            globeVm.GlobeCentreLatitude = lat;
+            globeVm.GlobeCentreLongitude = lon;
+            _panStart = pointer;
+            return;
+        }
+
         ApplyCamera(_scale.ScaleX, _translate.X + pointer.X - _panStart.X, _translate.Y + pointer.Y - _panStart.Y);
         _panStart = pointer;
     }
@@ -356,6 +474,23 @@ public partial class MapView : UserControl
         _pinOverlay.Children.Clear();
         _pins.Clear();
         _clusters.Clear();
+
+        // Globe mode: clustering is disabled — screen-space clustering is defined against
+        // equirectangular pixels and is meaningless on the orthographic disc; at the globe's
+        // fitted zoom the (few) nearby pins separate naturally and every location gets its
+        // own pin, with far-side pins hidden by back-face culling in UpdatePinPositions.
+        if (vm.GlobeMode)
+        {
+            _clusterScale = double.NaN;
+            foreach (var location in vm.VisibleLocations)
+            {
+                AddSinglePin(vm, location);
+            }
+
+            UpdatePinPositions();
+            return;
+        }
+
         _clusterScale = _scale.ScaleX;
 
         // Filter first (VisibleLocations honours the theatre chips), then cluster the
@@ -420,7 +555,15 @@ public partial class MapView : UserControl
             Height = 22,
         };
         ToolTip.SetTip(pin, $"{location.Name}, {location.Country}");
-        pin.Click += (_, _) => vm.Selected = location;
+        pin.Click += (_, _) =>
+        {
+            vm.Selected = location;
+            // Globe mode: recentre the sphere on the clicked pin (owner requirement).
+            if (vm.GlobeMode)
+            {
+                vm.CentreGlobeOn(location);
+            }
+        };
         _pinOverlay.Children.Add(pin);
 
         var name = AddLabel($"{location.Name}", fill, 10, bold: true);
@@ -487,12 +630,62 @@ public partial class MapView : UserControl
             return;
         }
 
+        // Globe mode: project every pin through the SAME orthographic camera as the globe
+        // layer; far-side pins (back hemisphere) are hidden — back-face culling.
+        if (vm.GlobeMode)
+        {
+            var camera = GlobeProjection.OrthographicCamera.Create(vm.GlobeCentreLatitude, vm.GlobeCentreLongitude);
+            var bounds = MapCanvas.Bounds;
+            var radius = GlobeRadius();
+            var centreX = bounds.Width / 2;
+            var centreY = bounds.Height / 2;
+
+            foreach (var entry in _pins)
+            {
+                var projected = camera.Project(entry.Location.Latitude, entry.Location.Longitude);
+                var visible = projected.Visible;
+                entry.Pin.IsVisible = visible;
+                entry.Name.IsVisible = visible;
+                entry.Count.IsVisible = visible;
+                if (entry.Glow is not null)
+                {
+                    entry.Glow.IsVisible = visible;
+                }
+
+                var globeX = centreX + projected.X * radius;
+                var globeY = centreY - projected.Y * radius;
+                Canvas.SetLeft(entry.Pin, globeX - 11);
+                Canvas.SetTop(entry.Pin, globeY - 11);
+                Canvas.SetLeft(entry.Name, globeX - 60);
+                Canvas.SetTop(entry.Name, globeY - 32);
+                Canvas.SetLeft(entry.Count, globeX - 60);
+                Canvas.SetTop(entry.Count, globeY + 14);
+
+                if (entry.Glow is not null)
+                {
+                    Canvas.SetLeft(entry.Glow, globeX - 17);
+                    Canvas.SetTop(entry.Glow, globeY - 17);
+                }
+            }
+
+            return;
+        }
+
         var scale = _scale.ScaleX;
         var translationX = _translate.X;
         var translationY = _translate.Y;
 
         foreach (var entry in _pins)
         {
+            // Flat mode shows every pin (visibility was only ever toggled by globe culling).
+            entry.Pin.IsVisible = true;
+            entry.Name.IsVisible = true;
+            entry.Count.IsVisible = true;
+            if (entry.Glow is not null)
+            {
+                entry.Glow.IsVisible = true;
+            }
+
             var screenX = vm.WorldX(entry.Location.Longitude) * scale + translationX;
             var screenY = vm.WorldY(entry.Location.Latitude) * scale + translationY;
 

@@ -79,6 +79,58 @@ public sealed partial class MapViewModel : ObservableObject
     /// "Other" (wireframe 06 filters — "Selected" is the selection state, not a chip).</summary>
     [ObservableProperty] private string _theatreFilter = "All";
 
+    /// <summary>Globe view mode (owner stretch goal): orthographic sphere rendering of the
+    /// same geography with drag-to-rotate + wheel-zoom. The default stays the
+    /// equirectangular flat map — pin accuracy is required in BOTH modes and both project
+    /// from the same lat/lon source data. Far-side pins are hidden (back-face culling).</summary>
+    [ObservableProperty] private bool _globeMode;
+
+    /// <summary>Sub-camera latitude of the globe (degrees, positive north); drag-rotates
+    /// and pin-clicks recentre it. Initial value frames the European theatre window,
+    /// matching the flat map's opening view.</summary>
+    [ObservableProperty] private double _globeCentreLatitude = (MinLat + MaxLat) / 2;
+
+    /// <summary>Sub-camera longitude of the globe (degrees, positive east).</summary>
+    [ObservableProperty] private double _globeCentreLongitude = (MinLon + MaxLon) / 2;
+
+    /// <summary>Globe disc zoom multiplier (wheel); clamped by <see cref="MinGlobeZoom"/> /
+    /// <see cref="MaxGlobeZoom"/> — "zoom in on a bit", the globe stays a globe.</summary>
+    [ObservableProperty] private double _globeZoom = 1;
+
+    /// <summary>Globe zoom limits: slightly smaller than fitted, up to 3× — the owner asked
+    /// for a Google-Earth-like zoom "in on a bit", not an arbitrary magnification.</summary>
+    public const double MinGlobeZoom = 0.7, MaxGlobeZoom = 3.0;
+
+    /// <summary>Interaction hint under the map pane; reflects the active view mode.</summary>
+    public string ProjectionHint => GlobeMode
+        ? "Drag to rotate  ·  Scroll to zoom  —  Globe (far-side pins hidden)"
+        : "Drag to pan  ·  Scroll to zoom  —  European Theater";
+
+    partial void OnGlobeModeChanged(bool value)
+    {
+        OnPropertyChanged(nameof(ProjectionHint));
+        if (value && Selected is { } selected)
+        {
+            // Opening the globe centres it on the current selection.
+            GlobeCentreLatitude = selected.Latitude;
+            GlobeCentreLongitude = selected.Longitude;
+        }
+    }
+
+    partial void OnGlobeZoomChanged(double value) =>
+        GlobeZoom = Math.Clamp(value, MinGlobeZoom, MaxGlobeZoom);
+
+    /// <summary>Recentres the globe camera on a location (pin click in globe mode, or the
+    /// theatre filter falling back to a new selection). No-op outside globe mode.</summary>
+    public void CentreGlobeOn(MachineLocation location)
+    {
+        if (GlobeMode)
+        {
+            GlobeCentreLatitude = location.Latitude;
+            GlobeCentreLongitude = location.Longitude;
+        }
+    }
+
     /// <summary>Locations matching the active theatre filter — drives both the list and the pins.</summary>
     public IReadOnlyList<MachineLocation> VisibleLocations => TheatreFilter switch
     {
