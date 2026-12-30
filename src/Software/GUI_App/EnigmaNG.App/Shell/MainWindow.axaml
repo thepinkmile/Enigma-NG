@@ -52,6 +52,15 @@
             <Setter Property="Background" Value="#005D4F" />
         </Style>
 
+        <!-- Right-edge expand affordance on section headers that carry sub-items (owner
+             feedback, 2026-12-30): a small ▸ appears while the header is hovered. -->
+        <Style Selector="Button.railNav TextBlock.expandArrow">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="Button.railNav:pointerover TextBlock.expandArrow">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
         <!-- Collapsed-rail flyout items: same look as the expanded rail sub-nav. -->
         <Style Selector="Button.railFlyoutItem">
             <Setter Property="Padding" Value="12,7" />
@@ -91,7 +100,8 @@
 
                         <!-- Dashboard -->
                         <Button Classes="railNav" Click="OnNavDashboard" ToolTip.Tip="Dashboard">
-                            <StackPanel Orientation="Horizontal" Spacing="12">
+                            <StackPanel Orientation="Horizontal" Spacing="12"
+                                        HorizontalAlignment="{Binding RailContentAlignment}">
                                 <TextBlock Text="&#9638;" FontSize="18" VerticalAlignment="Center"
                                            Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Dashboard}" />
                                 <TextBlock Text="Dashboard" FontSize="13" VerticalAlignment="Center"
@@ -102,31 +112,35 @@
 
                         <!-- Hardware (section header). When the rail is collapsed the
                              sub-menu opens as a flyout (hover or click); when expanded the
-                             click toggles the inline sub-nav as before. Per wireframe
-                             00-app-navigation-flow the section carries History,
-                             Configuration and Live Model; Configuration and the saved-config
-                             list need the physical machine, History / Live Model do not. -->
+                             click toggles the inline sub-nav as before. Per owner feedback
+                             (2026-12-30) the section carries Configuration and Live Model
+                             (History moved to Educational); Configuration and the saved-
+                             config list need the physical machine, Live Model does not.
+                             The ▸ on the right edge appears while hovered (owner feedback). -->
                         <Button x:Name="HardwareRailButton" Classes="railNav" Click="OnToggleHardware"
                                 PointerEntered="OnRailPointerEntered" PointerExited="OnRailPointerExited"
                                 ToolTip.Tip="Hardware">
-                            <StackPanel Orientation="Horizontal" Spacing="12">
-                                <TextBlock Text="&#9881;" FontSize="18" VerticalAlignment="Center"
-                                           Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Configuration}" />
-                                <TextBlock Text="Hardware" FontSize="13" VerticalAlignment="Center"
-                                           IsVisible="{Binding IsRailExpanded}"
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12"
+                                            HorizontalAlignment="{Binding RailContentAlignment}">
+                                    <TextBlock Text="&#9881;" FontSize="18" VerticalAlignment="Center"
+                                               Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Configuration}" />
+                                    <TextBlock Text="Hardware" FontSize="13" VerticalAlignment="Center"
+                                               IsVisible="{Binding IsRailExpanded}"
+                                               Foreground="{StaticResource NavText}" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Classes="expandArrow" Text="&#9656;" FontSize="11"
+                                           Margin="0,0,6,0" VerticalAlignment="Center"
                                            Foreground="{StaticResource NavText}" />
-                            </StackPanel>
+                            </Grid>
                             <Button.Flyout>
                                 <Flyout Placement="Right">
                                     <Border Background="#003D33" BorderBrush="#004D40" BorderThickness="1"
                                             CornerRadius="6" Padding="4" MinWidth="180"
                                             DataContext="{Binding #HardwareRailButton.DataContext}"
-                                            PointerEntered="OnRailFlyoutHover">
+                                            PointerEntered="OnRailFlyoutHover"
+                                            PointerExited="OnRailFlyoutPointerExited">
                                         <StackPanel Spacing="2">
-                                            <Button x:Name="HardwareFlyoutHistory" Classes="railFlyoutItem" Click="OnNavHistory">
-                                                <TextBlock Text="&#9675;  History"
-                                                           Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=History}" />
-                                            </Button>
                                             <Button x:Name="HardwareFlyoutConfiguration" Classes="railFlyoutItem" Click="OnNavConfiguration"
                                                     IsEnabled="{Binding IsHardwareNavEnabled}" ToolTip.Tip="Requires the physical machine">
                                                 <TextBlock Text="&#9671;  Configuration"
@@ -165,10 +179,6 @@
                              the saved-configurations list from the Configurations catalog. -->
                         <Border IsVisible="{Binding HardwareSubNavVisible}" Background="{StaticResource SubNavBg}">
                             <StackPanel>
-                                <Button Classes="railSubNav" Click="OnNavHistory"
-                                        Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=History}">
-                                    <TextBlock Text="&#9675;  History" />
-                                </Button>
                                 <Button Classes="railSubNav" Click="OnNavConfiguration"
                                         IsEnabled="{Binding IsHardwareNavEnabled}" ToolTip.Tip="Requires the physical machine"
                                         Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Configuration}">
@@ -198,22 +208,35 @@
                             </StackPanel>
                         </Border>
 
-                        <!-- Educational (section header). Collapsed rail: flyout sub-menu. -->
+                        <!-- Educational (section header). Collapsed rail: flyout sub-menu.
+                             Per owner feedback (2026-12-30) Educational also carries History;
+                             the ▸ on the right edge appears while hovered. -->
                         <Button x:Name="EducationalRailButton" Classes="railNav" Click="OnToggleEducational"
                                 PointerEntered="OnRailPointerEntered" PointerExited="OnRailPointerExited"
                                 ToolTip.Tip="Educational">
-                            <StackPanel Orientation="Horizontal" Spacing="12">
-                                <TextBlock Text="&#10033;" FontSize="18" VerticalAlignment="Center" Foreground="{StaticResource NavText}" />
-                                <TextBlock Text="Educational" FontSize="13" VerticalAlignment="Center" Foreground="{StaticResource NavText}"
-                                           IsVisible="{Binding IsRailExpanded}" />
-                            </StackPanel>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12"
+                                            HorizontalAlignment="{Binding RailContentAlignment}">
+                                    <TextBlock Text="&#10033;" FontSize="18" VerticalAlignment="Center" Foreground="{StaticResource NavText}" />
+                                    <TextBlock Text="Educational" FontSize="13" VerticalAlignment="Center" Foreground="{StaticResource NavText}"
+                                               IsVisible="{Binding IsRailExpanded}" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Classes="expandArrow" Text="&#9656;" FontSize="11"
+                                           Margin="0,0,6,0" VerticalAlignment="Center"
+                                           Foreground="{StaticResource NavText}" />
+                            </Grid>
                             <Button.Flyout>
                                 <Flyout Placement="Right">
                                     <Border Background="#003D33" BorderBrush="#004D40" BorderThickness="1"
                                             CornerRadius="6" Padding="4" MinWidth="180"
                                             DataContext="{Binding #EducationalRailButton.DataContext}"
-                                            PointerEntered="OnRailFlyoutHover">
+                                            PointerEntered="OnRailFlyoutHover"
+                                            PointerExited="OnRailFlyoutPointerExited">
                                         <StackPanel Spacing="2">
+                                            <Button x:Name="EducationalFlyoutHistory" Classes="railFlyoutItem" Click="OnNavHistory">
+                                                <TextBlock Text="&#9675;  History"
+                                                           Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=History}" />
+                                            </Button>
                                             <Button x:Name="EducationalFlyoutTimeline" Classes="railFlyoutItem" Click="OnNavTimeline">
                                                 <TextBlock Text="&#9675;  Timeline"
                                                            Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Timeline}" />
@@ -243,6 +266,10 @@
                         <!-- Educational sub-nav -->
                         <Border IsVisible="{Binding EducationalSubNavVisible}" Background="{StaticResource SubNavBg}">
                             <StackPanel>
+                                <Button Classes="railSubNav" Click="OnNavHistory"
+                                        Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=History}">
+                                    <TextBlock Text="&#9675;  History" />
+                                </Button>
                                 <Button Classes="railSubNav" Click="OnNavTimeline"
                                         Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Timeline}">
                                     <TextBlock Text="&#9675;  Timeline" />
@@ -272,7 +299,8 @@
                 <!-- Bottom: Settings + logo/version -->
                 <StackPanel Grid.Row="2">
                     <Button Classes="railNav" Click="OnNavSettings" ToolTip.Tip="Settings">
-                        <StackPanel Orientation="Horizontal" Spacing="12">
+                        <StackPanel Orientation="Horizontal" Spacing="12"
+                                    HorizontalAlignment="{Binding RailContentAlignment}">
                             <TextBlock Text="&#9874;" FontSize="18" VerticalAlignment="Center"
                                        Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Settings}" />
                             <TextBlock Text="Settings" FontSize="13" VerticalAlignment="Center"

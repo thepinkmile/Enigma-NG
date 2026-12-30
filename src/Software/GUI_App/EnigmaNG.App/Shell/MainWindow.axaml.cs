@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -27,6 +28,18 @@ public partial class MainWindow : Window
     private readonly Dictionary<Button, FlyoutBase> _railFlyouts = new();
 
     private DispatcherTimer? _flyoutDismissTimer;
+
+    /// <summary>True while the pointer rests inside an open flyout's content.</summary>
+    private bool _flyoutContentHovered;
+
+    /// <summary>Guards against pointer-event re-entry while flyouts are being hidden:
+    /// hiding a popup can synthesise enter/exit events on the trigger buttons, which
+    /// otherwise re-opens the flyout and produces the hover blink (owner feedback).</summary>
+    private bool _isHidingFlyouts;
+
+    /// <summary>Last known pointer position (view coordinates), used to decide whether
+    /// the pointer still rests on an open flyout's trigger when the dismiss timer fires.</summary>
+    private Point _lastPointerViewPosition;
 
     public MainWindow(ShellViewModel shell)
     {
@@ -76,27 +89,50 @@ public partial class MainWindow : Window
     /// <summary>Opens a section's flyout when the rail is collapsed (hover or click).</summary>
     private void OnRailPointerEntered(object? sender, PointerEventArgs e)
     {
-        if (_shell.IsRailExpanded || sender is not Button button)
+        if (_isHidingFlyouts || _shell.IsRailExpanded || sender is not Button button)
         {
             return;
         }
 
+        _lastPointerViewPosition = e.GetPosition(this);
         _flyoutDismissTimer?.Stop();
-
-        if (button.Flyout is PopupFlyoutBase { IsOpen: false } flyout)
-        {
-            flyout.ShowAt(button);
-        }
+        ShowRailFlyout(button);
     }
 
     /// <summary>Schedules a short-delay close so the pointer can move into the flyout.</summary>
     private void OnRailPointerExited(object? sender, PointerEventArgs e)
     {
-        if (_shell.IsRailExpanded)
+        if (_isHidingFlyouts || _shell.IsRailExpanded)
         {
             return;
         }
 
+        _lastPointerViewPosition = e.GetPosition(this);
+        ScheduleFlyoutDismiss();
+    }
+
+    /// <summary>Opens one section's flyout, closing any other open flyout first so only
+    /// one sub-menu is ever visible (the collapsed-rail counterpart of the expanded-rail
+    /// accordion; overlapping popups were a source of hover thrash).</summary>
+    private void ShowRailFlyout(Button button)
+    {
+        _flyoutContentHovered = false;
+        foreach (var (other, flyout) in _railFlyouts)
+        {
+            if (!ReferenceEquals(other, button) && flyout is PopupFlyoutBase { IsOpen: true } popupFlyout)
+            {
+                popupFlyout.Hide();
+            }
+        }
+
+        if (button.Flyout is PopupFlyoutBase { IsOpen: false } popupFlyout)
+        {
+            popupFlyout.ShowAt(button);
+        }
+    }
+
+    private void ScheduleFlyoutDismiss()
+    {
         _flyoutDismissTimer ??= new DispatcherTimer { Interval = FlyoutDismissDelay };
         _flyoutDismissTimer.Tick -= OnFlyoutDismissTick;
         _flyoutDismissTimer.Tick += OnFlyoutDismissTick;
@@ -105,23 +141,75 @@ public partial class MainWindow : Window
     }
 
     /// <summary>Pointer entered the flyout itself: cancel the pending dismiss.</summary>
-    private void OnRailFlyoutHover(object? sender, PointerEventArgs e) => _flyoutDismissTimer?.Stop();
+    private void OnRailFlyoutHover(object? sender, PointerEventArgs e)
+    {
+        _flyoutContentHovered = true;
+        _flyoutDismissTimer?.Stop();
+    }
+
+    /// <summary>Pointer left the flyout content: resume the dismiss countdown.</summary>
+    private void OnRailFlyoutPointerExited(object? sender, PointerEventArgs e)
+    {
+        _flyoutContentHovered = false;
+        ScheduleFlyoutDismiss();
+    }
 
     private void OnFlyoutDismissTick(object? sender, EventArgs e)
     {
         _flyoutDismissTimer?.Stop();
+
+        // Hover-blink fix: the flyout's popup overlay steals pointer state from the
+        // trigger button, so a PointerExited fires even while the pointer physically
+        // rests on the button. Without this check the flyout closes, the overlay
+        // disappears, the button re-registers the hover and re-opens the flyout —
+        // the visible blink loop. Keep the flyout open while the pointer still rests
+        // on its trigger or inside the flyout content.
+        if (_flyoutContentHovered || IsPointerOverOpenFlyoutTrigger())
+        {
+            return;
+        }
+
         CloseRailFlyouts();
+    }
+
+    private bool IsPointerOverOpenFlyoutTrigger()
+    {
+        foreach (var (button, flyout) in _railFlyouts)
+        {
+            if (flyout is not { IsOpen: true })
+            {
+                continue;
+            }
+
+            var origin = button.TranslatePoint(new Point(), this);
+            if (origin is { } point && new Rect(point, button.Bounds.Size).Contains(_lastPointerViewPosition))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private void CloseRailFlyouts()
     {
         _flyoutDismissTimer?.Stop();
-        foreach (var (button, flyout) in _railFlyouts)
+        _isHidingFlyouts = true;
+        try
         {
-            if (flyout is PopupFlyoutBase { IsOpen: true } popupFlyout)
+            foreach (var (button, flyout) in _railFlyouts)
             {
-                popupFlyout.Hide();
+                if (flyout is PopupFlyoutBase { IsOpen: true } popupFlyout)
+                {
+                    popupFlyout.Hide();
+                }
             }
+
+            _flyoutContentHovered = false;
+        }
+        finally
+        {
+            _isHidingFlyouts = false;
         }
     }
 
@@ -136,11 +224,8 @@ public partial class MainWindow : Window
         // of toggling the (hidden) inline sub-nav.
         if (sender is Button button && !_shell.IsRailExpanded)
         {
-            if (button.Flyout is PopupFlyoutBase { IsOpen: false } flyout)
-            {
-                flyout.ShowAt(button);
-            }
-
+            _flyoutDismissTimer?.Stop();
+            ShowRailFlyout(button);
             return;
         }
 
@@ -151,11 +236,8 @@ public partial class MainWindow : Window
     {
         if (sender is Button button && !_shell.IsRailExpanded)
         {
-            if (button.Flyout is PopupFlyoutBase { IsOpen: false } flyout)
-            {
-                flyout.ShowAt(button);
-            }
-
+            _flyoutDismissTimer?.Stop();
+            ShowRailFlyout(button);
             return;
         }
 

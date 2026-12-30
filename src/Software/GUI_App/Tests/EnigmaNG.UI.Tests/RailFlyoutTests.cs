@@ -156,16 +156,17 @@ public class RailFlyoutTests
             var hardwareFlyout = GetRailFlyout(FindButton(window, "HardwareRailButton"));
             var educationalFlyout = GetRailFlyout(FindButton(window, "EducationalRailButton"));
 
-            // Wireframe 00-app-navigation-flow grouping: Hardware = History, Configuration,
-            // Custom..., Live Model (+ saved-config list); Educational = Timeline, Map,
-            // Profiles, Configurations. The saved-config items materialise when the flyout
-            // is measured, so only the static buttons are counted here.
-            Assert.NotNull(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutHistory"));
+            // Owner-approved grouping (2026-12-30): Hardware = Configuration, Custom...,
+            // Live Model (+ saved-config list); Educational = History, Timeline, Map,
+            // Profiles, Configurations, Topics (History re-parented from Hardware). The
+            // saved-config items materialise when the flyout is measured, so only the
+            // static buttons are counted here.
             Assert.NotNull(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutConfiguration"));
             Assert.NotNull(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutCustom"));
             Assert.NotNull(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutLiveModel"));
-            Assert.Equal(4, CountFlyoutItems(hardwareFlyout));
-            Assert.Equal(5, CountFlyoutItems(educationalFlyout)); // Timeline, Map, Profiles, Configurations, Topics
+            Assert.Equal(3, CountFlyoutItems(hardwareFlyout));
+            Assert.NotNull(FindFlyoutItem(educationalFlyout, "EducationalFlyoutHistory"));
+            Assert.Equal(6, CountFlyoutItems(educationalFlyout)); // History, Timeline, Map, Profiles, Configurations, Topics
         }
         finally
         {
@@ -198,7 +199,7 @@ public class RailFlyoutTests
     }
 
     [AvaloniaFact]
-    public void Educational_Flyout_No_Longer_Lists_History_Or_LiveModel()
+    public void History_Lives_Under_Educational_LiveModel_Stays_Under_Hardware()
     {
         var (window, _) = ShowShell(hardwareDetected: true);
         try
@@ -206,12 +207,47 @@ public class RailFlyoutTests
             var educationalFlyout = GetRailFlyout(FindButton(window, "EducationalRailButton"));
             var hardwareFlyout = GetRailFlyout(FindButton(window, "HardwareRailButton"));
 
-            // History and Live Model moved under Hardware (wireframe tab row:
-            // History | Configuration | Live Model).
-            Assert.NotNull(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutHistory"));
+            // Owner feedback (2026-12-30): History re-parented from Hardware to the
+            // Educational header; Live Model remains under Hardware.
+            Assert.NotNull(FindFlyoutItem(educationalFlyout, "EducationalFlyoutHistory"));
             Assert.NotNull(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutLiveModel"));
+            Assert.DoesNotContain(FlyoutContent(hardwareFlyout).GetLogicalDescendants().OfType<Button>(),
+                b => b.Name == "HardwareFlyoutHistory");
             Assert.DoesNotContain(FlyoutContent(educationalFlyout).GetLogicalDescendants().OfType<Button>(),
-                b => b.Name is "EducationalFlyoutHistory" or "EducationalFlyoutLiveModel");
+                b => b.Name == "EducationalFlyoutLiveModel");
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void Section_Headers_With_Subitems_Carry_Hover_Expand_Arrow()
+    {
+        var (window, _) = ShowShell(hardwareDetected: true);
+        try
+        {
+            // Owner feedback (2026-12-30): top-level items with sub-items show a small
+            // ▸ on the right edge while hovered (visibility is driven by the
+            // Button.railNav:pointerover style; here we assert the affordance exists
+            // and is hidden at rest on exactly the two section headers).
+            foreach (var name in new[] { "HardwareRailButton", "EducationalRailButton" })
+            {
+                var arrows = FindButton(window, name).GetLogicalDescendants()
+                    .OfType<TextBlock>()
+                    .Where(t => t.Classes.Contains("expandArrow"))
+                    .ToList();
+                Assert.Single(arrows);
+                Assert.Equal("▸", arrows[0].Text);
+                Assert.False(arrows[0].IsVisible);
+            }
+
+            // Items without sub-items (Dashboard/Settings) carry no arrow: exactly the
+            // two section headers own an affordance.
+            var totalArrows = window.GetLogicalDescendants().OfType<TextBlock>()
+                .Count(t => t.Classes.Contains("expandArrow"));
+            Assert.Equal(2, totalArrows);
         }
         finally
         {
@@ -272,30 +308,30 @@ public class RailFlyoutTests
         var (window, shell) = ShowShell(hardwareDetected: true);
         try
         {
-            // Educational flyout → Timeline (History moved under Hardware).
+            // Educational flyout → History (re-parented under Educational, owner
+            // feedback 2026-12-30) and → Timeline.
             var educationalButton = FindButton(window, "EducationalRailButton");
             var educationalFlyout = GetRailFlyout(educationalButton);
             Click(educationalButton);
             Assert.True(educationalFlyout.IsOpen);
 
+            Click(FindFlyoutItem(educationalFlyout, "EducationalFlyoutHistory"));
+            Assert.Equal(SliceId.History, shell.ActiveSlice);
+            // Dynamic "Hardware — <machine>" header retained (machine dossier screen);
+            // default active machine.
+            Assert.Equal("Hardware — Enigma I — Wehrmacht", shell.HeaderTitle);
+            Assert.False(educationalFlyout.IsOpen);
+
+            Click(educationalButton);
+            Assert.True(educationalFlyout.IsOpen);
             Click(FindFlyoutItem(educationalFlyout, "EducationalFlyoutTimeline"));
             Assert.Equal(SliceId.Timeline, shell.ActiveSlice);
             Assert.Equal("Educational — Timeline", shell.HeaderTitle);
             Assert.False(educationalFlyout.IsOpen);
 
-            // Hardware flyout → History (now grouped under Hardware per the wireframe).
+            // Hardware flyout → Configuration (available because hardware is detected).
             var hardwareButton = FindButton(window, "HardwareRailButton");
             var hardwareFlyout = GetRailFlyout(hardwareButton);
-            Click(hardwareButton);
-            Assert.True(hardwareFlyout.IsOpen);
-
-            Click(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutHistory"));
-            Assert.Equal(SliceId.History, shell.ActiveSlice);
-            // Dynamic "Hardware — <machine>" header (wireframe 02); default active machine.
-            Assert.Equal("Hardware — Enigma I — Wehrmacht", shell.HeaderTitle);
-            Assert.False(hardwareFlyout.IsOpen);
-
-            // Hardware flyout → Configuration (available because hardware is detected).
             Click(hardwareButton);
             Assert.True(hardwareFlyout.IsOpen);
             Click(FindFlyoutItem(hardwareFlyout, "HardwareFlyoutConfiguration"));
@@ -343,7 +379,7 @@ public class RailFlyoutTests
     }
 
     [AvaloniaFact]
-    public void NoHardware_Mode_Hardware_Section_Still_Reachable_For_History_And_LiveModel()
+    public void NoHardware_Mode_Hardware_Section_Still_Reachable_For_LiveModel()
     {
         var shell = CreateShell(hardwareDetected: false);
         shell.InitializeAsync().GetAwaiter().GetResult();
@@ -351,11 +387,14 @@ public class RailFlyoutTests
         Assert.True(shell.IsNoHardwareMode);
         Assert.False(shell.IsHardwareNavEnabled);
 
-        // History and Live Model live under Hardware but stay available educational-only.
+        // History lives under Educational (owner feedback 2026-12-30) and stays
+        // available educational-only.
         shell.Navigate(SliceId.History);
         Assert.Equal(SliceId.History, shell.ActiveSlice);
-        Assert.True(shell.HardwareSectionOpen);
+        Assert.True(shell.EducationalSectionOpen);
 
+        // Live Model lives under Hardware and stays available without hardware, so the
+        // Hardware section itself must remain openable in No-Hardware mode.
         shell.Navigate(SliceId.LiveModel);
         Assert.Equal(SliceId.LiveModel, shell.ActiveSlice);
         Assert.True(shell.HardwareSectionOpen);
@@ -370,27 +409,67 @@ public class RailFlyoutTests
     }
 
     [AvaloniaFact]
-    public void Navigate_Expands_Wireframe_Section_For_Each_Slice()
+    public void Navigate_Expands_Section_For_Each_Slice_As_An_Accordion()
     {
         var shell = CreateShell(hardwareDetected: true);
 
-        // Wireframe 00-app-navigation-flow: HARDWARE = History, Configuration, Live Model;
-        // EDUCATIONAL = Timeline, Map, Profiles, Configurations. (Sections are independent
-        // toggles: visiting a Hardware slice does not close Educational, and vice versa.)
+        // Owner-approved grouping (2026-12-30): HARDWARE = Configuration, Live Model;
+        // EDUCATIONAL = History, Timeline, Map, Profiles, Configurations, Topics.
+        // Accordion: opening one section collapses the other (one open at a time).
         shell.Navigate(SliceId.History);
+        Assert.True(shell.EducationalSectionOpen);
+        Assert.False(shell.HardwareSectionOpen);
+
+        shell.Navigate(SliceId.LiveModel);
         Assert.True(shell.HardwareSectionOpen);
         Assert.False(shell.EducationalSectionOpen);
 
-        shell.Navigate(SliceId.LiveModel);
+        shell.Navigate(SliceId.Configuration);
         Assert.True(shell.HardwareSectionOpen);
 
         shell.Navigate(SliceId.Timeline);
         Assert.True(shell.EducationalSectionOpen);
+        Assert.False(shell.HardwareSectionOpen);
 
         shell.Navigate(SliceId.Map);
         shell.Navigate(SliceId.Profiles);
         shell.Navigate(SliceId.Configurations);
         Assert.True(shell.EducationalSectionOpen);
+    }
+
+    [AvaloniaFact]
+    public void Opening_One_Section_Collapses_The_Other()
+    {
+        var shell = CreateShell(hardwareDetected: true);
+
+        shell.HardwareSectionOpen = true;
+        shell.EducationalSectionOpen = true;
+        Assert.False(shell.HardwareSectionOpen);
+        Assert.True(shell.EducationalSectionOpen);
+
+        // Closing a section never disturbs the other.
+        shell.EducationalSectionOpen = false;
+        Assert.False(shell.EducationalSectionOpen);
+        Assert.False(shell.HardwareSectionOpen);
+
+        shell.HardwareSectionOpen = true;
+        shell.EducationalSectionOpen = true;
+        Assert.True(shell.HardwareSectionOpen);
+        Assert.False(shell.EducationalSectionOpen);
+    }
+
+    [AvaloniaFact]
+    public void Collapsed_Rail_Icons_Centre_When_Expanded_They_Left_Align()
+    {
+        var shell = CreateShell(hardwareDetected: true);
+
+        // Owner feedback (2026-12-30): collapsed-rail icons must be centred, not
+        // left-justified; expanded rows are left-aligned with their labels.
+        Assert.False(shell.IsRailExpanded);
+        Assert.Equal(Avalonia.Layout.HorizontalAlignment.Center, shell.RailContentAlignment);
+
+        shell.IsRailExpanded = true;
+        Assert.Equal(Avalonia.Layout.HorizontalAlignment.Left, shell.RailContentAlignment);
     }
 
     [AvaloniaFact]

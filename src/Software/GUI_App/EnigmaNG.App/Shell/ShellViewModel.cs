@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Text.Json;
+using Avalonia.Layout;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using ThePinkMile.Enigmatic.Slices.Configuration;
@@ -53,9 +54,9 @@ public sealed record SavedConfigurationItem(MachineConfiguration Config)
 /// Shell state: collapsible nav rail, splash → hardware-detection → dashboard flow,
 /// No-Hardware (educational-only) mode, header and status-bar content. Screens are
 /// stand-alone vertical slices under Slices/&lt;Name&gt;/; the shell only routes to them.
-/// Per wireframe 00-app-navigation-flow, Hardware carries History, Configuration and
-/// Live Model (plus the saved-config list); Educational carries Timeline, Map, Profiles
-/// and Configurations.
+/// Per wireframe 00-app-navigation-flow, Hardware carries Configuration and Live Model
+/// (plus the saved-config list); Educational carries History (re-parented from Hardware
+/// per owner feedback, 2026-12-30), Timeline, Map, Profiles and Configurations.
 /// </summary>
 public sealed partial class ShellViewModel : ObservableObject
 {
@@ -90,14 +91,21 @@ public sealed partial class ShellViewModel : ObservableObject
     /// <summary>Rail width: 72 px collapsed, 240 px expanded (wireframe 00-app-shell).</summary>
     public double RailWidth => IsRailExpanded ? 240 : 72;
 
+    /// <summary>Content alignment for the rail buttons: icons centre in the collapsed
+    /// 72 px rail (owner feedback: left-justified collapsed icons "look wrong"); the
+    /// icon + label row left-aligns when the rail is expanded.</summary>
+    public HorizontalAlignment RailContentAlignment =>
+        IsRailExpanded ? HorizontalAlignment.Left : HorizontalAlignment.Center;
+
     /// <summary>Hardware nav items that require the physical machine (Configuration and the
     /// saved-config list) are locked in No-Hardware mode (educational-only).</summary>
     public bool IsHardwareNavEnabled => !IsNoHardwareMode;
 
-    /// <summary>History, Configuration and Live Model all live under Hardware (wireframe
-    /// 00-app-navigation-flow), and History / Live Model stay available in No-Hardware
-    /// mode — so the section itself must remain openable without hardware; only the
-    /// Configuration items gate on <see cref="IsHardwareNavEnabled"/>.</summary>
+    /// <summary>Configuration and Live Model live under Hardware (wireframe
+    /// 00-app-navigation-flow; History moved to Educational per owner feedback), and
+    /// Live Model stays available in No-Hardware mode — so the section itself must remain
+    /// openable without hardware; only the Configuration items gate on
+    /// <see cref="IsHardwareNavEnabled"/>.</summary>
     public bool HardwareSubNavVisible => IsRailExpanded && HardwareSectionOpen;
 
     public bool EducationalSubNavVisible => IsRailExpanded && EducationalSectionOpen;
@@ -111,13 +119,30 @@ public sealed partial class ShellViewModel : ObservableObject
     partial void OnIsRailExpandedChanged(bool value)
     {
         OnPropertyChanged(nameof(RailWidth));
+        OnPropertyChanged(nameof(RailContentAlignment));
         OnPropertyChanged(nameof(HardwareSubNavVisible));
         OnPropertyChanged(nameof(EducationalSubNavVisible));
     }
 
-    partial void OnHardwareSectionOpenChanged(bool value) => OnPropertyChanged(nameof(HardwareSubNavVisible));
+    // Accordion: opening one section collapses the other (owner feedback, 2026-12-30 —
+    // one top-level header open at a time). Closing a section never touches the other.
+    partial void OnHardwareSectionOpenChanged(bool value)
+    {
+        OnPropertyChanged(nameof(HardwareSubNavVisible));
+        if (value)
+        {
+            EducationalSectionOpen = false;
+        }
+    }
 
-    partial void OnEducationalSectionOpenChanged(bool value) => OnPropertyChanged(nameof(EducationalSubNavVisible));
+    partial void OnEducationalSectionOpenChanged(bool value)
+    {
+        OnPropertyChanged(nameof(EducationalSubNavVisible));
+        if (value)
+        {
+            HardwareSectionOpen = false;
+        }
+    }
 
     partial void OnIsNoHardwareModeChanged(bool value)
     {
@@ -272,8 +297,9 @@ public sealed partial class ShellViewModel : ObservableObject
     /// Model mirrors the machine when connected and runs the pure software model
     /// (the owner's exploded-view / signal-path visualisation) in No-Hardware mode, per the
     /// owner's request and the LiveModelViewModel design note. Section expansion follows
-    /// the wireframe grouping: Hardware = History / Configuration / Live Model,
-    /// Educational = Timeline / Map / Profiles / Configurations.
+    /// the owner-approved grouping: Hardware = Configuration / Live Model,
+    /// Educational = History / Timeline / Map / Profiles / Configurations (History
+    /// re-parented from Hardware, 2026-12-30). Opening one section collapses the other.
     /// </summary>
     public void Navigate(SliceId slice)
     {
@@ -301,12 +327,12 @@ public sealed partial class ShellViewModel : ObservableObject
             _ => (slice.ToString(), string.Empty),
         };
 
-        if (slice is SliceId.Configuration or SliceId.History or SliceId.LiveModel)
+        if (slice is SliceId.Configuration or SliceId.LiveModel)
         {
             HardwareSectionOpen = true;
         }
 
-        if (slice is SliceId.Timeline or SliceId.Map or SliceId.Profiles or SliceId.Configurations or SliceId.Topics)
+        if (slice is SliceId.History or SliceId.Timeline or SliceId.Map or SliceId.Profiles or SliceId.Configurations or SliceId.Topics)
         {
             EducationalSectionOpen = true;
         }
