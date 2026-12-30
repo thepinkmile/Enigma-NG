@@ -37,6 +37,13 @@
 - **`d28d23c`** (Jordan) — folder rename fast-follow DONE: `GUI_App\GUI_App\` → `EnigmaNG.Desktop\` (file-level `git mv`, 10 tracked files; slnx, .gitignore negation, copilot-instructions, USAGE.md paths updated). Build 0 warnings, 208 tests green, win-x64 publish + launch verified.
 - **Review round 6** (Avery, `REVIEW_ROUND6.md`): all three commits sound — 0 critical/major, 5 minor, 4 nits (globe limb-chord cosmetics, duplicated sphere-radius formula, health-endpoint mode mislabel, one stub test not exercising its catch path, pre-existing static-state parallelization guard). Round-1 #7 closure judged good. Projection maths independently verified.
 
+## Addendum 2 (pre-check-in, later same day)
+- **`ad34339`** (Jordan) — review round-6 findings fixed: 8 of 9 (#1 globe limb-chord skipped as cosmetic/regression-risk, documented in REVIEW_ROUND6.md). Sphere-radius dedupe, health-unknown state, throwing-stub test, DemoTelemetry parallelization guard, tooltip, doc ranges, shared constants, poll re-entrancy guard. 208 green.
+- **`f5cc266`** (Alex) — content audit typo fixes (5 files, hyphenation/line-wrap artifacts, topics.json regenerated).
+- **`f041ef9`** (Alex) — content factual-accuracy fixes: U-559/Shark timeline corrected, Typex no-reflector fact (topic + configurations/typex.md prose), SIGABA 15-rotor clause fixed, CCM wording, Polish rotor IV/V wording, MapViewModel typo. 208 green.
+- **Final clean-checkout verification at `f041ef9`** (Casey): build 0/0, 208/208 green, app launches, only lint failure was MD047 in REVIEW_ROUND6.md (fixed with trailing-newline commit alongside this addendum). **Check-in gate: PASS.**
+- Content audit report-only items awaiting owner judgment: unverifiable Barker/Cryptic recruitment anecdote; "Spilltag" term; Hebern 1915-vs-1917 conception + ECVM expansion reconciliation; generate_topics.py table support (hut table silently dropped).
+
 ## Open items for owner feedback
-- Round-6 minor/nit findings (globe polish bundle, health-poll re-entrancy, stub test hardening) — awaiting owner go.
+- The four report-only content items above (verify vs cut).
 - Any end-user feedback from the screenshots before further feature work.
