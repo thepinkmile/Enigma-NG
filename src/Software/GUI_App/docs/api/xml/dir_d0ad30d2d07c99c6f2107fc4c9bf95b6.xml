@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_d0ad30d2d07c99c6f2107fc4c9bf95b6" kind="dir">
+    <compoundname>EnigmaNG.App/Shell</compoundname>
+    <innerfile refid="_converters_8cs">Converters.cs</innerfile>
+    <innerfile refid="_main_window_8axaml_8cs">MainWindow.axaml.cs</innerfile>
+    <innerfile refid="_shell_view_model_8cs">ShellViewModel.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Shell/"/>
+  </compounddef>
+</doxygen>

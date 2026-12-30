@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_controls" kind="namespace" language="C#">
+    <compoundname>ThePinkMile::Enigmatic::Controls</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter" prot="public">ThePinkMile::Enigmatic::Controls::EmbeddedImageConverter</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_invert_bool_converter" prot="public">ThePinkMile::Enigmatic::Controls::InvertBoolConverter</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_land_ring" prot="public">ThePinkMile::Enigmatic::Controls::LandRing</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge" prot="public">ThePinkMile::Enigmatic::Controls::RingGauge</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual" prot="public">ThePinkMile::Enigmatic::Controls::SignalPathVisual</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter" prot="public">ThePinkMile::Enigmatic::Controls::SocketPaletteConverter</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain" prot="public">ThePinkMile::Enigmatic::Controls::StageChain</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_string_to_bool_converter" prot="public">ThePinkMile::Enigmatic::Controls::StringToBoolConverter</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph" prot="public">ThePinkMile::Enigmatic::Controls::ThermalGraph</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data" prot="public">ThePinkMile::Enigmatic::Controls::WorldMapData</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer" prot="public">ThePinkMile::Enigmatic::Controls::WorldMapLayer</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Controls/EmbeddedImageConverter.cs" line="8" column="1"/>
+  </compounddef>
+</doxygen>

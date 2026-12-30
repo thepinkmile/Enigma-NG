@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_316a8d95e96a4808f99e1b0a06e97298" kind="dir">
+    <compoundname>EnigmaNG.App/Slices/Timeline</compoundname>
+    <innerfile refid="_timeline_events_8cs">TimelineEvents.cs</innerfile>
+    <innerfile refid="_timeline_view_8axaml_8cs">TimelineView.axaml.cs</innerfile>
+    <innerfile refid="_timeline_view_model_8cs">TimelineViewModel.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Slices/Timeline/"/>
+  </compounddef>
+</doxygen>

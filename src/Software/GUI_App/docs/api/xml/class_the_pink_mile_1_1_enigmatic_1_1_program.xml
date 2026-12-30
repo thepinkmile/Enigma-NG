@@ -33,14 +33,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="GUI_App/Program.cs" line="16" column="23" bodyfile="GUI_App/Program.cs" bodystart="16" bodyend="45"/>
+        <location file="GUI_App/Program.cs" line="16" column="23" bodyfile="GUI_App/Program.cs" bodystart="16" bodyend="46"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="GUI_App/Program.cs" line="6" column="9" bodyfile="GUI_App/Program.cs" bodystart="7" bodyend="46"/>
+    <location file="GUI_App/Program.cs" line="6" column="9" bodyfile="GUI_App/Program.cs" bodystart="7" bodyend="47"/>
     <listofallmembers>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_program_1af54a4669861a6ea2751d66a79dd8977d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Program</scope><name>BuildAvaloniaApp</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_program_1ad36c005c4639958431dc82391674f992" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Program</scope><name>Main</name></member>

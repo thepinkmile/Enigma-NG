@@ -1,0 +1,263 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Slices::History::HistoryViewModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">ObservableObject</basecompoundref>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a948902f28bcda77ee7291449ef764d8e" prot="private" static="yes" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry" kindref="compound">VariantRegistry</ref></type>
+        <definition>readonly VariantRegistry ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.s_registry</definition>
+        <argsstring></argsstring>
+        <name>s_registry</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.s_registry</qualifiedname>
+        <initializer>= <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a3675744588224efd73a53ec7ca7c7921" kindref="member">VariantRegistry.CreateWithBuiltIns</ref>()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/History/HistoryViewModel.cs" line="50" column="45" bodyfile="EnigmaNG.App/Slices/History/HistoryViewModel.cs" bodystart="50" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1af2f5e8d817dc0ce06b5ff785beec3a45" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1afc1a66a51a06f85781491dfcb0414b89" kindref="member">MachineDossier</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;MachineDossier&gt; ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.Machines</definition>
+        <argsstring></argsstring>
+        <name>Machines</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.Machines</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/History/HistoryViewModel.cs" line="52" column="26" bodyfile="EnigmaNG.App/Slices/History/HistoryViewModel.cs" bodystart="52" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a8d6b56d0c8fc4a70578b2d8e775e90b6" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.HasImage</definition>
+        <argsstring></argsstring>
+        <name>HasImage</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.HasImage</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/History/HistoryViewModel.cs" line="285" column="17" bodyfile="EnigmaNG.App/Slices/History/HistoryViewModel.cs" bodystart="285" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1aca55bfead9869bb5ba60fc53f15033b6" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.MachineName</definition>
+        <argsstring></argsstring>
+        <name>MachineName</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.MachineName</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/History/HistoryViewModel.cs" line="287" column="19" bodyfile="EnigmaNG.App/Slices/History/HistoryViewModel.cs" bodystart="287" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a198e1d98748b7c5ef738abe7e7661d60" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.Subtitle</definition>
+        <argsstring></argsstring>
+        <name>Subtitle</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.Subtitle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/History/HistoryViewModel.cs" line="288" column="19" bodyfile="EnigmaNG.App/Slices/History/HistoryViewModel.cs" bodystart="288" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1aba20cc85e72244eb46a00b98a85aa6c2" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string?</type>
+        <definition>string? ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.Image</definition>
+        <argsstring></argsstring>
+        <name>Image</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.Image</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/History/HistoryViewModel.cs" line="289" column="19" bodyfile="EnigmaNG.App/Slices/History/HistoryViewModel.cs" bodystart="289" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a4d871f38c473066a625f1f30e71f3298" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.ImageCaption</definition>
+        <argsstring></argsstring>
+        <name>ImageCaption</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.ImageCaption</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/History/HistoryViewModel.cs" line="290" column="19" bodyfile="EnigmaNG.App/Slices/History/HistoryViewModel.cs" bodystart="290" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a741be243c3b133807e99e13ef50e1d2c" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.ImageAttribution</definition>
+        <argsstring></argsstring>
+        <name>ImageAttribution</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.ImageAttribution</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/History/HistoryViewModel.cs" line="291" column="19" bodyfile="EnigmaNG.App/Slices/History/HistoryViewModel.cs" bodystart="291" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a400ba830672b3bbff33626af994f5406" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; string &gt;</type>
+        <definition>IReadOnlyList&lt;string&gt; ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.Description</definition>
+        <argsstring></argsstring>
+        <name>Description</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.Description</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/History/HistoryViewModel.cs" line="292" column="26" bodyfile="EnigmaNG.App/Slices/History/HistoryViewModel.cs" bodystart="292" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1ac0bf7034d41daed57fd660fa703c6583" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; string &gt;</type>
+        <definition>IReadOnlyList&lt;string&gt; ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.References</definition>
+        <argsstring></argsstring>
+        <name>References</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.References</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/History/HistoryViewModel.cs" line="293" column="26" bodyfile="EnigmaNG.App/Slices/History/HistoryViewModel.cs" bodystart="293" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1aa77a581eb20c05b7c2c6bececdeca432" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1a18015196fdf860fd6b966400e212aa6e" kindref="member">RotorSpecRow</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;RotorSpecRow&gt; ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.RotorSpecs</definition>
+        <argsstring></argsstring>
+        <name>RotorSpecs</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.RotorSpecs</qualifiedname>
+        <briefdescription>
+<para>Rotor/reflector specification table generated from the selected machine&apos;s catalog definition (wirings resolved through the variant registry). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/History/HistoryViewModel.cs" line="297" column="26" bodyfile="EnigmaNG.App/Slices/History/HistoryViewModel.cs" bodystart="298" bodyend="350"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a3fa9530f0dc5a6325235aee024efdc1a" prot="private" static="no" mutable="no">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1afc1a66a51a06f85781491dfcb0414b89" kindref="member">MachineDossier</ref>?</type>
+        <definition>MachineDossier? ThePinkMile.Enigmatic.Slices.History.HistoryViewModel._selected</definition>
+        <argsstring></argsstring>
+        <name>_selected</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.History.HistoryViewModel._selected</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/History/HistoryViewModel.cs" line="281" column="29" bodyfile="EnigmaNG.App/Slices/History/HistoryViewModel.cs" bodystart="281" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a5302149af8070e9fb5f3ed9d95855f2f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.HistoryViewModel</definition>
+        <argsstring>()</argsstring>
+        <name>HistoryViewModel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.HistoryViewModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/History/HistoryViewModel.cs" line="283" column="12" bodyfile="EnigmaNG.App/Slices/History/HistoryViewModel.cs" bodystart="283" bodyend="283"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a70e280ebfdc4c27b02a24878e93a6359" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.CharacterMap</definition>
+        <argsstring>(Wiring wiring)</argsstring>
+        <name>CharacterMap</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.History.HistoryViewModel.CharacterMap</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
+          <declname>wiring</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/History/HistoryViewModel.cs" line="352" column="27" bodyfile="EnigmaNG.App/Slices/History/HistoryViewModel.cs" bodystart="352" bodyend="353"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history" kindref="compound">History</ref> slice (wireframe 02): the historical dossier for the selected machine — title, period photograph, description, references and a rotor/reflector specification table generated from the machine&apos;s catalog definition (real wirings + turnovers resolved through the variant registry). The machine list covers every modelled machine: Enigma D, Enigma K, Enigma I, M4 naval, M3 naval, Abwehr G, KD, Swiss-K, Tirpitz, Zählwerk A28 and Railway K. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.History.HistoryViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.History.HistoryViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Slices/History/HistoryViewModel.cs" line="48" column="14" bodyfile="EnigmaNG.App/Slices/History/HistoryViewModel.cs" bodystart="49" bodyend="354"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a3fa9530f0dc5a6325235aee024efdc1a" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::History::HistoryViewModel</scope><name>_selected</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a70e280ebfdc4c27b02a24878e93a6359" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::History::HistoryViewModel</scope><name>CharacterMap</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a400ba830672b3bbff33626af994f5406" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::History::HistoryViewModel</scope><name>Description</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a8d6b56d0c8fc4a70578b2d8e775e90b6" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::History::HistoryViewModel</scope><name>HasImage</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a5302149af8070e9fb5f3ed9d95855f2f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::History::HistoryViewModel</scope><name>HistoryViewModel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1aba20cc85e72244eb46a00b98a85aa6c2" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::History::HistoryViewModel</scope><name>Image</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a741be243c3b133807e99e13ef50e1d2c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::History::HistoryViewModel</scope><name>ImageAttribution</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a4d871f38c473066a625f1f30e71f3298" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::History::HistoryViewModel</scope><name>ImageCaption</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1aca55bfead9869bb5ba60fc53f15033b6" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::History::HistoryViewModel</scope><name>MachineName</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1af2f5e8d817dc0ce06b5ff785beec3a45" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::History::HistoryViewModel</scope><name>Machines</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1ac0bf7034d41daed57fd660fa703c6583" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::History::HistoryViewModel</scope><name>References</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1aa77a581eb20c05b7c2c6bececdeca432" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::History::HistoryViewModel</scope><name>RotorSpecs</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a948902f28bcda77ee7291449ef764d8e" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::History::HistoryViewModel</scope><name>s_registry</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model_1a198e1d98748b7c5ef738abe7e7661d60" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::History::HistoryViewModel</scope><name>Subtitle</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

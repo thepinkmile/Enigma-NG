@@ -1,0 +1,312 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Controls::ThermalGraph</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">Control</basecompoundref>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a9f02f110c65e8452fcfc4e20266c8756" prot="public" static="yes" mutable="no">
+        <type>readonly StyledProperty&lt; IReadOnlyList&lt; double &gt;?&gt;</type>
+        <definition>readonly StyledProperty&lt;IReadOnlyList&lt;double&gt;?&gt; ThePinkMile.Enigmatic.Controls.ThermalGraph.CpuSamplesProperty</definition>
+        <argsstring></argsstring>
+        <name>CpuSamplesProperty</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.ThermalGraph.CpuSamplesProperty</qualifiedname>
+        <initializer>                                                     =
+AvaloniaProperty.Register&lt;ThermalGraph, IReadOnlyList&lt;double&gt;?&gt;(nameof(CpuSamples))</initializer>
+        <briefdescription>
+<para>CPU temperature samples (°C), oldest first. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/ThermalGraph.cs" line="18" column="43" bodyfile="EnigmaNG.App/Controls/ThermalGraph.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a96ef35a0fb5d39115f9da16fada01cda" prot="public" static="yes" mutable="no">
+        <type>readonly StyledProperty&lt; IReadOnlyList&lt; double &gt;?&gt;</type>
+        <definition>readonly StyledProperty&lt;IReadOnlyList&lt;double&gt;?&gt; ThePinkMile.Enigmatic.Controls.ThermalGraph.EfuseSamplesProperty</definition>
+        <argsstring></argsstring>
+        <name>EfuseSamplesProperty</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.ThermalGraph.EfuseSamplesProperty</qualifiedname>
+        <initializer>                                                       =
+AvaloniaProperty.Register&lt;ThermalGraph, IReadOnlyList&lt;double&gt;?&gt;(nameof(EfuseSamples))</initializer>
+        <briefdescription>
+<para>eFuse temperature samples (°C), oldest first. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/ThermalGraph.cs" line="22" column="43" bodyfile="EnigmaNG.App/Controls/ThermalGraph.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1acdb8cfa73885938f49232c66b18c7e7b" prot="public" static="yes" mutable="no">
+        <type>readonly StyledProperty&lt; double &gt;</type>
+        <definition>readonly StyledProperty&lt;double&gt; ThePinkMile.Enigmatic.Controls.ThermalGraph.YMinProperty</definition>
+        <argsstring></argsstring>
+        <name>YMinProperty</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.ThermalGraph.YMinProperty</qualifiedname>
+        <initializer>                                               =
+AvaloniaProperty.Register&lt;ThermalGraph, double&gt;(nameof(YMin), 40.0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/ThermalGraph.cs" line="25" column="43" bodyfile="EnigmaNG.App/Controls/ThermalGraph.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a3bc340aaf9944859554b2c28d02f9072" prot="public" static="yes" mutable="no">
+        <type>readonly StyledProperty&lt; double &gt;</type>
+        <definition>readonly StyledProperty&lt;double&gt; ThePinkMile.Enigmatic.Controls.ThermalGraph.YMaxProperty</definition>
+        <argsstring></argsstring>
+        <name>YMaxProperty</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.ThermalGraph.YMaxProperty</qualifiedname>
+        <initializer>                                               =
+AvaloniaProperty.Register&lt;ThermalGraph, double&gt;(nameof(YMax), 80.0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/ThermalGraph.cs" line="28" column="43" bodyfile="EnigmaNG.App/Controls/ThermalGraph.cs" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a486efbc256a6ede1e5ca81da4d0e86e0" prot="public" static="yes" mutable="no">
+        <type>readonly StyledProperty&lt; IBrush?&gt;</type>
+        <definition>readonly StyledProperty&lt;IBrush?&gt; ThePinkMile.Enigmatic.Controls.ThermalGraph.CpuBrushProperty</definition>
+        <argsstring></argsstring>
+        <name>CpuBrushProperty</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.ThermalGraph.CpuBrushProperty</qualifiedname>
+        <initializer>                                                   =
+AvaloniaProperty.Register&lt;ThermalGraph, IBrush?&gt;(nameof(CpuBrush), Brush.Parse(&quot;#FFB300&quot;))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/ThermalGraph.cs" line="31" column="43" bodyfile="EnigmaNG.App/Controls/ThermalGraph.cs" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a8cc7c84739e46273bf4d616a5bd0ce2a" prot="public" static="yes" mutable="no">
+        <type>readonly StyledProperty&lt; IBrush?&gt;</type>
+        <definition>readonly StyledProperty&lt;IBrush?&gt; ThePinkMile.Enigmatic.Controls.ThermalGraph.EfuseBrushProperty</definition>
+        <argsstring></argsstring>
+        <name>EfuseBrushProperty</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.ThermalGraph.EfuseBrushProperty</qualifiedname>
+        <initializer>                                                     =
+AvaloniaProperty.Register&lt;ThermalGraph, IBrush?&gt;(nameof(EfuseBrush), Brush.Parse(&quot;#4FC3F7&quot;))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/ThermalGraph.cs" line="34" column="43" bodyfile="EnigmaNG.App/Controls/ThermalGraph.cs" bodystart="34" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a82738b19d649694ef5736adaed0c1b6a" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; double &gt;?</type>
+        <definition>IReadOnlyList&lt;double&gt;? ThePinkMile.Enigmatic.Controls.ThermalGraph.CpuSamples</definition>
+        <argsstring></argsstring>
+        <name>CpuSamples</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.ThermalGraph.CpuSamples</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/ThermalGraph.cs" line="37" column="26" bodyfile="EnigmaNG.App/Controls/ThermalGraph.cs" bodystart="37" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a8b57395ffe2b1c25129a2a1bf127f633" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; double &gt;?</type>
+        <definition>IReadOnlyList&lt;double&gt;? ThePinkMile.Enigmatic.Controls.ThermalGraph.EfuseSamples</definition>
+        <argsstring></argsstring>
+        <name>EfuseSamples</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.ThermalGraph.EfuseSamples</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/ThermalGraph.cs" line="38" column="26" bodyfile="EnigmaNG.App/Controls/ThermalGraph.cs" bodystart="38" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a4b06c7b4e3377850e385fe122e05595a" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Controls.ThermalGraph.YMin</definition>
+        <argsstring></argsstring>
+        <name>YMin</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.ThermalGraph.YMin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/ThermalGraph.cs" line="39" column="19" bodyfile="EnigmaNG.App/Controls/ThermalGraph.cs" bodystart="39" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a359dc76a20959ba2ae8d509d9f3727c2" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Controls.ThermalGraph.YMax</definition>
+        <argsstring></argsstring>
+        <name>YMax</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.ThermalGraph.YMax</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/ThermalGraph.cs" line="40" column="19" bodyfile="EnigmaNG.App/Controls/ThermalGraph.cs" bodystart="40" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a84cfb2f7310dc2316ecf6e0033f17b73" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>IBrush?</type>
+        <definition>IBrush? ThePinkMile.Enigmatic.Controls.ThermalGraph.CpuBrush</definition>
+        <argsstring></argsstring>
+        <name>CpuBrush</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.ThermalGraph.CpuBrush</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/ThermalGraph.cs" line="41" column="19" bodyfile="EnigmaNG.App/Controls/ThermalGraph.cs" bodystart="41" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1aa55d60e94d82b1bac7648a7f095124ae" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>IBrush?</type>
+        <definition>IBrush? ThePinkMile.Enigmatic.Controls.ThermalGraph.EfuseBrush</definition>
+        <argsstring></argsstring>
+        <name>EfuseBrush</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.ThermalGraph.EfuseBrush</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/ThermalGraph.cs" line="42" column="19" bodyfile="EnigmaNG.App/Controls/ThermalGraph.cs" bodystart="42" bodyend="42"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a59f06cbdd931a55477e51bcf755607ea" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>static</type>
+        <definition>static ThePinkMile.Enigmatic.Controls.ThermalGraph.ThermalGraph</definition>
+        <argsstring>()</argsstring>
+        <name>ThermalGraph</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.ThermalGraph.ThermalGraph</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/ThermalGraph.cs" line="44" column="12" bodyfile="EnigmaNG.App/Controls/ThermalGraph.cs" bodystart="44" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1ad9c1eede65e6b5ed70f4d6e99d531726" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void ThePinkMile.Enigmatic.Controls.ThermalGraph.DrawSeries</definition>
+        <argsstring>(DrawingContext context, IReadOnlyList&lt; double &gt;? samples, Rect plot, double yRange, double yMin, IBrush? brush)</argsstring>
+        <name>DrawSeries</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.ThermalGraph.DrawSeries</qualifiedname>
+        <param>
+          <type>DrawingContext</type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>IReadOnlyList&lt; double &gt;?</type>
+          <declname>samples</declname>
+        </param>
+        <param>
+          <type>Rect</type>
+          <declname>plot</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>yRange</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>yMin</declname>
+        </param>
+        <param>
+          <type>IBrush?</type>
+          <declname>brush</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/ThermalGraph.cs" line="88" column="25" bodyfile="EnigmaNG.App/Controls/ThermalGraph.cs" bodystart="88" bodyend="117"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1ab2b9253ec0eee69f1c50bb9336a7fde1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>override void</type>
+        <definition>override void ThePinkMile.Enigmatic.Controls.ThermalGraph.Render</definition>
+        <argsstring>(DrawingContext context)</argsstring>
+        <name>Render</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.ThermalGraph.Render</qualifiedname>
+        <param>
+          <type>DrawingContext</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/ThermalGraph.cs" line="50" column="26" bodyfile="EnigmaNG.App/Controls/ThermalGraph.cs" bodystart="50" bodyend="86"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Thermal history line graph (wireframe 01 &quot;Thermal Monitor&quot;): plots CPU and eFuse temperature samples left→right over a fixed Y range (default 40–80 °C) with horizontal gridlines. Samples are evenly spaced; the newest sample sits at the right edge. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Control</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.ThermalGraph</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>Control</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.ThermalGraph</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Controls/ThermalGraph.cs" line="15" column="7" bodyfile="EnigmaNG.App/Controls/ThermalGraph.cs" bodystart="16" bodyend="118"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a84cfb2f7310dc2316ecf6e0033f17b73" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::ThermalGraph</scope><name>CpuBrush</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a486efbc256a6ede1e5ca81da4d0e86e0" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::ThermalGraph</scope><name>CpuBrushProperty</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a82738b19d649694ef5736adaed0c1b6a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::ThermalGraph</scope><name>CpuSamples</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a9f02f110c65e8452fcfc4e20266c8756" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::ThermalGraph</scope><name>CpuSamplesProperty</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1ad9c1eede65e6b5ed70f4d6e99d531726" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::ThermalGraph</scope><name>DrawSeries</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1aa55d60e94d82b1bac7648a7f095124ae" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::ThermalGraph</scope><name>EfuseBrush</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a8cc7c84739e46273bf4d616a5bd0ce2a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::ThermalGraph</scope><name>EfuseBrushProperty</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a8b57395ffe2b1c25129a2a1bf127f633" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::ThermalGraph</scope><name>EfuseSamples</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a96ef35a0fb5d39115f9da16fada01cda" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::ThermalGraph</scope><name>EfuseSamplesProperty</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1ab2b9253ec0eee69f1c50bb9336a7fde1" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::ThermalGraph</scope><name>Render</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a59f06cbdd931a55477e51bcf755607ea" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::ThermalGraph</scope><name>ThermalGraph</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a359dc76a20959ba2ae8d509d9f3727c2" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::ThermalGraph</scope><name>YMax</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a3bc340aaf9944859554b2c28d02f9072" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::ThermalGraph</scope><name>YMaxProperty</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1a4b06c7b4e3377850e385fe122e05595a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::ThermalGraph</scope><name>YMin</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph_1acdb8cfa73885938f49232c66b18c7e7b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::ThermalGraph</scope><name>YMinProperty</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

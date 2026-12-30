@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Content::BioItem</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item_1af066caf1a74e10774a2c9d39f2a532e2" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Content.BioItem.Text</definition>
+        <argsstring></argsstring>
+        <name>Text</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.BioItem.Text</qualifiedname>
+        <initializer>= &quot;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="16" column="19" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="16" bodyend="16"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item_1ab7b49d663fdf7a98065ebea4b8a7d622" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Content.BioItem.Heading</definition>
+        <argsstring></argsstring>
+        <name>Heading</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.BioItem.Heading</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="19" column="17" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="19" bodyend="19"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item_1ab70fc8e8decccb01cb9d9626dc69f0a7" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>FontWeight</type>
+        <definition>FontWeight ThePinkMile.Enigmatic.Content.BioItem.Weight</definition>
+        <argsstring></argsstring>
+        <name>Weight</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.BioItem.Weight</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="22" column="23" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item_1add2085f5df36273403f8e1476401e419" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IBrush</type>
+        <definition>IBrush ThePinkMile.Enigmatic.Content.BioItem.Foreground</definition>
+        <argsstring></argsstring>
+        <name>Foreground</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.BioItem.Foreground</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="25" column="19" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item_1a4b12c677a2908a4ce748a5a4c3124da7" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Content.BioItem.FontSize</definition>
+        <argsstring></argsstring>
+        <name>FontSize</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.BioItem.FontSize</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="28" column="19" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item_1ad788cbf8b15da9fc6b3aa4d36cd28f6a" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>Thickness</type>
+        <definition>Thickness ThePinkMile.Enigmatic.Content.BioItem.Margin</definition>
+        <argsstring></argsstring>
+        <name>Margin</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.BioItem.Margin</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="31" column="22" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="31" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>One paragraph or section heading in a profile biography, with display styling resolved for Avalonia data binding (headings render amber + bold). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="13" column="7" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="14" bodyend="32"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item_1a4b12c677a2908a4ce748a5a4c3124da7" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::BioItem</scope><name>FontSize</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item_1add2085f5df36273403f8e1476401e419" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::BioItem</scope><name>Foreground</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item_1ab7b49d663fdf7a98065ebea4b8a7d622" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::BioItem</scope><name>Heading</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item_1ad788cbf8b15da9fc6b3aa4d36cd28f6a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::BioItem</scope><name>Margin</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item_1af066caf1a74e10774a2c9d39f2a532e2" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::BioItem</scope><name>Text</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item_1ab70fc8e8decccb01cb9d9626dc69f0a7" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::BioItem</scope><name>Weight</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

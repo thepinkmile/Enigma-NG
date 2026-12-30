@@ -1,0 +1,358 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client" kind="interface" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Hardware::IHardwareClient</compoundname>
+    <derivedcompoundref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client" prot="public" virt="non-virtual">ThePinkMile.Enigmatic.Slices.Hardware.HardwareApiClient</derivedcompoundref>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a0f6063b8eaf8f79d1e7c45f4fff48c15" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Task&lt; bool &gt;</type>
+        <definition>Task&lt; bool &gt; ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.ProbeAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>ProbeAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.ProbeAsync</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1a3ac2cd93594f20b0c8db7c2b38abb294">ProbeAsync</reimplementedby>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+<para>True when the API answers /health within the client timeout. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" line="15" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a0b5473c41e46875e58698fd197f98f8f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a68893b6328289bac76553b4516888213" kindref="member">HardwareStatus</ref>?&gt;</type>
+        <definition>Task&lt; HardwareStatus?&gt; ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetStatusAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetStatusAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetStatusAsync</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1a53b55ec76000be7f981f075213d99460">GetStatusAsync</reimplementedby>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" line="17" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1aeabfaedc242617fdafe6b5816fd8042f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Task&lt; IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ae79c91370bbf0c3fc2d3b79cec06b709" kindref="member">TelemetryReading</ref> &gt; &gt;</type>
+        <definition>Task&lt; IReadOnlyList&lt; TelemetryReading &gt; &gt; ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetTelemetryAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetTelemetryAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetTelemetryAsync</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1af22ecca7821754a3ed7213f55dd2e16d">GetTelemetryAsync</reimplementedby>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" line="19" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a9a226fc931f52417861740cda2979dd3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a5a22fa8d34df29d55f6e2226f7671df2" kindref="member">SystemStats</ref>?&gt;</type>
+        <definition>Task&lt; SystemStats?&gt; ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetSystemStatsAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetSystemStatsAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetSystemStatsAsync</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1a3a73ee87af2f1f00641d40abf942be80">GetSystemStatsAsync</reimplementedby>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+<para>System health (thermal, CPU, RAM) for the dashboard gauges. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" line="22" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1aaa2bf28941456eef442e8ae5ec3a4135" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a7b42902c0a4a0b1bdac88582aa649164" kindref="member">EncoderStatus</ref>?&gt;</type>
+        <definition>Task&lt; EncoderStatus?&gt; ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetEncoderStatusAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetEncoderStatusAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetEncoderStatusAsync</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1a6ce5d14d3b03b656333f6c325c28c055">GetEncoderStatusAsync</reimplementedby>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+<para>Signal-encoder (CPLD) status for the dashboard Signal Encoder panel. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" line="25" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1aec2346c1e70675d088057dea6a7ca19a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Task&lt; IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a41c0dc1491f7b79d211d911719b3b325" kindref="member">DeviceEvent</ref> &gt; &gt;</type>
+        <definition>Task&lt; IReadOnlyList&lt; DeviceEvent &gt; &gt; ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetRecentEventsAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetRecentEventsAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetRecentEventsAsync</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1aee966358f59e82a130f4a8992990dbc7">GetRecentEventsAsync</reimplementedby>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+<para>Recent device events (newest first) for the dashboard activity feed. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" line="28" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1af803ab90214f7a3174d90c46c83d1475" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Task&lt; string?&gt;</type>
+        <definition>Task&lt; string?&gt; ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetConfigurationAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetConfigurationAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetConfigurationAsync</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1adafc274c4ae8301bf6db7f474a4f7423">GetConfigurationAsync</reimplementedby>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+<para>Raw canonical machine-definition JSON, or null when none is stored. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" line="31" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a91950d1bb65fd337f3525d95e345ca46" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Task&lt; bool &gt;</type>
+        <definition>Task&lt; bool &gt; ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.SetConfigurationAsync</definition>
+        <argsstring>(string definitionJson, CancellationToken cancellationToken=default)</argsstring>
+        <name>SetConfigurationAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.SetConfigurationAsync</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1a56d3e123786bf080233e4cdafd7dd081">SetConfigurationAsync</reimplementedby>
+        <param>
+          <type>string</type>
+          <declname>definitionJson</declname>
+        </param>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+<para>True when the device accepted and stored the definition. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" line="34" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1af0c8cdfbed89795666672c92fb765c62" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; bool &gt;</type>
+        <definition>Task&lt; bool &gt; ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.ApplyConfigurationAsync</definition>
+        <argsstring>(string definitionJson, string? profile=null, CancellationToken cancellationToken=default)</argsstring>
+        <name>ApplyConfigurationAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.ApplyConfigurationAsync</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1a53706565d68c4c56608668e6cd327dc7">ApplyConfigurationAsync</reimplementedby>
+        <param>
+          <type>string</type>
+          <declname>definitionJson</declname>
+        </param>
+        <param>
+          <type>string?</type>
+          <declname>profile</declname>
+          <defval>null</defval>
+        </param>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+<para>Applies a machine configuration via POST /api/configuration/apply. The optional <emphasis>profile</emphasis>  selects the stand-in&apos;s simulated hardware profile (see HardwareSimulationProfiles); the real backend ignores it. True when the device accepted and stored the definition. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>NotSupportedException</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Thrown when the implementation does not override this member.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" line="50" column="10" bodyfile="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" bodystart="50" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="function" id="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a18d910a61ce9f5e520d18d3374f98674" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ae03658f84462ebecae3504c115e6d37f" kindref="member">HardwareHealth</ref>?&gt;</type>
+        <definition>Task&lt; HardwareHealth?&gt; ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetHealthAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetHealthAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetHealthAsync</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1ae6686971061b7630222966cc567ed2f7">GetHealthAsync</reimplementedby>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+<para>Health snapshot: identified components plus faults raised against the stored active configuration. Null when the API is unreachable or unsupported. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>NotSupportedException</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Thrown when the implementation does not override this member.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" line="60" column="10" bodyfile="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" bodystart="60" bodyend="62"/>
+      </memberdef>
+      <memberdef kind="function" id="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1afc8a5171275773a84197a9d7279e6191" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a934fbdf533557f55b400ddc56494e2b5" kindref="member">HardwareComponentInfo</ref> &gt; &gt;</type>
+        <definition>Task&lt; IReadOnlyList&lt; HardwareComponentInfo &gt; &gt; ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.IdentifyComponentsAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>IdentifyComponentsAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.IdentifyComponentsAsync</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1afc35190878f7744a809c4b6bafadfb0b">IdentifyComponentsAsync</reimplementedby>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+<para>Identified component inventory (board IDs / variants). Like GetTelemetryAsync and GetRecentEventsAsync, an unreachable API surfaces as HttpRequestException rather than an empty list. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>NotSupportedException</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Thrown when the implementation does not override this member.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" line="70" column="10" bodyfile="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" bodystart="70" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1add805582665a53d3d4689cac8c766b29" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a9b1729e0f60c479586b43615aec72bcb" kindref="member">ProgrammingStatus</ref> &gt;</type>
+        <definition>Task&lt; ProgrammingStatus &gt; ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetProgrammingStatusAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetProgrammingStatusAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetProgrammingStatusAsync</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1a5fe378a121caac33ffe9633643c4c683">GetProgrammingStatusAsync</reimplementedby>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" line="74" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a84b4bc92d395e0ff35a314750687e1cb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a9b1729e0f60c479586b43615aec72bcb" kindref="member">ProgrammingStatus</ref> &gt;</type>
+        <definition>Task&lt; ProgrammingStatus &gt; ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.StartProgrammingAsync</definition>
+        <argsstring>(string target, CancellationToken cancellationToken=default)</argsstring>
+        <name>StartProgrammingAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.StartProgrammingAsync</qualifiedname>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1ae8bd9cef01174ff294f6af66139021dc">StartProgrammingAsync</reimplementedby>
+        <param>
+          <type>string</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" line="76" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>GUI-side client contract for the Enigma-NG hardware REST API (stand-in now, real Raspberry Pi service later). Wire DTOs are shared with the server via <computeroutput><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts" kindref="compound">ThePinkMile.Enigmatic.HardwareContracts</ref></computeroutput> so both sides serialise/deserialise the identical camelCase format (including the <computeroutput>i2CAddress</computeroutput> quirk). Rotor wiring definitions are NEVER carried by this API — they belong to the rotor variant plugins in <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models" kindref="compound">ThePinkMile.Enigmatic.Models</ref>. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient</label>
+        <link refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client"/>
+      </node>
+      <node id="2">
+        <label>ThePinkMile.Enigmatic.Slices.Hardware.HardwareApiClient</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" line="12" column="18" bodyfile="EnigmaNG.App/Slices/Hardware/HardwareContracts.cs" bodystart="13" bodyend="77"/>
+    <listofallmembers>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1af0c8cdfbed89795666672c92fb765c62" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Hardware::IHardwareClient</scope><name>ApplyConfigurationAsync</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1af803ab90214f7a3174d90c46c83d1475" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Hardware::IHardwareClient</scope><name>GetConfigurationAsync</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1aaa2bf28941456eef442e8ae5ec3a4135" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Hardware::IHardwareClient</scope><name>GetEncoderStatusAsync</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a18d910a61ce9f5e520d18d3374f98674" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Hardware::IHardwareClient</scope><name>GetHealthAsync</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1add805582665a53d3d4689cac8c766b29" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Hardware::IHardwareClient</scope><name>GetProgrammingStatusAsync</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1aec2346c1e70675d088057dea6a7ca19a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Hardware::IHardwareClient</scope><name>GetRecentEventsAsync</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a0b5473c41e46875e58698fd197f98f8f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Hardware::IHardwareClient</scope><name>GetStatusAsync</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a9a226fc931f52417861740cda2979dd3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Hardware::IHardwareClient</scope><name>GetSystemStatsAsync</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1aeabfaedc242617fdafe6b5816fd8042f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Hardware::IHardwareClient</scope><name>GetTelemetryAsync</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1afc8a5171275773a84197a9d7279e6191" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Hardware::IHardwareClient</scope><name>IdentifyComponentsAsync</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a0f6063b8eaf8f79d1e7c45f4fff48c15" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Hardware::IHardwareClient</scope><name>ProbeAsync</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a91950d1bb65fd337f3525d95e345ca46" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Hardware::IHardwareClient</scope><name>SetConfigurationAsync</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a84b4bc92d395e0ff35a314750687e1cb" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Hardware::IHardwareClient</scope><name>StartProgrammingAsync</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

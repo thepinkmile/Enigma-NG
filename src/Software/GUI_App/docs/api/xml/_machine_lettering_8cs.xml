@@ -1,0 +1,171 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_machine_lettering_8cs" kind="file" language="C#">
+    <compoundname>MachineLettering.cs</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_lettering" prot="package">ThePinkMile::Enigmatic::Visualization::MachineLettering</innerclass>
+    <innernamespace refid="namespace_the_pink_mile">ThePinkMile</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic">ThePinkMile::Enigmatic</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization">ThePinkMile::Enigmatic::Visualization</innernamespace>
+    <innernamespace refid="namespace_system_1_1_runtime_1_1_interop_services">System::Runtime::InteropServices</innernamespace>
+    <innernamespace refid="namespace_avalonia_1_1_layout">Avalonia::Layout</innernamespace>
+    <innernamespace refid="namespace_egodystonic_1_1_tiny_f_f_r">Egodystonic::TinyFFR</innernamespace>
+    <innernamespace refid="namespace_egodystonic_1_1_tiny_f_f_r_1_1_assets_1_1_materials">Egodystonic::TinyFFR::Assets::Materials</innernamespace>
+    <innernamespace refid="namespace_egodystonic_1_1_tiny_f_f_r_1_1_assets_1_1_meshes">Egodystonic::TinyFFR::Assets::Meshes</innernamespace>
+    <innernamespace refid="namespace_egodystonic_1_1_tiny_f_f_r_1_1_factory_1_1_local">Egodystonic::TinyFFR::Factory::Local</innernamespace>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="_machine_lettering_8cs_1a90b047df359aa59226daf417f1aa3db7" prot="public" static="no">
+        <type>Egodystonic.TinyFFR.Location</type>
+        <definition>using Location = Egodystonic.TinyFFR.Location</definition>
+        <argsstring></argsstring>
+        <name>Location</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineLettering.cs" line="11" column="1" bodyfile="EnigmaNG.App/Visualization/MachineLettering.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_machine_lettering_8cs_1aa89a7ee7971245eb973d7d646ec3ff06" prot="public" static="no">
+        <type>Egodystonic.TinyFFR.Assets.Materials.Material</type>
+        <definition>using TinyMaterial = Egodystonic.TinyFFR.Assets.Materials.Material</definition>
+        <argsstring></argsstring>
+        <name>TinyMaterial</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineLettering.cs" line="13" column="1" bodyfile="EnigmaNG.App/Visualization/MachineLettering.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">using<sp/></highlight><highlight class="normal">System.Runtime.InteropServices;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Avalonia;</highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Avalonia.Controls;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Avalonia.Layout;</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Avalonia.Media;</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Avalonia.Media.Imaging;</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Egodystonic.TinyFFR;</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Egodystonic.TinyFFR.Assets.Materials;</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Egodystonic.TinyFFR.Assets.Meshes;</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Egodystonic.TinyFFR.Factory.Local;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Location<sp/>=<sp/>Egodystonic.TinyFFR.Location;</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Material.Avalonia<sp/>puts<sp/>a<sp/>global<sp/>&quot;Material&quot;<sp/>namespace<sp/>on<sp/>the<sp/>search<sp/>path;<sp/>pin<sp/>the<sp/>TinyFFR<sp/>type.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">TinyMaterial<sp/>=<sp/>Egodystonic.TinyFFR.Assets.Materials.Material;</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization" kindref="compound">ThePinkMile.Enigmatic.Visualization</ref>;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="keyword">internal</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">sealed</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">MachineLettering(LocalTinyFfrFactory<sp/>factory)<sp/>:<sp/>IDisposable</highlight></codeline>
+<codeline lineno="18"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>Resolution<sp/>=<sp/>128;</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>The<sp/>Avalonia<sp/>headless<sp/>test<sp/>platform<sp/>rasterizes<sp/>text<sp/>degenerately<sp/>(glyph<sp/>readbacks<sp/>come</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>back<sp/>as<sp/>identical<sp/>stubs),<sp/>so<sp/>headless<sp/>scene<sp/>tests<sp/>opt<sp/>into<sp/>lenient<sp/>glyph<sp/>checking<sp/>via</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ENIGMATIC_LENIENT_GLYPH_RASTERIZATION=1<sp/>(the<sp/>same<sp/>env-var<sp/>gating<sp/>pattern<sp/>the<sp/>CodeBreakers</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>example<sp/>uses<sp/>for<sp/>its<sp/>smoke<sp/>tests).<sp/>Real<sp/>desktop<sp/>platforms<sp/>keep<sp/>the<sp/>guard<sp/>in<sp/>full<sp/>force.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>readonly<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>LenientRasterization<sp/>=</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Environment.GetEnvironmentVariable(</highlight><highlight class="stringliteral">&quot;ENIGMATIC_LENIENT_GLYPH_RASTERIZATION&quot;</highlight><highlight class="normal">)<sp/>==<sp/></highlight><highlight class="stringliteral">&quot;1&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/>readonly<sp/>List&lt;IDisposable&gt;<sp/>_owned<sp/>=<sp/>[];</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/>readonly<sp/>Dictionary&lt;(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>Letter,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>Dark),<sp/>TinyMaterial&gt;<sp/>_materials<sp/>=<sp/>[];</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>TinyMaterial<sp/>Material(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>letter,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>dark)</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(_materials.TryGetValue((letter,<sp/>dark),<sp/>out<sp/>var<sp/>material))<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>material;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>text<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>TextBlock</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Text<sp/>=<sp/>letter.ToString(),<sp/>FontFamily<sp/>=<sp/>FontFamily.Parse(</highlight><highlight class="stringliteral">&quot;Georgia&quot;</highlight><highlight class="normal">),</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>FontSize<sp/>=<sp/>100,<sp/>FontWeight<sp/>=<sp/>FontWeight.Bold,</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Foreground<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>SolidColorBrush(Avalonia.Media.Color.Parse(dark<sp/>?<sp/></highlight><highlight class="stringliteral">&quot;#F3E8C9&quot;</highlight><highlight class="normal"><sp/>:<sp/></highlight><highlight class="stringliteral">&quot;#161813&quot;</highlight><highlight class="normal">)),</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>HorizontalAlignment<sp/>=<sp/>HorizontalAlignment.Center,</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>VerticalAlignment<sp/>=<sp/>VerticalAlignment.Center</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>control<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>Border<sp/>{<sp/>Child<sp/>=<sp/>text,<sp/>Width<sp/>=<sp/>Resolution,<sp/>Height<sp/>=<sp/>Resolution<sp/>};</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>control.Measure(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>Size(Resolution,<sp/>Resolution));</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>control.Arrange(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>Rect(0,<sp/>0,<sp/>Resolution,<sp/>Resolution));</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Render,<sp/>copy<sp/>and<sp/>sanity-check<sp/>the<sp/>glyph.<sp/>Headless/software<sp/>rasterizers<sp/>occasionally</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>hand<sp/>back<sp/>an<sp/>incomplete<sp/>frame,<sp/>so<sp/>retry<sp/>a<sp/>couple<sp/>of<sp/>times<sp/>before<sp/>giving<sp/>up.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">byte</highlight><highlight class="normal">[]<sp/>pixels<sp/>=<sp/>[];</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Avalonia.Platform.PixelFormat?<sp/>format<sp/>=<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>inkPixels<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(var<sp/>attempt<sp/>=<sp/>0;<sp/>attempt<sp/>&lt;<sp/>4;<sp/>attempt++)</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">var<sp/>bitmap<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>RenderTargetBitmap(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>PixelSize(Resolution,<sp/>Resolution),<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>Vector(96,<sp/>96));</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>bitmap.Render(control);</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>The<sp/>desktop<sp/>renderer<sp/>yields<sp/>Bgra8888;<sp/>headless/test<sp/>platforms<sp/>may<sp/>yield<sp/>Rgba8888.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>format<sp/>=<sp/>bitmap.Format;</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(format<sp/>!=<sp/>Avalonia.Platform.PixelFormat.Bgra8888<sp/>&amp;&amp;<sp/>format<sp/>!=<sp/>Avalonia.Platform.PixelFormat.Rgba8888)</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>NotSupportedException($</highlight><highlight class="stringliteral">&quot;Unsupported<sp/>lettering<sp/>bitmap<sp/>format:<sp/>{format}&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>buffer<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">byte</highlight><highlight class="normal">[Resolution<sp/>*<sp/>Resolution<sp/>*<sp/>4];</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>pinned<sp/>=<sp/>GCHandle.Alloc(buffer,<sp/>GCHandleType.Pinned);</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"><sp/>{<sp/>bitmap.CopyPixels(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>PixelRect(0,<sp/>0,<sp/>Resolution,<sp/>Resolution),<sp/>pinned.AddrOfPinnedObject(),<sp/>buffer.Length,<sp/>Resolution<sp/>*<sp/>4);<sp/>}</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">finally</highlight><highlight class="normal"><sp/>{<sp/>pinned.Free();<sp/>}</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>inkPixels<sp/>=<sp/>Enumerable.Range(0,<sp/>Resolution<sp/>*<sp/>Resolution).Count(i<sp/>=&gt;<sp/>buffer[i<sp/>*<sp/>4<sp/>+<sp/>3]<sp/>&gt;<sp/>128);</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(inkPixels<sp/>is<sp/>&gt;=<sp/>200<sp/>and<sp/>&lt;=<sp/>Resolution<sp/>*<sp/>Resolution<sp/>/<sp/>2<sp/>||<sp/>LenientRasterization)</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>pixels<sp/>=<sp/>buffer;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>pixels<sp/>=<sp/>[];</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(pixels.Length<sp/>==<sp/>0<sp/>&amp;&amp;<sp/>!LenientRasterization)</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>InvalidOperationException($</highlight><highlight class="stringliteral">&quot;Letter<sp/>&apos;{letter}&apos;<sp/>did<sp/>not<sp/>rasterize<sp/>into<sp/>a<sp/>readable<sp/>glyph<sp/>(ink={inkPixels},<sp/>format={format}).&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(pixels.Length<sp/>==<sp/>0)<sp/>pixels<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">byte</highlight><highlight class="normal">[Resolution<sp/>*<sp/>Resolution<sp/>*<sp/>4];</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>bgra<sp/>=<sp/>format<sp/>==<sp/>Avalonia.Platform.PixelFormat.Bgra8888;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>texels<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>TexelRgba32[Resolution<sp/>*<sp/>Resolution];</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(var<sp/>y<sp/>=<sp/>0;<sp/>y<sp/>&lt;<sp/>Resolution;<sp/>y++)</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(var<sp/>x<sp/>=<sp/>0;<sp/>x<sp/>&lt;<sp/>Resolution;<sp/>x++)</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>p<sp/>=<sp/>(y<sp/>*<sp/>Resolution<sp/>+<sp/>x)<sp/>*<sp/>4;</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>alpha<sp/>=<sp/>pixels[p<sp/>+<sp/>3];</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>RenderTargetBitmap<sp/>is<sp/>premultiplied;<sp/>TinyFFR<sp/>expects<sp/>straight<sp/>alpha.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">byte</highlight><highlight class="normal"><sp/>Straight(</highlight><highlight class="keywordtype">byte</highlight><highlight class="normal"><sp/>value)<sp/>=&gt;<sp/>alpha<sp/>==<sp/>0<sp/>?<sp/>(byte)0<sp/>:<sp/>(byte)Math.Min(255,<sp/>value<sp/>*<sp/>255<sp/>/<sp/>alpha);</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>texels[(Resolution<sp/>-<sp/>1<sp/>-<sp/>y)<sp/>*<sp/>Resolution<sp/>+<sp/>x]<sp/>=<sp/>bgra</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>?<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal">(Straight(pixels[p<sp/>+<sp/>2]),<sp/>Straight(pixels[p<sp/>+<sp/>1]),<sp/>Straight(pixels[p]),<sp/>alpha)</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal">(Straight(pixels[p]),<sp/>Straight(pixels[p<sp/>+<sp/>1]),<sp/>Straight(pixels[p<sp/>+<sp/>2]),<sp/>alpha);</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>texture<sp/>=<sp/>factory.TextureBuilder.CreateColorMap(</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>TexturePattern.GradientHorizontal(ColorVect.WhiteOpaque,<sp/>ColorVect.WhiteOpaque,<sp/>resolution:<sp/>(Resolution,<sp/>Resolution)),</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>includeAlpha:<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,<sp/>TextureCreationConfig.ForColorMap()<sp/>with<sp/>{<sp/>AllowsDynamicWrites<sp/>=<sp/>true<sp/>});</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_owned.Add(texture);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>texture.OverwriteTexels&lt;TexelRgba32&gt;(texels);</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>material<sp/>=<sp/>factory.MaterialBuilder.CreateLightingIgnoringMaterial(texture);</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_owned.Add(material);</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_materials.Add((letter,<sp/>dark),<sp/>material);</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>material;</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>Mesh<sp/>CreateFace(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>width,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>height,<sp/>Vect<sp/>offset,<sp/>Rotation<sp/>rotation<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>normal<sp/>=<sp/>Direction.Up<sp/>*<sp/>rotation;</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>tangent<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>Direction(-1f,<sp/>0f,<sp/>0f)<sp/>*<sp/>rotation;</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>bitangent<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>Direction(0f,<sp/>0f,<sp/>1f)<sp/>*<sp/>rotation;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>MeshVertex<sp/>Vertex(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>x,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>z,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>u,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>v)<sp/>=&gt;<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal">(</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Location.Origin<sp/>+<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>Vect(x<sp/>*<sp/>width,<sp/>0f,<sp/>z<sp/>*<sp/>height)<sp/>*<sp/>rotation<sp/>+<sp/>offset,</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal">(u,<sp/>v),<sp/>tangent,<sp/>bitangent,<sp/>normal);</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>MeshVertex[]<sp/>vertices<sp/>=</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Vertex(0.5f,<sp/>-0.5f,<sp/>0f,<sp/>0f),<sp/>Vertex(-0.5f,<sp/>-0.5f,<sp/>1f,<sp/>0f),</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Vertex(-0.5f,<sp/>0.5f,<sp/>1f,<sp/>1f),<sp/>Vertex(0.5f,<sp/>0.5f,<sp/>0f,<sp/>1f)</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>];</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>mesh<sp/>=<sp/>factory.MeshBuilder.CreateFromVertices(vertices,<sp/>[</highlight><highlight class="keyword">new</highlight><highlight class="normal">(0,<sp/>1,<sp/>2),<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal">(0,<sp/>2,<sp/>3)]);</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_owned.Add(mesh);</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>mesh;</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"></highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>Dispose()</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(var<sp/>i<sp/>=<sp/>_owned.Count<sp/>-<sp/>1;<sp/>i<sp/>&gt;=<sp/>0;<sp/>i--)<sp/>_owned[i].Dispose();</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="120"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="EnigmaNG.App/Visualization/MachineLettering.cs"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices" kind="namespace" language="C#">
+    <compoundname>ThePinkMile::Enigmatic::Slices</compoundname>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration">ThePinkMile::Enigmatic::Slices::Configuration</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations">ThePinkMile::Enigmatic::Slices::Configurations</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard">ThePinkMile::Enigmatic::Slices::Dashboard</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware">ThePinkMile::Enigmatic::Slices::Hardware</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history">ThePinkMile::Enigmatic::Slices::History</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model">ThePinkMile::Enigmatic::Slices::LiveModel</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map">ThePinkMile::Enigmatic::Slices::Map</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles">ThePinkMile::Enigmatic::Slices::Profiles</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings">ThePinkMile::Enigmatic::Slices::Settings</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline">ThePinkMile::Enigmatic::Slices::Timeline</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics">ThePinkMile::Enigmatic::Slices::Topics</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Slices/Configuration/ConfigurationView.axaml.cs" line="4" column="1"/>
+  </compounddef>
+</doxygen>

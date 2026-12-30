@@ -5,8 +5,14 @@
     <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_app" prot="public">ThePinkMile::Enigmatic::App</innerclass>
     <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_motion_preference" prot="public">ThePinkMile::Enigmatic::MotionPreference</innerclass>
     <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_program" prot="package">ThePinkMile::Enigmatic::Program</innerclass>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_content">ThePinkMile::Enigmatic::Content</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_controls">ThePinkMile::Enigmatic::Controls</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_api">ThePinkMile::Enigmatic::HardwareApi</innernamespace>
     <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts">ThePinkMile::Enigmatic::HardwareContracts</innernamespace>
     <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models">ThePinkMile::Enigmatic::Models</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_shell">ThePinkMile::Enigmatic::Shell</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices">ThePinkMile::Enigmatic::Slices</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization">ThePinkMile::Enigmatic::Visualization</innernamespace>
     <briefdescription>
     </briefdescription>
     <detaileddescription>

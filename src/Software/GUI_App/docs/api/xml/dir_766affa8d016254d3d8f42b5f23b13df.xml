@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_766affa8d016254d3d8f42b5f23b13df" kind="dir">
+    <compoundname>EnigmaNG.App/Slices/Configurations</compoundname>
+    <innerfile refid="_configurations_view_8axaml_8cs">ConfigurationsView.axaml.cs</innerfile>
+    <innerfile refid="_configurations_view_model_8cs">ConfigurationsViewModel.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Slices/Configurations/"/>
+  </compounddef>
+</doxygen>

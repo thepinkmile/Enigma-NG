@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_a1c18a1dd8544d34172e93593a68b344" kind="dir">
+    <compoundname>EnigmaNG.App/Slices/Map</compoundname>
+    <innerfile refid="_globe_layer_8cs">GlobeLayer.cs</innerfile>
+    <innerfile refid="_globe_projection_8cs">GlobeProjection.cs</innerfile>
+    <innerfile refid="_map_clusterer_8cs">MapClusterer.cs</innerfile>
+    <innerfile refid="_map_view_8axaml_8cs">MapView.axaml.cs</innerfile>
+    <innerfile refid="_map_view_model_8cs">MapViewModel.cs</innerfile>
+    <innerfile refid="_theatre_to_brush_converter_8cs">TheatreToBrushConverter.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Slices/Map/"/>
+  </compounddef>
+</doxygen>

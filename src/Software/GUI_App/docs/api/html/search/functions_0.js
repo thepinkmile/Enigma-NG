@@ -1,4 +1,8 @@
 var searchData=
 [
-  ['at_0',['At',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet.html#a93a5d44b8edc68ec18014dc8da8b35eb',1,'ThePinkMile::Enigmatic::Models::MachineAlphabet']]]
+  ['activaterelatedlink_0',['ActivateRelatedLink',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model.html#a50b4cc054dd2ad2b251f268dabf8666e',1,'ThePinkMile::Enigmatic::Slices::Topics::TopicsViewModel']]],
+  ['applyconfiguration_1',['ApplyConfiguration',['../interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service.html#ad242f89f3161f005d78b236eb8e0e759',1,'ThePinkMile.Enigmatic.HardwareApi.Services.IHardwareService.ApplyConfiguration()'],['../class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service.html#ab9c8f99776e580d6ef019473e1128b7d',1,'ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.ApplyConfiguration()']]],
+  ['applyconfigurationasync_2',['ApplyConfigurationAsync',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client.html#a53706565d68c4c56608668e6cd327dc7',1,'ThePinkMile.Enigmatic.Slices.Hardware.HardwareApiClient.ApplyConfigurationAsync()'],['../interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client.html#af0c8cdfbed89795666672c92fb765c62',1,'ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.ApplyConfigurationAsync()']]],
+  ['applytomachineasync_3',['ApplyToMachineAsync',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_model.html#aedddd3a09650484c08ed66cc268ffa69',1,'ThePinkMile::Enigmatic::Slices::Configuration::ConfigurationViewModel']]],
+  ['at_4',['At',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet.html#a93a5d44b8edc68ec18014dc8da8b35eb',1,'ThePinkMile::Enigmatic::Models::MachineAlphabet']]]
 ];

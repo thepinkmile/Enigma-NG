@@ -5,7 +5,6 @@
     <innernamespace refid="namespace_the_pink_mile">ThePinkMile</innernamespace>
     <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic">ThePinkMile::Enigmatic</innernamespace>
     <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts">ThePinkMile::Enigmatic::HardwareContracts</innernamespace>
-    <innernamespace refid="namespace_system_1_1_text_1_1_json_1_1_serialization">System::Text::Json::Serialization</innernamespace>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
@@ -13,7 +12,7 @@
     <programlisting>
 <codeline lineno="1"><highlight class="keyword">using<sp/></highlight><highlight class="normal">System.Text.Json.Serialization;</highlight></codeline>
 <codeline lineno="2"><highlight class="normal"></highlight></codeline>
-<codeline lineno="3" refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts" kindref="compound">ThePinkMile.Enigmatic.HardwareContracts</ref>;</highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts" kindref="compound">ThePinkMile.Enigmatic.HardwareContracts</ref>;</highlight></codeline>
 <codeline lineno="4"><highlight class="normal"></highlight></codeline>
 <codeline lineno="5"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Wire-format<sp/>DTOs<sp/>for<sp/>the<sp/>Enigma-NG<sp/>hardware<sp/>REST<sp/>API.<sp/>Defined<sp/>ONCE<sp/>here<sp/>and<sp/>referenced<sp/>by</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="6"><highlight class="normal"></highlight><highlight class="comment">//<sp/>both<sp/>the<sp/>stand-in/real<sp/>API<sp/>(ThePinkMile.Enigmatic.HardwareApi)<sp/>and<sp/>the<sp/>GUI<sp/>client<sp/>(ThePinkMile.Enigmatic),<sp/>so<sp/>the</highlight><highlight class="normal"></highlight></codeline>

@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_land_ring" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Controls::LandRing</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_land_ring_1a1520f3b3cbaa5611abecc083a66c9441" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; double[]&gt;</type>
+        <definition>IReadOnlyList&lt;double[]&gt; ThePinkMile.Enigmatic.Controls.LandRing.Rings</definition>
+        <argsstring></argsstring>
+        <name>Rings</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.LandRing.Rings</qualifiedname>
+        <initializer>= rings</initializer>
+        <briefdescription>
+<para>Ring 0 is the outline; rings 1..n are holes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/WorldMapData.cs" line="209" column="26" bodyfile="EnigmaNG.App/Controls/WorldMapData.cs" bodystart="209" bodyend="209"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>One decoded landmass: an outer ring plus optional hole rings, in world pixels. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Controls/WorldMapData.cs" line="206" column="7" bodyfile="EnigmaNG.App/Controls/WorldMapData.cs" bodystart="207" bodyend="210"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_land_ring_1a1520f3b3cbaa5611abecc083a66c9441" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::LandRing</scope><name>Rings</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

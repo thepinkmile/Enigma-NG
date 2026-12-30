@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_ea9d81f4933ce8ccf8c286cbd24bee52" kind="dir">
+    <compoundname>EnigmaNG.App/Slices/Hardware</compoundname>
+    <innerfile refid="_demo_telemetry_8cs">DemoTelemetry.cs</innerfile>
+    <innerfile refid="_hardware_api_client_8cs">HardwareApiClient.cs</innerfile>
+    <innerfile refid="_hardware_connection_settings_8cs">HardwareConnectionSettings.cs</innerfile>
+    <innerfile refid="_hardware_contracts_8cs">HardwareContracts.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Slices/Hardware/"/>
+  </compounddef>
+</doxygen>

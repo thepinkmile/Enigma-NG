@@ -1,0 +1,165 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Shell::SliceToForegroundConverter</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IValueConverter</basecompoundref>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter_1adcc6f5ad53e358283e434c60fffddd91" prot="public" static="yes" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter" kindref="compound">SliceToForegroundConverter</ref></type>
+        <definition>readonly SliceToForegroundConverter ThePinkMile.Enigmatic.Shell.SliceToForegroundConverter.Instance</definition>
+        <argsstring></argsstring>
+        <name>Instance</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.SliceToForegroundConverter.Instance</qualifiedname>
+        <initializer>= new()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/Converters.cs" line="16" column="55" bodyfile="EnigmaNG.App/Shell/Converters.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter_1a5769c9b5550e525a50ed5b82ca9f621c" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Shell.SliceToForegroundConverter.ActiveBrush</definition>
+        <argsstring></argsstring>
+        <name>ActiveBrush</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.SliceToForegroundConverter.ActiveBrush</qualifiedname>
+        <initializer>= new SolidColorBrush(Color.Parse(&quot;#FFB300&quot;))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/Converters.cs" line="18" column="36" bodyfile="EnigmaNG.App/Shell/Converters.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter_1a1f69a58934afa3d04329425860338eaa" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Shell.SliceToForegroundConverter.InactiveBrush</definition>
+        <argsstring></argsstring>
+        <name>InactiveBrush</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.SliceToForegroundConverter.InactiveBrush</qualifiedname>
+        <initializer>= new SolidColorBrush(Color.Parse(&quot;#80CBC4&quot;))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/Converters.cs" line="19" column="36" bodyfile="EnigmaNG.App/Shell/Converters.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter_1a83d81e082c46b11edfdc64f4ef92e78d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>object</type>
+        <definition>object ThePinkMile.Enigmatic.Shell.SliceToForegroundConverter.Convert</definition>
+        <argsstring>(object? value, Type targetType, object? parameter, CultureInfo culture)</argsstring>
+        <name>Convert</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.SliceToForegroundConverter.Convert</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>Type</type>
+          <declname>targetType</declname>
+        </param>
+        <param>
+          <type>object?</type>
+          <declname>parameter</declname>
+        </param>
+        <param>
+          <type>CultureInfo</type>
+          <declname>culture</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/Converters.cs" line="21" column="19" bodyfile="EnigmaNG.App/Shell/Converters.cs" bodystart="21" bodyend="26"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter_1a13f4dea1ab9d5dd597453a21b32ba898" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>object</type>
+        <definition>object ThePinkMile.Enigmatic.Shell.SliceToForegroundConverter.ConvertBack</definition>
+        <argsstring>(object? value, Type targetType, object? parameter, CultureInfo culture)</argsstring>
+        <name>ConvertBack</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.SliceToForegroundConverter.ConvertBack</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>Type</type>
+          <declname>targetType</declname>
+        </param>
+        <param>
+          <type>object?</type>
+          <declname>parameter</declname>
+        </param>
+        <param>
+          <type>CultureInfo</type>
+          <declname>culture</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/Converters.cs" line="28" column="19" bodyfile="EnigmaNG.App/Shell/Converters.cs" bodystart="28" bodyend="29"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Colours a nav icon/label amber when the bound SliceId equals the ConverterParameter slice name, otherwise the inactive teal. Keeps the rail&apos;s active-item highlight declarative (wireframe: amber #FFB300 on #80CBC4). NOTE: Avalonia has no tri-state Visibility enum — IsVisible is a plain bool, so show/hide bindings bind booleans directly with no converter. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>IValueConverter</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Shell.SliceToForegroundConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>IValueConverter</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Shell.SliceToForegroundConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>Instance</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>ThePinkMile.Enigmatic.Shell.SliceToForegroundConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>Instance</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Shell/Converters.cs" line="14" column="7" bodyfile="EnigmaNG.App/Shell/Converters.cs" bodystart="15" bodyend="30"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter_1a5769c9b5550e525a50ed5b82ca9f621c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::SliceToForegroundConverter</scope><name>ActiveBrush</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter_1a83d81e082c46b11edfdc64f4ef92e78d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::SliceToForegroundConverter</scope><name>Convert</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter_1a13f4dea1ab9d5dd597453a21b32ba898" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::SliceToForegroundConverter</scope><name>ConvertBack</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter_1a1f69a58934afa3d04329425860338eaa" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::SliceToForegroundConverter</scope><name>InactiveBrush</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter_1adcc6f5ad53e358283e434c60fffddd91" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::SliceToForegroundConverter</scope><name>Instance</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

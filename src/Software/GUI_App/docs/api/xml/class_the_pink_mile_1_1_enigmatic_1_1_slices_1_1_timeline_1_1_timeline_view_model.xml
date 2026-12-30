@@ -1,0 +1,408 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">ObservableObject</basecompoundref>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a377ccbc2094d5fa26ecacfd8fdecbc18" prot="public" static="yes" mutable="no">
+        <type>const int</type>
+        <definition>const int ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.StartYear</definition>
+        <argsstring></argsstring>
+        <name>StartYear</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.StartYear</qualifiedname>
+        <initializer>= 1918</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="43" column="22" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1ac71ed1eb39e8813114fb56d8de4850cb" prot="public" static="yes" mutable="no">
+        <type>const int</type>
+        <definition>const int ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.EndYear</definition>
+        <argsstring></argsstring>
+        <name>EndYear</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.EndYear</qualifiedname>
+        <initializer>= 2025</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="44" column="22" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a9c5a0274d0bd56db1e64719e68dcec8e" prot="public" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.MinPixelsPerYear</definition>
+        <argsstring></argsstring>
+        <name>MinPixelsPerYear</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.MinPixelsPerYear</qualifiedname>
+        <initializer>= 12</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="45" column="25" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a755fe2064c23b4e50ee7afacd241aa82" prot="public" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.MaxPixelsPerYear</definition>
+        <argsstring></argsstring>
+        <name>MaxPixelsPerYear</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.MaxPixelsPerYear</qualifiedname>
+        <initializer>= 120</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="46" column="25" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a4e5092fdd1076eb1ce44e308c3548cd8" prot="public" static="yes" mutable="no">
+        <type>const int</type>
+        <definition>const int ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.ZoomDotCount</definition>
+        <argsstring></argsstring>
+        <name>ZoomDotCount</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.ZoomDotCount</qualifiedname>
+        <initializer>= 7</initializer>
+        <briefdescription>
+<para>Number of zoom-level indicator dots shown next to the zoom buttons (wireframe 05: ●●●●○○○ style level indicator). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="50" column="22" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="50" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a8bf32f49add0516a6e8a954d245da1ad" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel._pixelsPerYear</definition>
+        <argsstring></argsstring>
+        <name>_pixelsPerYear</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel._pixelsPerYear</qualifiedname>
+        <initializer>= 30</initializer>
+        <briefdescription>
+<para>Horizontal scale of the year axis; wheel/buttons zoom this. The setter clamps to [MinPixelsPerYear, MaxPixelsPerYear] and raises the dependents. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="54" column="20" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1ae34b5123e8706e86ff0d20de4465c3f7" prot="private" static="no" mutable="no">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a7b6f2dd1acc4e43bad07ea072373dddb" kindref="member">TimelineEvent</ref>?</type>
+        <definition>TimelineEvent? ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel._selected</definition>
+        <argsstring></argsstring>
+        <name>_selected</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel._selected</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="97" column="28" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="97" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a48e5060d2f94befdb31c0e05bddc990f" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel._showGerman</definition>
+        <argsstring></argsstring>
+        <name>_showGerman</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel._showGerman</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="98" column="19" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="98" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a47d939526ef25495a5bf363f9ce05f37" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel._showAsiaPacific</definition>
+        <argsstring></argsstring>
+        <name>_showAsiaPacific</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel._showAsiaPacific</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="99" column="19" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="99" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a8a5ef4bc2cc89110589e20c1ed39a1fc" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel._showAllied</definition>
+        <argsstring></argsstring>
+        <name>_showAllied</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel._showAllied</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="100" column="19" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="100" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1ab7e6ca138608a4473424a30c32582988" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.PixelsPerYear</definition>
+        <argsstring></argsstring>
+        <name>PixelsPerYear</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.PixelsPerYear</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="56" column="19" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="57" bodyend="73"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a6881c0edba2b9e6079966d897c24e46d" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.ZoomLevelIndex</definition>
+        <argsstring></argsstring>
+        <name>ZoomLevelIndex</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.ZoomLevelIndex</qualifiedname>
+        <briefdescription>
+<para>Current zoom level as an index into the ZoomDotCount dot indicator (0 = most zoomed out, ZoomDotCount-1 = most zoomed in), mapped on a logarithmic scale so each step feels like one &quot;notch&quot; of zoom. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="78" column="16" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="79" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a2ac2762043afb40d34f7f8370190bd35" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.TrackWidth</definition>
+        <argsstring></argsstring>
+        <name>TrackWidth</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.TrackWidth</qualifiedname>
+        <briefdescription>
+<para>Track width so the ruler scrolls horizontally; grows with zoom. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="89" column="19" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="89" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1acd340b030f1ece18453a3dfc38ae415a" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.RangeLabel</definition>
+        <argsstring></argsstring>
+        <name>RangeLabel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.RangeLabel</qualifiedname>
+        <briefdescription>
+<para>Bindable &quot;Full range: 1918—1952&quot; caption (const years are not bindable). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="92" column="19" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="92" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a3ff0d104e5d3e770c13ab6d534f2d1db" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a443a76216a11cb29ab51625bc79e38e0" kindref="member">RulerTick</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;RulerTick&gt; ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.Ticks</definition>
+        <argsstring></argsstring>
+        <name>Ticks</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.Ticks</qualifiedname>
+        <briefdescription>
+<para>Shared year ruler ticks; every 2 years, or every year when zoomed in. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="95" column="26" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="95" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a8b4c54c32b145b2ccab45dfe2853414f" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a7b6f2dd1acc4e43bad07ea072373dddb" kindref="member">TimelineEvent</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;TimelineEvent&gt; ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.German</definition>
+        <argsstring></argsstring>
+        <name>German</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.German</qualifiedname>
+        <initializer>= TimelineEventsData.German</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="102" column="26" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="102" bodyend="102"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a8fd4f40c8af21df9772fb99fa4c01dca" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a7b6f2dd1acc4e43bad07ea072373dddb" kindref="member">TimelineEvent</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;TimelineEvent&gt; ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.AsiaPacific</definition>
+        <argsstring></argsstring>
+        <name>AsiaPacific</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.AsiaPacific</qualifiedname>
+        <initializer>= TimelineEventsData.AsiaPacific</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="104" column="26" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="104" bodyend="104"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a2daabb5aeafb89430aed9d0332fa62d0" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a7b6f2dd1acc4e43bad07ea072373dddb" kindref="member">TimelineEvent</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;TimelineEvent&gt; ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.Allied</definition>
+        <argsstring></argsstring>
+        <name>Allied</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.Allied</qualifiedname>
+        <initializer>= TimelineEventsData.Allied</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="106" column="26" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="106" bodyend="106"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a2f4da39ef3a62dd9252f5aa9ff91fe74" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.TimelineViewModel</definition>
+        <argsstring>()</argsstring>
+        <name>TimelineViewModel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.TimelineViewModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="108" column="12" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="108" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a5662ed492acfea84763ae369f7aaa1de" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.ShowAllTheatres</definition>
+        <argsstring>()</argsstring>
+        <name>ShowAllTheatres</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.ShowAllTheatres</qualifiedname>
+        <briefdescription>
+<para>&quot;All&quot; chip action (wireframe 05 filter row): switch every theatre back on. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="114" column="17" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="114" bodyend="119"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a64af9b420826d7daebd4a3baba3be865" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IEnumerable&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a7b6f2dd1acc4e43bad07ea072373dddb" kindref="member">TimelineEvent</ref> &gt;</type>
+        <definition>IEnumerable&lt; TimelineEvent &gt; ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.VisibleEvents</definition>
+        <argsstring>(Theater theater)</argsstring>
+        <name>VisibleEvents</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.VisibleEvents</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a07861c6eb70213281d8a82814ceda821" kindref="member">Theater</ref></type>
+          <declname>theater</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="121" column="24" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="121" bodyend="127"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a00da9fa0373b90bf047d1d92b142bcda" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a443a76216a11cb29ab51625bc79e38e0" kindref="member">RulerTick</ref> &gt;</type>
+        <definition>static IReadOnlyList&lt; RulerTick &gt; ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.BuildTicks</definition>
+        <argsstring>(double pixelsPerYear, int interval)</argsstring>
+        <name>BuildTicks</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel.BuildTicks</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>pixelsPerYear</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>interval</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="129" column="34" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="129" bodyend="138"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Educational <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline" kindref="compound">Timeline</ref> slice (wireframe 05): three horizontal, left-to-right ruler-style timelines (top = German, middle = Asian/Pacific, bottom = Allied) over a shared 1918–2025 year axis (the axis now carries the post-war Ultra/Turing-rehabilitation legacy events), with theatre filters and an event detail pane. Milestones are curated from the <computeroutput>src\Data</computeroutput> content library; the full runtime-integration plan is in <computeroutput>TASK_LOG/CONTENT_INTEGRATION.md</computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Timeline.TimelineViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="41" column="14" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="42" bodyend="139"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a8bf32f49add0516a6e8a954d245da1ad" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>_pixelsPerYear</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1ae34b5123e8706e86ff0d20de4465c3f7" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>_selected</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a8a5ef4bc2cc89110589e20c1ed39a1fc" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>_showAllied</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a47d939526ef25495a5bf363f9ce05f37" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>_showAsiaPacific</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a48e5060d2f94befdb31c0e05bddc990f" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>_showGerman</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a2daabb5aeafb89430aed9d0332fa62d0" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>Allied</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a8fd4f40c8af21df9772fb99fa4c01dca" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>AsiaPacific</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a00da9fa0373b90bf047d1d92b142bcda" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>BuildTicks</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1ac71ed1eb39e8813114fb56d8de4850cb" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>EndYear</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a8b4c54c32b145b2ccab45dfe2853414f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>German</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a755fe2064c23b4e50ee7afacd241aa82" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>MaxPixelsPerYear</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a9c5a0274d0bd56db1e64719e68dcec8e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>MinPixelsPerYear</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1ab7e6ca138608a4473424a30c32582988" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>PixelsPerYear</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1acd340b030f1ece18453a3dfc38ae415a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>RangeLabel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a5662ed492acfea84763ae369f7aaa1de" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>ShowAllTheatres</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a377ccbc2094d5fa26ecacfd8fdecbc18" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>StartYear</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a3ff0d104e5d3e770c13ab6d534f2d1db" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>Ticks</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a2f4da39ef3a62dd9252f5aa9ff91fe74" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>TimelineViewModel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a2ac2762043afb40d34f7f8370190bd35" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>TrackWidth</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a64af9b420826d7daebd4a3baba3be865" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>VisibleEvents</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a4e5092fdd1076eb1ce44e308c3548cd8" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>ZoomDotCount</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a6881c0edba2b9e6079966d897c24e46d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</scope><name>ZoomLevelIndex</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

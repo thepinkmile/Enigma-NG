@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardView</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">UserControl</basecompoundref>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_1a2b4bbb271be08c64029bcefa9a29dfa7" prot="private" static="no" mutable="no">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model" kindref="compound">DashboardViewModel</ref>?</type>
+        <definition>DashboardViewModel? ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView._vm</definition>
+        <argsstring></argsstring>
+        <name>_vm</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView._vm</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardView.axaml.cs" line="11" column="32" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardView.axaml.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_1af5618f72f34e388157c158b3e706b7eb" prot="private" static="no" mutable="no">
+        <type>DispatcherTimer?</type>
+        <definition>DispatcherTimer? ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView._pollTimer</definition>
+        <argsstring></argsstring>
+        <name>_pollTimer</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView._pollTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardView.axaml.cs" line="12" column="29" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardView.axaml.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_1a206a8b696f20e90acea5f247b0156ea5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView.DashboardView</definition>
+        <argsstring>()</argsstring>
+        <name>DashboardView</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView.DashboardView</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardView.axaml.cs" line="14" column="12" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardView.axaml.cs" bodystart="14" bodyend="14"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_1a54144770fcbdc6761880f8b1ffce29d2" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView.OnLoaded</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnLoaded</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView.OnLoaded</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardView.axaml.cs" line="16" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardView.axaml.cs" bodystart="16" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_1a034af28c1b6431b4be86efea11f1aa7b" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView.OnUnloaded</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnUnloaded</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView.OnUnloaded</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardView.axaml.cs" line="46" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardView.axaml.cs" bodystart="46" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_1a48c56a38e16ecfb0cd4ede35e548e18a" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView.OnCycleDemoHealth</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnCycleDemoHealth</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView.OnCycleDemoHealth</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>Demo-only fault-preview cycle button (No-Hardware + demo telemetry). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardView.axaml.cs" line="54" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardView.axaml.cs" bodystart="54" bodyend="60"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard" kindref="compound">Dashboard</ref> slice view. Owns its telemetry polling lifecycle: refresh on load, poll every second while visible, stop when navigated away (vertical slice self-containment). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>UserControl</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>UserControl</label>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Slices/Dashboard/DashboardView.axaml.cs" line="9" column="15" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardView.axaml.cs" bodystart="10" bodyend="61"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_1af5618f72f34e388157c158b3e706b7eb" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardView</scope><name>_pollTimer</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_1a2b4bbb271be08c64029bcefa9a29dfa7" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardView</scope><name>_vm</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_1a206a8b696f20e90acea5f247b0156ea5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardView</scope><name>DashboardView</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_1a48c56a38e16ecfb0cd4ede35e548e18a" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardView</scope><name>OnCycleDemoHealth</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_1a54144770fcbdc6761880f8b1ffce29d2" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardView</scope><name>OnLoaded</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_1a034af28c1b6431b4be86efea11f1aa7b" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardView</scope><name>OnUnloaded</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

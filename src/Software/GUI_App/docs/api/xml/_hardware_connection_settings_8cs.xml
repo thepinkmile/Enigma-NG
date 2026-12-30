@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_hardware_connection_settings_8cs" kind="file" language="C#">
+    <compoundname>HardwareConnectionSettings.cs</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings" prot="public">ThePinkMile::Enigmatic::Slices::Hardware::HardwareConnectionSettings</innerclass>
+    <innernamespace refid="namespace_the_pink_mile">ThePinkMile</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic">ThePinkMile::Enigmatic</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices">ThePinkMile::Enigmatic::Slices</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware">ThePinkMile::Enigmatic::Slices::Hardware</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware" kindref="compound">ThePinkMile.Enigmatic.Slices.Hardware</ref>;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10" refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">sealed</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings" kindref="compound">HardwareConnectionSettings</ref></highlight></codeline>
+<codeline lineno="11"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings" kindref="compound">HardwareConnectionSettings</ref><sp/><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings_1a13bbbbb95b807d5f548829adaac14884" kindref="member">Instance</ref><sp/>{<sp/></highlight><highlight class="keyword">get</highlight><highlight class="normal">;<sp/>}<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal">();</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>BaseUrl<sp/>{<sp/></highlight><highlight class="keyword">get</highlight><highlight class="normal">;<sp/></highlight><highlight class="keyword">set</highlight><highlight class="normal">;<sp/>}<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;http://127.0.0.1:5219&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>PollMs<sp/>{<sp/></highlight><highlight class="keyword">get</highlight><highlight class="normal">;<sp/></highlight><highlight class="keyword">set</highlight><highlight class="normal">;<sp/>}<sp/>=<sp/>1000;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="EnigmaNG.App/Slices/Hardware/HardwareConnectionSettings.cs"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization" kind="namespace" language="C#">
+    <compoundname>ThePinkMile::Enigmatic::Visualization</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard" prot="package">ThePinkMile::Enigmatic::Visualization::EnigmaKeyboard</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine" prot="public">ThePinkMile::Enigmatic::Visualization::LabMachine</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_lettering" prot="package">ThePinkMile::Enigmatic::Visualization::MachineLettering</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene" prot="public">ThePinkMile::Enigmatic::Visualization::MachineScene</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector" prot="public">ThePinkMile::Enigmatic::Visualization::Reflector</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1a7d6652075813db1727e85f557db000b6" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>SignalStage</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.SignalStage</qualifiedname>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1a7d6652075813db1727e85f557db000b6a88183b946cc5f0e8c96b2e66e1c74a7e" prot="public">
+          <name>Unknown</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1a7d6652075813db1727e85f557db000b6a36fe16a917a1444491dfcfcb8469406e" prot="public">
+          <name>Plugboard</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1a7d6652075813db1727e85f557db000b6aca1507081492425db6600187bf0aec8f" prot="public">
+          <name>Rotor</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1a7d6652075813db1727e85f557db000b6aacdfd4a8183090ecaf76f87fbf8d4930" prot="public">
+          <name>Reflector</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1a7d6652075813db1727e85f557db000b6a616550703fd2ceaf372b858ed7038279" prot="public">
+          <name>Stator</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Stage of the signal path, as the 3D scene draws it (ported from the CodeBreakers reference implementation so MachineScene is unchanged). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="7" column="7" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="8" bodyend="14"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1aaaabd3e817fa33bda7e7f0e622407e91" prot="public" static="no" mutable="no">
+        <type>readonly record struct</type>
+        <definition>readonly record struct ThePinkMile::Enigmatic::Visualization.RotorSpec(Wiring Wiring, int TurnoverIndex)</definition>
+        <argsstring>(Wiring Wiring, int TurnoverIndex)</argsstring>
+        <name>RotorSpec</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.RotorSpec</qualifiedname>
+        <briefdescription>
+<para>One rotor of the visualized machine, in scene order (0 = rotor I … 2 = rotor III). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The rotor permutation over A–Z.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>TurnoverIndex</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Turnover position that drives the stepping rules.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="60" column="17" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="60" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1aa5e65ba3f528c752fedc7495226d4d52" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Visualization.SignalHop</definition>
+        <argsstring>(SignalStage Stage, int Input, int Output, int Rotor=-1, int LocalInput=-1, int LocalOutput=-1, bool Returning=false)</argsstring>
+        <name>SignalHop</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.SignalHop</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1a7d6652075813db1727e85f557db000b6" kindref="member">SignalStage</ref></type>
+          <declname>Stage</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>Input</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>Output</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>Rotor</declname>
+          <defval>-1</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>LocalInput</declname>
+          <defval>-1</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>LocalOutput</declname>
+          <defval>-1</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>Returning</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>One hop of a KeyStroke in scene terms. <emphasis>Rotor</emphasis>  is the scene rotor index (0 = leftmost/slow rotor I … 2 = rightmost/fast rotor III) and the <computeroutput>Local*</computeroutput> values are disc contact positions (electrical position + position − ring). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="19" column="14" declfile="EnigmaNG.App/Visualization/LabMachine.cs" declline="19" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1ac3eef2e52eb7028908bd602bb2bd1e25" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Visualization.KeyStroke</definition>
+        <argsstring>(char Input, char Output, string Before, string After, IReadOnlyList&lt; SignalHop &gt; Hops)</argsstring>
+        <name>KeyStroke</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.KeyStroke</qualifiedname>
+        <param>
+          <type>char</type>
+          <declname>Input</declname>
+        </param>
+        <param>
+          <type>char</type>
+          <declname>Output</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>Before</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>After</declname>
+        </param>
+        <param>
+          <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1aa5e65ba3f528c752fedc7495226d4d52" kindref="member">SignalHop</ref> &gt;</type>
+          <declname>Hops</declname>
+        </param>
+        <briefdescription>
+<para>Result of one key press, shaped for MachineScene.Play: rotor positions before/after the press (scene order) and the full nine-hop signal path. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="24" column="14" declfile="EnigmaNG.App/Visualization/LabMachine.cs" declline="24" declcolumn="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Visualization/EnigmaKeyboard.cs" line="1" column="1"/>
+  </compounddef>
+</doxygen>

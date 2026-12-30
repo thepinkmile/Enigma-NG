@@ -1,0 +1,228 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Settings::SettingsViewModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">ObservableObject</basecompoundref>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1a62e25dcd54964b78aabcf65f29f7f3cf" prot="private" static="no" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings" kindref="compound">HardwareConnectionSettings</ref></type>
+        <definition>readonly HardwareConnectionSettings ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel._settings</definition>
+        <argsstring></argsstring>
+        <name>_settings</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel._settings</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" line="14" column="49" bodyfile="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1abd80122eeb3a087a68daba2851e38326" prot="private" static="no" mutable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel._themeMode</definition>
+        <argsstring></argsstring>
+        <name>_themeMode</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel._themeMode</qualifiedname>
+        <initializer>= &quot;Dark — <ref refid="namespace_the_pink_mile_1_1_enigmatic" kindref="compound">Enigmatic</ref> wireframe palette&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" line="48" column="21" bodyfile="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" bodystart="48" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1a6559822be2ce354e17ecb03b734029e3" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.ApiBaseUrl</definition>
+        <argsstring></argsstring>
+        <name>ApiBaseUrl</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.ApiBaseUrl</qualifiedname>
+        <briefdescription>
+<para>Live REST API base URL — the hardware client resolves it per request. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" line="20" column="19" bodyfile="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" bodystart="21" bodyend="31"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1a97c5672b06fb75c64651bbe97cb7c22e" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.TelemetryPollMs</definition>
+        <argsstring></argsstring>
+        <name>TelemetryPollMs</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.TelemetryPollMs</qualifiedname>
+        <briefdescription>
+<para>Telemetry poll interval (ms) — the dashboard re-times its poll timer on the next tick. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" line="35" column="16" bodyfile="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" bodystart="36" bodyend="46"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1a45db6cd117eb87894d3753d3176147de" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.ReduceMotion</definition>
+        <argsstring></argsstring>
+        <name>ReduceMotion</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.ReduceMotion</qualifiedname>
+        <briefdescription>
+<para>Proxies the app-wide MotionPreference.ReducedMotion flag so the Live Model signal-path animation can honour it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" line="52" column="17" bodyfile="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" bodystart="53" bodyend="63"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1acea57463d09d7f676fa89ebae09b1c01" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.DemoTelemetryEnabled</definition>
+        <argsstring></argsstring>
+        <name>DemoTelemetryEnabled</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.DemoTelemetryEnabled</qualifiedname>
+        <briefdescription>
+<para>Proxies the app-wide demo-telemetry flag: synthesised power/thermal/CPU/RAM samples drive the dashboard gauges in No-Hardware mode (visual demos). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" line="67" column="17" bodyfile="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" bodystart="68" bodyend="78"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1a41af1d7477da06b167c9c165766b7c73" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.AppVersion</definition>
+        <argsstring></argsstring>
+        <name>AppVersion</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.AppVersion</qualifiedname>
+        <initializer>= FormatVersion()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" line="94" column="19" bodyfile="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" bodystart="94" bodyend="94"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1aafe23a569371ec6e6f40646a2f4cd872" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; string &gt;</type>
+        <definition>IReadOnlyList&lt;string&gt; ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.AboutLinks</definition>
+        <argsstring></argsstring>
+        <name>AboutLinks</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.AboutLinks</qualifiedname>
+        <initializer>=
+    [
+        &quot;Enigmatic — a museum-grade electronic Enigma machine&quot;,
+        &quot;Design-first repository: design/ is the source of truth&quot;,
+        &quot;Model layer: <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models" kindref="compound">ThePinkMile.Enigmatic.Models</ref> · API: ThePinkMile.Enigmatic.HardwareApi&quot;,
+    ]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" line="96" column="26" bodyfile="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" bodystart="96" bodyend="96"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1a07f05e1084040a32a3894c6815fd6c4a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.SettingsViewModel</definition>
+        <argsstring>(HardwareConnectionSettings? settings=null)</argsstring>
+        <name>SettingsViewModel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.SettingsViewModel</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings" kindref="compound">HardwareConnectionSettings</ref>?</type>
+          <declname>settings</declname>
+          <defval>null</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" line="16" column="12" bodyfile="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" bodystart="16" bodyend="17"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1aa2bb0de94be9a6af2675c6dfe85a9ce9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.ResetToDefaults</definition>
+        <argsstring>()</argsstring>
+        <name>ResetToDefaults</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.ResetToDefaults</qualifiedname>
+        <briefdescription>
+<para>Restores the documented defaults: stand-in API URL, 1 s polling, motion and demo telemetry off. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" line="82" column="17" bodyfile="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" bodystart="82" bodyend="92"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1a26eb9775e5fc37d4259127cd68ba1ce2" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.FormatVersion</definition>
+        <argsstring>()</argsstring>
+        <name>FormatVersion</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel.FormatVersion</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" line="103" column="27" bodyfile="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" bodystart="103" bodyend="107"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings" kindref="compound">Settings</ref> slice: application, display and hardware-connection preferences. The hardware API base URL mirrors the <computeroutput>ENIGMANG_HARDWARE_API_URL</computeroutput> environment override used by the composition root; values here are representative for the M4 framework pass. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Settings.SettingsViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" line="12" column="14" bodyfile="EnigmaNG.App/Slices/Settings/SettingsViewModel.cs" bodystart="13" bodyend="108"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1a62e25dcd54964b78aabcf65f29f7f3cf" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Settings::SettingsViewModel</scope><name>_settings</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1abd80122eeb3a087a68daba2851e38326" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Settings::SettingsViewModel</scope><name>_themeMode</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1aafe23a569371ec6e6f40646a2f4cd872" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Settings::SettingsViewModel</scope><name>AboutLinks</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1a6559822be2ce354e17ecb03b734029e3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Settings::SettingsViewModel</scope><name>ApiBaseUrl</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1a41af1d7477da06b167c9c165766b7c73" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Settings::SettingsViewModel</scope><name>AppVersion</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1acea57463d09d7f676fa89ebae09b1c01" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Settings::SettingsViewModel</scope><name>DemoTelemetryEnabled</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1a26eb9775e5fc37d4259127cd68ba1ce2" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Settings::SettingsViewModel</scope><name>FormatVersion</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1a45db6cd117eb87894d3753d3176147de" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Settings::SettingsViewModel</scope><name>ReduceMotion</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1aa2bb0de94be9a6af2675c6dfe85a9ce9" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Settings::SettingsViewModel</scope><name>ResetToDefaults</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1a07f05e1084040a32a3894c6815fd6c4a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Settings::SettingsViewModel</scope><name>SettingsViewModel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model_1a97c5672b06fb75c64651bbe97cb7c22e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Settings::SettingsViewModel</scope><name>TelemetryPollMs</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

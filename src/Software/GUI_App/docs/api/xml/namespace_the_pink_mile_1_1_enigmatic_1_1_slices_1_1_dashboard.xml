@@ -2,10 +2,13 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard" kind="namespace" language="C#">
     <compoundname>ThePinkMile::Enigmatic::Slices::Dashboard</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view" prot="public">ThePinkMile::Enigmatic::Slices::Dashboard::DashboardView</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model" prot="public">ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_thermal_warm_brush_converter" prot="public">ThePinkMile::Enigmatic::Slices::Dashboard::ThermalWarmBrushConverter</innerclass>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="GUI_App/App.axaml.cs" line="7" column="45"/>
+    <location file="EnigmaNG.App/Slices/Dashboard/DashboardView.axaml.cs" line="5" column="1"/>
   </compounddef>
 </doxygen>

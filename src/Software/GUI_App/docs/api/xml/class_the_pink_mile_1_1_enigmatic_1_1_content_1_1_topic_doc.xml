@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Content::TopicDoc</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1a35eb2d1edd23a0c7b2149ddbcf5bb451" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Content.TopicDoc.Id</definition>
+        <argsstring></argsstring>
+        <name>Id</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.TopicDoc.Id</qualifiedname>
+        <initializer>= &quot;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="25" column="20" bodyfile="EnigmaNG.App/Content/TopicLibrary.cs" bodystart="25" bodyend="25"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1ae4e062490f502a38bfed50dd6f8d3ae7" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Content.TopicDoc.Title</definition>
+        <argsstring></argsstring>
+        <name>Title</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.TopicDoc.Title</qualifiedname>
+        <initializer>= &quot;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="26" column="20" bodyfile="EnigmaNG.App/Content/TopicLibrary.cs" bodystart="26" bodyend="26"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1a9751725237bf8de52f7446f67fc4ed2f" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Content.TopicDoc.Summary</definition>
+        <argsstring></argsstring>
+        <name>Summary</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.TopicDoc.Summary</qualifiedname>
+        <initializer>= &quot;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="27" column="20" bodyfile="EnigmaNG.App/Content/TopicLibrary.cs" bodystart="27" bodyend="27"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1afdf543ca1717b16e3d1f634adf369ba3" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Content.TopicDoc.When</definition>
+        <argsstring></argsstring>
+        <name>When</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.TopicDoc.When</qualifiedname>
+        <initializer>= &quot;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="28" column="20" bodyfile="EnigmaNG.App/Content/TopicLibrary.cs" bodystart="28" bodyend="28"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1a00962e255e7e2c349722e5bf6e914812" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Content.TopicDoc.Where</definition>
+        <argsstring></argsstring>
+        <name>Where</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.TopicDoc.Where</qualifiedname>
+        <initializer>= &quot;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="29" column="20" bodyfile="EnigmaNG.App/Content/TopicLibrary.cs" bodystart="29" bodyend="29"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1a253e51a9723f0965b4d355641f4ee801" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_content_1a420011a1bfa9a4cdcb5e7803ed5acddd" kindref="member">TopicLink</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;TopicLink&gt; ThePinkMile.Enigmatic.Content.TopicDoc.Related</definition>
+        <argsstring></argsstring>
+        <name>Related</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.TopicDoc.Related</qualifiedname>
+        <initializer>= []</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="30" column="27" bodyfile="EnigmaNG.App/Content/TopicLibrary.cs" bodystart="30" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1a82198c30a789714ff45320b9f1e08637" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string?</type>
+        <definition>string? ThePinkMile.Enigmatic.Content.TopicDoc.Image</definition>
+        <argsstring></argsstring>
+        <name>Image</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.TopicDoc.Image</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="31" column="20" bodyfile="EnigmaNG.App/Content/TopicLibrary.cs" bodystart="31" bodyend="31"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1a5fd308cc241bb20ce71fb024eb281324" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string?</type>
+        <definition>string? ThePinkMile.Enigmatic.Content.TopicDoc.ImageCaption</definition>
+        <argsstring></argsstring>
+        <name>ImageCaption</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.TopicDoc.ImageCaption</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="32" column="20" bodyfile="EnigmaNG.App/Content/TopicLibrary.cs" bodystart="32" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1aae323b1a54764bf59b2b410a34bf985d" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_content_1aab19ae0f783e4c489c3794626914f68e" kindref="member">TopicSection</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;TopicSection&gt; ThePinkMile.Enigmatic.Content.TopicDoc.Sections</definition>
+        <argsstring></argsstring>
+        <name>Sections</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.TopicDoc.Sections</qualifiedname>
+        <initializer>= []</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="33" column="27" bodyfile="EnigmaNG.App/Content/TopicLibrary.cs" bodystart="33" bodyend="33"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1af49adf2eac110a387eaecac8e78750f4" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; string &gt;</type>
+        <definition>IReadOnlyList&lt;string&gt; ThePinkMile.Enigmatic.Content.TopicDoc.Sources</definition>
+        <argsstring></argsstring>
+        <name>Sources</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.TopicDoc.Sources</qualifiedname>
+        <initializer>= []</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="34" column="27" bodyfile="EnigmaNG.App/Content/TopicLibrary.cs" bodystart="34" bodyend="34"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>One topic study as stored in the embedded <computeroutput>Content/topics.json</computeroutput> (generated from <computeroutput>src\Data\topics</computeroutput> by <computeroutput>Content/generate_topics.py</computeroutput>). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="23" column="7" bodyfile="EnigmaNG.App/Content/TopicLibrary.cs" bodystart="24" bodyend="35"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1a35eb2d1edd23a0c7b2149ddbcf5bb451" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::TopicDoc</scope><name>Id</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1a82198c30a789714ff45320b9f1e08637" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::TopicDoc</scope><name>Image</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1a5fd308cc241bb20ce71fb024eb281324" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::TopicDoc</scope><name>ImageCaption</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1a253e51a9723f0965b4d355641f4ee801" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::TopicDoc</scope><name>Related</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1aae323b1a54764bf59b2b410a34bf985d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::TopicDoc</scope><name>Sections</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1af49adf2eac110a387eaecac8e78750f4" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::TopicDoc</scope><name>Sources</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1a9751725237bf8de52f7446f67fc4ed2f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::TopicDoc</scope><name>Summary</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1ae4e062490f502a38bfed50dd6f8d3ae7" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::TopicDoc</scope><name>Title</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1afdf543ca1717b16e3d1f634adf369ba3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::TopicDoc</scope><name>When</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1a00962e255e7e2c349722e5bf6e914812" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::TopicDoc</scope><name>Where</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_6c0ee24abcd5b18960c95d76b621edf2" kind="dir">
+    <compoundname>EnigmaNG.App/Slices/LiveModel</compoundname>
+    <innerfile refid="_exploded_hint_converter_8cs">ExplodedHintConverter.cs</innerfile>
+    <innerfile refid="_live_model_view_8axaml_8cs">LiveModelView.axaml.cs</innerfile>
+    <innerfile refid="_live_model_view_model_8cs">LiveModelViewModel.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Slices/LiveModel/"/>
+  </compounddef>
+</doxygen>

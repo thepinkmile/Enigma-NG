@@ -2,10 +2,294 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map" kind="namespace" language="C#">
     <compoundname>ThePinkMile::Enigmatic::Slices::Map</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer" prot="public">ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection" prot="public">ThePinkMile::Enigmatic::Slices::Map::GlobeProjection</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_clusterer" prot="public">ThePinkMile::Enigmatic::Slices::Map::MapClusterer</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view" prot="public">ThePinkMile::Enigmatic::Slices::Map::MapView</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_model" prot="public">ThePinkMile::Enigmatic::Slices::Map::MapViewModel</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter" prot="public">ThePinkMile::Enigmatic::Slices::Map::TheatreToBrushConverter</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a96c4410186467e44ab4c889c1d338283" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>Alliance</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.Alliance</qualifiedname>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a96c4410186467e44ab4c889c1d338283a1a09fa06b090db9a80320f6fbed8c4b1" prot="public">
+          <name>Allied</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a96c4410186467e44ab4c889c1d338283a39e6b4ab3e4adecf031d3aa8410bb3ce" prot="public">
+          <name>Axis</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a96c4410186467e44ab4c889c1d338283ae9bb5320b3890b6747c91b5a71ae5a01" prot="public">
+          <name>Neutral</name>
+          <briefdescription>
+<para>Wartime neutrals (e.g. Switzerland, Spain&apos;s civil-war neutrality framing). </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Which side a location belonged to. Retained as data provenance; the map UI is theatre-driven (wireframe 06), but the alliance still records the historical polarity. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapViewModel.cs" line="8" column="7" bodyfile="EnigmaNG.App/Slices/Map/MapViewModel.cs" bodystart="9" bodyend="14"/>
+      </memberdef>
+      <memberdef kind="enum" id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a50f6d677e6f63611a65082c287fafd76" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>Theatre</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.Theatre</qualifiedname>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a50f6d677e6f63611a65082c287fafd76a86bc3115eb4e9873ac96904a4a68e19e" prot="public">
+          <name>German</name>
+          <briefdescription>
+<para>German / Axis-power heartland and occupied territories. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a50f6d677e6f63611a65082c287fafd76a8203748083a197cf106296692d5ad64b" prot="public">
+          <name>AsiaPacific</name>
+          <briefdescription>
+<para>Asian / Pacific theatre (Japan, US Navy actions). </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a50f6d677e6f63611a65082c287fafd76a1a09fa06b090db9a80320f6fbed8c4b1" prot="public">
+          <name>Allied</name>
+          <briefdescription>
+<para>Allied operations and intelligence centres. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a50f6d677e6f63611a65082c287fafd76a6311ae17c1ee52b36e68aaf4ad066387" prot="public">
+          <name>Other</name>
+          <briefdescription>
+<para>Other / neutral contexts. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>The map&apos;s location category (wireframe 06 legend: German Occupation, Allied Operations, Asia / Pacific, Other / Neutral). Drives the filter chips, pin colours and legend. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapViewModel.cs" line="20" column="7" bodyfile="EnigmaNG.App/Slices/Map/MapViewModel.cs" bodystart="21" bodyend="33"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1af7d8ed14356af4d9ef4669cd65abe09f" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Slices.Map.MapCluster</definition>
+        <argsstring>(IReadOnlyList&lt; MachineLocation &gt; Members, double CenterX, double CenterY)</argsstring>
+        <name>MapCluster</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapCluster</qualifiedname>
+        <param>
+          <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a44bfca62581c0f7d6d696de6826d59c3" kindref="member">MachineLocation</ref> &gt;</type>
+          <declname>Members</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>CenterX</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>CenterY</declname>
+        </param>
+        <briefdescription>
+<para>One cluster of locations that overlap on screen at the current zoom: the member locations plus the cluster&apos;s screen-space centroid (world pixels, already scaled). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Members</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Clustered locations (filter already applied by the caller).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>CenterX</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Centroid x in scaled screen pixels.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>CenterY</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Centroid y in scaled screen pixels.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+<para>True when the cluster collapses to a single individual pin.</para>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapClusterer.cs" line="13" column="14" bodyfile="EnigmaNG.App/Slices/Map/MapClusterer.cs" bodystart="13" bodyend="17"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a44bfca62581c0f7d6d696de6826d59c3" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Slices.Map.MachineLocation</definition>
+        <argsstring>(string Name, string Country, string Description, double Latitude, double Longitude, Alliance Alliance, Theatre Theatre, int EventCount, string? Image=null, IReadOnlyList&lt; string &gt;? Events=null)</argsstring>
+        <name>MachineLocation</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MachineLocation</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>Name</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>Country</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>Description</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>Latitude</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>Longitude</declname>
+        </param>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a96c4410186467e44ab4c889c1d338283" kindref="member">Alliance</ref></type>
+          <declname>Alliance</declname>
+        </param>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a50f6d677e6f63611a65082c287fafd76" kindref="member">Theatre</ref></type>
+          <declname>Theatre</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>EventCount</declname>
+        </param>
+        <param>
+          <type>string?</type>
+          <declname>Image</declname>
+          <defval>null</defval>
+        </param>
+        <param>
+          <type>IReadOnlyList&lt; string &gt;?</type>
+          <declname>Events</declname>
+          <defval>null</defval>
+        </param>
+        <briefdescription>
+<para>A location relevant to Enigma / cipher-machine history. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Place name.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Country</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Country.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Description</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Representative detail (content-library research pass will expand).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Latitude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Latitude in degrees (positive north).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Longitude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Longitude in degrees (positive east).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a96c4410186467e44ab4c889c1d338283" kindref="member">Alliance</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Side of the conflict (data provenance).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a50f6d677e6f63611a65082c287fafd76" kindref="member">Theatre</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map" kindref="compound">Map</ref> category (wireframe 06 filter chip + pin colour).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>EventCount</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of associated events (shown under the pin).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Image</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Embedded place photo filename under Assets/Images, or null.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Events</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline" kindref="compound">Timeline</ref> event titles associated with the place (detail pane).</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+<para>True when the location carries related timeline event titles.</para>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapViewModel.cs" line="46" column="14" bodyfile="EnigmaNG.App/Slices/Map/MapViewModel.cs" bodystart="46" bodyend="60"/>
+      </memberdef>
+    </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="GUI_App/App.axaml.cs" line="11" column="39"/>
+    <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="8" column="1"/>
   </compounddef>
 </doxygen>

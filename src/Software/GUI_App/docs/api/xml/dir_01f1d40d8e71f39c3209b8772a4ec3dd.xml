@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_01f1d40d8e71f39c3209b8772a4ec3dd" kind="dir">
+    <compoundname>EnigmaNG.App/Slices/Dashboard</compoundname>
+    <innerfile refid="_dashboard_view_8axaml_8cs">DashboardView.axaml.cs</innerfile>
+    <innerfile refid="_dashboard_view_model_8cs">DashboardViewModel.cs</innerfile>
+    <innerfile refid="_dashboard_view_model_8_demo_8cs">DashboardViewModel.Demo.cs</innerfile>
+    <innerfile refid="_thermal_warm_brush_converter_8cs">ThermalWarmBrushConverter.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Slices/Dashboard/"/>
+  </compounddef>
+</doxygen>

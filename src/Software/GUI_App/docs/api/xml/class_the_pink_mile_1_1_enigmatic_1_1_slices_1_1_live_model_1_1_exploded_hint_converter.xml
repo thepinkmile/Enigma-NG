@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_exploded_hint_converter" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Slices::LiveModel::ExplodedHintConverter</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IValueConverter</basecompoundref>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_exploded_hint_converter_1a0f1adeaabfc51cb55aa2447f1f387965" prot="public" static="yes" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_exploded_hint_converter" kindref="compound">ExplodedHintConverter</ref></type>
+        <definition>readonly ExplodedHintConverter ThePinkMile.Enigmatic.Slices.LiveModel.ExplodedHintConverter.Instance</definition>
+        <argsstring></argsstring>
+        <name>Instance</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.ExplodedHintConverter.Instance</qualifiedname>
+        <initializer>= new()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/ExplodedHintConverter.cs" line="12" column="50" bodyfile="EnigmaNG.App/Slices/LiveModel/ExplodedHintConverter.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_exploded_hint_converter_1aa229fe223333fd11ce4a10e3065ba715" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>object</type>
+        <definition>object ThePinkMile.Enigmatic.Slices.LiveModel.ExplodedHintConverter.Convert</definition>
+        <argsstring>(object? value, Type targetType, object? parameter, CultureInfo culture)</argsstring>
+        <name>Convert</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.ExplodedHintConverter.Convert</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>Type</type>
+          <declname>targetType</declname>
+        </param>
+        <param>
+          <type>object?</type>
+          <declname>parameter</declname>
+        </param>
+        <param>
+          <type>CultureInfo</type>
+          <declname>culture</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/ExplodedHintConverter.cs" line="14" column="19" bodyfile="EnigmaNG.App/Slices/LiveModel/ExplodedHintConverter.cs" bodystart="14" bodyend="17"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_exploded_hint_converter_1a367c4811832d8ec390769f567d4f7a3d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>object?</type>
+        <definition>object? ThePinkMile.Enigmatic.Slices.LiveModel.ExplodedHintConverter.ConvertBack</definition>
+        <argsstring>(object? value, Type targetType, object? parameter, CultureInfo culture)</argsstring>
+        <name>ConvertBack</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.ExplodedHintConverter.ConvertBack</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>Type</type>
+          <declname>targetType</declname>
+        </param>
+        <param>
+          <type>object?</type>
+          <declname>parameter</declname>
+        </param>
+        <param>
+          <type>CultureInfo</type>
+          <declname>culture</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/ExplodedHintConverter.cs" line="19" column="19" bodyfile="EnigmaNG.App/Slices/LiveModel/ExplodedHintConverter.cs" bodystart="19" bodyend="20"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Maps the exploded-view toggle to a short hint caption under the signal-path visual. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>IValueConverter</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.LiveModel.ExplodedHintConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_exploded_hint_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>IValueConverter</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.LiveModel.ExplodedHintConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_exploded_hint_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>Instance</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>ThePinkMile.Enigmatic.Slices.LiveModel.ExplodedHintConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_exploded_hint_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>Instance</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Slices/LiveModel/ExplodedHintConverter.cs" line="10" column="7" bodyfile="EnigmaNG.App/Slices/LiveModel/ExplodedHintConverter.cs" bodystart="11" bodyend="21"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_exploded_hint_converter_1aa229fe223333fd11ce4a10e3065ba715" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::ExplodedHintConverter</scope><name>Convert</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_exploded_hint_converter_1a367c4811832d8ec390769f567d4f7a3d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::ExplodedHintConverter</scope><name>ConvertBack</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_exploded_hint_converter_1a0f1adeaabfc51cb55aa2447f1f387965" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::ExplodedHintConverter</scope><name>Instance</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

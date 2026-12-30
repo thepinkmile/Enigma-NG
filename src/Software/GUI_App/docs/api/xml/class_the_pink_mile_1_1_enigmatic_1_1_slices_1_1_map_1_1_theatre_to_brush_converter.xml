@@ -1,0 +1,197 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Map::TheatreToBrushConverter</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IValueConverter</basecompoundref>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter_1a48e71a72ab75a04f7c20379ee771cbaf" prot="public" static="yes" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter" kindref="compound">TheatreToBrushConverter</ref></type>
+        <definition>readonly TheatreToBrushConverter ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter.Instance</definition>
+        <argsstring></argsstring>
+        <name>Instance</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter.Instance</qualifiedname>
+        <initializer>= new()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/TheatreToBrushConverter.cs" line="16" column="52" bodyfile="EnigmaNG.App/Slices/Map/TheatreToBrushConverter.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter_1a3927ff064777bca56d8ae01746c4b083" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter.German</definition>
+        <argsstring></argsstring>
+        <name>German</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter.German</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#CF6679&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/TheatreToBrushConverter.cs" line="18" column="36" bodyfile="EnigmaNG.App/Slices/Map/TheatreToBrushConverter.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter_1a4e74c5b8d1d909d6ace26fde38813749" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter.Allied</definition>
+        <argsstring></argsstring>
+        <name>Allied</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter.Allied</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#64B5F6&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/TheatreToBrushConverter.cs" line="19" column="36" bodyfile="EnigmaNG.App/Slices/Map/TheatreToBrushConverter.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter_1ae88f73351b5fb0c9e3cede97c018c9f9" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter.AsiaPacific</definition>
+        <argsstring></argsstring>
+        <name>AsiaPacific</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter.AsiaPacific</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#FFB74D&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/TheatreToBrushConverter.cs" line="20" column="36" bodyfile="EnigmaNG.App/Slices/Map/TheatreToBrushConverter.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter_1a41f216000822dfc2d5059d3794e4a757" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter.Other</definition>
+        <argsstring></argsstring>
+        <name>Other</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter.Other</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#B0BEC5&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/TheatreToBrushConverter.cs" line="21" column="36" bodyfile="EnigmaNG.App/Slices/Map/TheatreToBrushConverter.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter_1a42647a23995af3b4e9a358713cd7c904" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>object</type>
+        <definition>object ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter.Convert</definition>
+        <argsstring>(object? value, Type targetType, object? parameter, CultureInfo culture)</argsstring>
+        <name>Convert</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter.Convert</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>Type</type>
+          <declname>targetType</declname>
+        </param>
+        <param>
+          <type>object?</type>
+          <declname>parameter</declname>
+        </param>
+        <param>
+          <type>CultureInfo</type>
+          <declname>culture</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/TheatreToBrushConverter.cs" line="23" column="19" bodyfile="EnigmaNG.App/Slices/Map/TheatreToBrushConverter.cs" bodystart="23" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter_1a53f03983c33f5cffa9da03332d9a1511" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>object?</type>
+        <definition>object? ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter.ConvertBack</definition>
+        <argsstring>(object? value, Type targetType, object? parameter, CultureInfo culture)</argsstring>
+        <name>ConvertBack</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter.ConvertBack</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>Type</type>
+          <declname>targetType</declname>
+        </param>
+        <param>
+          <type>object?</type>
+          <declname>parameter</declname>
+        </param>
+        <param>
+          <type>CultureInfo</type>
+          <declname>culture</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/TheatreToBrushConverter.cs" line="32" column="19" bodyfile="EnigmaNG.App/Slices/Map/TheatreToBrushConverter.cs" bodystart="32" bodyend="33"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Maps a Theatre to its pin/list-dot colour (wireframe 06 legend): German = red #CF6679, Allied = blue #64B5F6, Asia / Pacific = amber-orange #FFB74D, Other / Neutral = grey #B0BEC5. The selected-pin highlight (#FFB300) is handled separately when the map draws pins. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>IValueConverter</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>IValueConverter</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>Instance</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>Instance</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Slices/Map/TheatreToBrushConverter.cs" line="14" column="7" bodyfile="EnigmaNG.App/Slices/Map/TheatreToBrushConverter.cs" bodystart="15" bodyend="34"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter_1a4e74c5b8d1d909d6ace26fde38813749" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::TheatreToBrushConverter</scope><name>Allied</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter_1ae88f73351b5fb0c9e3cede97c018c9f9" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::TheatreToBrushConverter</scope><name>AsiaPacific</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter_1a42647a23995af3b4e9a358713cd7c904" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::TheatreToBrushConverter</scope><name>Convert</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter_1a53f03983c33f5cffa9da03332d9a1511" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::TheatreToBrushConverter</scope><name>ConvertBack</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter_1a3927ff064777bca56d8ae01746c4b083" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::TheatreToBrushConverter</scope><name>German</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter_1a48e71a72ab75a04f7c20379ee771cbaf" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::TheatreToBrushConverter</scope><name>Instance</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter_1a41f216000822dfc2d5059d3794e4a757" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::TheatreToBrushConverter</scope><name>Other</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

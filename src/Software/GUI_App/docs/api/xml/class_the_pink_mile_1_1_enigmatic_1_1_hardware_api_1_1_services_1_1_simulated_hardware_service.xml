@@ -1,0 +1,722 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</compoundname>
+    <basecompoundref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" prot="public" virt="non-virtual">ThePinkMile.Enigmatic.HardwareApi.Services.IHardwareService</basecompoundref>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1aaa04f27da5a82fa8927ab35de47c7213" prot="private" static="no" mutable="no">
+        <type>readonly Random</type>
+        <definition>readonly Random ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService._jitter</definition>
+        <argsstring></argsstring>
+        <name>_jitter</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService._jitter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="16" column="29" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a25a437ae91f887c88cffe258bcdbc806" prot="private" static="no" mutable="no">
+        <type>readonly object</type>
+        <definition>readonly object ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService._gate</definition>
+        <argsstring></argsstring>
+        <name>_gate</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService._gate</qualifiedname>
+        <initializer>= new()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="17" column="29" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a91660ace124c9f14fbdd7eefa89f7ea4" prot="private" static="no" mutable="no">
+        <type>string?</type>
+        <definition>string? ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService._configurationJson</definition>
+        <argsstring></argsstring>
+        <name>_configurationJson</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService._configurationJson</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="18" column="20" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a445d911b1dbe32ecd2b682c370b03524" prot="private" static="no" mutable="no">
+        <type>string?</type>
+        <definition>string? ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService._programmingTarget</definition>
+        <argsstring></argsstring>
+        <name>_programmingTarget</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService._programmingTarget</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="19" column="20" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a1b857bc03619d88f40d85cc1927f0e82" prot="private" static="no" mutable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService._profile</definition>
+        <argsstring></argsstring>
+        <name>_profile</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService._profile</qualifiedname>
+        <initializer>= <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1a0785eea26030d7e305cd0c257441a24b" kindref="member">HardwareSimulationProfiles.FullyCompatible</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="20" column="20" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="package-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a06c48299ff86e31339e711cd6b6fcb57" prot="package" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.ControllerBoardId</definition>
+        <argsstring></argsstring>
+        <name>ControllerBoardId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.ControllerBoardId</qualifiedname>
+        <initializer>= &quot;controller-board&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="25" column="27" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a5cf5ba866290cc077fd5cf5cc89f3ff6" prot="package" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.PowerModuleId</definition>
+        <argsstring></argsstring>
+        <name>PowerModuleId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.PowerModuleId</qualifiedname>
+        <initializer>= &quot;power-module&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="26" column="27" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1addfcc2e844244195a9142d39f8331796" prot="package" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.RotorStackId</definition>
+        <argsstring></argsstring>
+        <name>RotorStackId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.RotorStackId</qualifiedname>
+        <initializer>= &quot;rotor-mini-stack&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="27" column="27" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1acfca0b5ac2648789e45cc8cbe8d591fa" prot="package" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.ReflectorCartridgeId</definition>
+        <argsstring></argsstring>
+        <name>ReflectorCartridgeId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.ReflectorCartridgeId</qualifiedname>
+        <initializer>= &quot;reflector-cartridge&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="28" column="27" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1ae000db72315b1a1eb480cbb84451d0ff" prot="package" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.CypherInputId</definition>
+        <argsstring></argsstring>
+        <name>CypherInputId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.CypherInputId</qualifiedname>
+        <initializer>= &quot;cypher-input-board&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="29" column="27" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a7b59ba2f0ee95d38cb1518a20d97a0cc" prot="package" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.CypherOutputId</definition>
+        <argsstring></argsstring>
+        <name>CypherOutputId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.CypherOutputId</qualifiedname>
+        <initializer>= &quot;cypher-output-board&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="30" column="27" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1aad5d7eb00479e6b7e6f6a96a6ba2151b" prot="package" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.PlugboardBoardId</definition>
+        <argsstring></argsstring>
+        <name>PlugboardBoardId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.PlugboardBoardId</qualifiedname>
+        <initializer>= &quot;plugboard-board&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="31" column="27" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a0ab5ad4bcc142698766104ae58482250" prot="package" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.EncoderModuleId</definition>
+        <argsstring></argsstring>
+        <name>EncoderModuleId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.EncoderModuleId</qualifiedname>
+        <initializer>= &quot;encoder-module&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="32" column="27" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="32" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a062c834fd77b7f6ba50d3b255aca2839" prot="private" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.ReflectorAdapterVariant</definition>
+        <argsstring></argsstring>
+        <name>ReflectorAdapterVariant</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.ReflectorAdapterVariant</qualifiedname>
+        <initializer>= &quot;ENIG-REFL-ADAPT&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="36" column="26" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a6b6449d8ef43e0370c87eee924b1b294" prot="private" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.ReflectorUkwCOnlyVariant</definition>
+        <argsstring></argsstring>
+        <name>ReflectorUkwCOnlyVariant</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.ReflectorUkwCOnlyVariant</qualifiedname>
+        <initializer>= &quot;ENIG-REFL-UKWC&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="37" column="26" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a71731192a299c539f4d80e8f4d2f586a" prot="private" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.RotorStack3SlotVariant</definition>
+        <argsstring></argsstring>
+        <name>RotorStack3SlotVariant</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.RotorStack3SlotVariant</qualifiedname>
+        <initializer>= &quot;ENIG-CYP-3ROTOR&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="38" column="26" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a0ef40720d523dd0de30653bb3cf7ad60" prot="private" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.RotorStack2SlotVariant</definition>
+        <argsstring></argsstring>
+        <name>RotorStack2SlotVariant</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.RotorStack2SlotVariant</qualifiedname>
+        <initializer>= &quot;ENIG-CYP-2ROTOR&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="39" column="26" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a043a70ffb6182a3f31ced60d6455e680" prot="private" static="yes" mutable="no">
+        <type>readonly JsonSerializerOptions</type>
+        <definition>readonly JsonSerializerOptions ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.DefinitionOptions</definition>
+        <argsstring></argsstring>
+        <name>DefinitionOptions</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.DefinitionOptions</qualifiedname>
+        <initializer>                                                                = new(JsonSerializerDefaults.Web)
+{
+    Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() }
+}</initializer>
+        <briefdescription>
+<para>Machine definitions serialise stage kinds as strings (&quot;Keyboard&quot;, &quot;Rotor&quot;, ...), so validation must use the string-enum converter (the API default is numeric). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="157" column="51" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="157" bodyend="160"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1aa72262348fd01a62f6c8da3beef57255" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.SimulatedHardwareService</definition>
+        <argsstring>(int jitterSeed=20261222)</argsstring>
+        <name>SimulatedHardwareService</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.SimulatedHardwareService</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>jitterSeed</declname>
+          <defval>20261222</defval>
+        </param>
+        <briefdescription>
+<para>Creates the service with a fixed jitter seed (reproducible readings). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="42" column="12" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="42" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a3e9a453f1ea2e69d48157750cebe9814" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a68893b6328289bac76553b4516888213" kindref="member">HardwareStatus</ref></type>
+        <definition>HardwareStatus ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GetStatus</definition>
+        <argsstring>()</argsstring>
+        <name>GetStatus</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GetStatus</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1ac9b7269658740e18494f9701e0e4ce8b">GetStatus</reimplements>
+        <briefdescription>
+<para>Current hardware presence/power status. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="47" column="27" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="47" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a06b384646aa17ca73eeb5d311c24e859" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ae79c91370bbf0c3fc2d3b79cec06b709" kindref="member">TelemetryReading</ref> &gt;</type>
+        <definition>IReadOnlyList&lt; TelemetryReading &gt; ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GetTelemetry</definition>
+        <argsstring>()</argsstring>
+        <name>GetTelemetry</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GetTelemetry</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a447487fe368684a9e8eef6bfe789381a">GetTelemetry</reimplements>
+        <briefdescription>
+<para>Latest telemetry readings from all monitored sensors. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="53" column="26" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="53" bodyend="75"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a18da2f9ce04359f1ac0b45c565414310" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a5a22fa8d34df29d55f6e2226f7671df2" kindref="member">SystemStats</ref></type>
+        <definition>SystemStats ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GetSystemStats</definition>
+        <argsstring>()</argsstring>
+        <name>GetSystemStats</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GetSystemStats</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a64fae1a6acf46978a9726ecd7366b152">GetSystemStats</reimplements>
+        <briefdescription>
+<para>Dynamic system health for the dashboard gauges. Values drift on slow (60 s) and fast (7 s) sine waves plus seeded jitter so they look like genuine telemetry between polls, clamped to plausible physical ranges (owner: nothing above 100 °C, realistically not below ~15 °C; CPU% and RAM likewise believable for a Compute Module 5). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="83" column="24" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="83" bodyend="105"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a56a07431bce3d8892f64d7ca90d3ecaa" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a7b42902c0a4a0b1bdac88582aa649164" kindref="member">EncoderStatus</ref></type>
+        <definition>EncoderStatus ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GetEncoderStatus</definition>
+        <argsstring>()</argsstring>
+        <name>GetEncoderStatus</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GetEncoderStatus</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a1e3a5fe5ca93de0f5c84458af1c90049">GetEncoderStatus</reimplements>
+        <briefdescription>
+<para>Simulated signal-encoder status: the CPLD is online, the message counter climbs with elapsed time and the last-encode latency drifts on a fast sine around ~12 ms. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="111" column="26" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="111" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1aa34becc46b3b3e2e48bb0c8a2f38c522" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a41c0dc1491f7b79d211d911719b3b325" kindref="member">DeviceEvent</ref> &gt;</type>
+        <definition>IReadOnlyList&lt; DeviceEvent &gt; ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GetRecentEvents</definition>
+        <argsstring>()</argsstring>
+        <name>GetRecentEvents</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GetRecentEvents</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a02db7f5bd128c0c0cd84860400574b25">GetRecentEvents</reimplements>
+        <briefdescription>
+<para>Simulated device event feed: a stable set of plausible recent events with timestamps anchored to the current time (dashboard poll, JTAG scan, telemetry nominal, config applied), newest first. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="134" column="26" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="134" bodyend="146"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a473b4a018c85124da9f5d394221f3c2a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string?</type>
+        <definition>string? ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GetConfiguration</definition>
+        <argsstring>()</argsstring>
+        <name>GetConfiguration</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GetConfiguration</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a97bb9acab03243ee1818ad30497391d2">GetConfiguration</reimplements>
+        <briefdescription>
+<para>The active machine configuration as a serialised <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">ThePinkMile.Enigmatic.Models.MachineDefinition</ref> JSON document, or null when none has been set. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="148" column="19" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="148" bodyend="151"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a98efd3043266b24231a0d663c76c0e87" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.SetConfiguration</definition>
+        <argsstring>(string definitionJson)</argsstring>
+        <name>SetConfiguration</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.SetConfiguration</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1ad877e7ed78adaa82cffc477cfefd7e10">SetConfiguration</reimplements>
+        <param>
+          <type>string</type>
+          <declname>definitionJson</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the active machine configuration. Throws System.Text.Json.JsonException (mapped to HTTP 400) when the document is not a valid MachineDefinition. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="162" column="17" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="162" bodyend="172"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1ab9c8f99776e580d6ef019473e1128b7d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.ApplyConfiguration</definition>
+        <argsstring>(string definitionJson, string? profile)</argsstring>
+        <name>ApplyConfiguration</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.ApplyConfiguration</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1ad242f89f3161f005d78b236eb8e0e759">ApplyConfiguration</reimplements>
+        <param>
+          <type>string</type>
+          <declname>definitionJson</declname>
+        </param>
+        <param>
+          <type>string?</type>
+          <declname>profile</declname>
+        </param>
+        <briefdescription>
+<para>Applies a machine configuration and (optionally) switches the stand-in&apos;s simulated hardware profile. Validates the definition first, so a rejected payload leaves both the stored configuration and the profile untouched. Returns the stored canonical configuration JSON. Throws System.Text.Json.JsonException for an invalid definition and System.ArgumentException for an unknown profile (both mapped to HTTP 400). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="174" column="19" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="174" bodyend="187"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1adecac65b16d3e249d9c10983317a4f05" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a934fbdf533557f55b400ddc56494e2b5" kindref="member">HardwareComponentInfo</ref> &gt;</type>
+        <definition>IReadOnlyList&lt; HardwareComponentInfo &gt; ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.IdentifyComponents</definition>
+        <argsstring>()</argsstring>
+        <name>IdentifyComponents</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.IdentifyComponents</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a2a2b8b53247338a8699b9b28134117a7">IdentifyComponents</reimplements>
+        <briefdescription>
+<para>Simulated component inventory. A real backend reads board-ID straps (e.g. BOARD_ROLE_ID[3:0] on the Cypher-Input PCA9534A @ 0x38) and EEPROM identity pages; the stand-in derives presence/variants from the active simulated profile. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="194" column="26" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="194" bodyend="197"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a7e06e10147dca525af078ca1fa455632" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ae03658f84462ebecae3504c115e6d37f" kindref="member">HardwareHealth</ref></type>
+        <definition>HardwareHealth ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GetHealth</definition>
+        <argsstring>()</argsstring>
+        <name>GetHealth</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GetHealth</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a22bba2c3a0fa325ce2021f712032e2d4">GetHealth</reimplements>
+        <briefdescription>
+<para>Health snapshot: the current inventory plus faults raised by comparing it against the stored active configuration (missing component, variant mismatch, capacity exceeded). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="203" column="27" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="203" bodyend="220"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a9deaf594049cfd12013de3e836cafb39" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.SetSimulationProfile</definition>
+        <argsstring>(string? profile)</argsstring>
+        <name>SetSimulationProfile</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.SetSimulationProfile</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1aea18f0f1ec496163d1558bb1b8cad694">SetSimulationProfile</reimplements>
+        <param>
+          <type>string?</type>
+          <declname>profile</declname>
+        </param>
+        <briefdescription>
+<para>Switches the stand-in&apos;s simulated hardware profile (see HardwareSimulationProfiles). Null/empty selects the fully-compatible default. Throws System.ArgumentException for an unknown profile name. No-op semantics on the real backend (components are identified live). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="222" column="17" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="222" bodyend="226"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1ada79cff6bad003c1d90bc092e3c36ba0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a9b1729e0f60c479586b43615aec72bcb" kindref="member">ProgrammingStatus</ref></type>
+        <definition>ProgrammingStatus ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GetProgrammingStatus</definition>
+        <argsstring>()</argsstring>
+        <name>GetProgrammingStatus</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GetProgrammingStatus</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a52cec8fcf4a154d738410f1b6e9aea87">GetProgrammingStatus</reimplements>
+        <briefdescription>
+<para>Current programming (JTAG/CPLD) status; stubbed in the stand-in. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="347" column="30" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="347" bodyend="355"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a80d86e843a529031baedbae5c8fbbef0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a9b1729e0f60c479586b43615aec72bcb" kindref="member">ProgrammingStatus</ref></type>
+        <definition>ProgrammingStatus ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.StartProgramming</definition>
+        <argsstring>(string target)</argsstring>
+        <name>StartProgramming</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.StartProgramming</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a8447e4c5e97b2813473f1bb184c44481">StartProgramming</reimplements>
+        <param>
+          <type>string</type>
+          <declname>target</declname>
+        </param>
+        <briefdescription>
+<para>Requests a programming operation. The stand-in reports the operation as unsupported; the real implementation will drive the JTAG chain. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="357" column="30" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="357" bodyend="363"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a571c2e4c7e9c4702d966fc2a086d17b2" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GuardedJson</definition>
+        <argsstring>(string definitionJson)</argsstring>
+        <name>GuardedJson</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.GuardedJson</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>definitionJson</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="228" column="27" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="228" bodyend="232"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a02a94b76051d28165aab246cfe8bd625" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.NormaliseProfile</definition>
+        <argsstring>(string? profile)</argsstring>
+        <name>NormaliseProfile</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.NormaliseProfile</qualifiedname>
+        <param>
+          <type>string?</type>
+          <declname>profile</declname>
+        </param>
+        <briefdescription>
+<para>Normalises null/empty to the fully-compatible default. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="235" column="27" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="235" bodyend="236"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1ae85726989d9eb015d80a163c1da9f9fe" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.ValidateProfile</definition>
+        <argsstring>(string? profile)</argsstring>
+        <name>ValidateProfile</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.ValidateProfile</qualifiedname>
+        <param>
+          <type>string?</type>
+          <declname>profile</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="238" column="25" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="238" bodyend="246"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a02feaf90aab5422ea640865c240adfbf" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a934fbdf533557f55b400ddc56494e2b5" kindref="member">HardwareComponentInfo</ref> &gt;</type>
+        <definition>static IReadOnlyList&lt; HardwareComponentInfo &gt; ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.BuildInventory</definition>
+        <argsstring>(string profile)</argsstring>
+        <name>BuildInventory</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.BuildInventory</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>profile</declname>
+        </param>
+        <briefdescription>
+<para>Builds the component inventory for a profile. Callers must hold _gate. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="249" column="34" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="249" bodyend="287"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a8040e706cd8e38518ab193203866bd80" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static int ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.RotorStackCapacity</definition>
+        <argsstring>(string stackVariant)</argsstring>
+        <name>RotorStackCapacity</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.RotorStackCapacity</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>stackVariant</declname>
+        </param>
+        <briefdescription>
+<para>Rotor slot capacity of an identified rotor mini-stack variant. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="290" column="24" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="290" bodyend="291"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a90da565b23de5e20da7bb4b9fe5ad0ef" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ab5860748dd9149535f836a0b7b34910a" kindref="member">HardwareFault</ref> &gt;</type>
+        <definition>static IReadOnlyList&lt; HardwareFault &gt; ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.EvaluateFaults</definition>
+        <argsstring>(IReadOnlyList&lt; HardwareComponentInfo &gt; inventory, MachineDefinition? definition)</argsstring>
+        <name>EvaluateFaults</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService.EvaluateFaults</qualifiedname>
+        <param>
+          <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a934fbdf533557f55b400ddc56494e2b5" kindref="member">HardwareComponentInfo</ref> &gt;</type>
+          <declname>inventory</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref>?</type>
+          <declname>definition</declname>
+        </param>
+        <briefdescription>
+<para>Compatibility evaluation: missing components or incompatible variants that prevent the stored configuration from running on the identified hardware. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="297" column="34" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="297" bodyend="345"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Stand-in hardware service: simulates a connected Enigma-NG machine entirely in memory so the app can be built and fully automated-tested before the physical hardware exists. Telemetry magnitudes follow the design spec (rotor-stack INA219 at 0x45, 10 mΩ shunt, 0-3 A range typical 1-2.05 A; power-module INA219 at 0x40 on 5V_MAIN). Values carry a seeded, reproducible jitter so UI/test behaviour is stable per seed. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>ThePinkMile.Enigmatic.HardwareApi.Services.IHardwareService</label>
+        <link refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>ThePinkMile.Enigmatic.HardwareApi.Services.IHardwareService</label>
+        <link refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service"/>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" line="14" column="7" bodyfile="EnigmaNG.HardwareApi/Services/SimulatedHardwareService.cs" bodystart="15" bodyend="364"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a91660ace124c9f14fbdd7eefa89f7ea4" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>_configurationJson</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a25a437ae91f887c88cffe258bcdbc806" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>_gate</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1aaa04f27da5a82fa8927ab35de47c7213" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>_jitter</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a1b857bc03619d88f40d85cc1927f0e82" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>_profile</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a445d911b1dbe32ecd2b682c370b03524" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>_programmingTarget</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1ab9c8f99776e580d6ef019473e1128b7d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>ApplyConfiguration</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a02feaf90aab5422ea640865c240adfbf" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>BuildInventory</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a06c48299ff86e31339e711cd6b6fcb57" prot="package" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>ControllerBoardId</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1ae000db72315b1a1eb480cbb84451d0ff" prot="package" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>CypherInputId</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a7b59ba2f0ee95d38cb1518a20d97a0cc" prot="package" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>CypherOutputId</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a043a70ffb6182a3f31ced60d6455e680" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>DefinitionOptions</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a0ab5ad4bcc142698766104ae58482250" prot="package" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>EncoderModuleId</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a90da565b23de5e20da7bb4b9fe5ad0ef" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>EvaluateFaults</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a473b4a018c85124da9f5d394221f3c2a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>GetConfiguration</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a56a07431bce3d8892f64d7ca90d3ecaa" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>GetEncoderStatus</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a7e06e10147dca525af078ca1fa455632" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>GetHealth</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1ada79cff6bad003c1d90bc092e3c36ba0" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>GetProgrammingStatus</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1aa34becc46b3b3e2e48bb0c8a2f38c522" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>GetRecentEvents</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a3e9a453f1ea2e69d48157750cebe9814" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>GetStatus</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a18da2f9ce04359f1ac0b45c565414310" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>GetSystemStats</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a06b384646aa17ca73eeb5d311c24e859" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>GetTelemetry</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a571c2e4c7e9c4702d966fc2a086d17b2" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>GuardedJson</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1adecac65b16d3e249d9c10983317a4f05" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>IdentifyComponents</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a02a94b76051d28165aab246cfe8bd625" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>NormaliseProfile</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1aad5d7eb00479e6b7e6f6a96a6ba2151b" prot="package" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>PlugboardBoardId</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a5cf5ba866290cc077fd5cf5cc89f3ff6" prot="package" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>PowerModuleId</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a062c834fd77b7f6ba50d3b255aca2839" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>ReflectorAdapterVariant</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1acfca0b5ac2648789e45cc8cbe8d591fa" prot="package" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>ReflectorCartridgeId</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a6b6449d8ef43e0370c87eee924b1b294" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>ReflectorUkwCOnlyVariant</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a0ef40720d523dd0de30653bb3cf7ad60" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>RotorStack2SlotVariant</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a71731192a299c539f4d80e8f4d2f586a" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>RotorStack3SlotVariant</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a8040e706cd8e38518ab193203866bd80" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>RotorStackCapacity</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1addfcc2e844244195a9142d39f8331796" prot="package" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>RotorStackId</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a98efd3043266b24231a0d663c76c0e87" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>SetConfiguration</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a9deaf594049cfd12013de3e836cafb39" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>SetSimulationProfile</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1aa72262348fd01a62f6c8da3beef57255" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>SimulatedHardwareService</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a80d86e843a529031baedbae5c8fbbef0" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>StartProgramming</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1ae85726989d9eb015d80a163c1da9f9fe" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareApi::Services::SimulatedHardwareService</scope><name>ValidateProfile</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

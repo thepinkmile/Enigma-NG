@@ -2,10 +2,119 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_shell" kind="namespace" language="C#">
     <compoundname>ThePinkMile::Enigmatic::Shell</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window" prot="public">ThePinkMile::Enigmatic::Shell::MainWindow</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model" prot="public">ThePinkMile::Enigmatic::Shell::ShellViewModel</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter" prot="public">ThePinkMile::Enigmatic::Shell::SliceToForegroundConverter</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a6b31c7186647dbd72c0ea251507a0e5b" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>SliceId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.SliceId</qualifiedname>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a6b31c7186647dbd72c0ea251507a0e5ba2938c7f7e560ed972f8a4f68e80ff834" prot="public">
+          <name>Dashboard</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a6b31c7186647dbd72c0ea251507a0e5ba16d2b386b2034b9488996466aaae0b57" prot="public">
+          <name>History</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a6b31c7186647dbd72c0ea251507a0e5ba254f642527b45bc260048e30704edb39" prot="public">
+          <name>Configuration</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a6b31c7186647dbd72c0ea251507a0e5ba9a0f7e0915b0a3cea4a512915dd5a120" prot="public">
+          <name>LiveModel</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a6b31c7186647dbd72c0ea251507a0e5ba3d1f92a565d3b1a61880236e33c49bf3" prot="public">
+          <name>Timeline</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a6b31c7186647dbd72c0ea251507a0e5ba46f3ea056caa3126b91f3f70beea068c" prot="public">
+          <name>Map</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a6b31c7186647dbd72c0ea251507a0e5bad0f25115288c15321ecf672f0d6a83ea" prot="public">
+          <name>Profiles</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a6b31c7186647dbd72c0ea251507a0e5baeb631b70ae7c721773f91b506c815082" prot="public">
+          <name>Configurations</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a6b31c7186647dbd72c0ea251507a0e5ba34ac805c9077c5ca6ae3565dab6ce723" prot="public">
+          <name>Topics</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a6b31c7186647dbd72c0ea251507a0e5baf4f70727dc34561dfde1a3c529b6205c" prot="public">
+          <name>Settings</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Top-level navigation areas of the app (one per screen / vertical slice). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="20" column="7" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="21" bodyend="32"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a76f8e65663f24740589a3bf59f324610" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Shell.SavedConfigurationItem</definition>
+        <argsstring>(MachineConfiguration Config)</argsstring>
+        <name>SavedConfigurationItem</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.SavedConfigurationItem</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1a01804b49785f0599ac17ab79f44a9af7" kindref="member">MachineConfiguration</ref></type>
+          <declname>Config</declname>
+        </param>
+        <briefdescription>
+<para>One saved configuration listed inline in the expanded Hardware rail (wireframe 00-app-shell: &quot;Nav rail shows saved configs&quot;), sourced from the educational Configurations slice&apos;s configuration catalog. CanOpen is false for machines whose wiring is not in the content library yet — they stay listed (the wireframe lists them) but cannot be handed to the hardware Configuration page. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="41" column="14" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="41" bodyend="50"/>
+      </memberdef>
+    </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="GUI_App/App.axaml.cs" line="4" column="34"/>
+    <location file="EnigmaNG.App/Shell/Converters.cs" line="5" column="1"/>
   </compounddef>
 </doxygen>

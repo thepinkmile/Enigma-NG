@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part" kind="class" language="C#" prot="private" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Visualization::MachineScene::Part</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a239bcd2202b9b0fcb936e3fbe8c11888" prot="public" static="no" mutable="no">
+        <type>ModelInstance</type>
+        <definition>ModelInstance ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Instance</definition>
+        <argsstring></argsstring>
+        <name>Instance</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Instance</qualifiedname>
+        <initializer>= instance</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="20" column="30" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a73c39acec4734d011654007274dd577d" prot="public" static="no" mutable="no">
+        <type>readonly Location</type>
+        <definition>readonly Location ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Home</definition>
+        <argsstring></argsstring>
+        <name>Home</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Home</qualifiedname>
+        <initializer>= home</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="21" column="34" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a7a96b96de0e83cf88b28f7505f27c3d7" prot="public" static="no" mutable="no">
+        <type>readonly Vect</type>
+        <definition>readonly Vect ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Explosion</definition>
+        <argsstring></argsstring>
+        <name>Explosion</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Explosion</qualifiedname>
+        <initializer>= explosion</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="22" column="30" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a547dfac21f9418518abb6b03012ef493" prot="public" static="no" mutable="no">
+        <type>readonly Vect</type>
+        <definition>readonly Vect ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Scale</definition>
+        <argsstring></argsstring>
+        <name>Scale</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Scale</qualifiedname>
+        <initializer>= scale</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="23" column="30" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1afbd6fd4f104280a64dbc9b658a75235a" prot="public" static="no" mutable="no">
+        <type>readonly Rotation</type>
+        <definition>readonly Rotation ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Rotation</definition>
+        <argsstring></argsstring>
+        <name>Rotation</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Rotation</qualifiedname>
+        <initializer>= rotation</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="24" column="34" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a3fc1892eed8b483383e081a7c39c51d1" prot="public" static="no" mutable="no">
+        <type>readonly int</type>
+        <definition>readonly int ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Rotor</definition>
+        <argsstring></argsstring>
+        <name>Rotor</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Rotor</qualifiedname>
+        <initializer>= rotor</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="25" column="29" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a90b905dc926ff338ca39d38654f7b63d" prot="public" static="no" mutable="no">
+        <type>readonly int</type>
+        <definition>readonly int ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Key</definition>
+        <argsstring></argsstring>
+        <name>Key</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Key</qualifiedname>
+        <initializer>= key</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="26" column="29" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a7d228b8fde488c157ecc6a7a90c79381" prot="public" static="no" mutable="no">
+        <type>readonly int</type>
+        <definition>readonly int ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Lamp</definition>
+        <argsstring></argsstring>
+        <name>Lamp</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Lamp</qualifiedname>
+        <initializer>= lamp</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="27" column="29" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1ac4d49263813a63cb0f580035c6931eb3" prot="public" static="no" mutable="no">
+        <type>ColorVect</type>
+        <definition>ColorVect ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Color</definition>
+        <argsstring></argsstring>
+        <name>Color</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Color</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="28" column="26" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a27006031074c69dcff847939515a05ec" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Lettering</definition>
+        <argsstring></argsstring>
+        <name>Lettering</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineScene.Part.Lettering</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="29" column="21" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a853ce35e07f331993548f06a5d447d34" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Visualization.MachineScene.Part.ExplodedOnly</definition>
+        <argsstring></argsstring>
+        <name>ExplodedOnly</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineScene.Part.ExplodedOnly</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="30" column="21" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a4c8a8d396a90eb4bd0c130f7532568ee" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Visualization.MachineScene.Part.ReflectorShell</definition>
+        <argsstring></argsstring>
+        <name>ReflectorShell</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineScene.Part.ReflectorShell</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="31" column="21" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="31" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="17" column="12" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="19" bodyend="32"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1ac4d49263813a63cb0f580035c6931eb3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene::Part</scope><name>Color</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a853ce35e07f331993548f06a5d447d34" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene::Part</scope><name>ExplodedOnly</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a7a96b96de0e83cf88b28f7505f27c3d7" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene::Part</scope><name>Explosion</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a73c39acec4734d011654007274dd577d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene::Part</scope><name>Home</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a239bcd2202b9b0fcb936e3fbe8c11888" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene::Part</scope><name>Instance</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a90b905dc926ff338ca39d38654f7b63d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene::Part</scope><name>Key</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a7d228b8fde488c157ecc6a7a90c79381" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene::Part</scope><name>Lamp</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a27006031074c69dcff847939515a05ec" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene::Part</scope><name>Lettering</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a4c8a8d396a90eb4bd0c130f7532568ee" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene::Part</scope><name>ReflectorShell</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1afbd6fd4f104280a64dbc9b658a75235a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene::Part</scope><name>Rotation</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a3fc1892eed8b483383e081a7c39c51d1" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene::Part</scope><name>Rotor</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1_1_part_1a547dfac21f9418518abb6b03012ef493" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene::Part</scope><name>Scale</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

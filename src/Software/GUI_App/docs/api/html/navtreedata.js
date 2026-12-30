@@ -39,7 +39,7 @@ var NAVTREE =
       [ "Class Index", "classes.html", null ],
       [ "Class Hierarchy", "hierarchy.html", "hierarchy" ],
       [ "Class Members", "functions.html", [
-        [ "All", "functions.html", null ],
+        [ "All", "functions.html", "functions_dup" ],
         [ "Functions", "functions_func.html", null ],
         [ "Variables", "functions_vars.html", null ],
         [ "Properties", "functions_prop.html", null ]
@@ -51,7 +51,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage.html#a5fdf8b9e0945fe1548da23645bdd29f7"
+"class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant.html#a2ec2929883d44de5bbc8b562256a6f10",
+"class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view.html",
+"functions_z.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

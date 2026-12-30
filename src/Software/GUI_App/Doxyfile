@@ -14,8 +14,11 @@ PROJECT_NAME           = "Enigmatic"
 PROJECT_BRIEF          = "Avalonia/.NET desktop application for the Enigma-NG cipher machine"
 PROJECT_NUMBER         = 0.1.0
 
-# Source to document (the solution's projects), recursively.
-INPUT                  = EnigmaNG.Models GUI_App EnigmaNG.HardwareContracts EnigmaNG.HardwareApi
+# Source to document (the solution's projects), recursively. Since the per-OS restructure
+# (checkpoint 288f0a9 / commits 750c908, c468079): EnigmaNG.App is the core library
+# (slices, shell, controls, visualization) and GUI_App is the slim EnigmaNG.Desktop head.
+INPUT                  = EnigmaNG.Models EnigmaNG.App GUI_App EnigmaNG.HardwareContracts EnigmaNG.HardwareApi
+RECURSIVE              = YES
 FILE_PATTERNS          = *.cs
 EXCLUDE_PATTERNS       = */bin/* */obj/* *.g.cs
 

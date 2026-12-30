@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_clusterer" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Map::MapClusterer</compoundname>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_clusterer_1a3302b82504c63b57e9cbef957be93a82" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1af7d8ed14356af4d9ef4669cd65abe09f" kindref="member">MapCluster</ref> &gt;</type>
+        <definition>static IReadOnlyList&lt; MapCluster &gt; ThePinkMile.Enigmatic.Slices.Map.MapClusterer.Cluster</definition>
+        <argsstring>(IReadOnlyList&lt; MachineLocation &gt; locations, double scale, double clusterRadius, Func&lt; double, double &gt; worldX, Func&lt; double, double &gt; worldY)</argsstring>
+        <name>Cluster</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapClusterer.Cluster</qualifiedname>
+        <param>
+          <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a44bfca62581c0f7d6d696de6826d59c3" kindref="member">MachineLocation</ref> &gt;</type>
+          <declname>locations</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>scale</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>clusterRadius</declname>
+        </param>
+        <param>
+          <type>Func&lt; double, double &gt;</type>
+          <declname>worldX</declname>
+        </param>
+        <param>
+          <type>Func&lt; double, double &gt;</type>
+          <declname>worldY</declname>
+        </param>
+        <briefdescription>
+<para>Greedily groups <emphasis>locations</emphasis>  whose projected screen positions are within <emphasis>clusterRadius</emphasis>  pixels of a cluster&apos;s centroid. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>locations</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Filtered (visible) locations — filter before clustering.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>scale</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Current camera scale (world pixels → screen pixels).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>clusterRadius</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Merge radius in screen pixels.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>worldX</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Longitude → world-pixel x projection (e.g. <computeroutput><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_model_1afb959b53c138bddf68c04eb4efe0dcdd" kindref="member">MapViewModel.WorldX</ref></computeroutput>).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>worldY</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Latitude → world-pixel y projection (e.g. <computeroutput><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_model_1a840505b011d952358683f51fa8bd8643" kindref="member">MapViewModel.WorldY</ref></computeroutput>).</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapClusterer.cs" line="37" column="33" bodyfile="EnigmaNG.App/Slices/Map/MapClusterer.cs" bodystart="37" bodyend="85"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Screen-space pin clustering for the <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map" kindref="compound">Map</ref> slice: at low zoom, locations whose projected screen positions fall within <computeroutput>clusterRadius</computeroutput> pixels merge into a single cluster marker; at higher zoom they separate into individual pins. Pure projection-independent logic — callers pass the same equirectangular projection the pins and coastlines use, so cluster membership is a pure function of (locations, scale) and never of pan. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Slices/Map/MapClusterer.cs" line="26" column="15" bodyfile="EnigmaNG.App/Slices/Map/MapClusterer.cs" bodystart="27" bodyend="86"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_clusterer_1a3302b82504c63b57e9cbef957be93a82" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapClusterer</scope><name>Cluster</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

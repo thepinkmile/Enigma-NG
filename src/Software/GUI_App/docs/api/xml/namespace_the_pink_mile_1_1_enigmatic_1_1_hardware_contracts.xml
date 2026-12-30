@@ -2,7 +2,133 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts" kind="namespace" language="C#">
     <compoundname>ThePinkMile::Enigmatic::HardwareContracts</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles" prot="public">ThePinkMile::Enigmatic::HardwareContracts::HardwareSimulationProfiles</innerclass>
     <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a934fbdf533557f55b400ddc56494e2b5" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.HardwareContracts.HardwareComponentInfo</definition>
+        <argsstring>([property:JsonPropertyName(&quot;componentId&quot;)] string ComponentId, [property:JsonPropertyName(&quot;name&quot;)] string Name, [property:JsonPropertyName(&quot;kind&quot;)] string Kind, [property:JsonPropertyName(&quot;variant&quot;)] string Variant, [property:JsonPropertyName(&quot;i2CAddress&quot;)] string? I2CAddress, [property:JsonPropertyName(&quot;present&quot;)] bool Present, [property:JsonPropertyName(&quot;detail&quot;)] string? Detail)</argsstring>
+        <name>HardwareComponentInfo</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareContracts.HardwareComponentInfo</qualifiedname>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;componentId&quot;)]</attributes>
+          <type>string</type>
+          <declname>ComponentId</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;name&quot;)]</attributes>
+          <type>string</type>
+          <declname>Name</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;kind&quot;)]</attributes>
+          <type>string</type>
+          <declname>Kind</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;variant&quot;)]</attributes>
+          <type>string</type>
+          <declname>Variant</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;i2CAddress&quot;)]</attributes>
+          <type>string?</type>
+          <declname>I2CAddress</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;present&quot;)]</attributes>
+          <type>bool</type>
+          <declname>Present</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;detail&quot;)]</attributes>
+          <type>string?</type>
+          <declname>Detail</declname>
+        </param>
+        <briefdescription>
+<para>One identified hardware component and its variant (as read from board-ID straps / EEPROMs). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareContracts/ComponentContracts.cs" line="12" column="14" declfile="EnigmaNG.HardwareContracts/ComponentContracts.cs" declline="12" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ab5860748dd9149535f836a0b7b34910a" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.HardwareContracts.HardwareFault</definition>
+        <argsstring>([property:JsonPropertyName(&quot;componentId&quot;)] string ComponentId, [property:JsonPropertyName(&quot;code&quot;)] string Code, [property:JsonPropertyName(&quot;severity&quot;)] string Severity, [property:JsonPropertyName(&quot;message&quot;)] string Message)</argsstring>
+        <name>HardwareFault</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareContracts.HardwareFault</qualifiedname>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;componentId&quot;)]</attributes>
+          <type>string</type>
+          <declname>ComponentId</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;code&quot;)]</attributes>
+          <type>string</type>
+          <declname>Code</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;severity&quot;)]</attributes>
+          <type>string</type>
+          <declname>Severity</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;message&quot;)]</attributes>
+          <type>string</type>
+          <declname>Message</declname>
+        </param>
+        <briefdescription>
+<para>One hardware fault or compatibility warning for the current configuration. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareContracts/ComponentContracts.cs" line="22" column="14" declfile="EnigmaNG.HardwareContracts/ComponentContracts.cs" declline="22" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ae03658f84462ebecae3504c115e6d37f" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.HardwareContracts.HardwareHealth</definition>
+        <argsstring>([property:JsonPropertyName(&quot;components&quot;)] IReadOnlyList&lt; HardwareComponentInfo &gt; Components, [property:JsonPropertyName(&quot;faults&quot;)] IReadOnlyList&lt; HardwareFault &gt; Faults, [property:JsonPropertyName(&quot;isHealthy&quot;)] bool IsHealthy, [property:JsonPropertyName(&quot;activeProfile&quot;)] string ActiveProfile, [property:JsonPropertyName(&quot;timestampUtc&quot;)] DateTime TimestampUtc)</argsstring>
+        <name>HardwareHealth</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareContracts.HardwareHealth</qualifiedname>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;components&quot;)]</attributes>
+          <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a934fbdf533557f55b400ddc56494e2b5" kindref="member">HardwareComponentInfo</ref> &gt;</type>
+          <declname>Components</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;faults&quot;)]</attributes>
+          <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ab5860748dd9149535f836a0b7b34910a" kindref="member">HardwareFault</ref> &gt;</type>
+          <declname>Faults</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;isHealthy&quot;)]</attributes>
+          <type>bool</type>
+          <declname>IsHealthy</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;activeProfile&quot;)]</attributes>
+          <type>string</type>
+          <declname>ActiveProfile</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;timestampUtc&quot;)]</attributes>
+          <type>DateTime</type>
+          <declname>TimestampUtc</declname>
+        </param>
+        <briefdescription>
+<para>Hardware health snapshot: the identified component inventory plus any faults raised by comparing the inventory against the stored active machine configuration. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareContracts/ComponentContracts.cs" line="32" column="14" declfile="EnigmaNG.HardwareContracts/ComponentContracts.cs" declline="32" declcolumn="14"/>
+      </memberdef>
       <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a68893b6328289bac76553b4516888213" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
         <type>record</type>
         <definition>record ThePinkMile.Enigmatic.HardwareContracts.HardwareStatus</definition>
@@ -228,6 +354,6 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="EnigmaNG.HardwareContracts/WireContracts.cs" line="3" column="1"/>
+    <location file="EnigmaNG.HardwareContracts/ComponentContracts.cs" line="3" column="1"/>
   </compounddef>
 </doxygen>

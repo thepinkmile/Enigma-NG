@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Profiles::ProfilesView</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">UserControl</basecompoundref>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_1af10b4ae54a6e3254d44b406726830105" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Slices.Profiles.ProfilesView.ProfilesView</definition>
+        <argsstring>()</argsstring>
+        <name>ProfilesView</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Profiles.ProfilesView.ProfilesView</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Profiles/ProfilesView.axaml.cs" line="8" column="12" bodyfile="EnigmaNG.App/Slices/Profiles/ProfilesView.axaml.cs" bodystart="8" bodyend="8"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Educational <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles" kindref="compound">Profiles</ref> slice view. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Profiles.ProfilesView</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>UserControl</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Profiles.ProfilesView</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>UserControl</label>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Slices/Profiles/ProfilesView.axaml.cs" line="6" column="15" bodyfile="EnigmaNG.App/Slices/Profiles/ProfilesView.axaml.cs" bodystart="7" bodyend="9"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_1af10b4ae54a6e3254d44b406726830105" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Profiles::ProfilesView</scope><name>ProfilesView</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

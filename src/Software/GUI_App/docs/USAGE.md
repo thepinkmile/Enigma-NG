@@ -255,7 +255,7 @@ PrintWindow harness (no extra tooling needed):
    `.\src\Software\GUI_App\EnigmaNG.HardwareApi\bin\Debug\net11.0\EnigmaNG.HardwareApi.exe`
 2. The app accepts a startup deep-link — `Enigmatic.exe --slice <SliceId>`
    (`Dashboard`, `History`, `Configuration`, `LiveModel`, `Timeline`, `Map`, `Profiles`,
-   `Configurations`, `Settings`) — which opens that screen after hardware detection.
+   `Configurations`, `Topics`, `Settings`) — which opens that screen after hardware detection.
    `--demo-telemetry` additionally enables synthetic dashboard telemetry for visual demos.
    `Enigmatic.exe --help` prints the full option list.
 3. Capture the window with `PrintWindow` (`PW_RENDERFULLCONTENT`), sizing the bitmap from

@@ -1,0 +1,182 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Controls::EmbeddedImageConverter</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IValueConverter</basecompoundref>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter_1aa618b29a77146a589c74e785c84fcc2e" prot="public" static="yes" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter" kindref="compound">EmbeddedImageConverter</ref></type>
+        <definition>readonly EmbeddedImageConverter ThePinkMile.Enigmatic.Controls.EmbeddedImageConverter.Instance</definition>
+        <argsstring></argsstring>
+        <name>Instance</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.EmbeddedImageConverter.Instance</qualifiedname>
+        <initializer>= new()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/EmbeddedImageConverter.cs" line="18" column="51" bodyfile="EnigmaNG.App/Controls/EmbeddedImageConverter.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter_1a8a3198642769c83c9b5bd6ae911884a8" prot="private" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.Controls.EmbeddedImageConverter.AvaresPrefix</definition>
+        <argsstring></argsstring>
+        <name>AvaresPrefix</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.EmbeddedImageConverter.AvaresPrefix</qualifiedname>
+        <initializer>= &quot;avares://EnigmaNG.App/Assets/Images/&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/EmbeddedImageConverter.cs" line="22" column="26" bodyfile="EnigmaNG.App/Controls/EmbeddedImageConverter.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter_1adcf71c4842623c029563edd80ab02de4" prot="private" static="yes" mutable="no">
+        <type>readonly ConcurrentDictionary&lt; string, Bitmap &gt;</type>
+        <definition>readonly ConcurrentDictionary&lt;string, Bitmap&gt; ThePinkMile.Enigmatic.Controls.EmbeddedImageConverter.Cache</definition>
+        <argsstring></argsstring>
+        <name>Cache</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.EmbeddedImageConverter.Cache</qualifiedname>
+        <initializer>= new()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/EmbeddedImageConverter.cs" line="23" column="50" bodyfile="EnigmaNG.App/Controls/EmbeddedImageConverter.cs" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter_1ac21f16fe2c098a97396416b79fd5b545" prot="private" static="yes" mutable="no">
+        <type>readonly ConcurrentDictionary&lt; string, byte &gt;</type>
+        <definition>readonly ConcurrentDictionary&lt;string, byte&gt; ThePinkMile.Enigmatic.Controls.EmbeddedImageConverter.Misses</definition>
+        <argsstring></argsstring>
+        <name>Misses</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.EmbeddedImageConverter.Misses</qualifiedname>
+        <initializer>= new()</initializer>
+        <briefdescription>
+<para>Filenames whose asset could not be loaded. ConcurrentDictionary cannot store null values, so misses are tracked separately (and never retried per virtualisation). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/EmbeddedImageConverter.cs" line="27" column="50" bodyfile="EnigmaNG.App/Controls/EmbeddedImageConverter.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter_1a6d9e4d61a3887d01020fefdb8376506f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>object?</type>
+        <definition>object? ThePinkMile.Enigmatic.Controls.EmbeddedImageConverter.Convert</definition>
+        <argsstring>(object? value, Type targetType, object? parameter, CultureInfo culture)</argsstring>
+        <name>Convert</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.EmbeddedImageConverter.Convert</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>Type</type>
+          <declname>targetType</declname>
+        </param>
+        <param>
+          <type>object?</type>
+          <declname>parameter</declname>
+        </param>
+        <param>
+          <type>CultureInfo</type>
+          <declname>culture</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/EmbeddedImageConverter.cs" line="29" column="19" bodyfile="EnigmaNG.App/Controls/EmbeddedImageConverter.cs" bodystart="29" bodyend="63"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter_1ac90d4b5d186bdde77b03c8b9bc5e5137" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>object?</type>
+        <definition>object? ThePinkMile.Enigmatic.Controls.EmbeddedImageConverter.ConvertBack</definition>
+        <argsstring>(object? value, Type targetType, object? parameter, CultureInfo culture)</argsstring>
+        <name>ConvertBack</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.EmbeddedImageConverter.ConvertBack</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>Type</type>
+          <declname>targetType</declname>
+        </param>
+        <param>
+          <type>object?</type>
+          <declname>parameter</declname>
+        </param>
+        <param>
+          <type>CultureInfo</type>
+          <declname>culture</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/EmbeddedImageConverter.cs" line="65" column="19" bodyfile="EnigmaNG.App/Controls/EmbeddedImageConverter.cs" bodystart="65" bodyend="66"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Converts an embedded image filename (e.g. &quot;alan-turing.jpg&quot;) into a Bitmap loaded from the app&apos;s Assets/Images avares bundle (see EnigmaNG.Desktop.csproj). Returns null for missing/blank/unreadable files so views can fall back to a placeholder. Bitmaps are cached per filename to avoid re-decoding on every list virtualisation pass. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>IValueConverter</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.EmbeddedImageConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>IValueConverter</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.EmbeddedImageConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>Instance</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>ThePinkMile.Enigmatic.Controls.EmbeddedImageConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>Instance</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Controls/EmbeddedImageConverter.cs" line="16" column="7" bodyfile="EnigmaNG.App/Controls/EmbeddedImageConverter.cs" bodystart="17" bodyend="67"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter_1a8a3198642769c83c9b5bd6ae911884a8" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::EmbeddedImageConverter</scope><name>AvaresPrefix</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter_1adcf71c4842623c029563edd80ab02de4" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::EmbeddedImageConverter</scope><name>Cache</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter_1a6d9e4d61a3887d01020fefdb8376506f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::EmbeddedImageConverter</scope><name>Convert</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter_1ac90d4b5d186bdde77b03c8b9bc5e5137" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::EmbeddedImageConverter</scope><name>ConvertBack</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter_1aa618b29a77146a589c74e785c84fcc2e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::EmbeddedImageConverter</scope><name>Instance</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter_1ac21f16fe2c098a97396416b79fd5b545" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::EmbeddedImageConverter</scope><name>Misses</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

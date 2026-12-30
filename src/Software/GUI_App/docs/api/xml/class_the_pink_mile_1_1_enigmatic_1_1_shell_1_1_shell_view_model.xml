@@ -1,0 +1,693 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Shell::ShellViewModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">ObservableObject</basecompoundref>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a86f28b49af9984c4cfbfe1add6fe0048" prot="private" static="no" mutable="no">
+        <type>readonly <ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client" kindref="compound">IHardwareClient</ref></type>
+        <definition>readonly IHardwareClient ThePinkMile.Enigmatic.Shell.ShellViewModel._hardware</definition>
+        <argsstring></argsstring>
+        <name>_hardware</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._hardware</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="62" column="38" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a3d81a4a46d8c57f3447e8a9937e96ee3" prot="private" static="no" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_model" kindref="compound">ConfigurationViewModel</ref></type>
+        <definition>readonly ConfigurationViewModel ThePinkMile.Enigmatic.Shell.ShellViewModel._configuration</definition>
+        <argsstring></argsstring>
+        <name>_configuration</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._configuration</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="63" column="45" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a3e41ab3f881570191b9a702bd2ca0ab2" prot="private" static="no" mutable="no">
+        <type>readonly Dictionary&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a6b31c7186647dbd72c0ea251507a0e5b" kindref="member">SliceId</ref>, object &gt;</type>
+        <definition>readonly Dictionary&lt;SliceId, object&gt; ThePinkMile.Enigmatic.Shell.ShellViewModel._slices</definition>
+        <argsstring></argsstring>
+        <name>_slices</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._slices</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="64" column="33" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a1d8b63853ee334d67163e97297e2c2cb" prot="private" static="no" mutable="no">
+        <type>readonly DispatcherTimer</type>
+        <definition>readonly DispatcherTimer ThePinkMile.Enigmatic.Shell.ShellViewModel._clockTimer</definition>
+        <argsstring></argsstring>
+        <name>_clockTimer</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._clockTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="65" column="38" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1aa6a362f4844b24725643167991f7f36e" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Shell.ShellViewModel._isRailExpanded</definition>
+        <argsstring></argsstring>
+        <name>_isRailExpanded</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._isRailExpanded</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="67" column="19" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a76943970311681cc233655ccc63731c0" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Shell.ShellViewModel._isSplashVisible</definition>
+        <argsstring></argsstring>
+        <name>_isSplashVisible</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._isSplashVisible</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="68" column="19" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a68225a7b2f34933ae5ffd39fb979ebc6" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Shell.ShellViewModel._isNoHardwareMode</definition>
+        <argsstring></argsstring>
+        <name>_isNoHardwareMode</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._isNoHardwareMode</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="69" column="19" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a31392d4dd904849138c771ab18f4fa7d" prot="private" static="no" mutable="no">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a6b31c7186647dbd72c0ea251507a0e5b" kindref="member">SliceId</ref></type>
+        <definition>SliceId ThePinkMile.Enigmatic.Shell.ShellViewModel._activeSlice</definition>
+        <argsstring></argsstring>
+        <name>_activeSlice</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._activeSlice</qualifiedname>
+        <initializer>= SliceId.Dashboard</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="70" column="22" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1ad402c0d38904a8fdf76bd9c0f8cf77b1" prot="private" static="no" mutable="no">
+        <type>object?</type>
+        <definition>object? ThePinkMile.Enigmatic.Shell.ShellViewModel._currentSlice</definition>
+        <argsstring></argsstring>
+        <name>_currentSlice</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._currentSlice</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="77" column="21" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a6162a2f44a92af02e53a9c265033fb46" prot="private" static="no" mutable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Shell.ShellViewModel._headerTitle</definition>
+        <argsstring></argsstring>
+        <name>_headerTitle</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._headerTitle</qualifiedname>
+        <initializer>= &quot;Dashboard&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="78" column="21" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a7a85977e5b7d1639aaaaafbeddd6d7c9" prot="private" static="no" mutable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Shell.ShellViewModel._headerTagline</definition>
+        <argsstring></argsstring>
+        <name>_headerTagline</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._headerTagline</qualifiedname>
+        <initializer>= &quot;System power, telemetry and hardware status&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="79" column="21" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a4277f3037c02b17d54b5e823a96759e6" prot="private" static="no" mutable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Shell.ShellViewModel._statusClock</definition>
+        <argsstring></argsstring>
+        <name>_statusClock</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._statusClock</qualifiedname>
+        <initializer>= &quot;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="80" column="21" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a76fc1924eb570289188da2adf32ad880" prot="private" static="no" mutable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Shell.ShellViewModel._statusNetwork</definition>
+        <argsstring></argsstring>
+        <name>_statusNetwork</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._statusNetwork</qualifiedname>
+        <initializer>= &quot;Offline&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="81" column="21" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1ac814897ae2aa768a0187f8d6cb7e3d47" prot="private" static="no" mutable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Shell.ShellViewModel._activeConfiguration</definition>
+        <argsstring></argsstring>
+        <name>_activeConfiguration</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._activeConfiguration</qualifiedname>
+        <initializer>= &quot;—&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="82" column="21" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="82" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1abc5772509d7606235396866468898bd7" prot="private" static="no" mutable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Shell.ShellViewModel._programmingLabel</definition>
+        <argsstring></argsstring>
+        <name>_programmingLabel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._programmingLabel</qualifiedname>
+        <initializer>= &quot;Ready&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="83" column="21" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a5c38ca4ba7aa3d6b729e3110f88b22f8" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Shell.ShellViewModel._programmingProgress</definition>
+        <argsstring></argsstring>
+        <name>_programmingProgress</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._programmingProgress</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="84" column="21" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="84" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a44a4eb5d097aa3aac5df859616c4abbf" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Shell.ShellViewModel._statusTick</definition>
+        <argsstring></argsstring>
+        <name>_statusTick</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._statusTick</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="86" column="17" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="86" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a042d5176d8b9d34e53e06cf7bc10c6b0" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Shell.ShellViewModel._hardwareSectionOpen</definition>
+        <argsstring></argsstring>
+        <name>_hardwareSectionOpen</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._hardwareSectionOpen</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="87" column="19" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="87" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a2f2fd0447998d07f429e13a1fb33ae5c" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Shell.ShellViewModel._educationalSectionOpen</definition>
+        <argsstring></argsstring>
+        <name>_educationalSectionOpen</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel._educationalSectionOpen</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="88" column="19" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="88" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a617de858eaa20e9b64a5ed33ae0dcf32" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a6b31c7186647dbd72c0ea251507a0e5b" kindref="member">SliceId</ref>?</type>
+        <definition>SliceId? ThePinkMile.Enigmatic.Shell.ShellViewModel.StartupSlice</definition>
+        <argsstring></argsstring>
+        <name>StartupSlice</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.StartupSlice</qualifiedname>
+        <briefdescription>
+<para>Optional startup deep-link (<computeroutput>--slice &lt;id&gt;</computeroutput>); honoured by InitializeAsync so hardware detection does not clobber the requested screen. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="76" column="20" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="76" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a3b1dcb1770e060182c50cf003eea1d05" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Shell.ShellViewModel.RailWidth</definition>
+        <argsstring></argsstring>
+        <name>RailWidth</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.RailWidth</qualifiedname>
+        <briefdescription>
+<para>Rail width: 72 px collapsed, 240 px expanded (wireframe 00-app-shell). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="91" column="19" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="91" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a38cbdfef9366900a677a6f6708b36b10" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Shell.ShellViewModel.IsHardwareNavEnabled</definition>
+        <argsstring></argsstring>
+        <name>IsHardwareNavEnabled</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.IsHardwareNavEnabled</qualifiedname>
+        <briefdescription>
+<para>Hardware nav items that require the physical machine (Configuration and the saved-config list) are locked in No-Hardware mode (educational-only). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="95" column="17" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="95" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1ac7ea26fd5de109d799789534191fc7da" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Shell.ShellViewModel.HardwareSubNavVisible</definition>
+        <argsstring></argsstring>
+        <name>HardwareSubNavVisible</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.HardwareSubNavVisible</qualifiedname>
+        <briefdescription>
+<para>History, Configuration and Live Model all live under Hardware (wireframe 00-app-navigation-flow), and History / Live Model stay available in No-Hardware mode — so the section itself must remain openable without hardware; only the Configuration items gate on IsHardwareNavEnabled. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="101" column="17" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="101" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1abed05de2f44f530a592b00986116a3e6" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Shell.ShellViewModel.EducationalSubNavVisible</definition>
+        <argsstring></argsstring>
+        <name>EducationalSubNavVisible</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.EducationalSubNavVisible</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="103" column="17" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="103" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a86c7371842bd264727b4992fc29a5a03" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Shell.ShellViewModel.VersionText</definition>
+        <argsstring></argsstring>
+        <name>VersionText</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.VersionText</qualifiedname>
+        <initializer>= FormatVersion()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="105" column="19" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="105" bodyend="105"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1aab0c26121f0f5d613a329e1f9bc6518e" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a76f8e65663f24740589a3bf59f324610" kindref="member">SavedConfigurationItem</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;SavedConfigurationItem&gt; ThePinkMile.Enigmatic.Shell.ShellViewModel.SavedConfigurations</definition>
+        <argsstring></argsstring>
+        <name>SavedConfigurations</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.SavedConfigurations</qualifiedname>
+        <briefdescription>
+<para>Saved configurations shown inline in the expanded Hardware rail, sourced from the same configuration catalog the educational Configurations slice uses. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="109" column="26" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="109" bodyend="109"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1aad3e54160bd80e25b14965f69562e78d" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>partial void</type>
+        <definition>partial void ThePinkMile.Enigmatic.Shell.ShellViewModel.OnIsRailExpandedChanged</definition>
+        <argsstring>(bool value)</argsstring>
+        <name>OnIsRailExpandedChanged</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.OnIsRailExpandedChanged</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="111" column="18" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="111" bodyend="116"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a4bac97eee51781f6bb276dac7c4041cd" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>partial void</type>
+        <definition>partial void ThePinkMile.Enigmatic.Shell.ShellViewModel.OnHardwareSectionOpenChanged</definition>
+        <argsstring>(bool value)</argsstring>
+        <name>OnHardwareSectionOpenChanged</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.OnHardwareSectionOpenChanged</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="118" column="18" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="118" bodyend="118"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a91c0fbdeb625d4c8d92d7f21847849b3" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>partial void</type>
+        <definition>partial void ThePinkMile.Enigmatic.Shell.ShellViewModel.OnEducationalSectionOpenChanged</definition>
+        <argsstring>(bool value)</argsstring>
+        <name>OnEducationalSectionOpenChanged</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.OnEducationalSectionOpenChanged</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="120" column="18" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="120" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a6dc53c5a9a8accebd4ef1902cb24ca3f" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>partial void</type>
+        <definition>partial void ThePinkMile.Enigmatic.Shell.ShellViewModel.OnIsNoHardwareModeChanged</definition>
+        <argsstring>(bool value)</argsstring>
+        <name>OnIsNoHardwareModeChanged</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.OnIsNoHardwareModeChanged</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="122" column="18" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="122" bodyend="126"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a49a86427c652df11a6df7fa811a72746" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async Task</type>
+        <definition>async Task ThePinkMile.Enigmatic.Shell.ShellViewModel.RefreshDeviceStatusAsync</definition>
+        <argsstring>()</argsstring>
+        <name>RefreshDeviceStatusAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.RefreshDeviceStatusAsync</qualifiedname>
+        <briefdescription>
+<para>Polls /api/programming/status and /api/configuration for the status bar; failures keep the last-known values (the status bar is informational only). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="230" column="24" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="230" bodyend="267"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a55ddfd340eb23965b9fcbf4d5f6131b9" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Shell.ShellViewModel.HardwareMachineHeader</definition>
+        <argsstring>(SliceId slice)</argsstring>
+        <name>HardwareMachineHeader</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.HardwareMachineHeader</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a6b31c7186647dbd72c0ea251507a0e5b" kindref="member">SliceId</ref></type>
+          <declname>slice</declname>
+        </param>
+        <briefdescription>
+<para>Dynamic &quot;Hardware — &amp;lt;machine&amp;gt;&quot; header title for the History and Live Model screens (wireframes 02-hardware-history / 04-hardware-live-model). The machine name comes from the active machine-configuration state (ConfigurationViewModel.ConfigName, updated by the Hardware Configuration catalog selection and the Configurations-slice handoff); falls back to the static screen prefix when no machine is configured. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="322" column="20" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="322" bodyend="327"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a3fed845695c905c3a8189093aea13966" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Shell.ShellViewModel.ShellViewModel</definition>
+        <argsstring>(IHardwareClient hardware, DashboardViewModel dashboard, HistoryViewModel history, ConfigurationViewModel configuration, LiveModelViewModel liveModel, TimelineViewModel timeline, MapViewModel map, ProfilesViewModel profiles, ConfigurationsViewModel configurations, TopicsViewModel topics, SettingsViewModel settings)</argsstring>
+        <name>ShellViewModel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.ShellViewModel</qualifiedname>
+        <param>
+          <type><ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client" kindref="compound">IHardwareClient</ref></type>
+          <declname>hardware</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model" kindref="compound">DashboardViewModel</ref></type>
+          <declname>dashboard</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model" kindref="compound">HistoryViewModel</ref></type>
+          <declname>history</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_model" kindref="compound">ConfigurationViewModel</ref></type>
+          <declname>configuration</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model" kindref="compound">LiveModelViewModel</ref></type>
+          <declname>liveModel</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model" kindref="compound">TimelineViewModel</ref></type>
+          <declname>timeline</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_model" kindref="compound">MapViewModel</ref></type>
+          <declname>map</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model" kindref="compound">ProfilesViewModel</ref></type>
+          <declname>profiles</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model" kindref="compound">ConfigurationsViewModel</ref></type>
+          <declname>configurations</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model" kindref="compound">TopicsViewModel</ref></type>
+          <declname>topics</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model" kindref="compound">SettingsViewModel</ref></type>
+          <declname>settings</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="128" column="12" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="128" bodyend="226"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a7eadfcb8abd18fdf5126039c14349b15" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.ShellViewModel.Navigate</definition>
+        <argsstring>(SliceId slice)</argsstring>
+        <name>Navigate</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.Navigate</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a6b31c7186647dbd72c0ea251507a0e5b" kindref="member">SliceId</ref></type>
+          <declname>slice</declname>
+        </param>
+        <briefdescription>
+<para>Routes to a screen. Configuration requires the physical machine; History (machine dossiers), Live Model and the educational slices are available in both modes — Live Model mirrors the machine when connected and runs the pure software model (the owner&apos;s exploded-view / signal-path visualisation) in No-Hardware mode, per the owner&apos;s request and the <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model" kindref="compound">LiveModelViewModel</ref> design note. Section expansion follows the wireframe grouping: Hardware = History / Configuration / Live Model, Educational = Timeline / Map / Profiles / Configurations. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="278" column="17" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="278" bodyend="313"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a7fceb1e1bd01b953733e3a4380cfdf44" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.ShellViewModel.OpenSavedConfiguration</definition>
+        <argsstring>(SavedConfigurationItem item)</argsstring>
+        <name>OpenSavedConfiguration</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.OpenSavedConfiguration</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a76f8e65663f24740589a3bf59f324610" kindref="member">SavedConfigurationItem</ref></type>
+          <declname>item</declname>
+        </param>
+        <briefdescription>
+<para>Opens a saved configuration from the expanded Hardware rail (wireframe 00-app-shell) in Hardware Configuration with that configuration selected. Reuses the educational Configurations slice&apos;s &quot;Set as Current Configuration&quot; handoff; machines whose wiring is not in the content library yet are listed but not openable. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="335" column="17" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="335" bodyend="344"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a7d616ffd1c7a722260207baec5fe1ff9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async Task</type>
+        <definition>async Task ThePinkMile.Enigmatic.Shell.ShellViewModel.InitializeAsync</definition>
+        <argsstring>()</argsstring>
+        <name>InitializeAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.InitializeAsync</qualifiedname>
+        <briefdescription>
+<para>Splash → hardware detection → dashboard (or No-Hardware educational-only mode), per design/Software/ThePinkMile.Enigmatic/Wireframes/00-app-navigation-flow.drawio. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="350" column="23" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="350" bodyend="390"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a76ad41d143a03cfd6be849ddaf53bb93" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string ThePinkMile.Enigmatic.Shell.ShellViewModel.FormatVersion</definition>
+        <argsstring>()</argsstring>
+        <name>FormatVersion</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.ShellViewModel.FormatVersion</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="392" column="27" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="392" bodyend="396"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_shell" kindref="compound">Shell</ref> state: collapsible nav rail, splash → hardware-detection → dashboard flow, No-Hardware (educational-only) mode, header and status-bar content. Screens are stand-alone vertical slices under Slices/&lt;Name&gt;/; the shell only routes to them. Per wireframe 00-app-navigation-flow, Hardware carries History, Configuration and Live Model (plus the saved-config list); Educational carries Timeline, Map, Profiles and Configurations. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Shell.ShellViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Shell.ShellViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Shell/ShellViewModel.cs" line="60" column="14" bodyfile="EnigmaNG.App/Shell/ShellViewModel.cs" bodystart="61" bodyend="397"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1ac814897ae2aa768a0187f8d6cb7e3d47" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_activeConfiguration</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a31392d4dd904849138c771ab18f4fa7d" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_activeSlice</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a1d8b63853ee334d67163e97297e2c2cb" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_clockTimer</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a3d81a4a46d8c57f3447e8a9937e96ee3" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_configuration</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1ad402c0d38904a8fdf76bd9c0f8cf77b1" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_currentSlice</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a2f2fd0447998d07f429e13a1fb33ae5c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_educationalSectionOpen</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a86f28b49af9984c4cfbfe1add6fe0048" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_hardware</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a042d5176d8b9d34e53e06cf7bc10c6b0" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_hardwareSectionOpen</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a7a85977e5b7d1639aaaaafbeddd6d7c9" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_headerTagline</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a6162a2f44a92af02e53a9c265033fb46" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_headerTitle</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a68225a7b2f34933ae5ffd39fb979ebc6" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_isNoHardwareMode</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1aa6a362f4844b24725643167991f7f36e" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_isRailExpanded</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a76943970311681cc233655ccc63731c0" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_isSplashVisible</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1abc5772509d7606235396866468898bd7" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_programmingLabel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a5c38ca4ba7aa3d6b729e3110f88b22f8" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_programmingProgress</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a3e41ab3f881570191b9a702bd2ca0ab2" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_slices</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a4277f3037c02b17d54b5e823a96759e6" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_statusClock</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a76fc1924eb570289188da2adf32ad880" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_statusNetwork</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a44a4eb5d097aa3aac5df859616c4abbf" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>_statusTick</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1abed05de2f44f530a592b00986116a3e6" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>EducationalSubNavVisible</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a76ad41d143a03cfd6be849ddaf53bb93" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>FormatVersion</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a55ddfd340eb23965b9fcbf4d5f6131b9" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>HardwareMachineHeader</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1ac7ea26fd5de109d799789534191fc7da" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>HardwareSubNavVisible</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a7d616ffd1c7a722260207baec5fe1ff9" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>InitializeAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a38cbdfef9366900a677a6f6708b36b10" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>IsHardwareNavEnabled</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a7eadfcb8abd18fdf5126039c14349b15" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>Navigate</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a91c0fbdeb625d4c8d92d7f21847849b3" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>OnEducationalSectionOpenChanged</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a4bac97eee51781f6bb276dac7c4041cd" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>OnHardwareSectionOpenChanged</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a6dc53c5a9a8accebd4ef1902cb24ca3f" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>OnIsNoHardwareModeChanged</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1aad3e54160bd80e25b14965f69562e78d" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>OnIsRailExpandedChanged</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a7fceb1e1bd01b953733e3a4380cfdf44" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>OpenSavedConfiguration</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a3b1dcb1770e060182c50cf003eea1d05" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>RailWidth</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a49a86427c652df11a6df7fa811a72746" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>RefreshDeviceStatusAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1aab0c26121f0f5d613a329e1f9bc6518e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>SavedConfigurations</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a3fed845695c905c3a8189093aea13966" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>ShellViewModel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a617de858eaa20e9b64a5ed33ae0dcf32" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>StartupSlice</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model_1a86c7371842bd264727b4992fc29a5a03" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::ShellViewModel</scope><name>VersionText</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,638 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Shell::MainWindow</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">Window</basecompoundref>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1aaba04a3cffa7305eac16a91b1a15159b" prot="private" static="yes" mutable="no">
+        <type>readonly TimeSpan</type>
+        <definition>readonly TimeSpan ThePinkMile.Enigmatic.Shell.MainWindow.FlyoutDismissDelay</definition>
+        <argsstring></argsstring>
+        <name>FlyoutDismissDelay</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.FlyoutDismissDelay</qualifiedname>
+        <initializer>= TimeSpan.FromMilliseconds(600)</initializer>
+        <briefdescription>
+<para>Grace period before a hover flyout closes, so the pointer can travel from the rail icon into the flyout without it disappearing. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="21" column="38" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1ad01d8460104d007f673a92f6cbbc4ff2" prot="private" static="no" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model" kindref="compound">ShellViewModel</ref></type>
+        <definition>readonly ShellViewModel ThePinkMile.Enigmatic.Shell.MainWindow._shell</definition>
+        <argsstring></argsstring>
+        <name>_shell</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow._shell</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="23" column="37" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a60e34679801f91055fadeeb9ff0e7252" prot="private" static="no" mutable="no">
+        <type>readonly Dictionary&lt; Button, FlyoutBase &gt;</type>
+        <definition>readonly Dictionary&lt;Button, FlyoutBase&gt; ThePinkMile.Enigmatic.Shell.MainWindow._railFlyouts</definition>
+        <argsstring></argsstring>
+        <name>_railFlyouts</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow._railFlyouts</qualifiedname>
+        <initializer>= new()</initializer>
+        <briefdescription>
+<para>Section-header buttons that own a collapsed-rail flyout, mapped to the flyout so it can be re-attached whenever the rail collapses again. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="27" column="33" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1ad49aab8b09dc74a71843965306562303" prot="private" static="no" mutable="no">
+        <type>DispatcherTimer?</type>
+        <definition>DispatcherTimer? ThePinkMile.Enigmatic.Shell.MainWindow._flyoutDismissTimer</definition>
+        <argsstring></argsstring>
+        <name>_flyoutDismissTimer</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow._flyoutDismissTimer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="29" column="29" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="29" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1ac3039e4b3cd73d0fc909c2bc3678349c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Shell.MainWindow.MainWindow</definition>
+        <argsstring>(ShellViewModel shell)</argsstring>
+        <name>MainWindow</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.MainWindow</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model" kindref="compound">ShellViewModel</ref></type>
+          <declname>shell</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="31" column="12" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="31" bodyend="43"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1aef307392c5996020e728fda0734edbd4" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.CaptureRailFlyouts</definition>
+        <argsstring>()</argsstring>
+        <name>CaptureRailFlyouts</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.CaptureRailFlyouts</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="47" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="47" bodyend="56"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a8a153ac709b284aade8ab63029339d4f" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnShellPropertyChanged</definition>
+        <argsstring>(object? sender, PropertyChangedEventArgs e)</argsstring>
+        <name>OnShellPropertyChanged</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnShellPropertyChanged</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>PropertyChangedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="58" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="58" bodyend="64"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1ac0fa3fca657b3f279da4c2d4316902b5" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.ApplyRailFlyoutAvailability</definition>
+        <argsstring>()</argsstring>
+        <name>ApplyRailFlyoutAvailability</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.ApplyRailFlyoutAvailability</qualifiedname>
+        <briefdescription>
+<para>Flyouts exist only while the rail is collapsed; expanded-rail clicks must keep toggling the inline sub-nav instead of popping a flyout. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="68" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="68" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1ac47ad57505c720fc56f2507d3f298f07" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnRailPointerEntered</definition>
+        <argsstring>(object? sender, PointerEventArgs e)</argsstring>
+        <name>OnRailPointerEntered</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnRailPointerEntered</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>PointerEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>Opens a section&apos;s flyout when the rail is collapsed (hover or click). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="77" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="77" bodyend="90"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1aba04e6e9dd22d85656ce3105748f4e07" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnRailPointerExited</definition>
+        <argsstring>(object? sender, PointerEventArgs e)</argsstring>
+        <name>OnRailPointerExited</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnRailPointerExited</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>PointerEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>Schedules a short-delay close so the pointer can move into the flyout. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="93" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="93" bodyend="105"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a93317b1fd0a232a38bb152db96611773" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnRailFlyoutHover</definition>
+        <argsstring>(object? sender, PointerEventArgs e)</argsstring>
+        <name>OnRailFlyoutHover</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnRailFlyoutHover</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>PointerEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>Pointer entered the flyout itself: cancel the pending dismiss. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="108" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="108" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1aa87c12a63dabec3fb054935b0e136b0d" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnFlyoutDismissTick</definition>
+        <argsstring>(object? sender, EventArgs e)</argsstring>
+        <name>OnFlyoutDismissTick</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnFlyoutDismissTick</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>EventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="110" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="110" bodyend="114"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1af73dcff363aa9517d03831b41a646f5c" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.CloseRailFlyouts</definition>
+        <argsstring>()</argsstring>
+        <name>CloseRailFlyouts</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.CloseRailFlyouts</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="116" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="116" bodyend="126"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a3eb8ebe77eb211f4dbc17ef1acfb1c5c" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnToggleRail</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnToggleRail</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnToggleRail</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="130" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="130" bodyend="131"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a2ba4248d9992dee5dc51705b5546e833" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnToggleHardware</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnToggleHardware</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnToggleHardware</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="133" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="133" bodyend="148"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1aabf22c88dfacefd106980ca7cae3912c" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnToggleEducational</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnToggleEducational</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnToggleEducational</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="150" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="150" bodyend="163"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1abaff02ff379cf2959c8046cb24169940" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnNavDashboard</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnNavDashboard</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnNavDashboard</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="165" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="165" bodyend="165"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a6ececfbfd64788588421ad29bebdd5c7" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnNavHistory</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnNavHistory</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnNavHistory</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="167" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="167" bodyend="167"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a6293f366a14524de59d2de404aaa2333" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnNavConfiguration</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnNavConfiguration</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnNavConfiguration</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="169" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="169" bodyend="169"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a7eeedfd7ab173f22eb8982a5b743d32c" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnNavLiveModel</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnNavLiveModel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnNavLiveModel</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="171" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="171" bodyend="171"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a2b791c3f294844135b201f7a3eafde01" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnNavCustom</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnNavCustom</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnNavCustom</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="173" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="173" bodyend="178"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a24adae503abb418af9601dacfe8df3ea" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnNavTimeline</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnNavTimeline</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnNavTimeline</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="180" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="180" bodyend="180"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a2f8f6d54fa0a13d95c069a6866aa57d7" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnNavMap</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnNavMap</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnNavMap</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="182" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="182" bodyend="182"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a2dfe1689a08244bd9fa72c0b3dc5a640" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnNavProfiles</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnNavProfiles</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnNavProfiles</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="184" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="184" bodyend="184"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a61d19f0f7b5188cc47a57c03befd9dd7" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnNavConfigurations</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnNavConfigurations</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnNavConfigurations</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="186" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="186" bodyend="186"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a56ce8089d5141b4cf64d216153649158" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnNavTopics</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnNavTopics</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnNavTopics</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="188" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="188" bodyend="188"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a30ab9b1c116760ff2b2154515f20361e" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnNavSavedConfig</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnNavSavedConfig</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnNavSavedConfig</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+<para>Saved-configuration item in the expanded Hardware rail: opens Hardware Configuration with that configuration selected (wireframe 00-app-shell). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="192" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="192" bodyend="200"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a4300f98c38ef6b58598be3e3c869d02f" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Shell.MainWindow.OnNavSettings</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnNavSettings</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Shell.MainWindow.OnNavSettings</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="202" column="18" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="202" bodyend="202"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Application shell: collapsible nav rail, header, content host and status bar. Screens are stand-alone vertical slices resolved via DataTemplates. When the rail is collapsed, hovering or clicking a section header opens a flyout listing that section&apos;s sub-items (same look as the expanded rail sub-nav). While the rail is expanded the flyouts are detached, so the section headers keep their original inline sub-nav toggle behaviour. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Shell.MainWindow</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Window</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Shell.MainWindow</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Window</label>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Shell/MainWindow.axaml.cs" line="17" column="15" bodyfile="EnigmaNG.App/Shell/MainWindow.axaml.cs" bodystart="18" bodyend="203"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1ad49aab8b09dc74a71843965306562303" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>_flyoutDismissTimer</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a60e34679801f91055fadeeb9ff0e7252" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>_railFlyouts</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1ad01d8460104d007f673a92f6cbbc4ff2" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>_shell</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1ac0fa3fca657b3f279da4c2d4316902b5" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>ApplyRailFlyoutAvailability</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1aef307392c5996020e728fda0734edbd4" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>CaptureRailFlyouts</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1af73dcff363aa9517d03831b41a646f5c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>CloseRailFlyouts</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1aaba04a3cffa7305eac16a91b1a15159b" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>FlyoutDismissDelay</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1ac3039e4b3cd73d0fc909c2bc3678349c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>MainWindow</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1aa87c12a63dabec3fb054935b0e136b0d" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnFlyoutDismissTick</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a6293f366a14524de59d2de404aaa2333" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnNavConfiguration</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a61d19f0f7b5188cc47a57c03befd9dd7" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnNavConfigurations</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a2b791c3f294844135b201f7a3eafde01" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnNavCustom</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1abaff02ff379cf2959c8046cb24169940" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnNavDashboard</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a6ececfbfd64788588421ad29bebdd5c7" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnNavHistory</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a7eeedfd7ab173f22eb8982a5b743d32c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnNavLiveModel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a2f8f6d54fa0a13d95c069a6866aa57d7" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnNavMap</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a2dfe1689a08244bd9fa72c0b3dc5a640" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnNavProfiles</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a30ab9b1c116760ff2b2154515f20361e" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnNavSavedConfig</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a4300f98c38ef6b58598be3e3c869d02f" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnNavSettings</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a24adae503abb418af9601dacfe8df3ea" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnNavTimeline</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a56ce8089d5141b4cf64d216153649158" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnNavTopics</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a93317b1fd0a232a38bb152db96611773" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnRailFlyoutHover</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1ac47ad57505c720fc56f2507d3f298f07" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnRailPointerEntered</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1aba04e6e9dd22d85656ce3105748f4e07" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnRailPointerExited</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a8a153ac709b284aade8ab63029339d4f" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnShellPropertyChanged</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1aabf22c88dfacefd106980ca7cae3912c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnToggleEducational</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a2ba4248d9992dee5dc51705b5546e833" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnToggleHardware</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window_1a3eb8ebe77eb211f4dbc17ef1acfb1c5c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Shell::MainWindow</scope><name>OnToggleRail</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

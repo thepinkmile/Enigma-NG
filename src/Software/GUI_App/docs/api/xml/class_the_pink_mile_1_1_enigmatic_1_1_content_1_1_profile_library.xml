@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_profile_library" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Content::ProfileLibrary</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_profile_library_1_1_profile_doc" prot="private">ThePinkMile::Enigmatic::Content::ProfileLibrary::ProfileDoc</innerclass>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_profile_library_1aad22bad05f8c4fadb64f359f5cc8c7c0" prot="private" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.Content.ProfileLibrary.ResourceUri</definition>
+        <argsstring></argsstring>
+        <name>ResourceUri</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.ProfileLibrary.ResourceUri</qualifiedname>
+        <initializer>= &quot;avares://EnigmaNG.App/<ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_content" kindref="compound">Content</ref>/profiles.json&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="70" column="26" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_profile_library_1a7e5d89e0c4f4625eb33990d5e1c10046" prot="private" static="yes" mutable="no">
+        <type>? IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile" kindref="compound">LibraryProfile</ref> &gt;</type>
+        <definition>? IReadOnlyList&lt;LibraryProfile&gt; ThePinkMile.Enigmatic.Content.ProfileLibrary._cache</definition>
+        <argsstring></argsstring>
+        <name>_cache</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.ProfileLibrary._cache</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="71" column="34" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="71" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_profile_library_1a4125d783d1df7265f5a2093b6cefde3b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile" kindref="compound">LibraryProfile</ref> &gt;</type>
+        <definition>static IReadOnlyList&lt; LibraryProfile &gt; ThePinkMile.Enigmatic.Content.ProfileLibrary.Load</definition>
+        <argsstring>()</argsstring>
+        <name>Load</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.ProfileLibrary.Load</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="73" column="33" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="73" bodyend="84"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Runtime content service for the educational Profiles slice. Loads the embedded <computeroutput>profiles.json</computeroutput> (generated from the <computeroutput>src\Data</computeroutput> content library by <computeroutput>Content/generate_profiles.py</computeroutput> — re-run that script after library edits) and caches it for the process lifetime. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="68" column="15" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="69" bodyend="91"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_profile_library_1a7e5d89e0c4f4625eb33990d5e1c10046" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::ProfileLibrary</scope><name>_cache</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_profile_library_1a4125d783d1df7265f5a2093b6cefde3b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::ProfileLibrary</scope><name>Load</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_profile_library_1aad22bad05f8c4fadb64f359f5cc8c7c0" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::ProfileLibrary</scope><name>ResourceUri</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

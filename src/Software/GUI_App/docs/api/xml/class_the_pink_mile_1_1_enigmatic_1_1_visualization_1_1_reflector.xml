@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Visualization::Reflector</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector_1_1_enigma_i" prot="public">ThePinkMile::Enigmatic::Visualization::Reflector::EnigmaI</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector_1a229c0a6e86dc2b4fc6cd29bb6a20a134" prot="private" static="no" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
+        <definition>readonly Wiring ThePinkMile.Enigmatic.Visualization.Reflector._wiring</definition>
+        <argsstring></argsstring>
+        <name>_wiring</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.Reflector._wiring</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="33" column="29" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="33" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector_1a31a85a976c468bf2b36773c0c57f2e30" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Visualization.Reflector.Size</definition>
+        <argsstring></argsstring>
+        <name>Size</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.Reflector.Size</qualifiedname>
+        <briefdescription>
+<para>Domain size of the reflector mapping. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="43" column="16" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="43" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="package-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector_1a3ac59271bebb162164492eab31cdc98e" prot="package" static="yes" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant" kindref="compound">Alpha26HistoricalVariant</ref></type>
+        <definition>readonly Alpha26HistoricalVariant ThePinkMile.Enigmatic.Visualization.Reflector.DefaultVariant</definition>
+        <argsstring></argsstring>
+        <name>DefaultVariant</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.Reflector.DefaultVariant</qualifiedname>
+        <initializer>= new()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="54" column="55" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="54" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector_1ac85d67f3c00225a0fad836c56f4dc4aa" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Visualization.Reflector.Reflector</definition>
+        <argsstring>(Wiring wiring)</argsstring>
+        <name>Reflector</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.Reflector.Reflector</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
+          <declname>wiring</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="35" column="12" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="35" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector_1a1ee7609d0db4b213210c06cbe84fdf00" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Visualization.Reflector.Reflect</definition>
+        <argsstring>(int position)</argsstring>
+        <name>Reflect</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.Reflector.Reflect</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>position</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="45" column="16" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="45" bodyend="45"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Fixed reflector wiring for the 3D scene&apos;s reflector housing. The scene models the historical UKW-B geometry; EnigmaI.UKW_B supplies the app model&apos;s UKW-B wiring. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Visualization.Reflector</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>DefaultVariant</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>ThePinkMile.Enigmatic.Models.Alpha26HistoricalVariant</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>ThePinkMile.Enigmatic.Models.IRotorVariant</label>
+        <link refid="interface_the_pink_mile_1_1_enigmatic_1_1_models_1_1_i_rotor_variant"/>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="31" column="7" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="32" bodyend="55"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector_1a229c0a6e86dc2b4fc6cd29bb6a20a134" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::Reflector</scope><name>_wiring</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector_1a3ac59271bebb162164492eab31cdc98e" prot="package" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::Reflector</scope><name>DefaultVariant</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector_1a1ee7609d0db4b213210c06cbe84fdf00" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::Reflector</scope><name>Reflect</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector_1ac85d67f3c00225a0fad836c56f4dc4aa" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::Reflector</scope><name>Reflector</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector_1a31a85a976c468bf2b36773c0c57f2e30" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::Reflector</scope><name>Size</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,511 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Controls::SignalPathVisual</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">Control</basecompoundref>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a528a0d25e8e46d3cc06683880c795113" prot="private" static="yes" mutable="no">
+        <type>readonly string[]</type>
+        <definition>readonly string [] ThePinkMile.Enigmatic.Controls.SignalPathVisual.Labels</definition>
+        <argsstring></argsstring>
+        <name>Labels</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.Labels</qualifiedname>
+        <initializer>                                  =
+[&quot;KEYBOARD&quot;, &quot;PLUGBOARD&quot;, &quot;ROTOR III&quot;, &quot;ROTOR II&quot;, &quot;ROTOR I&quot;, &quot;UKW-B&quot;, &quot;LAMPBOARD&quot;]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="17" column="36" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a174bfcc1ccee2fde872d47b8c4b10297" prot="private" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double ThePinkMile.Enigmatic.Controls.SignalPathVisual.NodeWidth</definition>
+        <argsstring></argsstring>
+        <name>NodeWidth</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.NodeWidth</qualifiedname>
+        <initializer>= 100</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="20" column="26" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1ae533756c4147479dfedf1e1fa3c7cda4" prot="private" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double ThePinkMile.Enigmatic.Controls.SignalPathVisual.NodeHeight</definition>
+        <argsstring></argsstring>
+        <name>NodeHeight</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.NodeHeight</qualifiedname>
+        <initializer>= 46</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="21" column="26" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1ac5b4ce065681b12fc62ecc73fffe9a9d" prot="private" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double ThePinkMile.Enigmatic.Controls.SignalPathVisual.PadX</definition>
+        <argsstring></argsstring>
+        <name>PadX</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.PadX</qualifiedname>
+        <initializer>= 56</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="22" column="26" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1ab187777e989a78dae5f6e745aae4d2a4" prot="private" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double ThePinkMile.Enigmatic.Controls.SignalPathVisual.ExplodeStagger</definition>
+        <argsstring></argsstring>
+        <name>ExplodeStagger</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.ExplodeStagger</qualifiedname>
+        <initializer>= 26</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="23" column="26" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1ad948ada8ab88003d4626846093cbd864" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Controls.SignalPathVisual.NodeFill</definition>
+        <argsstring></argsstring>
+        <name>NodeFill</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.NodeFill</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#002B22&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="25" column="36" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a1874806b70c3ec7cfcee2d80f8e8a812" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Controls.SignalPathVisual.NodeBorder</definition>
+        <argsstring></argsstring>
+        <name>NodeBorder</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.NodeBorder</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#005D4F&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="26" column="36" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a60908aeedace1cc40d0cb893ea0ef480" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Controls.SignalPathVisual.NodeLabel</definition>
+        <argsstring></argsstring>
+        <name>NodeLabel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.NodeLabel</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#80CBC4&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="27" column="36" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1aaee923f7274627eb201d901327e29cef" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Controls.SignalPathVisual.ActiveFill</definition>
+        <argsstring></argsstring>
+        <name>ActiveFill</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.ActiveFill</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#1B3A2E&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="28" column="36" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a588175d8a86e1a068a342ea75a027b2b" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Controls.SignalPathVisual.ActiveBorder</definition>
+        <argsstring></argsstring>
+        <name>ActiveBorder</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.ActiveBorder</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#FFB300&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="29" column="36" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1ab663b149f6c1773e2616d2576d2f926f" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Controls.SignalPathVisual.ActiveLabel</definition>
+        <argsstring></argsstring>
+        <name>ActiveLabel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.ActiveLabel</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#FFB300&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="30" column="36" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a5536100d3446611d563dc3735be65e01" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Controls.SignalPathVisual.LinkBrush</definition>
+        <argsstring></argsstring>
+        <name>LinkBrush</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.LinkBrush</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#005D4F&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="31" column="36" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a7eb854dce0a5c568fa4a940268422433" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Controls.SignalPathVisual.PulseFill</definition>
+        <argsstring></argsstring>
+        <name>PulseFill</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.PulseFill</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#FFD54F&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="32" column="36" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1abcd06790d771e7e4b4ddf3ceaa264f9e" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Controls.SignalPathVisual.PulseGlow</definition>
+        <argsstring></argsstring>
+        <name>PulseGlow</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.PulseGlow</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#55FFB300&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="33" column="36" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a8a386a3329e7ae4d752983bcc949569d" prot="private" static="yes" mutable="no">
+        <type>readonly Typeface</type>
+        <definition>readonly Typeface ThePinkMile.Enigmatic.Controls.SignalPathVisual.LabelTypeface</definition>
+        <argsstring></argsstring>
+        <name>LabelTypeface</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.LabelTypeface</qualifiedname>
+        <initializer>= Typeface.Default</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="34" column="38" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="34" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a185715a5d20f81ec2a8deb513d72084a" prot="public" static="yes" mutable="no">
+        <type>readonly StyledProperty&lt; bool &gt;</type>
+        <definition>readonly StyledProperty&lt;bool&gt; ThePinkMile.Enigmatic.Controls.SignalPathVisual.IsExplodedProperty</definition>
+        <argsstring></argsstring>
+        <name>IsExplodedProperty</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.IsExplodedProperty</qualifiedname>
+        <initializer>                                                     =
+AvaloniaProperty.Register&lt;SignalPathVisual, bool&gt;(nameof(IsExploded))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="36" column="43" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a85bbfc09d0f3a7f925925505b1fa18ff" prot="public" static="yes" mutable="no">
+        <type>readonly StyledProperty&lt; double &gt;</type>
+        <definition>readonly StyledProperty&lt;double&gt; ThePinkMile.Enigmatic.Controls.SignalPathVisual.PulsePositionProperty</definition>
+        <argsstring></argsstring>
+        <name>PulsePositionProperty</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.PulsePositionProperty</qualifiedname>
+        <initializer>                                                        =
+AvaloniaProperty.Register&lt;SignalPathVisual, double&gt;(nameof(PulsePosition), -1.0)</initializer>
+        <briefdescription>
+<para>Continuous pulse position along the chain (0 = keyboard … 6 = lampboard); negative hides it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="40" column="43" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a8522b7b9717cc1b3b5fbec35e272f898" prot="public" static="yes" mutable="no">
+        <type>readonly StyledProperty&lt; int &gt;</type>
+        <definition>readonly StyledProperty&lt;int&gt; ThePinkMile.Enigmatic.Controls.SignalPathVisual.ActiveNodeProperty</definition>
+        <argsstring></argsstring>
+        <name>ActiveNodeProperty</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.ActiveNodeProperty</qualifiedname>
+        <initializer>                                                     =
+AvaloniaProperty.Register&lt;SignalPathVisual, int&gt;(nameof(ActiveNode), -1)</initializer>
+        <briefdescription>
+<para>Node index to highlight (amber), or -1 for none. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="44" column="43" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="44" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a7c810b456018f8585cc6ecc55ba1bc62" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Controls.SignalPathVisual.IsExploded</definition>
+        <argsstring></argsstring>
+        <name>IsExploded</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.IsExploded</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="47" column="17" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="47" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1aba895bc8c34b3e16599adf119dcc788b" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Controls.SignalPathVisual.PulsePosition</definition>
+        <argsstring></argsstring>
+        <name>PulsePosition</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.PulsePosition</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="48" column="19" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="48" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a0995dfcaf475c878cf6f2dc2bab8e562" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Controls.SignalPathVisual.ActiveNode</definition>
+        <argsstring></argsstring>
+        <name>ActiveNode</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.ActiveNode</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="49" column="16" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="49" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a1688aed69fb2e1e8c89e3ad270bc69d4" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Controls.SignalPathVisual.NodeCount</definition>
+        <argsstring></argsstring>
+        <name>NodeCount</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.NodeCount</qualifiedname>
+        <briefdescription>
+<para>Number of nodes in the chain (7 for the standard Enigma signal path). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="52" column="16" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="52" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1aaed31329229ab461b56f93664ae6ef4b" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>static</type>
+        <definition>static ThePinkMile.Enigmatic.Controls.SignalPathVisual.SignalPathVisual</definition>
+        <argsstring>()</argsstring>
+        <name>SignalPathVisual</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.SignalPathVisual</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="54" column="12" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="54" bodyend="57"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a27a6632f86033493ea93045b75e2d9f7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>override void</type>
+        <definition>override void ThePinkMile.Enigmatic.Controls.SignalPathVisual.Render</definition>
+        <argsstring>(DrawingContext context)</argsstring>
+        <name>Render</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.Render</qualifiedname>
+        <param>
+          <type>DrawingContext</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="59" column="26" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="59" bodyend="87"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a6ce81d1d280b6ea474984265bdbe4787" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Controls.SignalPathVisual.DrawNode</definition>
+        <argsstring>(DrawingContext context, int index, Rect bounds)</argsstring>
+        <name>DrawNode</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.DrawNode</qualifiedname>
+        <param>
+          <type>DrawingContext</type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>Rect</type>
+          <declname>bounds</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="89" column="18" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="89" bodyend="112"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a9c981be5f432f15271e9373b98411859" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Point</type>
+        <definition>Point ThePinkMile.Enigmatic.Controls.SignalPathVisual.NodeCenter</definition>
+        <argsstring>(int index, Rect bounds)</argsstring>
+        <name>NodeCenter</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.NodeCenter</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>Rect</type>
+          <declname>bounds</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="114" column="19" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="114" bodyend="124"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1ab3fc3472cd230d1873a7adce23770094" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Point</type>
+        <definition>Point ThePinkMile.Enigmatic.Controls.SignalPathVisual.PulsePoint</definition>
+        <argsstring>(double position, Rect bounds)</argsstring>
+        <name>PulsePoint</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.PulsePoint</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>position</declname>
+        </param>
+        <param>
+          <type>Rect</type>
+          <declname>bounds</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="126" column="19" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="126" bodyend="135"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Animated Enigma signal-path visualisation (M5, No-Hardware mode). Draws the component chain — keyboard → plugboard → three rotors → reflector → lampboard — as connected nodes that can &quot;explode&quot; (stagger vertically) for an exploded view, plus a glowing pulse that travels the chain to show the signal&apos;s forward/return path on each key stroke. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Control</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.SignalPathVisual</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>Control</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.SignalPathVisual</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Controls/SignalPathVisual.cs" line="15" column="7" bodyfile="EnigmaNG.App/Controls/SignalPathVisual.cs" bodystart="16" bodyend="136"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a588175d8a86e1a068a342ea75a027b2b" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>ActiveBorder</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1aaee923f7274627eb201d901327e29cef" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>ActiveFill</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1ab663b149f6c1773e2616d2576d2f926f" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>ActiveLabel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a0995dfcaf475c878cf6f2dc2bab8e562" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>ActiveNode</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a8522b7b9717cc1b3b5fbec35e272f898" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>ActiveNodeProperty</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a6ce81d1d280b6ea474984265bdbe4787" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>DrawNode</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1ab187777e989a78dae5f6e745aae4d2a4" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>ExplodeStagger</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a7c810b456018f8585cc6ecc55ba1bc62" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>IsExploded</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a185715a5d20f81ec2a8deb513d72084a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>IsExplodedProperty</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a528a0d25e8e46d3cc06683880c795113" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>Labels</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a8a386a3329e7ae4d752983bcc949569d" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>LabelTypeface</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a5536100d3446611d563dc3735be65e01" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>LinkBrush</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a1874806b70c3ec7cfcee2d80f8e8a812" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>NodeBorder</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a9c981be5f432f15271e9373b98411859" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>NodeCenter</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a1688aed69fb2e1e8c89e3ad270bc69d4" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>NodeCount</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1ad948ada8ab88003d4626846093cbd864" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>NodeFill</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1ae533756c4147479dfedf1e1fa3c7cda4" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>NodeHeight</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a60908aeedace1cc40d0cb893ea0ef480" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>NodeLabel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a174bfcc1ccee2fde872d47b8c4b10297" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>NodeWidth</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1ac5b4ce065681b12fc62ecc73fffe9a9d" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>PadX</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a7eb854dce0a5c568fa4a940268422433" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>PulseFill</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1abcd06790d771e7e4b4ddf3ceaa264f9e" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>PulseGlow</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1ab3fc3472cd230d1873a7adce23770094" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>PulsePoint</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1aba895bc8c34b3e16599adf119dcc788b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>PulsePosition</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a85bbfc09d0f3a7f925925505b1fa18ff" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>PulsePositionProperty</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1a27a6632f86033493ea93045b75e2d9f7" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>Render</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual_1aaed31329229ab461b56f93664ae6ef4b" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SignalPathVisual</scope><name>SignalPathVisual</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

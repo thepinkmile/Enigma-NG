@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_rotor_slot_view_model" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Configuration::RotorSlotViewModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">ObservableObject</basecompoundref>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_rotor_slot_view_model_1aef84c7c2c1d17c4029c0791e9a2d8156" prot="private" static="no" mutable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Slices.Configuration.RotorSlotViewModel._wiringId</definition>
+        <argsstring></argsstring>
+        <name>_wiringId</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configuration.RotorSlotViewModel._wiringId</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configuration/ConfigurationViewModel.cs" line="14" column="21" bodyfile="EnigmaNG.App/Slices/Configuration/ConfigurationViewModel.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_rotor_slot_view_model_1a86ed8cea32310177a3207a265f01c1b4" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Slices.Configuration.RotorSlotViewModel._ringSetting</definition>
+        <argsstring></argsstring>
+        <name>_ringSetting</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configuration.RotorSlotViewModel._ringSetting</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configuration/ConfigurationViewModel.cs" line="15" column="18" bodyfile="EnigmaNG.App/Slices/Configuration/ConfigurationViewModel.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_rotor_slot_view_model_1abf2de1de95ee7614c72ca12ffcef3e1d" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Slices.Configuration.RotorSlotViewModel._position</definition>
+        <argsstring></argsstring>
+        <name>_position</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configuration.RotorSlotViewModel._position</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configuration/ConfigurationViewModel.cs" line="16" column="18" bodyfile="EnigmaNG.App/Slices/Configuration/ConfigurationViewModel.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_rotor_slot_view_model_1a7d80b44ce06285a58e8a243806d19ab2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Slices.Configuration.RotorSlotViewModel.RotorSlotViewModel</definition>
+        <argsstring>(string wiringId)</argsstring>
+        <name>RotorSlotViewModel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configuration.RotorSlotViewModel.RotorSlotViewModel</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>wiringId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configuration/ConfigurationViewModel.cs" line="18" column="12" bodyfile="EnigmaNG.App/Slices/Configuration/ConfigurationViewModel.cs" bodystart="18" bodyend="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>One rotor slot&apos;s editable configuration (type wiring id, ring, start position). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Configuration.RotorSlotViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_rotor_slot_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Configuration.RotorSlotViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_rotor_slot_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Slices/Configuration/ConfigurationViewModel.cs" line="12" column="14" bodyfile="EnigmaNG.App/Slices/Configuration/ConfigurationViewModel.cs" bodystart="13" bodyend="19"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_rotor_slot_view_model_1abf2de1de95ee7614c72ca12ffcef3e1d" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configuration::RotorSlotViewModel</scope><name>_position</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_rotor_slot_view_model_1a86ed8cea32310177a3207a265f01c1b4" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configuration::RotorSlotViewModel</scope><name>_ringSetting</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_rotor_slot_view_model_1aef84c7c2c1d17c4029c0791e9a2d8156" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configuration::RotorSlotViewModel</scope><name>_wiringId</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_rotor_slot_view_model_1a7d80b44ce06285a58e8a243806d19ab2" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configuration::RotorSlotViewModel</scope><name>RotorSlotViewModel</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,410 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Visualization::LabMachine</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1ab72357664657ae6ef900c6be00ebf311" prot="public" static="yes" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; string &gt;</type>
+        <definition>IReadOnlyList&lt;string&gt; ThePinkMile.Enigmatic.Visualization.LabMachine.Wirings</definition>
+        <argsstring></argsstring>
+        <name>Wirings</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine.Wirings</qualifiedname>
+        <initializer>= Array.AsReadOnly(
+        new[] { &quot;III&quot;, &quot;II&quot;, &quot;I&quot; }
+            .Select(id =&gt; Reflector.DefaultVariant.Rotors.Single(r =&gt; r.Id == id))
+            .Select(rotor =&gt; new string(Enumerable.Range(0, 26)
+                .Select(p =&gt; (char)(&apos;A&apos; + rotor.Wiring[p])).ToArray()))
+            .Reverse()
+            .ToArray())</initializer>
+        <briefdescription>
+<para>Default rotor wirings I/II/III (historical Enigma), scene order. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="77" column="33" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="77" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a51e16619a04eaf8d883e5d6f9e46ea5a" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator" kindref="compound">MachineSimulator</ref></type>
+        <definition>MachineSimulator ThePinkMile.Enigmatic.Visualization.LabMachine.Simulator</definition>
+        <argsstring></argsstring>
+        <name>Simulator</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine.Simulator</qualifiedname>
+        <briefdescription>
+<para>The underlying app-model simulator (stepping + signal path with trace). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="108" column="29" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="108" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1aebe5fd9fa154824b64a6c7ccbf230084" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Visualization.LabMachine.Positions</definition>
+        <argsstring></argsstring>
+        <name>Positions</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine.Positions</qualifiedname>
+        <briefdescription>
+<para>Rotor window letters, scene order (index 0 = rotor I … 2 = rotor III). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="111" column="19" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="111" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1ace3bfba5251258973c55928b0b26c324" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Visualization.LabMachine.Rings</definition>
+        <argsstring></argsstring>
+        <name>Rings</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine.Rings</qualifiedname>
+        <briefdescription>
+<para>Ring setting letters, scene order. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="114" column="19" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="114" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1ad6e2564268c6510ba4cf0a0113168e4d" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt;(int First, int Second)&gt;</type>
+        <definition>IReadOnlyList&lt;(int First, int Second)&gt; ThePinkMile.Enigmatic.Visualization.LabMachine.PlugboardPairs</definition>
+        <argsstring></argsstring>
+        <name>PlugboardPairs</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine.PlugboardPairs</qualifiedname>
+        <briefdescription>
+<para>Configured plugboard pairs as position indices. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="117" column="26" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="117" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a484462754d0803b8241c4b0b87a6c7a8" prot="private" static="no" mutable="no">
+        <type>readonly IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1aaaabd3e817fa33bda7e7f0e622407e91" kindref="member">RotorSpec</ref> &gt;</type>
+        <definition>readonly IReadOnlyList&lt;RotorSpec&gt; ThePinkMile.Enigmatic.Visualization.LabMachine._rotorSpecs</definition>
+        <argsstring></argsstring>
+        <name>_rotorSpecs</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine._rotorSpecs</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="85" column="36" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="85" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1ae99e14eee7f7152ecbf84268616882eb" prot="private" static="no" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector" kindref="compound">Reflector</ref></type>
+        <definition>readonly Reflector ThePinkMile.Enigmatic.Visualization.LabMachine._reflector</definition>
+        <argsstring></argsstring>
+        <name>_reflector</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine._reflector</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="86" column="32" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="86" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a765336bbd0cb7277733388cbdfb841ee" prot="private" static="no" mutable="no">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator" kindref="compound">MachineSimulator</ref></type>
+        <definition>MachineSimulator ThePinkMile.Enigmatic.Visualization.LabMachine._simulator</definition>
+        <argsstring></argsstring>
+        <name>_simulator</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine._simulator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="87" column="30" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="87" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a2d1cdff5ff3ed8f3d896f71b8c3948ef" prot="private" static="no" mutable="no">
+        <type>IReadOnlyList&lt;(int First, int Second)&gt;</type>
+        <definition>IReadOnlyList&lt;(int First, int Second)&gt; ThePinkMile.Enigmatic.Visualization.LabMachine._plugboardPairs</definition>
+        <argsstring></argsstring>
+        <name>_plugboardPairs</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine._plugboardPairs</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="88" column="27" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="88" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a7bfd19ef92da3471da30e00a62185e93" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Visualization.LabMachine.LabMachine</definition>
+        <argsstring>()</argsstring>
+        <name>LabMachine</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine.LabMachine</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="90" column="12" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="90" bodyend="92"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a2b25904b8e532e08d956a68e37e62380" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Visualization.LabMachine.LabMachine</definition>
+        <argsstring>(IReadOnlyList&lt; RotorSpec &gt; rotorSpecs, Reflector reflector)</argsstring>
+        <name>LabMachine</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine.LabMachine</qualifiedname>
+        <param>
+          <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1aaaabd3e817fa33bda7e7f0e622407e91" kindref="member">RotorSpec</ref> &gt;</type>
+          <declname>rotorSpecs</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector" kindref="compound">Reflector</ref></type>
+          <declname>reflector</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="94" column="12" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="94" bodyend="105"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a789384669aafd9f6db80f2b9d22b2205" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Visualization.LabMachine.Configure</definition>
+        <argsstring>(string positions, string rings, string plugboard)</argsstring>
+        <name>Configure</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine.Configure</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>positions</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>rings</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>plugboard</declname>
+        </param>
+        <briefdescription>
+<para>Rebuilds the machine with the given rotor windows, ring settings and plugboard (space-separated pairs like &quot;AB CD&quot;). Positions and rings must each be exactly three A–Z letters; the plugboard holds at most ten pairs of distinct letters. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="124" column="17" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="124" bodyend="143"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a16afc755a5258c98b6a2a00cc056576a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1ac3eef2e52eb7028908bd602bb2bd1e25" kindref="member">KeyStroke</ref></type>
+        <definition>KeyStroke ThePinkMile.Enigmatic.Visualization.LabMachine.Press</definition>
+        <argsstring>(char letter)</argsstring>
+        <name>Press</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine.Press</qualifiedname>
+        <param>
+          <type>char</type>
+          <declname>letter</declname>
+        </param>
+        <briefdescription>
+<para>Steps the machine and returns the press in scene form (nine-hop trace, scene-order rotor windows before/after the step). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="147" column="22" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="147" bodyend="186"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a6a39f410f0e4b81cf440768624060d11" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static int ThePinkMile.Enigmatic.Visualization.LabMachine.Mod</definition>
+        <argsstring>(int value)</argsstring>
+        <name>Mod</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine.Mod</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="188" column="23" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="188" bodyend="188"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1ac5db053a0fbb623910fc612294741bd3" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1aaaabd3e817fa33bda7e7f0e622407e91" kindref="member">RotorSpec</ref> &gt;</type>
+        <definition>static IReadOnlyList&lt; RotorSpec &gt; ThePinkMile.Enigmatic.Visualization.LabMachine.DefaultRotorSpecs</definition>
+        <argsstring>()</argsstring>
+        <name>DefaultRotorSpecs</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine.DefaultRotorSpecs</qualifiedname>
+        <briefdescription>
+<para>Historical Enigma I rotor specs in scene order (I, II, III). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="191" column="33" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="191" bodyend="200"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1aafc08df1ff9bd523e50578e3ae9a78d7" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator" kindref="compound">MachineSimulator</ref></type>
+        <definition>MachineSimulator ThePinkMile.Enigmatic.Visualization.LabMachine.BuildSimulator</definition>
+        <argsstring>(string positions, string rings, IReadOnlyList&lt;(int First, int Second)&gt; pairs)</argsstring>
+        <name>BuildSimulator</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine.BuildSimulator</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>positions</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>rings</declname>
+        </param>
+        <param>
+          <type>IReadOnlyList&lt;(int First, int Second)&gt;</type>
+          <declname>pairs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="202" column="30" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="202" bodyend="217"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a1b6f1d9702304f094d3b5eeecd84079e" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
+        <definition>Wiring ThePinkMile.Enigmatic.Visualization.LabMachine.BuildReflectorWiring</definition>
+        <argsstring>()</argsstring>
+        <name>BuildReflectorWiring</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine.BuildReflectorWiring</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="221" column="20" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="221" bodyend="226"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a3af1641d383b177aac482b04d90fad57" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Visualization.LabMachine.SceneOrder</definition>
+        <argsstring>(IEnumerable&lt; int &gt; slotOrderValues)</argsstring>
+        <name>SceneOrder</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine.SceneOrder</qualifiedname>
+        <param>
+          <type>IEnumerable&lt; int &gt;</type>
+          <declname>slotOrderValues</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="232" column="20" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="232" bodyend="237"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1ab13b684a55a5998cdbbdee28c8a778b8" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage" kindref="compound">RotorStage</ref></type>
+        <definition>static RotorStage ThePinkMile.Enigmatic.Visualization.LabMachine.ToRotor</definition>
+        <argsstring>(RotorSpec spec, string positions, string rings, int sceneIndex)</argsstring>
+        <name>ToRotor</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine.ToRotor</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1aaaabd3e817fa33bda7e7f0e622407e91" kindref="member">RotorSpec</ref></type>
+          <declname>spec</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>positions</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>rings</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>sceneIndex</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="229" column="31" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="229" bodyend="230"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1aa0f7413e4acb5705432d8b2bff1a1752" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string ThePinkMile.Enigmatic.Visualization.LabMachine.ParseLetters</definition>
+        <argsstring>(string value, string name)</argsstring>
+        <name>ParseLetters</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.LabMachine.ParseLetters</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="239" column="27" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="239" bodyend="246"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Adapter that lets the ported CodeBreakers MachineScene drive the app&apos;s own MachineSimulator: it owns an Enigma-shaped pipeline (keyboard → plugboard → three rotors → reflector → lampboard) built from <computeroutput>EnigmaNG.Models</computeroutput> wirings and reports rotor state and key strokes in the scene&apos;s conventions. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Index conventions: the scene numbers rotors 0–2 left-to-right with 2 as the fast (right) rotor III; the app numbers rotor slots fastest-first, so scene rotor <computeroutput>r</computeroutput> is app slot <computeroutput>2 − r</computeroutput>. Rotor positions/rings/wirings and KeyStroke.Before/<computeroutput>After</computeroutput> strings are scene-order (index 0 = rotor I). </para>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Visualization/LabMachine.cs" line="74" column="7" bodyfile="EnigmaNG.App/Visualization/LabMachine.cs" bodystart="75" bodyend="247"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a2d1cdff5ff3ed8f3d896f71b8c3948ef" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>_plugboardPairs</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1ae99e14eee7f7152ecbf84268616882eb" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>_reflector</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a484462754d0803b8241c4b0b87a6c7a8" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>_rotorSpecs</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a765336bbd0cb7277733388cbdfb841ee" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>_simulator</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a1b6f1d9702304f094d3b5eeecd84079e" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>BuildReflectorWiring</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1aafc08df1ff9bd523e50578e3ae9a78d7" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>BuildSimulator</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a789384669aafd9f6db80f2b9d22b2205" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>Configure</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1ac5db053a0fbb623910fc612294741bd3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>DefaultRotorSpecs</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a7bfd19ef92da3471da30e00a62185e93" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>LabMachine</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a2b25904b8e532e08d956a68e37e62380" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>LabMachine</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a6a39f410f0e4b81cf440768624060d11" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>Mod</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1aa0f7413e4acb5705432d8b2bff1a1752" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>ParseLetters</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1ad6e2564268c6510ba4cf0a0113168e4d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>PlugboardPairs</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1aebe5fd9fa154824b64a6c7ccbf230084" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>Positions</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a16afc755a5258c98b6a2a00cc056576a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>Press</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1ace3bfba5251258973c55928b0b26c324" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>Rings</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a3af1641d383b177aac482b04d90fad57" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>SceneOrder</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1a51e16619a04eaf8d883e5d6f9e46ea5a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>Simulator</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1ab13b684a55a5998cdbbdee28c8a778b8" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>ToRotor</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1ab72357664657ae6ef900c6be00ebf311" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::LabMachine</scope><name>Wirings</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

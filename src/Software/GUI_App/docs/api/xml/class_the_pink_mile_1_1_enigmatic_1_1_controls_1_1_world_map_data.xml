@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Controls::WorldMapData</compoundname>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1aae7b11ce8f02389d477b5d35a40e3b24" prot="public" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double ThePinkMile.Enigmatic.Controls.WorldMapData.WorldWidth</definition>
+        <argsstring></argsstring>
+        <name>WorldWidth</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.WorldMapData.WorldWidth</qualifiedname>
+        <initializer>= 2048</initializer>
+        <briefdescription>
+<para>World canvas width in world pixels (full 360 degrees of longitude). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/WorldMapData.cs" line="22" column="25" bodyfile="EnigmaNG.App/Controls/WorldMapData.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1a52d458c49f5d69853a304dba88165acd" prot="public" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double ThePinkMile.Enigmatic.Controls.WorldMapData.WorldHeight</definition>
+        <argsstring></argsstring>
+        <name>WorldHeight</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.WorldMapData.WorldHeight</qualifiedname>
+        <initializer>= 1024</initializer>
+        <briefdescription>
+<para>World canvas height in world pixels (full 180 degrees of latitude). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/WorldMapData.cs" line="25" column="25" bodyfile="EnigmaNG.App/Controls/WorldMapData.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1a79d74465ac84868e935002a9dd312a05" prot="public" static="yes" mutable="no">
+        <type>readonly IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_land_ring" kindref="compound">LandRing</ref> &gt;</type>
+        <definition>readonly IReadOnlyList&lt;LandRing&gt; ThePinkMile.Enigmatic.Controls.WorldMapData.Rings</definition>
+        <argsstring></argsstring>
+        <name>Rings</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.WorldMapData.Rings</qualifiedname>
+        <initializer>= ParseRings()</initializer>
+        <briefdescription>
+<para>A decoded land ring: projected points as alternating (x, y) world pixels. Initialized after LandPolygons (static field order = declaration order). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/WorldMapData.cs" line="174" column="42" bodyfile="EnigmaNG.App/Controls/WorldMapData.cs" bodystart="174" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1affcba59126459f0823bd57488ed2762a" prot="private" static="yes" mutable="no">
+        <type>readonly string[]</type>
+        <definition>readonly string [] ThePinkMile.Enigmatic.Controls.WorldMapData.LandPolygons</definition>
+        <argsstring></argsstring>
+        <name>LandPolygons</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.WorldMapData.LandPolygons</qualifiedname>
+        <briefdescription>
+<para>Raw coastline polygons: <computeroutput>ring|ring|...</computeroutput>, points as <computeroutput>lon,lat</computeroutput> pairs. Declared before Rings so the static field initializer order is safe. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/WorldMapData.cs" line="41" column="36" bodyfile="EnigmaNG.App/Controls/WorldMapData.cs" bodystart="41" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1a6e5355a4fad362f803fdfec07404b177" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>static double ThePinkMile.Enigmatic.Controls.WorldMapData.ProjectX</definition>
+        <argsstring>(double longitude)</argsstring>
+        <name>ProjectX</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.WorldMapData.ProjectX</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>longitude</declname>
+        </param>
+        <briefdescription>
+<para>Equirectangular projection: longitude (-180..180) to world-pixel x. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/WorldMapData.cs" line="28" column="26" bodyfile="EnigmaNG.App/Controls/WorldMapData.cs" bodystart="28" bodyend="28"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1a4bc69595e3634300f894c404e1c1fea6" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>static double ThePinkMile.Enigmatic.Controls.WorldMapData.ProjectY</definition>
+        <argsstring>(double latitude)</argsstring>
+        <name>ProjectY</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.WorldMapData.ProjectY</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>latitude</declname>
+        </param>
+        <briefdescription>
+<para>Equirectangular projection: latitude (90..-90) to world-pixel y. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/WorldMapData.cs" line="31" column="26" bodyfile="EnigmaNG.App/Controls/WorldMapData.cs" bodystart="31" bodyend="31"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1abb7c4d8ab63f1ec98116dbf8a01479e6" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>static double ThePinkMile.Enigmatic.Controls.WorldMapData.UnprojectX</definition>
+        <argsstring>(double x)</argsstring>
+        <name>UnprojectX</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.WorldMapData.UnprojectX</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Inverse equirectangular projection: world-pixel x to longitude. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/WorldMapData.cs" line="34" column="26" bodyfile="EnigmaNG.App/Controls/WorldMapData.cs" bodystart="34" bodyend="34"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1aaa3232ce37a49824bc679c6f001ebecf" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>static double ThePinkMile.Enigmatic.Controls.WorldMapData.UnprojectY</definition>
+        <argsstring>(double y)</argsstring>
+        <name>UnprojectY</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.WorldMapData.UnprojectY</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>y</declname>
+        </param>
+        <briefdescription>
+<para>Inverse equirectangular projection: world-pixel y to latitude. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/WorldMapData.cs" line="37" column="26" bodyfile="EnigmaNG.App/Controls/WorldMapData.cs" bodystart="37" bodyend="37"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1a0daa1ad40c625c9418e7c5c3087cc356" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_land_ring" kindref="compound">LandRing</ref> &gt;</type>
+        <definition>static IReadOnlyList&lt; LandRing &gt; ThePinkMile.Enigmatic.Controls.WorldMapData.ParseRings</definition>
+        <argsstring>()</argsstring>
+        <name>ParseRings</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.WorldMapData.ParseRings</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/WorldMapData.cs" line="176" column="34" bodyfile="EnigmaNG.App/Controls/WorldMapData.cs" bodystart="176" bodyend="202"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Embedded public-domain world coastline data used by the Map slice (<computeroutput><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map" kindref="compound">ThePinkMile.Enigmatic.Slices.Map</ref></computeroutput>). </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Source: Natural Earth 1:110m land dataset (<computeroutput>ne_110m_land.geojson</computeroutput>, <ulink url="https://www.naturalearthdata.com/">https://www.naturalearthdata.com/</ulink>), which is public domain. Coordinates are rounded to 0.1 degree — far finer than the pins need — and embedded as text so no asset pipeline or .csproj change is required. Each polygon is a <computeroutput>|</computeroutput>-separated list of rings; each ring is a space-separated list of <computeroutput>lon,lat</computeroutput> pairs. The first ring of a polygon is its outline; any later rings are holes (rendered with the EvenOdd fill rule). </para>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Controls/WorldMapData.cs" line="19" column="15" bodyfile="EnigmaNG.App/Controls/WorldMapData.cs" bodystart="20" bodyend="203"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1affcba59126459f0823bd57488ed2762a" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::WorldMapData</scope><name>LandPolygons</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1a0daa1ad40c625c9418e7c5c3087cc356" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::WorldMapData</scope><name>ParseRings</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1a6e5355a4fad362f803fdfec07404b177" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::WorldMapData</scope><name>ProjectX</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1a4bc69595e3634300f894c404e1c1fea6" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::WorldMapData</scope><name>ProjectY</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1a79d74465ac84868e935002a9dd312a05" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::WorldMapData</scope><name>Rings</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1abb7c4d8ab63f1ec98116dbf8a01479e6" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::WorldMapData</scope><name>UnprojectX</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1aaa3232ce37a49824bc679c6f001ebecf" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::WorldMapData</scope><name>UnprojectY</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1a52d458c49f5d69853a304dba88165acd" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::WorldMapData</scope><name>WorldHeight</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1aae7b11ce8f02389d477b5d35a40e3b24" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::WorldMapData</scope><name>WorldWidth</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

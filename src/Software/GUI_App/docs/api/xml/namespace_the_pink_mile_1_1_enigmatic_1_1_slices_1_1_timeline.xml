@@ -2,10 +2,178 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline" kind="namespace" language="C#">
     <compoundname>ThePinkMile::Enigmatic::Slices::Timeline</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_events_data" prot="package">ThePinkMile::Enigmatic::Slices::Timeline::TimelineEventsData</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view" prot="public">ThePinkMile::Enigmatic::Slices::Timeline::TimelineView</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model" prot="public">ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a07861c6eb70213281d8a82814ceda821" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>Theater</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.Theater</qualifiedname>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a07861c6eb70213281d8a82814ceda821a86bc3115eb4e9873ac96904a4a68e19e" prot="public">
+          <name>German</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a07861c6eb70213281d8a82814ceda821a8203748083a197cf106296692d5ad64b" prot="public">
+          <name>AsiaPacific</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a07861c6eb70213281d8a82814ceda821a1a09fa06b090db9a80320f6fbed8c4b1" prot="public">
+          <name>Allied</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Theatre a timeline event belongs to (drives track + colour). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="6" column="7" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" bodystart="7" bodyend="11"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a7b6f2dd1acc4e43bad07ea072373dddb" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Slices.Timeline.TimelineEvent</definition>
+        <argsstring>(int Year, string Title, string Description, Theater Theater, string? Image=null, string? ImageCaption=null, string? ImageAttribution=null)</argsstring>
+        <name>TimelineEvent</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineEvent</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>Year</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>Title</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>Description</declname>
+        </param>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a07861c6eb70213281d8a82814ceda821" kindref="member">Theater</ref></type>
+          <declname>Theater</declname>
+        </param>
+        <param>
+          <type>string?</type>
+          <declname>Image</declname>
+          <defval>null</defval>
+        </param>
+        <param>
+          <type>string?</type>
+          <declname>ImageCaption</declname>
+          <defval>null</defval>
+        </param>
+        <param>
+          <type>string?</type>
+          <declname>ImageAttribution</declname>
+          <defval>null</defval>
+        </param>
+        <briefdescription>
+<para>One event on the timeline. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Year</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Era year (1918–1952).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Title</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Short event title.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Description</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Representative detail (content-library research pass will expand).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a07861c6eb70213281d8a82814ceda821" kindref="member">Theater</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Track / colour grouping.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Image</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Embedded period photograph (Assets/Images) or null.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ImageCaption</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Photo caption for the detail pane.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ImageAttribution</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Licence attribution line for the detail pane.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="21" column="14" declfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" declline="21" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a443a76216a11cb29ab51625bc79e38e0" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Slices.Timeline.RulerTick</definition>
+        <argsstring>(int Year, double LeftOffset)</argsstring>
+        <name>RulerTick</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.RulerTick</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>Year</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>LeftOffset</declname>
+        </param>
+        <briefdescription>
+<para>A year tick on the shared ruler. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" line="31" column="14" declfile="EnigmaNG.App/Slices/Timeline/TimelineViewModel.cs" declline="31" declcolumn="14"/>
+      </memberdef>
+    </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="GUI_App/App.axaml.cs" line="14" column="44"/>
+    <location file="EnigmaNG.App/Slices/Timeline/TimelineEvents.cs" line="1" column="1"/>
   </compounddef>
 </doxygen>

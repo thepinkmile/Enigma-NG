@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_invert_bool_converter" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Controls::InvertBoolConverter</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IValueConverter</basecompoundref>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_invert_bool_converter_1a5e7767aa0a2b7f8d848eb3ae682121c1" prot="public" static="yes" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_invert_bool_converter" kindref="compound">InvertBoolConverter</ref></type>
+        <definition>readonly InvertBoolConverter ThePinkMile.Enigmatic.Controls.InvertBoolConverter.Instance</definition>
+        <argsstring></argsstring>
+        <name>Instance</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.InvertBoolConverter.Instance</qualifiedname>
+        <initializer>= new()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/InvertBoolConverter.cs" line="10" column="48" bodyfile="EnigmaNG.App/Controls/InvertBoolConverter.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_invert_bool_converter_1aca26e12201a781be76a603a92d1fb486" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>object</type>
+        <definition>object ThePinkMile.Enigmatic.Controls.InvertBoolConverter.Convert</definition>
+        <argsstring>(object? value, Type targetType, object? parameter, CultureInfo culture)</argsstring>
+        <name>Convert</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.InvertBoolConverter.Convert</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>Type</type>
+          <declname>targetType</declname>
+        </param>
+        <param>
+          <type>object?</type>
+          <declname>parameter</declname>
+        </param>
+        <param>
+          <type>CultureInfo</type>
+          <declname>culture</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/InvertBoolConverter.cs" line="12" column="19" bodyfile="EnigmaNG.App/Controls/InvertBoolConverter.cs" bodystart="12" bodyend="13"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_invert_bool_converter_1acce8fd9ce40c8776d1b2e555cdf60e78" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>object?</type>
+        <definition>object? ThePinkMile.Enigmatic.Controls.InvertBoolConverter.ConvertBack</definition>
+        <argsstring>(object? value, Type targetType, object? parameter, CultureInfo culture)</argsstring>
+        <name>ConvertBack</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.InvertBoolConverter.ConvertBack</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>Type</type>
+          <declname>targetType</declname>
+        </param>
+        <param>
+          <type>object?</type>
+          <declname>parameter</declname>
+        </param>
+        <param>
+          <type>CultureInfo</type>
+          <declname>culture</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/InvertBoolConverter.cs" line="15" column="19" bodyfile="EnigmaNG.App/Controls/InvertBoolConverter.cs" bodystart="15" bodyend="16"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Inverts a boolean (true → false, false → true). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>IValueConverter</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.InvertBoolConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_invert_bool_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>IValueConverter</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.InvertBoolConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_invert_bool_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>Instance</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>ThePinkMile.Enigmatic.Controls.InvertBoolConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_invert_bool_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>Instance</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Controls/InvertBoolConverter.cs" line="8" column="7" bodyfile="EnigmaNG.App/Controls/InvertBoolConverter.cs" bodystart="9" bodyend="17"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_invert_bool_converter_1aca26e12201a781be76a603a92d1fb486" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::InvertBoolConverter</scope><name>Convert</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_invert_bool_converter_1acce8fd9ce40c8776d1b2e555cdf60e78" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::InvertBoolConverter</scope><name>ConvertBack</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_invert_bool_converter_1a5e7767aa0a2b7f8d848eb3ae682121c1" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::InvertBoolConverter</scope><name>Instance</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

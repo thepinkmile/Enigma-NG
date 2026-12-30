@@ -2,10 +2,14 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware" kind="namespace" language="C#">
     <compoundname>ThePinkMile::Enigmatic::Slices::Hardware</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_demo_telemetry" prot="public">ThePinkMile::Enigmatic::Slices::Hardware::DemoTelemetry</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client" prot="public">ThePinkMile::Enigmatic::Slices::Hardware::HardwareApiClient</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings" prot="public">ThePinkMile::Enigmatic::Slices::Hardware::HardwareConnectionSettings</innerclass>
+    <innerclass refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client" prot="public">ThePinkMile::Enigmatic::Slices::Hardware::IHardwareClient</innerclass>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="GUI_App/App.axaml.cs" line="8" column="44"/>
+    <location file="EnigmaNG.App/Slices/Hardware/DemoTelemetry.cs" line="1" column="1"/>
   </compounddef>
 </doxygen>

@@ -1,0 +1,225 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Map::GlobeProjection</compoundname>
+    <innerclass refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_unit_vector" prot="public">ThePinkMile::Enigmatic::Slices::Map::GlobeProjection::UnitVector</innerclass>
+    <innerclass refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_orthographic_camera" prot="public">ThePinkMile::Enigmatic::Slices::Map::GlobeProjection::OrthographicCamera</innerclass>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a1e4f746e90dc8cb81c882fa99bbff458" prot="public" static="no" mutable="no">
+        <type>readonly record struct</type>
+        <definition>readonly record struct ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.ProjectedPoint(double X, double Y, bool Visible)</definition>
+        <argsstring>(double X, double Y, bool Visible)</argsstring>
+        <name>ProjectedPoint</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.ProjectedPoint</qualifiedname>
+        <briefdescription>
+<para>One orthographic-projected point: disc-relative screen offsets plus visibility. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>X</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Offset right of the sphere centre, in sphere-radius units (−1..1).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Y</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Offset UP (north) of the sphere centre, in sphere-radius units (−1..1). Screen-y is inverted by the caller (screen y grows downwards).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Visible</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True on the front hemisphere (dot ≥ 0); far-side pins are hidden.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeProjection.cs" line="38" column="21" bodyfile="EnigmaNG.App/Slices/Map/GlobeProjection.cs" bodystart="38" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a9d45511c0e11dee42e1b03e2270b4b79" prot="public" static="yes" mutable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.Latitude</definition>
+        <argsstring></argsstring>
+        <name>Latitude</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.Latitude</qualifiedname>
+        <briefdescription>
+<para>Applies a drag rotation to a camera centre: <emphasis>deltaLongitude</emphasis>  and <emphasis>deltaLatitude</emphasis>  in degrees; latitude clamps to ±90 and longitude wraps to (−180, 180]. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeProjection.cs" line="109" column="26" bodyfile="EnigmaNG.App/Slices/Map/GlobeProjection.cs" bodystart="109" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a4d7ccb71396c6cb07bb658635f0b3914" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_unit_vector" kindref="compound">UnitVector</ref></type>
+        <definition>static UnitVector ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.LatLonToUnitVector</definition>
+        <argsstring>(double latitude, double longitude)</argsstring>
+        <name>LatLonToUnitVector</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.LatLonToUnitVector</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>latitude</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>longitude</declname>
+        </param>
+        <briefdescription>
+<para>Lat/lon (degrees) → point on the unit sphere. Z is the polar axis. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeProjection.cs" line="65" column="30" bodyfile="EnigmaNG.App/Slices/Map/GlobeProjection.cs" bodystart="65" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a558d110789996a79965cdfaba32d364e" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a1e4f746e90dc8cb81c882fa99bbff458" kindref="member">ProjectedPoint</ref></type>
+        <definition>static ProjectedPoint ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.Project</definition>
+        <argsstring>(double latitude, double longitude, double centreLatitude, double centreLongitude)</argsstring>
+        <name>Project</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.Project</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>latitude</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>longitude</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>centreLatitude</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>centreLongitude</declname>
+        </param>
+        <briefdescription>
+<para>Projects a lat/lon through the orthographic camera centred on (<emphasis>centreLatitude</emphasis> , <emphasis>centreLongitude</emphasis> ). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeProjection.cs" line="75" column="34" bodyfile="EnigmaNG.App/Slices/Map/GlobeProjection.cs" bodystart="75" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a17c793b5eeb403abac90787dedd21909" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>? double</type>
+        <definition>static ? double ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.HorizonCrossingT</definition>
+        <argsstring>(UnitVector a, UnitVector b, UnitVector centre)</argsstring>
+        <name>HorizonCrossingT</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.HorizonCrossingT</qualifiedname>
+        <param>
+          <type><ref refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_unit_vector" kindref="compound">UnitVector</ref></type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type><ref refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_unit_vector" kindref="compound">UnitVector</ref></type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type><ref refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_unit_vector" kindref="compound">UnitVector</ref></type>
+          <declname>centre</declname>
+        </param>
+        <briefdescription>
+<para>Parameter t ∈ [0,1] along the great-circle edge a→b where it crosses the limb (dot = 0), or null when the edge does not cross (both endpoints on the same side). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeProjection.cs" line="82" column="26" bodyfile="EnigmaNG.App/Slices/Map/GlobeProjection.cs" bodystart="82" bodyend="92"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1ab59bd6c29002df432bd542d834036fb3" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_unit_vector" kindref="compound">UnitVector</ref></type>
+        <definition>static UnitVector ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.Slerp</definition>
+        <argsstring>(UnitVector a, UnitVector b, double t)</argsstring>
+        <name>Slerp</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.Slerp</qualifiedname>
+        <param>
+          <type><ref refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_unit_vector" kindref="compound">UnitVector</ref></type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type><ref refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_unit_vector" kindref="compound">UnitVector</ref></type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>t</declname>
+        </param>
+        <briefdescription>
+<para>Point on the unit sphere a fixed fraction of the way from <emphasis>a</emphasis>  to <emphasis>b</emphasis>  along the great circle (slerp), re-normalised. At the HorizonCrossingT parameter the result sits exactly on the limb. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeProjection.cs" line="97" column="30" bodyfile="EnigmaNG.App/Slices/Map/GlobeProjection.cs" bodystart="97" bodyend="104"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a30060bb08cfe11494a93142dc3bb3d5c" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double double Longitude</type>
+        <definition>static double double Longitude ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.RotateCentre</definition>
+        <argsstring>(double latitude, double longitude, double deltaLatitude, double deltaLongitude)</argsstring>
+        <name>RotateCentre</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.RotateCentre</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>latitude</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>longitude</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>deltaLatitude</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>deltaLongitude</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeProjection.cs" line="109" column="52" bodyfile="EnigmaNG.App/Slices/Map/GlobeProjection.cs" bodystart="109" bodyend="114"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Orthographic (&quot;globe&quot;) projection maths for the <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map" kindref="compound">Map</ref> slice&apos;s globe view mode — the Google-Earth-style companion to the equirectangular flat map. Pure static functions, no Avalonia dependencies, so the projection is unit-testable with golden lat/lon cases (see Tests\EnigmaNG.UI.Tests\MapGlobeTests.cs). </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Model: the Earth is a unit sphere; a location (lat, lon) maps to a 3D unit vector with the +Z axis through the North Pole. The globe camera is defined by its centre point (the sub-camera lat/lon); screen axes are the local East and North unit vectors at the centre. A point is visible when its vector has a non-negative dot product with the centre vector (the front hemisphere); the limb is the dot = 0 great circle.</para>
+<para>Pins and coastlines project through THIS class only — the same source data (WorldMapData rings, unprojected to lat/lon) feeds both, so pins land exactly on the geography, satisfying the owner&apos;s pin-accuracy requirement in both view modes. </para>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Slices/Map/GlobeProjection.cs" line="21" column="15" bodyfile="EnigmaNG.App/Slices/Map/GlobeProjection.cs" bodystart="22" bodyend="115"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a17c793b5eeb403abac90787dedd21909" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeProjection</scope><name>HorizonCrossingT</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a9d45511c0e11dee42e1b03e2270b4b79" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeProjection</scope><name>Latitude</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a4d7ccb71396c6cb07bb658635f0b3914" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeProjection</scope><name>LatLonToUnitVector</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a558d110789996a79965cdfaba32d364e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeProjection</scope><name>Project</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a1e4f746e90dc8cb81c882fa99bbff458" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeProjection</scope><name>ProjectedPoint</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a30060bb08cfe11494a93142dc3bb3d5c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeProjection</scope><name>RotateCentre</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1ab59bd6c29002df432bd542d834036fb3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeProjection</scope><name>Slerp</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

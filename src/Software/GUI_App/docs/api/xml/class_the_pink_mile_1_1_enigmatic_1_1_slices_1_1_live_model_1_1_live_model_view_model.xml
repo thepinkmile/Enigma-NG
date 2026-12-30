@@ -1,0 +1,436 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">ObservableObject</basecompoundref>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a95c289e8fea5a06f0d5bebada5648895" prot="private" static="no" mutable="no">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine" kindref="compound">LabMachine</ref></type>
+        <definition>LabMachine ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._machine</definition>
+        <argsstring></argsstring>
+        <name>_machine</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._machine</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="20" column="24" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a225a9982e3f24089acd029c3f4e3611b" prot="private" static="no" mutable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._plaintextLog</definition>
+        <argsstring></argsstring>
+        <name>_plaintextLog</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._plaintextLog</qualifiedname>
+        <initializer>= string.Empty</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="22" column="21" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a0a259895f9461a2e07e743444d7d0c7f" prot="private" static="no" mutable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._ciphertextLog</definition>
+        <argsstring></argsstring>
+        <name>_ciphertextLog</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._ciphertextLog</qualifiedname>
+        <initializer>= string.Empty</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="23" column="21" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a5d3250a09a74f51aae6a1ca4980d1383" prot="private" static="no" mutable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._litLamp</definition>
+        <argsstring></argsstring>
+        <name>_litLamp</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._litLamp</qualifiedname>
+        <initializer>= string.Empty</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="24" column="21" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1ad6e6aa4b398bc9203da03f9cfc3d244b" prot="private" static="no" mutable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._activeTrace</definition>
+        <argsstring></argsstring>
+        <name>_activeTrace</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._activeTrace</qualifiedname>
+        <initializer>= string.Empty</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="25" column="21" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a0d15b437540fa005a5dba36283f14529" prot="private" static="no" mutable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._rotorPositions</definition>
+        <argsstring></argsstring>
+        <name>_rotorPositions</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._rotorPositions</qualifiedname>
+        <initializer>= &quot;AAA&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="26" column="21" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a9eec0ad6ccf3e907f4b595fa9f0726f2" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._signalTraceOn</definition>
+        <argsstring></argsstring>
+        <name>_signalTraceOn</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._signalTraceOn</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="27" column="19" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a72958207f4934a81c732d867c8d9a406" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._isExploded</definition>
+        <argsstring></argsstring>
+        <name>_isExploded</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._isExploded</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="28" column="19" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a98a8fcfecfb802c621a88fe7cd3e466d" prot="private" static="no" mutable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._configurationName</definition>
+        <argsstring></argsstring>
+        <name>_configurationName</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel._configurationName</qualifiedname>
+        <initializer>= &quot;Enigma I — Wehrmacht (default)&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="29" column="21" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="29" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a7d75680fce9a054b5fdeada4e0d7e487" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; char &gt;</type>
+        <definition>IReadOnlyList&lt;char&gt; ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.Keys</definition>
+        <argsstring></argsstring>
+        <name>Keys</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.Keys</qualifiedname>
+        <initializer>= &quot;ABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;.ToCharArray()</initializer>
+        <briefdescription>
+<para>On-screen keyboard letters (A–Z). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="32" column="26" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="32" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1af383aded7bb3d54e53334c011d68d2a7" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine" kindref="compound">LabMachine</ref></type>
+        <definition>LabMachine ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.Machine</definition>
+        <argsstring></argsstring>
+        <name>Machine</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.Machine</qualifiedname>
+        <briefdescription>
+<para>The adapter-backed machine the 3D scene visualizes and the cipher runs on. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="35" column="23" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1aa7c95788e7f39609e6f4c769449030e6" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="yes" protectedsettable="no">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1ac3eef2e52eb7028908bd602bb2bd1e25" kindref="member">KeyStroke</ref>?</type>
+        <definition>KeyStroke? ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.LastStroke</definition>
+        <argsstring></argsstring>
+        <name>LastStroke</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.LastStroke</qualifiedname>
+        <briefdescription>
+<para>Most recent stroke in scene form (rotor windows before/after + nine-hop trace), or null before the first press / after a clear. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="39" column="22" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="39" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1ab799f7c94a01b072fdc2035bc044873b" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="yes" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.VisualizationSupported</definition>
+        <argsstring></argsstring>
+        <name>VisualizationSupported</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.VisualizationSupported</qualifiedname>
+        <initializer>= true</initializer>
+        <briefdescription>
+<para>False when the loaded configuration could not be mapped onto the 3D scene&apos;s three-rotor / single-reflector / plugboard shape; the scene then falls back to the standard Enigma I machine and the view should say so. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="46" column="17" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="46" bodyend="46"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a7bd37aacb993c673d61684007034eaf0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.LiveModelViewModel</definition>
+        <argsstring>()</argsstring>
+        <name>LiveModelViewModel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.LiveModelViewModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="48" column="12" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="48" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a516bae4c56c63f36da76010a4174d9c5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.PressKey</definition>
+        <argsstring>(char key)</argsstring>
+        <name>PressKey</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.PressKey</qualifiedname>
+        <param>
+          <type>char</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>Handles one key press: step the machine, run the signal, update the display. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="51" column="17" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="51" bodyend="64"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a27e21849e88cabb6efd9f3e48714b43c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.Clear</definition>
+        <argsstring>()</argsstring>
+        <name>Clear</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.Clear</qualifiedname>
+        <briefdescription>
+<para>Clears the logs and resets the rotors to AAA. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="67" column="17" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="67" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a051ee4ed9d14e256a40537b067391899" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.ToggleExploded</definition>
+        <argsstring>()</argsstring>
+        <name>ToggleExploded</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.ToggleExploded</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="78" column="17" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="78" bodyend="78"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1ace2647fcbdfd7b268933d51e7a5ca39b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.ToggleSignalTrace</definition>
+        <argsstring>()</argsstring>
+        <name>ToggleSignalTrace</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.ToggleSignalTrace</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="80" column="17" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="80" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1aaa9e1aac818db8384b3288bd9174e353" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.LoadConfiguration</definition>
+        <argsstring>(MachineDefinition definition)</argsstring>
+        <name>LoadConfiguration</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.LoadConfiguration</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref></type>
+          <declname>definition</declname>
+        </param>
+        <briefdescription>
+<para>Loads a pre-canned configuration (historical replica or custom Base64-64) as the active machine when it matches the 3D scene&apos;s shape — exactly three A–Z rotors, one reflector and at most one ten-pair plugboard — rebuilding the LabMachine from its MachineDefinition via the variant catalogue. <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations" kindref="compound">Configurations</ref> outside that shape (e.g. M4 with Greek wheels) fall back to the standard Enigma I machine and set VisualizationSupported to false. Stepping uses the classic carry rules. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="90" column="17" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="90" bodyend="107"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a568f82c125f0ccd53a46c2e9f8717062" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>? <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine" kindref="compound">LabMachine</ref></type>
+        <definition>static ? LabMachine ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.TryBuildMachine</definition>
+        <argsstring>(MachineDefinition definition)</argsstring>
+        <name>TryBuildMachine</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.TryBuildMachine</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref></type>
+          <declname>definition</declname>
+        </param>
+        <briefdescription>
+<para>Maps a definition onto the scene&apos;s machine when possible; null when the shape or the variant wiring data does not fit the three-rotor 3D visualization. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="113" column="31" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="113" bodyend="174"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1adea31658f92deaef5d4113c0a5221435" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>char</type>
+        <definition>static char ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.PositionToLetter</definition>
+        <argsstring>(int position)</argsstring>
+        <name>PositionToLetter</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.PositionToLetter</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>position</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="176" column="25" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="176" bodyend="176"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1aad23417e5d638db416bb626cf2630e45" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.FormatTrace</definition>
+        <argsstring>(KeyStroke stroke)</argsstring>
+        <name>FormatTrace</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.FormatTrace</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1ac3eef2e52eb7028908bd602bb2bd1e25" kindref="member">KeyStroke</ref></type>
+          <declname>stroke</declname>
+        </param>
+        <briefdescription>
+<para>Compact signal trace: stage abbreviations and letter transitions, forward then return. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="179" column="27" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="179" bodyend="192"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a38feb6e6d0b7a30ad4c6c526cb482183" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.Abbrev</definition>
+        <argsstring>(SignalStage stage, int rotor)</argsstring>
+        <name>Abbrev</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel.Abbrev</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1a7d6652075813db1727e85f557db000b6" kindref="member">SignalStage</ref></type>
+          <declname>stage</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>rotor</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="194" column="27" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="194" bodyend="200"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Live Model slice: an interactive Enigma simulator running on <computeroutput><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models" kindref="compound">ThePinkMile.Enigmatic.Models</ref></computeroutput> through the LabMachine visualization adapter, so the TinyFFR 3D scene and the software model never diverge. Key presses drive the adapter&apos;s MachineSimulator (stepping + signal path with trace), surfacing the lampboard output, the active signal trace and plaintext/ciphertext logs. The last stroke is exposed as LastStroke for the view to replay in the 3D scene. In No-Hardware mode this is the pure software model; in <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware" kindref="compound">Hardware</ref> mode the same screen will later mirror the physical machine&apos;s state (rotor positions fed from the device). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" line="18" column="14" bodyfile="EnigmaNG.App/Slices/LiveModel/LiveModelViewModel.cs" bodystart="19" bodyend="201"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1ad6e6aa4b398bc9203da03f9cfc3d244b" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>_activeTrace</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a0a259895f9461a2e07e743444d7d0c7f" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>_ciphertextLog</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a98a8fcfecfb802c621a88fe7cd3e466d" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>_configurationName</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a72958207f4934a81c732d867c8d9a406" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>_isExploded</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a5d3250a09a74f51aae6a1ca4980d1383" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>_litLamp</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a95c289e8fea5a06f0d5bebada5648895" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>_machine</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a225a9982e3f24089acd029c3f4e3611b" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>_plaintextLog</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a0d15b437540fa005a5dba36283f14529" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>_rotorPositions</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a9eec0ad6ccf3e907f4b595fa9f0726f2" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>_signalTraceOn</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a38feb6e6d0b7a30ad4c6c526cb482183" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>Abbrev</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a27e21849e88cabb6efd9f3e48714b43c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>Clear</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1aad23417e5d638db416bb626cf2630e45" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>FormatTrace</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a7d75680fce9a054b5fdeada4e0d7e487" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>Keys</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1aa7c95788e7f39609e6f4c769449030e6" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>LastStroke</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a7bd37aacb993c673d61684007034eaf0" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>LiveModelViewModel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1aaa9e1aac818db8384b3288bd9174e353" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>LoadConfiguration</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1af383aded7bb3d54e53334c011d68d2a7" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>Machine</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1adea31658f92deaef5d4113c0a5221435" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>PositionToLetter</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a516bae4c56c63f36da76010a4174d9c5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>PressKey</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a051ee4ed9d14e256a40537b067391899" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>ToggleExploded</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1ace2647fcbdfd7b268933d51e7a5ca39b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>ToggleSignalTrace</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1a568f82c125f0ccd53a46c2e9f8717062" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>TryBuildMachine</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model_1ab799f7c94a01b072fdc2035bc044873b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</scope><name>VisualizationSupported</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

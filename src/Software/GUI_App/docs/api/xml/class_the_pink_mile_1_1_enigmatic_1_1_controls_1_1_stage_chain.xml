@@ -1,0 +1,292 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Controls::StageChain</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">Control</basecompoundref>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a8d66abc871e3b2e3573b8dde22d33017" prot="private" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double ThePinkMile.Enigmatic.Controls.StageChain.ChipHeight</definition>
+        <argsstring></argsstring>
+        <name>ChipHeight</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.StageChain.ChipHeight</qualifiedname>
+        <initializer>= 34</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/StageChain.cs" line="18" column="26" bodyfile="EnigmaNG.App/Controls/StageChain.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1ab3661a89c05af3055fb12a0e61cfb1d6" prot="private" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double ThePinkMile.Enigmatic.Controls.StageChain.ChipGap</definition>
+        <argsstring></argsstring>
+        <name>ChipGap</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.StageChain.ChipGap</qualifiedname>
+        <initializer>= 26</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/StageChain.cs" line="19" column="26" bodyfile="EnigmaNG.App/Controls/StageChain.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a4a80c5697166e3f68bb71e9bc9c33813" prot="private" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double ThePinkMile.Enigmatic.Controls.StageChain.ChipPadding</definition>
+        <argsstring></argsstring>
+        <name>ChipPadding</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.StageChain.ChipPadding</qualifiedname>
+        <initializer>= 12</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/StageChain.cs" line="20" column="26" bodyfile="EnigmaNG.App/Controls/StageChain.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a9e0f318693144dfe4022c4041447559f" prot="private" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double ThePinkMile.Enigmatic.Controls.StageChain.FontSize</definition>
+        <argsstring></argsstring>
+        <name>FontSize</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.StageChain.FontSize</qualifiedname>
+        <initializer>= 11</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/StageChain.cs" line="21" column="26" bodyfile="EnigmaNG.App/Controls/StageChain.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a616f644efc1ad0223c844bb97723e286" prot="public" static="yes" mutable="no">
+        <type>readonly StyledProperty&lt; IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition" kindref="compound">MachineStageDefinition</ref> &gt;?&gt;</type>
+        <definition>readonly StyledProperty&lt;IReadOnlyList&lt;MachineStageDefinition&gt;?&gt; ThePinkMile.Enigmatic.Controls.StageChain.StagesProperty</definition>
+        <argsstring></argsstring>
+        <name>StagesProperty</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.StageChain.StagesProperty</qualifiedname>
+        <initializer>                                                 =
+AvaloniaProperty.Register&lt;StageChain, IReadOnlyList&lt;<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition" kindref="compound">MachineStageDefinition</ref>&gt;?&gt;(nameof(Stages))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/StageChain.cs" line="23" column="43" bodyfile="EnigmaNG.App/Controls/StageChain.cs" bodystart="23" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a426a4654002385380457553ba1ef20ea" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition" kindref="compound">MachineStageDefinition</ref> &gt;?</type>
+        <definition>IReadOnlyList&lt;MachineStageDefinition&gt;? ThePinkMile.Enigmatic.Controls.StageChain.Stages</definition>
+        <argsstring></argsstring>
+        <name>Stages</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.StageChain.Stages</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/StageChain.cs" line="26" column="26" bodyfile="EnigmaNG.App/Controls/StageChain.cs" bodystart="27" bodyend="30"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a42efd490199c124147cabf5e32f2a8c9" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>static</type>
+        <definition>static ThePinkMile.Enigmatic.Controls.StageChain.StageChain</definition>
+        <argsstring>()</argsstring>
+        <name>StageChain</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.StageChain.StageChain</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/StageChain.cs" line="32" column="12" bodyfile="EnigmaNG.App/Controls/StageChain.cs" bodystart="32" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a68c4112330318a966f3f756301dd690b" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void ThePinkMile.Enigmatic.Controls.StageChain.DrawArrow</definition>
+        <argsstring>(DrawingContext context, double x, double y, double length)</argsstring>
+        <name>DrawArrow</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.StageChain.DrawArrow</qualifiedname>
+        <param>
+          <type>DrawingContext</type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>length</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/StageChain.cs" line="92" column="25" bodyfile="EnigmaNG.App/Controls/StageChain.cs" bodystart="92" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a8bf9bc3e4a67aef2b48df0ce15bc57dd" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string ThePinkMile.Enigmatic.Controls.StageChain.StageLabel</definition>
+        <argsstring>(MachineStageDefinition stage)</argsstring>
+        <name>StageLabel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.StageChain.StageLabel</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition" kindref="compound">MachineStageDefinition</ref></type>
+          <declname>stage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/StageChain.cs" line="108" column="27" bodyfile="EnigmaNG.App/Controls/StageChain.cs" bodystart="108" bodyend="109"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1ad69d6ba42d93b344e29770bb41877f5d" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IBrush</type>
+        <definition>static IBrush ThePinkMile.Enigmatic.Controls.StageChain.GetFill</definition>
+        <argsstring>(MachineStageDefinition stage, int rotorIndex)</argsstring>
+        <name>GetFill</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.StageChain.GetFill</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition" kindref="compound">MachineStageDefinition</ref></type>
+          <declname>stage</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>rotorIndex</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/StageChain.cs" line="111" column="27" bodyfile="EnigmaNG.App/Controls/StageChain.cs" bodystart="111" bodyend="119"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a9df5a12698ddc3880342d69517cb8b83" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>override Size</type>
+        <definition>override Size ThePinkMile.Enigmatic.Controls.StageChain.MeasureOverride</definition>
+        <argsstring>(Size availableSize)</argsstring>
+        <name>MeasureOverride</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.StageChain.MeasureOverride</qualifiedname>
+        <param>
+          <type>Size</type>
+          <declname>availableSize</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/StageChain.cs" line="38" column="29" bodyfile="EnigmaNG.App/Controls/StageChain.cs" bodystart="38" bodyend="54"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a522b93b8e4411241e9a30b99993d43be" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>override void</type>
+        <definition>override void ThePinkMile.Enigmatic.Controls.StageChain.Render</definition>
+        <argsstring>(DrawingContext context)</argsstring>
+        <name>Render</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.StageChain.Render</qualifiedname>
+        <param>
+          <type>DrawingContext</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/StageChain.cs" line="56" column="26" bodyfile="EnigmaNG.App/Controls/StageChain.cs" bodystart="56" bodyend="90"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a99c8f262a4a8cb4dffb75440bb807fb9" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Controls.StageChain.MeasureText</definition>
+        <argsstring>(string text)</argsstring>
+        <name>MeasureText</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.StageChain.MeasureText</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/StageChain.cs" line="121" column="20" bodyfile="EnigmaNG.App/Controls/StageChain.cs" bodystart="121" bodyend="130"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Horizontal visual chain of a machine&apos;s component pipeline: one rounded chip per stage (colour-coded by kind), connected by arrows — keyboard → plugboard → rotors → reflector → lampboard. Used by the Configurations slice to give each educational configuration a visual representation of its setup. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Control</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.StageChain</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>Control</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.StageChain</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Controls/StageChain.cs" line="16" column="7" bodyfile="EnigmaNG.App/Controls/StageChain.cs" bodystart="17" bodyend="131"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1ab3661a89c05af3055fb12a0e61cfb1d6" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::StageChain</scope><name>ChipGap</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a8d66abc871e3b2e3573b8dde22d33017" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::StageChain</scope><name>ChipHeight</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a4a80c5697166e3f68bb71e9bc9c33813" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::StageChain</scope><name>ChipPadding</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a68c4112330318a966f3f756301dd690b" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::StageChain</scope><name>DrawArrow</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a9e0f318693144dfe4022c4041447559f" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::StageChain</scope><name>FontSize</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1ad69d6ba42d93b344e29770bb41877f5d" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::StageChain</scope><name>GetFill</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a9df5a12698ddc3880342d69517cb8b83" prot="protected" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::StageChain</scope><name>MeasureOverride</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a99c8f262a4a8cb4dffb75440bb807fb9" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::StageChain</scope><name>MeasureText</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a522b93b8e4411241e9a30b99993d43be" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::StageChain</scope><name>Render</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a42efd490199c124147cabf5e32f2a8c9" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::StageChain</scope><name>StageChain</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a8bf9bc3e4a67aef2b48df0ce15bc57dd" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::StageChain</scope><name>StageLabel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a426a4654002385380457553ba1ef20ea" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::StageChain</scope><name>Stages</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a616f644efc1ad0223c844bb97723e286" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::StageChain</scope><name>StagesProperty</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

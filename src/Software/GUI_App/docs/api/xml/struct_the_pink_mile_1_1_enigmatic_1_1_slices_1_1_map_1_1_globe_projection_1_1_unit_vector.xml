@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_unit_vector" kind="struct" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Map::GlobeProjection::UnitVector</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_unit_vector_1a8702b91d8d1b0e925f059042c236a898" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.UnitVector.DotWith</definition>
+        <argsstring>(UnitVector other)</argsstring>
+        <name>DotWith</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.UnitVector.DotWith</qualifiedname>
+        <param>
+          <type><ref refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_unit_vector" kindref="compound">UnitVector</ref></type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Dot product with another unit vector (1 = same point, −1 = antipode). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeProjection.cs" line="30" column="23" bodyfile="EnigmaNG.App/Slices/Map/GlobeProjection.cs" bodystart="30" bodyend="30"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A point on the unit sphere (North Pole = +Z). </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>X</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Equatorial x (0° lon, 0° lat → 1).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Y</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Equatorial y (0° lat, 90° lon → 1).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Z</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Polar component (North Pole → 1).</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Slices/Map/GlobeProjection.cs" line="27" column="27" bodyfile="EnigmaNG.App/Slices/Map/GlobeProjection.cs" bodystart="28" bodyend="31"/>
+    <listofallmembers>
+      <member refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_unit_vector_1a8702b91d8d1b0e925f059042c236a898" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeProjection::UnitVector</scope><name>DotWith</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

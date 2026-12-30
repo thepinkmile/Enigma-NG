@@ -1,0 +1,451 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">Control</basecompoundref>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ad9a52e1c15a18c5b146533397cae94cb" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.SphereShade</definition>
+        <argsstring></argsstring>
+        <name>SphereShade</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.SphereShade</qualifiedname>
+        <initializer>                                           = new RadialGradientBrush
+{
+    GradientStops =
+    {
+        new GradientStop(Color.Parse(&quot;#0E3A2C&quot;), 0),
+        new GradientStop(Color.Parse(&quot;#07271C&quot;), 0.7),
+        new GradientStop(Color.Parse(&quot;#04160F&quot;), 1),
+    },
+    Center = new RelativePoint(0.5, 0.5, RelativeUnit.Relative),
+    GradientOrigin = new RelativePoint(0.42, 0.36, RelativeUnit.Relative),
+    RadiusX = new RelativeScalar(0.65, RelativeUnit.Relative),
+    RadiusY = new RelativeScalar(0.65, RelativeUnit.Relative),
+}</initializer>
+        <briefdescription>
+<para>Ocean/sphere shading — radial gradient from a lit teal to near-black teal, readable against the #001A12 map panel and consistent with the flat-map palette. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="26" column="36" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="26" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ad8501732aac107341479f6edba59e1e3" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.LandFill</definition>
+        <argsstring></argsstring>
+        <name>LandFill</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.LandFill</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#14382B&quot;)</initializer>
+        <briefdescription>
+<para>Land fill — identical to the flat map layer so geography reads the same. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="41" column="36" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a1e8243291abd67b21fcf6c7303849361" prot="private" static="yes" mutable="no">
+        <type>readonly IPen</type>
+        <definition>readonly IPen ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.CoastPen</definition>
+        <argsstring></argsstring>
+        <name>CoastPen</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.CoastPen</qualifiedname>
+        <initializer>= new Pen(Brush.Parse(&quot;#2E6B52&quot;), 0.8)</initializer>
+        <briefdescription>
+<para>Coastline stroke — identical to the flat map layer. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="44" column="34" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a760927d86a1700354613f7a08ad66db1" prot="private" static="yes" mutable="no">
+        <type>readonly IPen</type>
+        <definition>readonly IPen ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.GraticulePen</definition>
+        <argsstring></argsstring>
+        <name>GraticulePen</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.GraticulePen</qualifiedname>
+        <initializer>= new Pen(Brush.Parse(&quot;#0F3227&quot;), 0.6)</initializer>
+        <briefdescription>
+<para>Faint graticule — identical to the flat map layer. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="47" column="34" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a513253a84f9b4b087d57055c6023cfda" prot="private" static="yes" mutable="no">
+        <type>readonly IPen</type>
+        <definition>readonly IPen ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.RimPen</definition>
+        <argsstring></argsstring>
+        <name>RimPen</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.RimPen</qualifiedname>
+        <initializer>= new Pen(Brush.Parse(&quot;#1D5540&quot;), 1.0)</initializer>
+        <briefdescription>
+<para>Sphere rim stroke, a touch brighter than the graticule. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="50" column="34" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ae5f82d2a89901a807b6c9ccb31669cac" prot="private" static="yes" mutable="no">
+        <type>readonly Lazy&lt; IReadOnlyList&lt; double[][]&gt; &gt;</type>
+        <definition>readonly Lazy&lt;IReadOnlyList&lt;double[][]&gt; &gt; ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.LandmassLatLon</definition>
+        <argsstring></argsstring>
+        <name>LandmassLatLon</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.LandmassLatLon</qualifiedname>
+        <initializer>= new(ConvertRings)</initializer>
+        <briefdescription>
+<para>One landmass: interleaved lat/lon degrees per sub-ring, converted once from the embedded equirectangular pixel rings (the single source of geography data). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="54" column="34" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="54" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1aa274185b9395bbf5762df6c7a48f4a2a" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Slices.Map.GlobeLayer._centreLatitude</definition>
+        <argsstring></argsstring>
+        <name>_centreLatitude</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer._centreLatitude</qualifiedname>
+        <initializer>= 47.5</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="56" column="20" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1aafbd1687c7daa6fb6d672e4dd263aea2" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Slices.Map.GlobeLayer._centreLongitude</definition>
+        <argsstring></argsstring>
+        <name>_centreLongitude</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer._centreLongitude</qualifiedname>
+        <initializer>= 15</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="57" column="20" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a0cc934f1854b3e5463e29b14123c8639" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Slices.Map.GlobeLayer._zoom</definition>
+        <argsstring></argsstring>
+        <name>_zoom</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer._zoom</qualifiedname>
+        <initializer>= 1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="58" column="20" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="58" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a74943d7f15f8076c1b944c7e7513c2b1" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.CentreLatitude</definition>
+        <argsstring></argsstring>
+        <name>CentreLatitude</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.CentreLatitude</qualifiedname>
+        <briefdescription>
+<para>Sub-camera latitude (degrees, positive north). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="61" column="19" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="62" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1af5bbf63ebcaa4ab7efc00cc1338131bc" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.CentreLongitude</definition>
+        <argsstring></argsstring>
+        <name>CentreLongitude</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.CentreLongitude</qualifiedname>
+        <briefdescription>
+<para>Sub-camera longitude (degrees, positive east). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="68" column="19" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="69" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1aea7ddde24f33d11ee574452c7c627e0d" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.Zoom</definition>
+        <argsstring></argsstring>
+        <name>Zoom</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.Zoom</qualifiedname>
+        <briefdescription>
+<para>Disc radius multiplier over the fitted base radius (wheel zoom). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="75" column="19" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="76" bodyend="79"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a399a21d2c6f02980e3e5b6215166761c" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.SphereRadius</definition>
+        <argsstring></argsstring>
+        <name>SphereRadius</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.SphereRadius</qualifiedname>
+        <briefdescription>
+<para>Test/geometry hook: the sphere disc radius in pixels for the current bounds and zoom (0.46 of the shorter side, Google-Earth-style fit with margin). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="83" column="19" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="83" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a70c3da38fed08012a71285884e968ee8" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IReadOnlyList&lt; double[][]&gt;</type>
+        <definition>static IReadOnlyList&lt; double[][]&gt; ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.ConvertRings</definition>
+        <argsstring>()</argsstring>
+        <name>ConvertRings</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.ConvertRings</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="85" column="34" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="85" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ae0677fecfd83d32c38c207a33fbcafa6" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.AppendClippedRing</definition>
+        <argsstring>(StreamGeometryContext ctx, GlobeProjection.OrthographicCamera camera, double[] latLon, double centreX, double centreY, double radius)</argsstring>
+        <name>AppendClippedRing</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.AppendClippedRing</qualifiedname>
+        <param>
+          <type>StreamGeometryContext</type>
+          <declname>ctx</declname>
+        </param>
+        <param>
+          <type><ref refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_orthographic_camera" kindref="compound">GlobeProjection.OrthographicCamera</ref></type>
+          <declname>camera</declname>
+        </param>
+        <param>
+          <type>double[]</type>
+          <declname>latLon</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>centreX</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>centreY</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>radius</declname>
+        </param>
+        <briefdescription>
+<para>Projects one coastline sub-ring, clipping edges that cross the limb onto it (slerp to the horizon crossing), and emits a closed figure. Rings that fall entirely on the far side emit nothing. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="173" column="25" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="173" bodyend="214"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a9f21a7e05a86b9c8b3004e8c6da89d33" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.AppendClippedPath</definition>
+        <argsstring>(StreamGeometryContext ctx, GlobeProjection.OrthographicCamera camera, IReadOnlyList&lt;(double Latitude, double Longitude)&gt; path, double centreX, double centreY, double radius)</argsstring>
+        <name>AppendClippedPath</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.AppendClippedPath</qualifiedname>
+        <param>
+          <type>StreamGeometryContext</type>
+          <declname>ctx</declname>
+        </param>
+        <param>
+          <type><ref refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_orthographic_camera" kindref="compound">GlobeProjection.OrthographicCamera</ref></type>
+          <declname>camera</declname>
+        </param>
+        <param>
+          <type>IReadOnlyList&lt;(double Latitude, double Longitude)&gt;</type>
+          <declname>path</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>centreX</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>centreY</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>radius</declname>
+        </param>
+        <briefdescription>
+<para>Projects a sampled path (graticule line), splitting into stroked figures at the limb; hidden runs simply produce no figures. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="218" column="25" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="218" bodyend="247"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ae654291733f16db5c28d729bfa46d5ce" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IReadOnlyList&lt;(double Latitude, double Longitude)&gt;</type>
+        <definition>static IReadOnlyList&lt;(double Latitude, double Longitude)&gt; ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.SamplePath</definition>
+        <argsstring>(Func&lt; double,(double Latitude, double Longitude)&gt; at, double from, double to, double step)</argsstring>
+        <name>SamplePath</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.SamplePath</qualifiedname>
+        <param>
+          <type>Func&lt; double,(double Latitude, double Longitude)&gt;</type>
+          <declname>at</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>to</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>step</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="249" column="34" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="249" bodyend="259"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ac007b23bc6b18cbba9173d51f9e23397" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Point</type>
+        <definition>static Point ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.ToScreen</definition>
+        <argsstring>(GlobeProjection.ProjectedPoint point, double centreX, double centreY, double radius)</argsstring>
+        <name>ToScreen</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.ToScreen</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a1e4f746e90dc8cb81c882fa99bbff458" kindref="member">GlobeProjection.ProjectedPoint</ref></type>
+          <declname>point</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>centreX</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>centreY</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>radius</declname>
+        </param>
+        <briefdescription>
+<para>Disc-relative projected point → screen pixels (screen y grows downwards, so the north-positive Y is inverted). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="263" column="26" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="263" bodyend="264"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ad51de1cd11ff4ca68662e4a0051e14a7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>override void</type>
+        <definition>override void ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.Render</definition>
+        <argsstring>(DrawingContext context)</argsstring>
+        <name>Render</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.Render</qualifiedname>
+        <param>
+          <type>DrawingContext</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="110" column="26" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="110" bodyend="168"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Globe view for the <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map" kindref="compound">Map</ref> slice: an orthographic projection of the SAME Natural Earth 110m landmass data as the equirectangular layer (WorldMapData) — the embedded pixel rings are unprojected to lat/lon once (cached) and re-projected through GlobeProjection on every frame, so coastlines and pins share one source of truth and pins land exactly on the geography in both view modes (owner requirement). </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Renders: a shaded sphere disc (radial gradient, dark-theme palette), the land polygons clipped to the visible hemisphere (edges crossing the limb are slerp-clipped onto it), and a faint 15° graticule. Land/limb geometry is rebuilt per Render call — cheap at Natural Earth 110m resolution (~100 landmasses) and keeps drag-rotation simple. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Control</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>Control</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="22" column="7" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="23" bodyend="265"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1aa274185b9395bbf5762df6c7a48f4a2a" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>_centreLatitude</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1aafbd1687c7daa6fb6d672e4dd263aea2" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>_centreLongitude</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a0cc934f1854b3e5463e29b14123c8639" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>_zoom</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a9f21a7e05a86b9c8b3004e8c6da89d33" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>AppendClippedPath</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ae0677fecfd83d32c38c207a33fbcafa6" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>AppendClippedRing</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a74943d7f15f8076c1b944c7e7513c2b1" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>CentreLatitude</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1af5bbf63ebcaa4ab7efc00cc1338131bc" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>CentreLongitude</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a1e8243291abd67b21fcf6c7303849361" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>CoastPen</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a70c3da38fed08012a71285884e968ee8" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>ConvertRings</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a760927d86a1700354613f7a08ad66db1" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>GraticulePen</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ad8501732aac107341479f6edba59e1e3" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>LandFill</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ae5f82d2a89901a807b6c9ccb31669cac" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>LandmassLatLon</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ad51de1cd11ff4ca68662e4a0051e14a7" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>Render</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a513253a84f9b4b087d57055c6023cfda" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>RimPen</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ae654291733f16db5c28d729bfa46d5ce" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>SamplePath</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a399a21d2c6f02980e3e5b6215166761c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>SphereRadius</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ad9a52e1c15a18c5b146533397cae94cb" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>SphereShade</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ac007b23bc6b18cbba9173d51f9e23397" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>ToScreen</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1aea7ddde24f33d11ee574452c7c627e0d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>Zoom</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

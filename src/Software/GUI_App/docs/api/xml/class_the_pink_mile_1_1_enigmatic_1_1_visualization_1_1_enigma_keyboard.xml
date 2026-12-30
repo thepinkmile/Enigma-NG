@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard" kind="class" language="C#" prot="package">
+    <compoundname>ThePinkMile::Enigmatic::Visualization::EnigmaKeyboard</compoundname>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard_1a4bcd6558d08a924cf6f96bae81a332bd" prot="public" static="yes" mutable="no">
+        <type>readonly string[]</type>
+        <definition>readonly string [] ThePinkMile.Enigmatic.Visualization.EnigmaKeyboard.Rows</definition>
+        <argsstring></argsstring>
+        <name>Rows</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.EnigmaKeyboard.Rows</qualifiedname>
+        <initializer>= [&quot;QWERTZUIO&quot;, &quot;ASDFGHJK&quot;, &quot;PYXCVBNML&quot;]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/EnigmaKeyboard.cs" line="5" column="35" bodyfile="EnigmaNG.App/Visualization/EnigmaKeyboard.cs" bodystart="5" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard_1a5484e6c6afc7f71b25c71657437883b5" prot="public" static="yes" mutable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Visualization.EnigmaKeyboard.Row</definition>
+        <argsstring></argsstring>
+        <name>Row</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.EnigmaKeyboard.Row</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/EnigmaKeyboard.cs" line="7" column="23" bodyfile="EnigmaNG.App/Visualization/EnigmaKeyboard.cs" bodystart="7" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard_1a2f46b13805300cc2e068abf3ae7b9bf3" prot="public" static="yes" mutable="no">
+        <type>readonly string[]</type>
+        <definition>readonly string [] ThePinkMile.Enigmatic.Visualization.EnigmaKeyboard.Glyphs</definition>
+        <argsstring></argsstring>
+        <name>Glyphs</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.EnigmaKeyboard.Glyphs</qualifiedname>
+        <initializer>                                     =
+[
+    &quot;04 20 44|12 32&quot;, &quot;00 04 34 43 32 02|32 41 30 00&quot;,
+    &quot;40 10 01 03 14 44&quot;, &quot;00 04 24 43 41 20 00&quot;, &quot;40 00 04 44|02 32&quot;,
+    &quot;04 00 40|02 32&quot;, &quot;40 10 01 03 14 44 42 22&quot;, &quot;00 04|40 44|02 42&quot;,
+    &quot;00 40|20 24|04 44&quot;, &quot;00 30 41 44|24 44&quot;, &quot;00 04|40 02 44&quot;,
+    &quot;00 04 44&quot;, &quot;04 00 22 40 44&quot;, &quot;04 00 44 40&quot;, &quot;10 30 41 43 34 14 03 01 10&quot;,
+    &quot;04 00 30 41 32 02&quot;, &quot;10 30 41 43 34 14 03 01 10|23 44&quot;,
+    &quot;04 00 30 41 32 02|22 44&quot;, &quot;40 10 01 12 32 43 34 04&quot;,
+    &quot;00 40|20 24&quot;, &quot;00 03 14 34 43 40&quot;, &quot;00 24 40&quot;, &quot;00 14 22 34 40&quot;,
+    &quot;00 44|40 04&quot;, &quot;00 22 40|22 24&quot;, &quot;00 40 04 44&quot;
+]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/EnigmaKeyboard.cs" line="25" column="35" bodyfile="EnigmaNG.App/Visualization/EnigmaKeyboard.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard_1ab8d20989154c9237b2f7923c463a50b2" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int int Column</type>
+        <definition>static int int Column ThePinkMile.Enigmatic.Visualization.EnigmaKeyboard.Layout</definition>
+        <argsstring>(int letter)</argsstring>
+        <name>Layout</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.EnigmaKeyboard.Layout</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>letter</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/EnigmaKeyboard.cs" line="7" column="38" bodyfile="EnigmaNG.App/Visualization/EnigmaKeyboard.cs" bodystart="7" bodyend="13"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard_1a9c7451c5aab75ae5a4c400b340ee3c0f" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>static float ThePinkMile.Enigmatic.Visualization.EnigmaKeyboard.Depression</definition>
+        <argsstring>(float progress)</argsstring>
+        <name>Depression</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.EnigmaKeyboard.Depression</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>progress</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/EnigmaKeyboard.cs" line="15" column="25" bodyfile="EnigmaNG.App/Visualization/EnigmaKeyboard.cs" bodystart="15" bodyend="22"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Visualization/EnigmaKeyboard.cs" line="3" column="17" bodyfile="EnigmaNG.App/Visualization/EnigmaKeyboard.cs" bodystart="4" bodyend="37"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard_1a9c7451c5aab75ae5a4c400b340ee3c0f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::EnigmaKeyboard</scope><name>Depression</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard_1a2f46b13805300cc2e068abf3ae7b9bf3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::EnigmaKeyboard</scope><name>Glyphs</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard_1ab8d20989154c9237b2f7923c463a50b2" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::EnigmaKeyboard</scope><name>Layout</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard_1a5484e6c6afc7f71b25c71657437883b5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::EnigmaKeyboard</scope><name>Row</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard_1a4bcd6558d08a924cf6f96bae81a332bd" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::EnigmaKeyboard</scope><name>Rows</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

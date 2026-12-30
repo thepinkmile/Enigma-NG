@@ -1,0 +1,246 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Topics::TopicsViewModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">ObservableObject</basecompoundref>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a72d7b109061fdbfb154ca897ec29ebaa" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc" kindref="compound">TopicDoc</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;TopicDoc&gt; ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.Topics</definition>
+        <argsstring></argsstring>
+        <name>Topics</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.Topics</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" line="28" column="26" bodyfile="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" bodystart="28" bodyend="28"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a15802d4130305fcebbac22164df9254f" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>Action&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_content_1a420011a1bfa9a4cdcb5e7803ed5acddd" kindref="member">TopicLink</ref> &gt;?</type>
+        <definition>Action&lt;TopicLink&gt;? ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.RelatedLinkActivation</definition>
+        <argsstring></argsstring>
+        <name>RelatedLinkActivation</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.RelatedLinkActivation</qualifiedname>
+        <briefdescription>
+<para><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_shell" kindref="compound">Shell</ref> hook: invoked when the user activates a related-link chip. The shell owns navigation (SliceId routing) and is expected to wire profile/topic navigation here; unresolved links are inert. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" line="40" column="19" bodyfile="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" bodystart="40" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a0da1688db5a7f854d8f36ef75ca40973" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1ac30c9a960030ba65a20869b2b6b136d8" kindref="member">ResolvedTopicLink</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;ResolvedTopicLink&gt; ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.ResolvedRelated</definition>
+        <argsstring></argsstring>
+        <name>ResolvedRelated</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.ResolvedRelated</qualifiedname>
+        <briefdescription>
+<para>Resolved deep-links for the selected topic (refreshed on selection). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" line="54" column="26" bodyfile="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" bodystart="55" bodyend="65"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a11ab68fec83ea2ea8c18f2fa2aac03f5" prot="private" static="no" mutable="no">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc" kindref="compound">TopicDoc</ref>?</type>
+        <definition>TopicDoc? ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel._selected</definition>
+        <argsstring></argsstring>
+        <name>_selected</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel._selected</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" line="31" column="22" bodyfile="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" bodystart="31" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1ae9dcbf57468304ae4f7e73e791cc7d75" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>partial void</type>
+        <definition>partial void ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.OnSelectedChanged</definition>
+        <argsstring>(TopicDoc? value)</argsstring>
+        <name>OnSelectedChanged</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.OnSelectedChanged</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc" kindref="compound">TopicDoc</ref>?</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" line="33" column="18" bodyfile="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" bodystart="33" bodyend="33"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1ae2a813222c4d60ab40335581fd0d7185" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1ac30c9a960030ba65a20869b2b6b136d8" kindref="member">ResolvedTopicLink</ref></type>
+        <definition>ResolvedTopicLink ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.Resolve</definition>
+        <argsstring>(TopicLink link)</argsstring>
+        <name>Resolve</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.Resolve</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_content_1a420011a1bfa9a4cdcb5e7803ed5acddd" kindref="member">TopicLink</ref></type>
+          <declname>link</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" line="70" column="31" bodyfile="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" bodystart="70" bodyend="91"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a214ed6eddbfff5c08140d08b61aade45" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.TopicsViewModel</definition>
+        <argsstring>()</argsstring>
+        <name>TopicsViewModel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.TopicsViewModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" line="42" column="12" bodyfile="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" bodystart="42" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a50b4cc054dd2ad2b251f268dabf8666e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.ActivateRelatedLink</definition>
+        <argsstring>(TopicLink link)</argsstring>
+        <name>ActivateRelatedLink</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.ActivateRelatedLink</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_content_1a420011a1bfa9a4cdcb5e7803ed5acddd" kindref="member">TopicLink</ref></type>
+          <declname>link</declname>
+        </param>
+        <briefdescription>
+<para>Raised when a related-link chip is clicked (the view forwards it). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" line="68" column="17" bodyfile="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" bodystart="68" bodyend="68"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="package-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a118299f579323115fc57b8dbaa5da271" prot="package" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.TopicsViewModel</definition>
+        <argsstring>(IReadOnlyList&lt; TopicDoc &gt; topics)</argsstring>
+        <name>TopicsViewModel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.TopicsViewModel</qualifiedname>
+        <param>
+          <type>IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc" kindref="compound">TopicDoc</ref> &gt;</type>
+          <declname>topics</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" line="47" column="14" bodyfile="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" bodystart="47" bodyend="51"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a3f572702fc949473da89d6b8de6e4b05" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>? string</type>
+        <definition>static ? string ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.ResolveTimelineEvent</definition>
+        <argsstring>(TopicLink link)</argsstring>
+        <name>ResolveTimelineEvent</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.ResolveTimelineEvent</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_content_1a420011a1bfa9a4cdcb5e7803ed5acddd" kindref="member">TopicLink</ref></type>
+          <declname>link</declname>
+        </param>
+        <briefdescription>
+<para><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline" kindref="compound">Timeline</ref> events carry no slugs, so a timeline deep-link resolves by the year embedded in the link slug plus label-token overlap with event titles; only an unambiguous single match resolves (honest over speculative). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" line="96" column="27" bodyfile="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" bodystart="96" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a080ce97d54a5cab5b6ab97a3a4e2bd21" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.IdEquals</definition>
+        <argsstring>(string left, string right)</argsstring>
+        <name>IdEquals</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel.IdEquals</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>left</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>right</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" line="122" column="25" bodyfile="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" bodystart="122" bodyend="123"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Educational <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics" kindref="compound">Topics</ref> (&quot;Learn&quot;) slice: the six prepared topic studies from the <computeroutput>src\Data\topics</computeroutput> content library (embedded via Content/topics.json and <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_library" kindref="compound">TopicLibrary</ref>), rendered as reading cards with metadata, sections, sources and deep-links to the <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles" kindref="compound">Profiles</ref> / <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations" kindref="compound">Configurations</ref> / <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline" kindref="compound">Timeline</ref> content where it exists. Navigation wiring lives in the shell (a rail item + slice registration); this VM exposes RelatedLinkActivation for the shell to hook once wired. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Topics.TopicsViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" line="26" column="14" bodyfile="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" bodystart="27" bodyend="124"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a11ab68fec83ea2ea8c18f2fa2aac03f5" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Topics::TopicsViewModel</scope><name>_selected</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a50b4cc054dd2ad2b251f268dabf8666e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Topics::TopicsViewModel</scope><name>ActivateRelatedLink</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a080ce97d54a5cab5b6ab97a3a4e2bd21" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Topics::TopicsViewModel</scope><name>IdEquals</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1ae9dcbf57468304ae4f7e73e791cc7d75" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Topics::TopicsViewModel</scope><name>OnSelectedChanged</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a15802d4130305fcebbac22164df9254f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Topics::TopicsViewModel</scope><name>RelatedLinkActivation</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1ae2a813222c4d60ab40335581fd0d7185" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Topics::TopicsViewModel</scope><name>Resolve</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a0da1688db5a7f854d8f36ef75ca40973" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Topics::TopicsViewModel</scope><name>ResolvedRelated</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a3f572702fc949473da89d6b8de6e4b05" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Topics::TopicsViewModel</scope><name>ResolveTimelineEvent</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a72d7b109061fdbfb154ca897ec29ebaa" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Topics::TopicsViewModel</scope><name>Topics</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a214ed6eddbfff5c08140d08b61aade45" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Topics::TopicsViewModel</scope><name>TopicsViewModel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a118299f579323115fc57b8dbaa5da271" prot="package" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Topics::TopicsViewModel</scope><name>TopicsViewModel</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

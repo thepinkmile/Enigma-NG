@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_string_to_bool_converter" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Controls::StringToBoolConverter</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IValueConverter</basecompoundref>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_string_to_bool_converter_1a7d57a85da46f4463833d9d06ee6f56e4" prot="public" static="yes" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_string_to_bool_converter" kindref="compound">StringToBoolConverter</ref></type>
+        <definition>readonly StringToBoolConverter ThePinkMile.Enigmatic.Controls.StringToBoolConverter.Instance</definition>
+        <argsstring></argsstring>
+        <name>Instance</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.StringToBoolConverter.Instance</qualifiedname>
+        <initializer>= new()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/StringToBoolConverter.cs" line="13" column="50" bodyfile="EnigmaNG.App/Controls/StringToBoolConverter.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_string_to_bool_converter_1a2ce417c10a618cd35f3ae2ceef5f7ca0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>object</type>
+        <definition>object ThePinkMile.Enigmatic.Controls.StringToBoolConverter.Convert</definition>
+        <argsstring>(object? value, Type targetType, object? parameter, CultureInfo culture)</argsstring>
+        <name>Convert</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.StringToBoolConverter.Convert</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>Type</type>
+          <declname>targetType</declname>
+        </param>
+        <param>
+          <type>object?</type>
+          <declname>parameter</declname>
+        </param>
+        <param>
+          <type>CultureInfo</type>
+          <declname>culture</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/StringToBoolConverter.cs" line="15" column="19" bodyfile="EnigmaNG.App/Controls/StringToBoolConverter.cs" bodystart="15" bodyend="16"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_string_to_bool_converter_1a8258c90c670090de3e7254169b055b37" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>object?</type>
+        <definition>object? ThePinkMile.Enigmatic.Controls.StringToBoolConverter.ConvertBack</definition>
+        <argsstring>(object? value, Type targetType, object? parameter, CultureInfo culture)</argsstring>
+        <name>ConvertBack</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.StringToBoolConverter.ConvertBack</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>Type</type>
+          <declname>targetType</declname>
+        </param>
+        <param>
+          <type>object?</type>
+          <declname>parameter</declname>
+        </param>
+        <param>
+          <type>CultureInfo</type>
+          <declname>culture</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/StringToBoolConverter.cs" line="18" column="19" bodyfile="EnigmaNG.App/Controls/StringToBoolConverter.cs" bodystart="18" bodyend="19"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Converts a string to a bool: true when the value is a non-null, non-blank string. Used to show/hide optional image blocks (e.g. a location with no place photo). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>IValueConverter</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.StringToBoolConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_string_to_bool_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>IValueConverter</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.StringToBoolConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_string_to_bool_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>Instance</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>ThePinkMile.Enigmatic.Controls.StringToBoolConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_string_to_bool_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>Instance</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Controls/StringToBoolConverter.cs" line="11" column="7" bodyfile="EnigmaNG.App/Controls/StringToBoolConverter.cs" bodystart="12" bodyend="20"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_string_to_bool_converter_1a2ce417c10a618cd35f3ae2ceef5f7ca0" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::StringToBoolConverter</scope><name>Convert</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_string_to_bool_converter_1a8258c90c670090de3e7254169b055b37" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::StringToBoolConverter</scope><name>ConvertBack</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_string_to_bool_converter_1a7d57a85da46f4463833d9d06ee6f56e4" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::StringToBoolConverter</scope><name>Instance</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

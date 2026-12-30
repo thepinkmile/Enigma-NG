@@ -1,0 +1,955 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Map::MapView</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">UserControl</basecompoundref>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a502e482a749fd7c799dacbbba57c9d76" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Slices.Map.MapView.SelectedFill</definition>
+        <argsstring></argsstring>
+        <name>SelectedFill</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.SelectedFill</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#FFB300&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="25" column="36" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a24f883a29ce546cfafbc808ce41b8441" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Slices.Map.MapView.SelectedStroke</definition>
+        <argsstring></argsstring>
+        <name>SelectedStroke</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.SelectedStroke</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#E65100&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="26" column="36" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1abc284953ce554d0651274cdb5ee055b6" prot="private" static="yes" mutable="no">
+        <type>IBrush</type>
+        <definition>IBrush ThePinkMile.Enigmatic.Slices.Map.MapView.Fill</definition>
+        <argsstring></argsstring>
+        <name>Fill</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.Fill</qualifiedname>
+        <briefdescription>
+<para>Pin fill/stroke per theatre (wireframe 06 legend colours). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="29" column="27" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a472c7d53094ca7494a8c15cc8b8ee7a0" prot="private" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double ThePinkMile.Enigmatic.Slices.Map.MapView.ZoomStep</definition>
+        <argsstring></argsstring>
+        <name>ZoomStep</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.ZoomStep</qualifiedname>
+        <initializer>= 1.15</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="37" column="26" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a9eea834ddeb3b8ee490b7a247d7d05ed" prot="private" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double ThePinkMile.Enigmatic.Slices.Map.MapView.ClusterRadius</definition>
+        <argsstring></argsstring>
+        <name>ClusterRadius</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.ClusterRadius</qualifiedname>
+        <initializer>= 56</initializer>
+        <briefdescription>
+<para>Screen-space merge radius: locations whose projected positions fall within this many pixels of a cluster centroid share one cluster marker at the current zoom. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="41" column="26" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="41" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a91329931b754c4ce103b6bed4810a33c" prot="private" static="no" mutable="no">
+        <type>readonly ScaleTransform</type>
+        <definition>readonly ScaleTransform ThePinkMile.Enigmatic.Slices.Map.MapView._scale</definition>
+        <argsstring></argsstring>
+        <name>_scale</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView._scale</qualifiedname>
+        <initializer>= new(1, 1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="43" column="37" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a699826b7081c2e22b6df527e1b740857" prot="private" static="no" mutable="no">
+        <type>readonly TranslateTransform</type>
+        <definition>readonly TranslateTransform ThePinkMile.Enigmatic.Slices.Map.MapView._translate</definition>
+        <argsstring></argsstring>
+        <name>_translate</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView._translate</qualifiedname>
+        <initializer>= new()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="44" column="41" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a720aad3b07d0b752e4ab1a6cf4befa62" prot="private" static="no" mutable="no">
+        <type>readonly Canvas</type>
+        <definition>readonly Canvas ThePinkMile.Enigmatic.Slices.Map.MapView._pinOverlay</definition>
+        <argsstring></argsstring>
+        <name>_pinOverlay</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView._pinOverlay</qualifiedname>
+        <initializer>= new()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="45" column="29" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a8bdf39105151bca5c1f31757a0cec56f" prot="private" static="no" mutable="no">
+        <type>readonly List&lt; PinEntry &gt;</type>
+        <definition>readonly List&lt;PinEntry&gt; ThePinkMile.Enigmatic.Slices.Map.MapView._pins</definition>
+        <argsstring></argsstring>
+        <name>_pins</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView._pins</qualifiedname>
+        <initializer>= []</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="46" column="27" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a775529563e6574b17d9c99d6b11bf9f9" prot="private" static="no" mutable="no">
+        <type>readonly List&lt; ClusterEntry &gt;</type>
+        <definition>readonly List&lt;ClusterEntry&gt; ThePinkMile.Enigmatic.Slices.Map.MapView._clusters</definition>
+        <argsstring></argsstring>
+        <name>_clusters</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView._clusters</qualifiedname>
+        <initializer>= []</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="47" column="27" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1aea7aee508a167be28c6f5a7d1e45b7cb" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.Map.MapView._subscribed</definition>
+        <argsstring></argsstring>
+        <name>_subscribed</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView._subscribed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="49" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1ac3e1b0894b4247cb2e5a7ca5da7862ca" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.Map.MapView._panning</definition>
+        <argsstring></argsstring>
+        <name>_panning</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView._panning</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="50" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a68eeceb39046556242b9b2d710485f83" prot="private" static="no" mutable="no">
+        <type>Point</type>
+        <definition>Point ThePinkMile.Enigmatic.Slices.Map.MapView._panStart</definition>
+        <argsstring></argsstring>
+        <name>_panStart</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView._panStart</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="51" column="19" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1aea0539b1373353e40a5f5ff44df26881" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Slices.Map.MapView._minScale</definition>
+        <argsstring></argsstring>
+        <name>_minScale</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView._minScale</qualifiedname>
+        <initializer>= 0.1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="52" column="20" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a92374f29917f8e5f2d7ba423728d7768" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Slices.Map.MapView._maxScale</definition>
+        <argsstring></argsstring>
+        <name>_maxScale</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView._maxScale</qualifiedname>
+        <initializer>= 20</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="53" column="20" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a8386175c97344ccb89398dbcaf85fdb7" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.Map.MapView._cameraReady</definition>
+        <argsstring></argsstring>
+        <name>_cameraReady</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView._cameraReady</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="54" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a5d987e061e6d581c2a9d4d1e3f04f52b" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Slices.Map.MapView._clusterScale</definition>
+        <argsstring></argsstring>
+        <name>_clusterScale</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView._clusterScale</qualifiedname>
+        <initializer>= double.NaN</initializer>
+        <briefdescription>
+<para>Scale at which the current markers were clustered; a different scale means markers must be rebuilt (clustering is a pure function of zoom, never of pan). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="58" column="20" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="58" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1ab9c9404f2294339737b99632fe52bf1b" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Slices.Map.MapView.PinCountForTest</definition>
+        <argsstring></argsstring>
+        <name>PinCountForTest</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.PinCountForTest</qualifiedname>
+        <briefdescription>
+<para>Test hook: number of individual pins currently placed on the overlay. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="70" column="16" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a03929d217ac537f9f63bdbada3ce74ff" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Slices.Map.MapView.ClusterCountForTest</definition>
+        <argsstring></argsstring>
+        <name>ClusterCountForTest</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.ClusterCountForTest</qualifiedname>
+        <briefdescription>
+<para>Test hook: number of cluster markers currently placed on the overlay. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="73" column="16" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a93550c695b5c66100e22601fa731a4d8" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Slices.Map.MapView.ClusteredMemberCountForTest</definition>
+        <argsstring></argsstring>
+        <name>ClusteredMemberCountForTest</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.ClusteredMemberCountForTest</qualifiedname>
+        <briefdescription>
+<para>Test hook: locations absorbed into cluster markers (pins + these equals the visible count). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="76" column="16" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="76" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a3ad58a324ffabc5e99f6ad1f3185c311" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IBrush IBrush Stroke</type>
+        <definition>static IBrush IBrush Stroke ThePinkMile.Enigmatic.Slices.Map.MapView.TheatreColors</definition>
+        <argsstring>(Theatre theatre)</argsstring>
+        <name>TheatreColors</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.TheatreColors</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a50f6d677e6f63611a65082c287fafd76" kindref="member">Theatre</ref></type>
+          <declname>theatre</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="29" column="46" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="29" bodyend="35"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a859555fd3924d01d6018128e8e734ec6" prot="private" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Slices.Map.MapView.PinEntry</definition>
+        <argsstring>(MachineLocation Location, Button Pin, TextBlock Name, TextBlock Count, Border? Glow)</argsstring>
+        <name>PinEntry</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.PinEntry</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a44bfca62581c0f7d6d696de6826d59c3" kindref="member">MachineLocation</ref></type>
+          <declname>Location</declname>
+        </param>
+        <param>
+          <type>Button</type>
+          <declname>Pin</declname>
+        </param>
+        <param>
+          <type>TextBlock</type>
+          <declname>Name</declname>
+        </param>
+        <param>
+          <type>TextBlock</type>
+          <declname>Count</declname>
+        </param>
+        <param>
+          <type>Border?</type>
+          <declname>Glow</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="60" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a09acb7f313552bb4a20daa1e714f140b" prot="private" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Slices.Map.MapView.ClusterEntry</definition>
+        <argsstring>(MapCluster Cluster, Button Badge)</argsstring>
+        <name>ClusterEntry</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.ClusterEntry</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1af7d8ed14356af4d9ef4669cd65abe09f" kindref="member">MapCluster</ref></type>
+          <declname>Cluster</declname>
+        </param>
+        <param>
+          <type>Button</type>
+          <declname>Badge</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="67" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1abde245846f8421dc637971df58a4f5cc" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.OnDataContextChanged</definition>
+        <argsstring>(object? sender, EventArgs e)</argsstring>
+        <name>OnDataContextChanged</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.OnDataContextChanged</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>EventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="100" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="100" bodyend="100"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1ab94682aa92aa748fa2d07966c77a7430" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.OnLoaded</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnLoaded</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.OnLoaded</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="102" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="102" bodyend="102"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a5c5556124fb7dffdc4080fbbf5aa6265" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.InitializeFromViewModel</definition>
+        <argsstring>()</argsstring>
+        <name>InitializeFromViewModel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.InitializeFromViewModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="104" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="104" bodyend="130"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a336cd17987010f89d8703b90a30cf43c" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.CentreOnSelected</definition>
+        <argsstring>()</argsstring>
+        <name>CentreOnSelected</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.CentreOnSelected</qualifiedname>
+        <briefdescription>
+<para>Recentres the camera on the selected pin, zooming in just far enough to break it out of any cluster it currently sits in, so list/pin selection always brings the individual pin into view. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="135" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="135" bodyend="154"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a6b3ba2a422ac9dbf427bc0beff26f0ad" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Slices.Map.MapView.SeparationScaleFor</definition>
+        <argsstring>(MachineLocation location)</argsstring>
+        <name>SeparationScaleFor</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.SeparationScaleFor</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a44bfca62581c0f7d6d696de6826d59c3" kindref="member">MachineLocation</ref></type>
+          <declname>location</declname>
+        </param>
+        <briefdescription>
+<para>Smallest camera scale at which <emphasis>location</emphasis>  is more than ClusterRadius screen pixels from every other visible location (i.e. renders as an individual pin rather than inside a cluster). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="159" column="20" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="159" bodyend="187"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1aff47fd807c40e73067d738e7ac8797f6" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.ZoomToCluster</definition>
+        <argsstring>(MapCluster cluster)</argsstring>
+        <name>ZoomToCluster</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.ZoomToCluster</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1af7d8ed14356af4d9ef4669cd65abe09f" kindref="member">MapCluster</ref></type>
+          <declname>cluster</declname>
+        </param>
+        <briefdescription>
+<para>Zooms into a cluster&apos;s region: centres the camera on the cluster centroid and raises the zoom until the members separate into individual pins. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="191" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="191" bodyend="223"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a25f850eecaf41e5927179147e17855d7" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.FitCameraIfNeeded</definition>
+        <argsstring>()</argsstring>
+        <name>FitCameraIfNeeded</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.FitCameraIfNeeded</qualifiedname>
+        <briefdescription>
+<para>Fits the European-theatre window (VM constants) to the viewport once. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="226" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="226" bodyend="253"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a6d34db0c7aa51536661cc4e12fc757f6" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.ApplyCamera</definition>
+        <argsstring>(double scale, double translationX, double translationY)</argsstring>
+        <name>ApplyCamera</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.ApplyCamera</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>scale</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>translationX</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>translationY</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="255" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="255" bodyend="271"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a4961c43d3ed48a94710b2341084da740" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.OnWheel</definition>
+        <argsstring>(object? sender, PointerWheelEventArgs e)</argsstring>
+        <name>OnWheel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.OnWheel</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>PointerWheelEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="273" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="273" bodyend="293"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1af3b9eda5d7c6287df59103c17a15ab96" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.OnPressed</definition>
+        <argsstring>(object? sender, PointerPressedEventArgs e)</argsstring>
+        <name>OnPressed</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.OnPressed</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>PointerPressedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="295" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="295" bodyend="306"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a7a13e3564f8b69beeeff99abebbaf39b" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.OnMoved</definition>
+        <argsstring>(object? sender, PointerEventArgs e)</argsstring>
+        <name>OnMoved</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.OnMoved</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>PointerEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="308" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="308" bodyend="318"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a8e513d0d32b9a2f89812cb113dd41b92" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.OnFilterAll</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnFilterAll</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.OnFilterAll</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="320" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="320" bodyend="320"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a4b3836f2db3fdf109fc574b31aa16b2a" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.OnFilterGerman</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnFilterGerman</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.OnFilterGerman</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="322" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="322" bodyend="322"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a5ac22bb5ca326cf2ea6e6b5f7f1f343a" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.OnFilterAsiaPacific</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnFilterAsiaPacific</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.OnFilterAsiaPacific</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="324" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="324" bodyend="324"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a3703e8f666e6ff09f665151d84d3e145" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.OnFilterAllied</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnFilterAllied</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.OnFilterAllied</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="326" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="326" bodyend="326"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a66af924b1ea02fa906fbdae1f1aec398" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.OnFilterOther</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnFilterOther</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.OnFilterOther</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="328" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="328" bodyend="328"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a52f787ce056ee94cdeaec94d4ad5aa15" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.SetFilter</definition>
+        <argsstring>(string filter)</argsstring>
+        <name>SetFilter</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.SetFilter</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>filter</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="330" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="330" bodyend="336"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1ae4383786d2eda21285ac7e54f629ca20" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.OnReleased</definition>
+        <argsstring>(object? sender, PointerReleasedEventArgs e)</argsstring>
+        <name>OnReleased</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.OnReleased</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>PointerReleasedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="338" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="338" bodyend="347"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a663dc508397e82a61aae0b41321b6554" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.BuildPins</definition>
+        <argsstring>()</argsstring>
+        <name>BuildPins</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.BuildPins</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="349" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="349" bodyend="377"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a06f6f5b02d2f4351417d20860dea100a" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.AddSinglePin</definition>
+        <argsstring>(MapViewModel vm, MachineLocation location)</argsstring>
+        <name>AddSinglePin</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.AddSinglePin</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_model" kindref="compound">MapViewModel</ref></type>
+          <declname>vm</declname>
+        </param>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a44bfca62581c0f7d6d696de6826d59c3" kindref="member">MachineLocation</ref></type>
+          <declname>location</declname>
+        </param>
+        <briefdescription>
+<para>Places the individual diamond pin + labels for a lone (unclustered) location. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="380" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="380" bodyend="432"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a365948c9f6284110583a03e8d5544d3d" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.AddClusterBadge</definition>
+        <argsstring>(MapViewModel vm, MapCluster cluster)</argsstring>
+        <name>AddClusterBadge</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.AddClusterBadge</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_model" kindref="compound">MapViewModel</ref></type>
+          <declname>vm</declname>
+        </param>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1af7d8ed14356af4d9ef4669cd65abe09f" kindref="member">MapCluster</ref></type>
+          <declname>cluster</declname>
+        </param>
+        <briefdescription>
+<para>Places the amber count badge for a merged cluster; clicking it zooms into the cluster region (centred, zoomed until the members separate). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="436" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="436" bodyend="463"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a397fe998b82c9c7be689183edab9eb70" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>TextBlock</type>
+        <definition>TextBlock ThePinkMile.Enigmatic.Slices.Map.MapView.AddLabel</definition>
+        <argsstring>(string text, IBrush foreground, double fontSize, bool bold=false)</argsstring>
+        <name>AddLabel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.AddLabel</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type>IBrush</type>
+          <declname>foreground</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>fontSize</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>bold</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="465" column="23" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="465" bodyend="481"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1adddf47a1513ecd61365923b2da30f533" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Map.MapView.UpdatePinPositions</definition>
+        <argsstring>()</argsstring>
+        <name>UpdatePinPositions</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.UpdatePinPositions</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="483" column="18" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="483" bodyend="520"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a6c0a304627436c8d70eab303b48e715a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Slices.Map.MapView.MapView</definition>
+        <argsstring>()</argsstring>
+        <name>MapView</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.MapView.MapView</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="78" column="12" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="78" bodyend="98"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Educational <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map" kindref="compound">Map</ref> slice view (wireframe 06), Google-maps style: a vector world base map (Natural Earth 110m coastlines, public domain — see WorldMapLayer) is drawn on a 2048×1024 equirectangular world layer with a scale+translate camera; scroll-wheel zooms around the cursor and press-drag pans. Theatre-coloured diamond pins (wireframe 06 legend) live in a screen-space overlay so they stay a constant size at any zoom, and are repositioned from the camera on every change — using the same projection as the coastline layer, so pins land exactly on the geography they represent. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Map.MapView</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>UserControl</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Map.MapView</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>UserControl</label>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Slices/Map/MapView.axaml.cs" line="23" column="15" bodyfile="EnigmaNG.App/Slices/Map/MapView.axaml.cs" bodystart="24" bodyend="521"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a8386175c97344ccb89398dbcaf85fdb7" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>_cameraReady</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a775529563e6574b17d9c99d6b11bf9f9" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>_clusters</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a5d987e061e6d581c2a9d4d1e3f04f52b" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>_clusterScale</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a92374f29917f8e5f2d7ba423728d7768" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>_maxScale</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1aea0539b1373353e40a5f5ff44df26881" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>_minScale</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1ac3e1b0894b4247cb2e5a7ca5da7862ca" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>_panning</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a68eeceb39046556242b9b2d710485f83" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>_panStart</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a720aad3b07d0b752e4ab1a6cf4befa62" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>_pinOverlay</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a8bdf39105151bca5c1f31757a0cec56f" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>_pins</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a91329931b754c4ce103b6bed4810a33c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>_scale</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1aea7aee508a167be28c6f5a7d1e45b7cb" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>_subscribed</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a699826b7081c2e22b6df527e1b740857" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>_translate</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a365948c9f6284110583a03e8d5544d3d" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>AddClusterBadge</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a397fe998b82c9c7be689183edab9eb70" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>AddLabel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a06f6f5b02d2f4351417d20860dea100a" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>AddSinglePin</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a6d34db0c7aa51536661cc4e12fc757f6" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>ApplyCamera</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a663dc508397e82a61aae0b41321b6554" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>BuildPins</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a336cd17987010f89d8703b90a30cf43c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>CentreOnSelected</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a03929d217ac537f9f63bdbada3ce74ff" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>ClusterCountForTest</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a93550c695b5c66100e22601fa731a4d8" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>ClusteredMemberCountForTest</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a09acb7f313552bb4a20daa1e714f140b" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>ClusterEntry</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a9eea834ddeb3b8ee490b7a247d7d05ed" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>ClusterRadius</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1abc284953ce554d0651274cdb5ee055b6" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>Fill</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a25f850eecaf41e5927179147e17855d7" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>FitCameraIfNeeded</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a5c5556124fb7dffdc4080fbbf5aa6265" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>InitializeFromViewModel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a6c0a304627436c8d70eab303b48e715a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>MapView</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1abde245846f8421dc637971df58a4f5cc" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>OnDataContextChanged</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a8e513d0d32b9a2f89812cb113dd41b92" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>OnFilterAll</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a3703e8f666e6ff09f665151d84d3e145" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>OnFilterAllied</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a5ac22bb5ca326cf2ea6e6b5f7f1f343a" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>OnFilterAsiaPacific</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a4b3836f2db3fdf109fc574b31aa16b2a" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>OnFilterGerman</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a66af924b1ea02fa906fbdae1f1aec398" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>OnFilterOther</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1ab94682aa92aa748fa2d07966c77a7430" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>OnLoaded</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a7a13e3564f8b69beeeff99abebbaf39b" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>OnMoved</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1af3b9eda5d7c6287df59103c17a15ab96" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>OnPressed</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1ae4383786d2eda21285ac7e54f629ca20" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>OnReleased</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a4961c43d3ed48a94710b2341084da740" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>OnWheel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1ab9c9404f2294339737b99632fe52bf1b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>PinCountForTest</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a859555fd3924d01d6018128e8e734ec6" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>PinEntry</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a502e482a749fd7c799dacbbba57c9d76" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>SelectedFill</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a24f883a29ce546cfafbc808ce41b8441" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>SelectedStroke</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a6b3ba2a422ac9dbf427bc0beff26f0ad" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>SeparationScaleFor</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a52f787ce056ee94cdeaec94d4ad5aa15" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>SetFilter</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a3ad58a324ffabc5e99f6ad1f3185c311" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>TheatreColors</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1adddf47a1513ecd61365923b2da30f533" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>UpdatePinPositions</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a472c7d53094ca7494a8c15cc8b8ee7a0" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>ZoomStep</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1aff47fd807c40e73067d738e7ac8797f6" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::MapView</scope><name>ZoomToCluster</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

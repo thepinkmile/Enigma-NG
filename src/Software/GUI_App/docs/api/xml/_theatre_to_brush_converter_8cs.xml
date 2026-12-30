@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_theatre_to_brush_converter_8cs" kind="file" language="C#">
+    <compoundname>TheatreToBrushConverter.cs</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter" prot="public">ThePinkMile::Enigmatic::Slices::Map::TheatreToBrushConverter</innerclass>
+    <innernamespace refid="namespace_the_pink_mile">ThePinkMile</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic">ThePinkMile::Enigmatic</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices">ThePinkMile::Enigmatic::Slices</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map">ThePinkMile::Enigmatic::Slices::Map</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">using<sp/></highlight><highlight class="normal">System;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">System.Globalization;</highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Avalonia.Data.Converters;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Avalonia.Media;</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map" kindref="compound">ThePinkMile.Enigmatic.Slices.Map</ref>;</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">sealed</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter" kindref="compound">TheatreToBrushConverter</ref><sp/>:<sp/>IValueConverter</highlight></codeline>
+<codeline lineno="15"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>readonly<sp/><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter" kindref="compound">TheatreToBrushConverter</ref><sp/>Instance<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal">();</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>readonly<sp/>IBrush<sp/>German<sp/>=<sp/>Brush.Parse(</highlight><highlight class="stringliteral">&quot;#CF6679&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>readonly<sp/>IBrush<sp/>Allied<sp/>=<sp/>Brush.Parse(</highlight><highlight class="stringliteral">&quot;#64B5F6&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>readonly<sp/>IBrush<sp/>AsiaPacific<sp/>=<sp/>Brush.Parse(</highlight><highlight class="stringliteral">&quot;#FFB74D&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">private</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>readonly<sp/>IBrush<sp/>Other<sp/>=<sp/>Brush.Parse(</highlight><highlight class="stringliteral">&quot;#B0BEC5&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">object</highlight><highlight class="normal"><sp/>Convert(</highlight><highlight class="keywordtype">object</highlight><highlight class="normal">?<sp/>value,<sp/>Type<sp/>targetType,<sp/></highlight><highlight class="keywordtype">object</highlight><highlight class="normal">?<sp/>parameter,<sp/>CultureInfo<sp/>culture)<sp/>=&gt;</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>value<sp/>is<sp/><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a50f6d677e6f63611a65082c287fafd76" kindref="member">Theatre</ref><sp/>t<sp/>?<sp/>t<sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a50f6d677e6f63611a65082c287fafd76a86bc3115eb4e9873ac96904a4a68e19e" kindref="member">Theatre.German</ref><sp/>=&gt;<sp/><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a50f6d677e6f63611a65082c287fafd76a86bc3115eb4e9873ac96904a4a68e19e" kindref="member">German</ref>,</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a50f6d677e6f63611a65082c287fafd76a8203748083a197cf106296692d5ad64b" kindref="member">Theatre.AsiaPacific</ref><sp/>=&gt;<sp/>AsiaPacific,</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a50f6d677e6f63611a65082c287fafd76a1a09fa06b090db9a80320f6fbed8c4b1" kindref="member">Theatre.Allied</ref><sp/>=&gt;<sp/>Allied,</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_<sp/>=&gt;<sp/><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a50f6d677e6f63611a65082c287fafd76a6311ae17c1ee52b36e68aaf4ad066387" kindref="member">Other</ref>,</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/>:<sp/><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a50f6d677e6f63611a65082c287fafd76a6311ae17c1ee52b36e68aaf4ad066387" kindref="member">Other</ref>;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">object</highlight><highlight class="normal">?<sp/>ConvertBack(</highlight><highlight class="keywordtype">object</highlight><highlight class="normal">?<sp/>value,<sp/>Type<sp/>targetType,<sp/></highlight><highlight class="keywordtype">object</highlight><highlight class="normal">?<sp/>parameter,<sp/>CultureInfo<sp/>culture)<sp/>=&gt;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">throw</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>NotSupportedException();</highlight></codeline>
+<codeline lineno="34"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="EnigmaNG.App/Slices/Map/TheatreToBrushConverter.cs"/>
+  </compounddef>
+</doxygen>

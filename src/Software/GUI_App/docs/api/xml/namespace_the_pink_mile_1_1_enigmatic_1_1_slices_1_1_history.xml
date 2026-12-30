@@ -2,10 +2,181 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history" kind="namespace" language="C#">
     <compoundname>ThePinkMile::Enigmatic::Slices::History</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view" prot="public">ThePinkMile::Enigmatic::Slices::History::HistoryView</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_model" prot="public">ThePinkMile::Enigmatic::Slices::History::HistoryViewModel</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1a18015196fdf860fd6b966400e212aa6e" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Slices.History.RotorSpecRow</definition>
+        <argsstring>(string Name, string Wiring, string Turnover)</argsstring>
+        <name>RotorSpecRow</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.History.RotorSpecRow</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>Name</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>Wiring</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>Turnover</declname>
+        </param>
+        <briefdescription>
+<para>One row of the rotor/reflector specifications table. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Rotor or reflector name (e.g. &quot;Rotor I&quot;, &quot;UKW-B&quot;).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Output mapping A→Z as characters.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Turnover</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Turnover letter, &quot;—&quot; for fixed/no-notch stages, empty for reflectors.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/History/HistoryViewModel.cs" line="12" column="14" declfile="EnigmaNG.App/Slices/History/HistoryViewModel.cs" declline="12" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1afc1a66a51a06f85781491dfcb0414b89" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Slices.History.MachineDossier</definition>
+        <argsstring>(string Name, string Subtitle, string? Image, string ImageCaption, string ImageAttribution, IReadOnlyList&lt; string &gt; Description, IReadOnlyList&lt; string &gt; References, string DefinitionId)</argsstring>
+        <name>MachineDossier</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.History.MachineDossier</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>Name</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>Subtitle</declname>
+        </param>
+        <param>
+          <type>string?</type>
+          <declname>Image</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>ImageCaption</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>ImageAttribution</declname>
+        </param>
+        <param>
+          <type>IReadOnlyList&lt; string &gt;</type>
+          <declname>Description</declname>
+        </param>
+        <param>
+          <type>IReadOnlyList&lt; string &gt;</type>
+          <declname>References</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>DefinitionId</declname>
+        </param>
+        <briefdescription>
+<para>One machine dossier: the wireframe-02 content (title, period photograph, description, references) plus the catalog definition whose stages generate the specification table. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Dossier title.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Subtitle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Era / adoption line.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Image</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Embedded period photograph (Assets/Images), or null when the library has none.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ImageCaption</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Photo caption.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ImageAttribution</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Photo licence attribution.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Description</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Library-sourced prose paragraphs.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>References</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Further-reading lines.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>DefinitionId</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog" kindref="compound">ConfigurationCatalog</ref> definition providing the machine&apos;s stages.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+<para>Combo/list display text.</para>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/History/HistoryViewModel.cs" line="26" column="14" bodyfile="EnigmaNG.App/Slices/History/HistoryViewModel.cs" bodystart="26" bodyend="38"/>
+      </memberdef>
+    </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="GUI_App/App.axaml.cs" line="9" column="43"/>
+    <location file="EnigmaNG.App/Slices/History/HistoryView.axaml.cs" line="3" column="1"/>
   </compounddef>
 </doxygen>

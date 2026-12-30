@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_f109944091584b99c295a91f9f4e03ca" kind="dir">
+    <compoundname>EnigmaNG.App/Visualization</compoundname>
+    <innerfile refid="_enigma_keyboard_8cs">EnigmaKeyboard.cs</innerfile>
+    <innerfile refid="_lab_machine_8cs">LabMachine.cs</innerfile>
+    <innerfile refid="_machine_lettering_8cs">MachineLettering.cs</innerfile>
+    <innerfile refid="_machine_scene_8cs">MachineScene.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Visualization/"/>
+  </compounddef>
+</doxygen>

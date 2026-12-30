@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics" kind="namespace" language="C#">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Topics</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view" prot="public">ThePinkMile::Enigmatic::Slices::Topics::TopicsView</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model" prot="public">ThePinkMile::Enigmatic::Slices::Topics::TopicsViewModel</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1ac30c9a960030ba65a20869b2b6b136d8" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Slices.Topics.ResolvedTopicLink</definition>
+        <argsstring>(TopicLink Link, string? ResolvedLabel)</argsstring>
+        <name>ResolvedTopicLink</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Topics.ResolvedTopicLink</qualifiedname>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_content_1a420011a1bfa9a4cdcb5e7803ed5acddd" kindref="member">TopicLink</ref></type>
+          <declname>Link</declname>
+        </param>
+        <param>
+          <type>string?</type>
+          <declname>ResolvedLabel</declname>
+        </param>
+        <briefdescription>
+<para>A topic study cross-reference with its in-app resolution: when the link target maps to an existing profile / machine / topic / timeline event the chip shows the resolved label (&quot;Profile: Marian Rejewski&quot;); otherwise it stays a plain reference. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" line="12" column="14" bodyfile="EnigmaNG.App/Slices/Topics/TopicsViewModel.cs" bodystart="12" bodyend="16"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Slices/Topics/TopicsView.axaml.cs" line="4" column="1"/>
+  </compounddef>
+</doxygen>

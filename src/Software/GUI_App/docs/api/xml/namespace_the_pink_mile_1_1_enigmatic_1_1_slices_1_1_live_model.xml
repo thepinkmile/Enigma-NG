@@ -2,10 +2,13 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model" kind="namespace" language="C#">
     <compoundname>ThePinkMile::Enigmatic::Slices::LiveModel</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_exploded_hint_converter" prot="public">ThePinkMile::Enigmatic::Slices::LiveModel::ExplodedHintConverter</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view" prot="public">ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelView</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model" prot="public">ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel</innerclass>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="GUI_App/App.axaml.cs" line="10" column="45"/>
+    <location file="EnigmaNG.App/Slices/LiveModel/ExplodedHintConverter.cs" line="5" column="1"/>
   </compounddef>
 </doxygen>

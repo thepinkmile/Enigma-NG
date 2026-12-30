@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Controls::WorldMapLayer</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">Control</basecompoundref>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer_1a13b11c02b5489ed1d2a1b991aadd03ab" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Controls.WorldMapLayer.LandFill</definition>
+        <argsstring></argsstring>
+        <name>LandFill</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.WorldMapLayer.LandFill</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#14382B&quot;)</initializer>
+        <briefdescription>
+<para>Subtle land fill — light enough to read against the #001A12 map panel, dark enough to stay behind the alliance-coloured pins. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/WorldMapLayer.cs" line="21" column="36" bodyfile="EnigmaNG.App/Controls/WorldMapLayer.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer_1a91cbb37c769f1660985af431d9c1c6c1" prot="private" static="yes" mutable="no">
+        <type>readonly IPen</type>
+        <definition>readonly IPen ThePinkMile.Enigmatic.Controls.WorldMapLayer.CoastPen</definition>
+        <argsstring></argsstring>
+        <name>CoastPen</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.WorldMapLayer.CoastPen</qualifiedname>
+        <initializer>= new Pen(Brush.Parse(&quot;#2E6B52&quot;), 0.8)</initializer>
+        <briefdescription>
+<para>Coastline stroke, a step brighter than the land fill. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/WorldMapLayer.cs" line="24" column="34" bodyfile="EnigmaNG.App/Controls/WorldMapLayer.cs" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer_1a02eacb425698985baefbc5ea1fadc572" prot="private" static="yes" mutable="no">
+        <type>readonly IPen</type>
+        <definition>readonly IPen ThePinkMile.Enigmatic.Controls.WorldMapLayer.GraticulePen</definition>
+        <argsstring></argsstring>
+        <name>GraticulePen</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.WorldMapLayer.GraticulePen</qualifiedname>
+        <initializer>= new Pen(Brush.Parse(&quot;#0F3227&quot;), 0.6)</initializer>
+        <briefdescription>
+<para>Faint 15° graticule. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/WorldMapLayer.cs" line="27" column="34" bodyfile="EnigmaNG.App/Controls/WorldMapLayer.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer_1a2df3217624a7e75e893e0ca97505bb3a" prot="private" static="yes" mutable="no">
+        <type>readonly Lazy&lt; IReadOnlyList&lt; Geometry &gt; &gt;</type>
+        <definition>readonly Lazy&lt;IReadOnlyList&lt;Geometry&gt; &gt; ThePinkMile.Enigmatic.Controls.WorldMapLayer.Geometries</definition>
+        <argsstring></argsstring>
+        <name>Geometries</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.WorldMapLayer.Geometries</qualifiedname>
+        <initializer>= new(BuildGeometries)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/WorldMapLayer.cs" line="29" column="34" bodyfile="EnigmaNG.App/Controls/WorldMapLayer.cs" bodystart="29" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer_1a54c7108dc1727b4d95dba33591569ed1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Controls.WorldMapLayer.WorldMapLayer</definition>
+        <argsstring>()</argsstring>
+        <name>WorldMapLayer</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.WorldMapLayer.WorldMapLayer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/WorldMapLayer.cs" line="31" column="12" bodyfile="EnigmaNG.App/Controls/WorldMapLayer.cs" bodystart="31" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer_1a007d06e357501cfd7dbb77c3e9d41a3f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>override void</type>
+        <definition>override void ThePinkMile.Enigmatic.Controls.WorldMapLayer.Render</definition>
+        <argsstring>(DrawingContext context)</argsstring>
+        <name>Render</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.WorldMapLayer.Render</qualifiedname>
+        <param>
+          <type>DrawingContext</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/WorldMapLayer.cs" line="66" column="26" bodyfile="EnigmaNG.App/Controls/WorldMapLayer.cs" bodystart="66" bodyend="97"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer_1a5b6d313f757849e5af4df55cbcbd827a" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IReadOnlyList&lt; Geometry &gt;</type>
+        <definition>static IReadOnlyList&lt; Geometry &gt; ThePinkMile.Enigmatic.Controls.WorldMapLayer.BuildGeometries</definition>
+        <argsstring>()</argsstring>
+        <name>BuildGeometries</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.WorldMapLayer.BuildGeometries</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/WorldMapLayer.cs" line="38" column="34" bodyfile="EnigmaNG.App/Controls/WorldMapLayer.cs" bodystart="38" bodyend="64"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Vector world base map for the Map slice: draws the embedded public-domain Natural Earth 110m coastlines (WorldMapData) on a full-world equirectangular canvas (2048×1024) plus a faint 15° graticule. Land polygons use the same projection as the location pins (WorldMapData.ProjectX, WorldMapData.ProjectY), so pins land exactly on the geography they represent at any zoom or pan. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Control</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.WorldMapLayer</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>Control</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.WorldMapLayer</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Controls/WorldMapLayer.cs" line="17" column="7" bodyfile="EnigmaNG.App/Controls/WorldMapLayer.cs" bodystart="18" bodyend="98"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer_1a5b6d313f757849e5af4df55cbcbd827a" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::WorldMapLayer</scope><name>BuildGeometries</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer_1a91cbb37c769f1660985af431d9c1c6c1" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::WorldMapLayer</scope><name>CoastPen</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer_1a2df3217624a7e75e893e0ca97505bb3a" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::WorldMapLayer</scope><name>Geometries</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer_1a02eacb425698985baefbc5ea1fadc572" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::WorldMapLayer</scope><name>GraticulePen</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer_1a13b11c02b5489ed1d2a1b991aadd03ab" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::WorldMapLayer</scope><name>LandFill</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer_1a007d06e357501cfd7dbb77c3e9d41a3f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::WorldMapLayer</scope><name>Render</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer_1a54c7108dc1727b4d95dba33591569ed1" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::WorldMapLayer</scope><name>WorldMapLayer</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

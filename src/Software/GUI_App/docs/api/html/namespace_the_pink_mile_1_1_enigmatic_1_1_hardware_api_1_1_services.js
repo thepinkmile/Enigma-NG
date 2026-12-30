@@ -1,0 +1,5 @@
+var namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services =
+[
+    [ "IHardwareService", "interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service.html", "interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" ],
+    [ "SimulatedHardwareService", "class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service.html", "class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service" ]
+];

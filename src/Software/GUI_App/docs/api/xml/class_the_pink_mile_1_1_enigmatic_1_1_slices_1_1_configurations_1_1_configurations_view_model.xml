@@ -1,0 +1,302 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsViewModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">ObservableObject</basecompoundref>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a404d419ed3fe56026a835c5723517ff9" prot="private" static="yes" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry" kindref="compound">VariantRegistry</ref></type>
+        <definition>readonly VariantRegistry ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.s_registry</definition>
+        <argsstring></argsstring>
+        <name>s_registry</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.s_registry</qualifiedname>
+        <initializer>= <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a3675744588224efd73a53ec7ca7c7921" kindref="member">VariantRegistry.CreateWithBuiltIns</ref>()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" line="46" column="45" bodyfile="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" bodystart="46" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a4d9dbf8f6e9e6a6c585f422fdf82e01e" prot="private" static="no" mutable="no">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1a01804b49785f0599ac17ab79f44a9af7" kindref="member">MachineConfiguration</ref>?</type>
+        <definition>MachineConfiguration? ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel._selected</definition>
+        <argsstring></argsstring>
+        <name>_selected</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel._selected</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" line="49" column="35" bodyfile="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" bodystart="49" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1ab243fc571c6077cb2c96ed28c9f182b5" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1a01804b49785f0599ac17ab79f44a9af7" kindref="member">MachineConfiguration</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;MachineConfiguration&gt; ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.Configurations</definition>
+        <argsstring></argsstring>
+        <name>Configurations</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.Configurations</qualifiedname>
+        <initializer>= Build()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" line="51" column="26" bodyfile="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" bodystart="51" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1ae9182ed14ce55f96ad6aefe8a51a075f" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition" kindref="compound">MachineStageDefinition</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;MachineStageDefinition&gt; ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.SelectedStages</definition>
+        <argsstring></argsstring>
+        <name>SelectedStages</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.SelectedStages</qualifiedname>
+        <briefdescription>
+<para>Stage pipeline of the selected configuration (empty for descriptive-only entries). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" line="54" column="26" bodyfile="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a72b01c61a0c43aed6ddd870e9d78b5b0" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.HasStages</definition>
+        <argsstring></argsstring>
+        <name>HasStages</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.HasStages</qualifiedname>
+        <briefdescription>
+<para>True when the selected configuration has a loadable component pipeline. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" line="57" column="17" bodyfile="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" bodystart="57" bodyend="57"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a1560c60d97268384b2899cae7c40137a" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.CanSetCurrent</definition>
+        <argsstring></argsstring>
+        <name>CanSetCurrent</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.CanSetCurrent</qualifiedname>
+        <briefdescription>
+<para>True when the selected configuration can be set as the current machine configuration. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" line="60" column="17" bodyfile="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1ae7f5794b24f3f29a5acec046b9c6a2c4" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.HasPhoto</definition>
+        <argsstring></argsstring>
+        <name>HasPhoto</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.HasPhoto</qualifiedname>
+        <briefdescription>
+<para>True when the selected configuration has a period photograph to show. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" line="63" column="17" bodyfile="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a6853e9853ab4e823e8a1473ce88fb958" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a37bea804e0e253a58ca56fb049a28211" kindref="member">RotorSpecRow</ref> &gt;??</type>
+        <definition>IReadOnlyList&lt;RotorSpecRow&gt;?? ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.SelectedRotorSpecs</definition>
+        <argsstring></argsstring>
+        <name>SelectedRotorSpecs</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.SelectedRotorSpecs</qualifiedname>
+        <briefdescription>
+<para>Wireframe-08 rotor/reflector specification table: wiring ids plus turnover letters resolved from the owning variants (fixed rotors and plugboards annotated). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" line="67" column="26" bodyfile="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" bodystart="68" bodyend="129"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a5daa726feea8b3f0588196f902a29272" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>Action&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1a01804b49785f0599ac17ab79f44a9af7" kindref="member">MachineConfiguration</ref> &gt;?</type>
+        <definition>Action&lt;MachineConfiguration&gt;? ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.SetCurrentAction</definition>
+        <argsstring></argsstring>
+        <name>SetCurrentAction</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.SetCurrentAction</qualifiedname>
+        <briefdescription>
+<para>Set by the shell: hands the selected definition to the hardware <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration" kindref="compound">Configuration</ref> slice and navigates there (owner-specified handoff flow). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" line="133" column="19" bodyfile="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" bodystart="133" bodyend="133"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a37bea804e0e253a58ca56fb049a28211" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.RotorSpecRow</definition>
+        <argsstring>(string Component, string Wiring, string Turnover, string Notes)</argsstring>
+        <name>RotorSpecRow</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.RotorSpecRow</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>Component</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>Wiring</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>Turnover</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>Notes</declname>
+        </param>
+        <briefdescription>
+<para>One row of the wireframe-08 rotor/reflector specification table. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Component</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Stage label (e.g. &quot;Rotor I (slow)&quot;).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref> id (e.g. &quot;EVLPKUDJ...&quot; short id like &quot;I&quot;).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Turnover</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Turnover letter, or &quot;—&quot; for fixed/no-notch stages.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Notes</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Human-readable caveat (fixed rotor, override, plugboard cable count).</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" line="44" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a55e9309b6bb37de600f62e262fa659e8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.SetCurrentSelected</definition>
+        <argsstring>()</argsstring>
+        <name>SetCurrentSelected</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.SetCurrentSelected</qualifiedname>
+        <briefdescription>
+<para>Requests setting the selected configuration as current, if it has a pipeline. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" line="136" column="17" bodyfile="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" bodystart="136" bodyend="142"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1af4cbac317a960ee821347268a3062d7f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.ConfigurationsViewModel</definition>
+        <argsstring>()</argsstring>
+        <name>ConfigurationsViewModel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.ConfigurationsViewModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" line="144" column="12" bodyfile="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" bodystart="144" bodyend="144"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a37b1aa318842b1c911a8380a58e88626" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1a01804b49785f0599ac17ab79f44a9af7" kindref="member">MachineConfiguration</ref> &gt;</type>
+        <definition>static IReadOnlyList&lt; MachineConfiguration &gt; ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.Build</definition>
+        <argsstring>()</argsstring>
+        <name>Build</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel.Build</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" line="146" column="34" bodyfile="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" bodystart="146" bodyend="206"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Educational <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations" kindref="compound">Configurations</ref> slice (wireframe 08): the historical machines only, per owner directive. Machines with library-sourced wiring (Enigma I, M4, Abwehr G, Zählwerk A28, K Railway) show their full stage pipeline and offer &quot;Set as Current Configuration&quot;, which hands the definition to the hardware <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration" kindref="compound">Configuration</ref> slice ready to apply. The remaining library-documented machines (A/B, C, D, K, Swiss-K, KD, M3, T, Z, printing series, CCM) and the different-family machines (TypeX / SIGABA / NEMA) stay honestly labelled descriptive until their wirings are modelled. The owner&apos;s custom Base64-64 configurations live on the hardware <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration" kindref="compound">Configuration</ref> page&apos;s catalog selector. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" line="37" column="14" bodyfile="EnigmaNG.App/Slices/Configurations/ConfigurationsViewModel.cs" bodystart="38" bodyend="207"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a4d9dbf8f6e9e6a6c585f422fdf82e01e" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsViewModel</scope><name>_selected</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a37b1aa318842b1c911a8380a58e88626" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsViewModel</scope><name>Build</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a1560c60d97268384b2899cae7c40137a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsViewModel</scope><name>CanSetCurrent</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1ab243fc571c6077cb2c96ed28c9f182b5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsViewModel</scope><name>Configurations</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1af4cbac317a960ee821347268a3062d7f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsViewModel</scope><name>ConfigurationsViewModel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1ae7f5794b24f3f29a5acec046b9c6a2c4" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsViewModel</scope><name>HasPhoto</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a72b01c61a0c43aed6ddd870e9d78b5b0" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsViewModel</scope><name>HasStages</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a37bea804e0e253a58ca56fb049a28211" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsViewModel</scope><name>RotorSpecRow</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a404d419ed3fe56026a835c5723517ff9" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsViewModel</scope><name>s_registry</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a6853e9853ab4e823e8a1473ce88fb958" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsViewModel</scope><name>SelectedRotorSpecs</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1ae9182ed14ce55f96ad6aefe8a51a075f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsViewModel</scope><name>SelectedStages</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a5daa726feea8b3f0588196f902a29272" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsViewModel</scope><name>SetCurrentAction</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model_1a55e9309b6bb37de600f62e262fa659e8" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsViewModel</scope><name>SetCurrentSelected</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

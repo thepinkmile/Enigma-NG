@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_events_data" kind="class" language="C#" prot="package">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Timeline::TimelineEventsData</compoundname>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_events_data_1a1f780f03eab894286048e2bfe7a0194d" prot="public" static="yes" mutable="no">
+        <type>readonly IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a7b6f2dd1acc4e43bad07ea072373dddb" kindref="member">TimelineEvent</ref> &gt;</type>
+        <definition>readonly IReadOnlyList&lt;TimelineEvent&gt; ThePinkMile.Enigmatic.Slices.Timeline.TimelineEventsData.German</definition>
+        <argsstring></argsstring>
+        <name>German</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineEventsData.German</qualifiedname>
+        <initializer>                                            =
+[
+    new(1918, &quot;Scherbius patent&quot;, &quot;Arthur Scherbius files the founding Enigma patent (DE416219) on 23 February 1918 — a rotor-based electromechanical cipher device; his company later markets the commercial Enigma A and B across Europe.&quot;, Theater.German,
+        &quot;arthur-scherbius.jpg&quot;, &quot;Arthur Scherbius (pre-1930 portrait)&quot;, &quot;PD (Wikimedia Commons)&quot;),
+    new(1923, &quot;ChiMaAG founded&quot;, &quot;Chiffriermaschinen AG is founded on 9 July 1923 to build and sell the Enigma to businesses, banks and governments; the Swedish Kreuger empire becomes its largest customer.&quot;, Theater.German),
+    new(1925, &quot;Military adoption&quot;, &quot;German military services begin adopting modified Enigma machines with 28-contact rotors and thin reflectors; the 26-contact Wehrmacht standard follows in 1930.&quot;, Theater.German),
+    new(1926, &quot;Navy adopts Enigma&quot;, &quot;The German Navy fields the three-rotor Enigma C (1926) with the thin reflector; the Kriegsmarine&apos;s later M4 four-rotor development grows out of this machine.&quot;, Theater.German),
+    new(1930, &quot;Enigma I in service&quot;, &quot;The three-rotor Enigma I (Wehrmacht / Luftwaffe) becomes the standard German military cipher machine: rotors I–III, UKW-B reflector and plugboard, with daily key-sheet settings.&quot;, Theater.German,
+        &quot;enigma-i-Wehrmacht.jpg&quot;, &quot;Enigma I three-rotor machine, c. 1940&quot;, &quot;Alessandro Nassiri / Museo Nazionale Scienza e Tecnologia Leonardo da Vinci / CC BY-SA, via Wikimedia Commons&quot;),
+    new(1937, &quot;Enigma K commercial sales&quot;, &quot;The plugboard-less commercial Enigma K is sold to Austria, Spain, Italy, Sweden and Croatia; Dilly Knox and Mavis Lever break it in the Spanish Civil War on 24 April 1937.&quot;, Theater.German),
+    new(1942, &quot;Enigma M4 Kriegsmarine&quot;, &quot;The four-rotor M4 with the thin &apos;Greek wheel&apos; Beta enters U-boat service (blackout 1 February 1942); the ten-month Shark blackout prompts a massive Allied re-attack.&quot;, Theater.German,
+        &quot;enigma-m4-naval.jpg&quot;, &quot;Enigma M4 four-rotor machine with thin Greek wheel&quot;, &quot;Bundesarchiv / CC BY-SA, via Wikimedia Commons&quot;),
+    new(1944, &quot;Procedure tightening&quot;, &quot;German operators shrink the key space through procedural changes late in the war; the structural reflector weakness — no letter ever enciphers to itself — remains the crack the Allies exploit.&quot;, Theater.German,
+        &quot;enigma-plugboard-separate.jpg&quot;, &quot;Enigma Steckerbrett (plugboard), National Cryptologic Museum&quot;, &quot;CC0 (Wikimedia Commons)&quot;),
+]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineEvents.cs" line="10" column="42" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineEvents.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_events_data_1a9cf0b956e1c5b2bfa64adbe4d9651d7a" prot="public" static="yes" mutable="no">
+        <type>readonly IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a7b6f2dd1acc4e43bad07ea072373dddb" kindref="member">TimelineEvent</ref> &gt;</type>
+        <definition>readonly IReadOnlyList&lt;TimelineEvent&gt; ThePinkMile.Enigmatic.Slices.Timeline.TimelineEventsData.AsiaPacific</definition>
+        <argsstring></argsstring>
+        <name>AsiaPacific</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineEventsData.AsiaPacific</qualifiedname>
+        <initializer>                                                 =
+[
+    new(1941, &quot;Pacific War begins&quot;, &quot;Japanese diplomatic and naval cipher systems (the &apos;Fuji&apos; PURPLE machine, JNA-60 and the JN combined-fleet nets) see heavy wartime use across the Pacific theatre.&quot;, Theater.AsiaPacific),
+    new(1942, &quot;JNA-60 &apos;Carmine&apos;&quot;, &quot;The Japanese naval attaché machine carries inter-base and embassy traffic; Allied cryptanalysts read parts of the net after the war&apos;s turning point.&quot;, Theater.AsiaPacific),
+    new(1942, &quot;Midway / JN-25&quot;, &quot;Broken JN-25 fragments plus the &apos;AF&apos; water-shortage ruse confirm the target is Midway; Nimitz ambushes the Mobile Force (4–7 June 1942) and sinks four Japanese carriers.&quot;, Theater.AsiaPacific),
+    new(1943, &quot;US Navy cryptanalysis&quot;, &quot;Station Cast and the Fleet Radio Units read Japanese naval communications; the broken traffic shapes Pacific operations, including the April 1943 strike on Admiral Yamamoto.&quot;, Theater.AsiaPacific),
+    new(1945, &quot;Pacific closure&quot;, &quot;Broken Japanese diplomatic and naval communications contribute to the final blockade campaigns and the terms that close the war in the Pacific.&quot;, Theater.AsiaPacific),
+]</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineEvents.cs" line="26" column="42" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineEvents.cs" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_events_data_1ab60915018fe8bf46906e2408305f11f4" prot="public" static="yes" mutable="no">
+        <type>readonly IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1a7b6f2dd1acc4e43bad07ea072373dddb" kindref="member">TimelineEvent</ref> &gt;</type>
+        <definition>readonly IReadOnlyList&lt;TimelineEvent&gt; ThePinkMile.Enigmatic.Slices.Timeline.TimelineEventsData.Allied</definition>
+        <argsstring></argsstring>
+        <name>Allied</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Timeline.TimelineEventsData.Allied</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Timeline/TimelineEvents.cs" line="35" column="42" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineEvents.cs" bodystart="35" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The curated three-theatre timeline dataset (wireframe 05): 40 library-sourced events with period photographs where the content library has one. Split out of <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model" kindref="compound">TimelineViewModel</ref> so the event content is reviewable and diffable in one place. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Slices/Timeline/TimelineEvents.cs" line="8" column="17" bodyfile="EnigmaNG.App/Slices/Timeline/TimelineEvents.cs" bodystart="9" bodyend="77"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_events_data_1ab60915018fe8bf46906e2408305f11f4" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineEventsData</scope><name>Allied</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_events_data_1a9cf0b956e1c5b2bfa64adbe4d9651d7a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineEventsData</scope><name>AsiaPacific</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_events_data_1a1f780f03eab894286048e2bfe7a0194d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Timeline::TimelineEventsData</scope><name>German</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

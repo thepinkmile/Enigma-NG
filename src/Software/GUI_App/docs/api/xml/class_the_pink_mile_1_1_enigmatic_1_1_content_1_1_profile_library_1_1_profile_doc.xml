@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_profile_library_1_1_profile_doc" kind="class" language="C#" prot="private" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Content::ProfileLibrary::ProfileDoc</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_profile_library_1_1_profile_doc_1a64598d98e40f1005bd5afff2e637d955" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile" kindref="compound">LibraryProfile</ref> &gt;?</type>
+        <definition>IReadOnlyList&lt;LibraryProfile&gt;? ThePinkMile.Enigmatic.Content.ProfileLibrary.ProfileDoc.Profiles</definition>
+        <argsstring></argsstring>
+        <name>Profiles</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.ProfileLibrary.ProfileDoc.Profiles</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="89" column="30" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="89" bodyend="89"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="86" column="12" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="87" bodyend="90"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_profile_library_1_1_profile_doc_1a64598d98e40f1005bd5afff2e637d955" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::ProfileLibrary::ProfileDoc</scope><name>Profiles</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -15,7 +15,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="GUI_App/MotionPreference.cs" line="10" column="24" bodyfile="GUI_App/MotionPreference.cs" bodystart="10" bodyend="10"/>
+        <location file="EnigmaNG.App/MotionPreference.cs" line="10" column="24" bodyfile="EnigmaNG.App/MotionPreference.cs" bodystart="10" bodyend="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -23,7 +23,7 @@
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="GUI_App/MotionPreference.cs" line="8" column="15" bodyfile="GUI_App/MotionPreference.cs" bodystart="9" bodyend="11"/>
+    <location file="EnigmaNG.App/MotionPreference.cs" line="8" column="15" bodyfile="EnigmaNG.App/MotionPreference.cs" bodystart="9" bodyend="11"/>
     <listofallmembers>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_motion_preference_1a9206451ebbfeb7ee0a5d4003968ea22d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::MotionPreference</scope><name>ReducedMotion</name></member>
     </listofallmembers>

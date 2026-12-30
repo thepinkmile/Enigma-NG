@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['signalhop_0',['SignalHop',['../namespace_the_pink_mile_1_1_enigmatic_1_1_models.html#abe028711913369ab919632574ffc2ac4',1,'ThePinkMile::Enigmatic::Models']]]
+  ['efusesamplesproperty_0',['EfuseSamplesProperty',['../class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph.html#a96ef35a0fb5d39115f9da16fada01cda',1,'ThePinkMile::Enigmatic::Controls::ThermalGraph']]]
 ];

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_782b04e6988e319cba89806b3f76f595" kind="dir">
+    <compoundname>EnigmaNG.App/Content</compoundname>
+    <innerfile refid="_profile_library_8cs">ProfileLibrary.cs</innerfile>
+    <innerfile refid="_topic_library_8cs">TopicLibrary.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Content/"/>
+  </compounddef>
+</doxygen>

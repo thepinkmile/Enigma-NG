@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_lettering" kind="class" language="C#" prot="package" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Visualization::MachineLettering</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IDisposable</basecompoundref>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_lettering_1a786c4bf7515013ac7de67b2a4ad3de0c" prot="private" static="yes" mutable="no">
+        <type>const int</type>
+        <definition>const int ThePinkMile.Enigmatic.Visualization.MachineLettering.Resolution</definition>
+        <argsstring></argsstring>
+        <name>Resolution</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineLettering.Resolution</qualifiedname>
+        <initializer>= 128</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineLettering.cs" line="19" column="23" bodyfile="EnigmaNG.App/Visualization/MachineLettering.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_lettering_1adabd96d2c122e22a8425c0526b705b0e" prot="private" static="yes" mutable="no">
+        <type>readonly bool</type>
+        <definition>readonly bool ThePinkMile.Enigmatic.Visualization.MachineLettering.LenientRasterization</definition>
+        <argsstring></argsstring>
+        <name>LenientRasterization</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineLettering.LenientRasterization</qualifiedname>
+        <initializer>                                              =
+Environment.GetEnvironmentVariable(&quot;ENIGMATIC_LENIENT_GLYPH_RASTERIZATION&quot;) == &quot;1&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineLettering.cs" line="25" column="34" bodyfile="EnigmaNG.App/Visualization/MachineLettering.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_lettering_1a8744308e261bd6679c9d8fab72908404" prot="private" static="no" mutable="no">
+        <type>readonly List&lt; IDisposable &gt;</type>
+        <definition>readonly List&lt;IDisposable&gt; ThePinkMile.Enigmatic.Visualization.MachineLettering._owned</definition>
+        <argsstring></argsstring>
+        <name>_owned</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineLettering._owned</qualifiedname>
+        <initializer>= []</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineLettering.cs" line="27" column="27" bodyfile="EnigmaNG.App/Visualization/MachineLettering.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_lettering_1ad52a890b20c7fdd57166291b17ddd14f" prot="private" static="no" mutable="no">
+        <type>readonly Dictionary&lt;(char Letter, bool Dark), TinyMaterial &gt;</type>
+        <definition>readonly Dictionary&lt;(char Letter, bool Dark), TinyMaterial&gt; ThePinkMile.Enigmatic.Visualization.MachineLettering._materials</definition>
+        <argsstring></argsstring>
+        <name>_materials</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineLettering._materials</qualifiedname>
+        <initializer>= []</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineLettering.cs" line="28" column="33" bodyfile="EnigmaNG.App/Visualization/MachineLettering.cs" bodystart="28" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_lettering_1af64f37266e8ca0ec1be18d137585bbb5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>TinyMaterial</type>
+        <definition>TinyMaterial ThePinkMile.Enigmatic.Visualization.MachineLettering.Material</definition>
+        <argsstring>(char letter, bool dark)</argsstring>
+        <name>Material</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineLettering.Material</qualifiedname>
+        <param>
+          <type>char</type>
+          <declname>letter</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>dark</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineLettering.cs" line="30" column="25" bodyfile="EnigmaNG.App/Visualization/MachineLettering.cs" bodystart="30" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_lettering_1a931deddc5173b68336dbdca940309f00" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Mesh</type>
+        <definition>Mesh ThePinkMile.Enigmatic.Visualization.MachineLettering.CreateFace</definition>
+        <argsstring>(float width, float height, Vect offset, Rotation rotation=default)</argsstring>
+        <name>CreateFace</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineLettering.CreateFace</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>width</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>height</declname>
+        </param>
+        <param>
+          <type>Vect</type>
+          <declname>offset</declname>
+        </param>
+        <param>
+          <type>Rotation</type>
+          <declname>rotation</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineLettering.cs" line="98" column="17" bodyfile="EnigmaNG.App/Visualization/MachineLettering.cs" bodystart="98" bodyend="114"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_lettering_1ad543ce2bff6520e9ad1d72244a080d27" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Visualization.MachineLettering.Dispose</definition>
+        <argsstring>()</argsstring>
+        <name>Dispose</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineLettering.Dispose</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Visualization/MachineLettering.cs" line="116" column="17" bodyfile="EnigmaNG.App/Visualization/MachineLettering.cs" bodystart="116" bodyend="119"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>IDisposable</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Visualization.MachineLettering</label>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>IDisposable</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Visualization.MachineLettering</label>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Visualization/MachineLettering.cs" line="17" column="9" bodyfile="EnigmaNG.App/Visualization/MachineLettering.cs" bodystart="18" bodyend="120"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_lettering_1ad52a890b20c7fdd57166291b17ddd14f" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineLettering</scope><name>_materials</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_lettering_1a8744308e261bd6679c9d8fab72908404" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineLettering</scope><name>_owned</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_lettering_1a931deddc5173b68336dbdca940309f00" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineLettering</scope><name>CreateFace</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_lettering_1ad543ce2bff6520e9ad1d72244a080d27" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineLettering</scope><name>Dispose</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_lettering_1adabd96d2c122e22a8425c0526b705b0e" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineLettering</scope><name>LenientRasterization</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_lettering_1af64f37266e8ca0ec1be18d137585bbb5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineLettering</scope><name>Material</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_lettering_1a786c4bf7515013ac7de67b2a4ad3de0c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineLettering</scope><name>Resolution</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

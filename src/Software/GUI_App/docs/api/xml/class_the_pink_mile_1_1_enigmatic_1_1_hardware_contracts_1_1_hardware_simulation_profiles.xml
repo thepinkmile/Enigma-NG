@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::HardwareContracts::HardwareSimulationProfiles</compoundname>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1a0785eea26030d7e305cd0c257441a24b" prot="public" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.HardwareContracts.HardwareSimulationProfiles.FullyCompatible</definition>
+        <argsstring></argsstring>
+        <name>FullyCompatible</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareContracts.HardwareSimulationProfiles.FullyCompatible</qualifiedname>
+        <initializer>= &quot;fully-compatible&quot;</initializer>
+        <briefdescription>
+<para>Default: every component present with variants compatible with a classic 3-rotor machine. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareContracts/ComponentContracts.cs" line="48" column="25" bodyfile="EnigmaNG.HardwareContracts/ComponentContracts.cs" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1a948859a9eeafb7d186123157ef7f0ce3" prot="public" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.HardwareContracts.HardwareSimulationProfiles.MissingPlugboardBoard</definition>
+        <argsstring></argsstring>
+        <name>MissingPlugboardBoard</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareContracts.HardwareSimulationProfiles.MissingPlugboardBoard</qualifiedname>
+        <initializer>= &quot;missing-plugboard-board&quot;</initializer>
+        <briefdescription>
+<para>Cypher-Plugboard board absent (configurations needing a plugboard fault). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareContracts/ComponentContracts.cs" line="51" column="25" bodyfile="EnigmaNG.HardwareContracts/ComponentContracts.cs" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1ac7e8769cda943626cc7c8db7e94442a6" prot="public" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.HardwareContracts.HardwareSimulationProfiles.MissingRotorStack</definition>
+        <argsstring></argsstring>
+        <name>MissingRotorStack</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareContracts.HardwareSimulationProfiles.MissingRotorStack</qualifiedname>
+        <initializer>= &quot;missing-rotor-stack&quot;</initializer>
+        <briefdescription>
+<para>Rotor mini-stack (Cypher board) absent (rotor configurations fault). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareContracts/ComponentContracts.cs" line="54" column="25" bodyfile="EnigmaNG.HardwareContracts/ComponentContracts.cs" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1a92f0d6d1a8a619e440e56141dd6fe06b" prot="public" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.HardwareContracts.HardwareSimulationProfiles.IncompatibleReflector</definition>
+        <argsstring></argsstring>
+        <name>IncompatibleReflector</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareContracts.HardwareSimulationProfiles.IncompatibleReflector</qualifiedname>
+        <initializer>= &quot;incompatible-reflector&quot;</initializer>
+        <briefdescription>
+<para>Reflector cartridge fixed to UKW-C only (UKW-B configurations fault). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareContracts/ComponentContracts.cs" line="57" column="25" bodyfile="EnigmaNG.HardwareContracts/ComponentContracts.cs" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1a5ae713db9bc72d68f1449c7e08d73269" prot="public" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.HardwareContracts.HardwareSimulationProfiles.IncompatibleRotorStack</definition>
+        <argsstring></argsstring>
+        <name>IncompatibleRotorStack</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareContracts.HardwareSimulationProfiles.IncompatibleRotorStack</qualifiedname>
+        <initializer>= &quot;incompatible-rotor-stack&quot;</initializer>
+        <briefdescription>
+<para>Rotor mini-stack limited to 2 rotor slots (3-rotor configurations fault). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareContracts/ComponentContracts.cs" line="60" column="25" bodyfile="EnigmaNG.HardwareContracts/ComponentContracts.cs" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1aeed5e84da41fb3eb6e93e6b968499157" prot="public" static="yes" mutable="no">
+        <type>readonly IReadOnlyList&lt; string &gt;</type>
+        <definition>readonly IReadOnlyList&lt;string&gt; ThePinkMile.Enigmatic.HardwareContracts.HardwareSimulationProfiles.All</definition>
+        <argsstring></argsstring>
+        <name>All</name>
+        <qualifiedname>ThePinkMile.Enigmatic.HardwareContracts.HardwareSimulationProfiles.All</qualifiedname>
+        <initializer>                                         =
+[
+    <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1a0785eea26030d7e305cd0c257441a24b" kindref="member">FullyCompatible</ref>,
+    <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1a948859a9eeafb7d186123157ef7f0ce3" kindref="member">MissingPlugboardBoard</ref>,
+    <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1ac7e8769cda943626cc7c8db7e94442a6" kindref="member">MissingRotorStack</ref>,
+    <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1a92f0d6d1a8a619e440e56141dd6fe06b" kindref="member">IncompatibleReflector</ref>,
+    <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1a5ae713db9bc72d68f1449c7e08d73269" kindref="member">IncompatibleRotorStack</ref>,
+]</initializer>
+        <briefdescription>
+<para>All profile names accepted by the stand-in (null/empty selects FullyCompatible). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareContracts/ComponentContracts.cs" line="63" column="42" bodyfile="EnigmaNG.HardwareContracts/ComponentContracts.cs" bodystart="63" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Simulated-hardware profile names accepted by POST /api/configuration/apply (?profile=...) and reported by GET /api/hardware/health. The stand-in uses them to fake component inventories deterministically so tests can drive missing/incompatible hardware states; the real backend ignores the concept (all physical components are identified live). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.HardwareContracts/ComponentContracts.cs" line="45" column="15" bodyfile="EnigmaNG.HardwareContracts/ComponentContracts.cs" bodystart="46" bodyend="71"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1aeed5e84da41fb3eb6e93e6b968499157" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareContracts::HardwareSimulationProfiles</scope><name>All</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1a0785eea26030d7e305cd0c257441a24b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareContracts::HardwareSimulationProfiles</scope><name>FullyCompatible</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1a92f0d6d1a8a619e440e56141dd6fe06b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareContracts::HardwareSimulationProfiles</scope><name>IncompatibleReflector</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1a5ae713db9bc72d68f1449c7e08d73269" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareContracts::HardwareSimulationProfiles</scope><name>IncompatibleRotorStack</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1a948859a9eeafb7d186123157ef7f0ce3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareContracts::HardwareSimulationProfiles</scope><name>MissingPlugboardBoard</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1ac7e8769cda943626cc7c8db7e94442a6" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::HardwareContracts::HardwareSimulationProfiles</scope><name>MissingRotorStack</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

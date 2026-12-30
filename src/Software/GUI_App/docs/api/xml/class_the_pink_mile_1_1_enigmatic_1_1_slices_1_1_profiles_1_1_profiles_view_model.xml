@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Profiles::ProfilesViewModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">ObservableObject</basecompoundref>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model_1a2ca9b71a2378d674293378ceef96b95c" prot="private" static="no" mutable="no">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1af8245dc4934d0b4858881637d04b0562" kindref="member">CipherProfile</ref>?</type>
+        <definition>CipherProfile? ThePinkMile.Enigmatic.Slices.Profiles.ProfilesViewModel._selected</definition>
+        <argsstring></argsstring>
+        <name>_selected</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Profiles.ProfilesViewModel._selected</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" line="32" column="28" bodyfile="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model_1a8a6a24005559e6bf6acd18fe383f5b2c" prot="private" static="no" mutable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Slices.Profiles.ProfilesViewModel._searchText</definition>
+        <argsstring></argsstring>
+        <name>_searchText</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Profiles.ProfilesViewModel._searchText</qualifiedname>
+        <initializer>= string.Empty</initializer>
+        <briefdescription>
+<para>Case-insensitive search over name and role; empty shows every profile. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" line="35" column="21" bodyfile="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" bodystart="35" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model_1a6cefd7c6b0d381a52384527de0264c03" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1af8245dc4934d0b4858881637d04b0562" kindref="member">CipherProfile</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;CipherProfile&gt; ThePinkMile.Enigmatic.Slices.Profiles.ProfilesViewModel.Profiles</definition>
+        <argsstring></argsstring>
+        <name>Profiles</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Profiles.ProfilesViewModel.Profiles</qualifiedname>
+        <initializer>= Build()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" line="37" column="26" bodyfile="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" bodystart="37" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model_1ae41b62b7c825619adca590a7638a3fe4" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1af8245dc4934d0b4858881637d04b0562" kindref="member">CipherProfile</ref> &gt;</type>
+        <definition>IReadOnlyList&lt;CipherProfile&gt; ThePinkMile.Enigmatic.Slices.Profiles.ProfilesViewModel.FilteredProfiles</definition>
+        <argsstring></argsstring>
+        <name>FilteredProfiles</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Profiles.ProfilesViewModel.FilteredProfiles</qualifiedname>
+        <briefdescription>
+<para><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles" kindref="compound">Profiles</ref> matching SearchText — drives the list rail. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" line="40" column="26" bodyfile="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" bodystart="41" bodyend="56"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model_1a1bc214f96db217e44b7f898a5cf09a6f" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>partial void</type>
+        <definition>partial void ThePinkMile.Enigmatic.Slices.Profiles.ProfilesViewModel.OnSearchTextChanged</definition>
+        <argsstring>(string value)</argsstring>
+        <name>OnSearchTextChanged</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Profiles.ProfilesViewModel.OnSearchTextChanged</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" line="58" column="18" bodyfile="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" bodystart="58" bodyend="68"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model_1afa9cde895b531808ae0ce9e60905e4cd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Slices.Profiles.ProfilesViewModel.ProfilesViewModel</definition>
+        <argsstring>()</argsstring>
+        <name>ProfilesViewModel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Profiles.ProfilesViewModel.ProfilesViewModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" line="70" column="12" bodyfile="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" bodystart="70" bodyend="70"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model_1ac5a11ee089e6b060066c4b83089e08e7" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1af8245dc4934d0b4858881637d04b0562" kindref="member">CipherProfile</ref> &gt;</type>
+        <definition>static IReadOnlyList&lt; CipherProfile &gt; ThePinkMile.Enigmatic.Slices.Profiles.ProfilesViewModel.Build</definition>
+        <argsstring>()</argsstring>
+        <name>Build</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Profiles.ProfilesViewModel.Build</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" line="72" column="34" bodyfile="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" bodystart="72" bodyend="80"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Educational <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles" kindref="compound">Profiles</ref> slice (wireframe 07): every figure from the <computeroutput>src\Data</computeroutput> content library (30 profiles, c. 700 BC → 2021) with full biographies loaded at runtime from the embedded <computeroutput>Content/profiles.json</computeroutput> (see <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_profile_library" kindref="compound">ProfileLibrary</ref>). Portraits are the PD / CC / CC0 assets in <computeroutput>src\Data\images</computeroutput> with manifest- correct attributions; disputed assets are excluded by the generator. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Profiles.ProfilesViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>ObservableObject</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Profiles.ProfilesViewModel</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" line="30" column="14" bodyfile="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" bodystart="31" bodyend="81"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model_1a8a6a24005559e6bf6acd18fe383f5b2c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Profiles::ProfilesViewModel</scope><name>_searchText</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model_1a2ca9b71a2378d674293378ceef96b95c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Profiles::ProfilesViewModel</scope><name>_selected</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model_1ac5a11ee089e6b060066c4b83089e08e7" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Profiles::ProfilesViewModel</scope><name>Build</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model_1ae41b62b7c825619adca590a7638a3fe4" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Profiles::ProfilesViewModel</scope><name>FilteredProfiles</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model_1a1bc214f96db217e44b7f898a5cf09a6f" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Profiles::ProfilesViewModel</scope><name>OnSearchTextChanged</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model_1a6cefd7c6b0d381a52384527de0264c03" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Profiles::ProfilesViewModel</scope><name>Profiles</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model_1afa9cde895b531808ae0ce9e60905e4cd" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Profiles::ProfilesViewModel</scope><name>ProfilesViewModel</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

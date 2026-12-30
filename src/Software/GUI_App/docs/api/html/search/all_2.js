@@ -1,7 +1,26 @@
 var searchData=
 [
-  ['characters_0',['Characters',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet.html#a711092c0cca339e462a4857497a09e8c',1,'ThePinkMile::Enigmatic::Models::MachineAlphabet']]],
-  ['configurationcatalog_1',['ConfigurationCatalog',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog.html',1,'ThePinkMile::Enigmatic::Models']]],
-  ['configurationloader_2',['ConfigurationLoader',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader.html',1,'ThePinkMile::Enigmatic::Models']]],
-  ['createwithbuiltins_3',['CreateWithBuiltIns',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry.html#a3675744588224efd73a53ec7ca7c7921',1,'ThePinkMile::Enigmatic::Models::VariantRegistry']]]
+  ['cansetcurrent_0',['CanSetCurrent',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model.html#a1560c60d97268384b2899cae7c40137a',1,'ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsViewModel']]],
+  ['catalogoption_1',['CatalogOption',['../namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration.html#ae7e5d7817f759c95fbdfc2ab896d9915',1,'ThePinkMile::Enigmatic::Slices::Configuration']]],
+  ['catalogoptions_2',['CatalogOptions',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_model.html#aa8c8f2cb5e8d23f99b3fab75d46a917f',1,'ThePinkMile::Enigmatic::Slices::Configuration::ConfigurationViewModel']]],
+  ['centreglobeon_3',['CentreGlobeOn',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_model.html#a7fd7a4723e5d2888bbc61b515af2e750',1,'ThePinkMile::Enigmatic::Slices::Map::MapViewModel']]],
+  ['centrelatitude_4',['CentreLatitude',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer.html#a74943d7f15f8076c1b944c7e7513c2b1',1,'ThePinkMile::Enigmatic::Slices::Map::GlobeLayer']]],
+  ['centrelongitude_5',['CentreLongitude',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer.html#af5bbf63ebcaa4ab7efc00cc1338131bc',1,'ThePinkMile::Enigmatic::Slices::Map::GlobeLayer']]],
+  ['characters_6',['Characters',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet.html#a711092c0cca339e462a4857497a09e8c',1,'ThePinkMile::Enigmatic::Models::MachineAlphabet']]],
+  ['cipherprofile_7',['CipherProfile',['../namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles.html#af8245dc4934d0b4858881637d04b0562',1,'ThePinkMile::Enigmatic::Slices::Profiles']]],
+  ['clear_8',['Clear',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_model.html#a27e21849e88cabb6efd9f3e48714b43c',1,'ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelViewModel']]],
+  ['cluster_9',['Cluster',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_clusterer.html#a3302b82504c63b57e9cbef957be93a82',1,'ThePinkMile::Enigmatic::Slices::Map::MapClusterer']]],
+  ['clustercountfortest_10',['ClusterCountForTest',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view.html#a03929d217ac537f9f63bdbada3ce74ff',1,'ThePinkMile::Enigmatic::Slices::Map::MapView']]],
+  ['clusteredmembercountfortest_11',['ClusteredMemberCountForTest',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view.html#a93550c695b5c66100e22601fa731a4d8',1,'ThePinkMile::Enigmatic::Slices::Map::MapView']]],
+  ['configurationcatalog_12',['ConfigurationCatalog',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog.html',1,'ThePinkMile::Enigmatic::Models']]],
+  ['configurationloader_13',['ConfigurationLoader',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader.html',1,'ThePinkMile::Enigmatic::Models']]],
+  ['configurationsview_14',['ConfigurationsView',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view.html',1,'ThePinkMile::Enigmatic::Slices::Configurations']]],
+  ['configurationsviewmodel_15',['ConfigurationsViewModel',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_model.html',1,'ThePinkMile::Enigmatic::Slices::Configurations']]],
+  ['configurationview_16',['ConfigurationView',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view.html',1,'ThePinkMile::Enigmatic::Slices::Configuration']]],
+  ['configurationviewmodel_17',['ConfigurationViewModel',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_model.html',1,'ThePinkMile::Enigmatic::Slices::Configuration']]],
+  ['configure_18',['Configure',['../class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine.html#a789384669aafd9f6db80f2b9d22b2205',1,'ThePinkMile::Enigmatic::Visualization::LabMachine']]],
+  ['cpusamplesproperty_19',['CpuSamplesProperty',['../class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph.html#a9f02f110c65e8452fcfc4e20266c8756',1,'ThePinkMile::Enigmatic::Controls::ThermalGraph']]],
+  ['create_20',['Create',['../struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_orthographic_camera.html#a1df9f6e5233a0d44fd017ad60ffa10b0',1,'ThePinkMile::Enigmatic::Slices::Map::GlobeProjection::OrthographicCamera']]],
+  ['createwithbuiltins_21',['CreateWithBuiltIns',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry.html#a3675744588224efd73a53ec7ca7c7921',1,'ThePinkMile::Enigmatic::Models::VariantRegistry']]],
+  ['cycledemohealthpreview_22',['CycleDemoHealthPreview',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model.html#a59afd8a1871e028491132c0a92d78570',1,'ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel']]]
 ];

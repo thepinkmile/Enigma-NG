@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_egodystonic_1_1_tiny_f_f_r_1_1_assets_1_1_meshes" kind="namespace" language="C#">
+    <compoundname>Egodystonic::TinyFFR::Assets::Meshes</compoundname>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Visualization/MachineLettering.cs" line="9" column="40"/>
+  </compounddef>
+</doxygen>

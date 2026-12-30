@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_content" kind="namespace" language="C#">
+    <compoundname>ThePinkMile::Enigmatic::Content</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item" prot="public">ThePinkMile::Enigmatic::Content::BioItem</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile" prot="public">ThePinkMile::Enigmatic::Content::LibraryProfile</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_profile_library" prot="public">ThePinkMile::Enigmatic::Content::ProfileLibrary</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc" prot="public">ThePinkMile::Enigmatic::Content::TopicDoc</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_library" prot="public">ThePinkMile::Enigmatic::Content::TopicLibrary</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_content_1a420011a1bfa9a4cdcb5e7803ed5acddd" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Content.TopicLink</definition>
+        <argsstring>([property:JsonPropertyName(&quot;label&quot;)] string Label, [property:JsonPropertyName(&quot;target&quot;)] string Target, [property:JsonPropertyName(&quot;kind&quot;)] string Kind)</argsstring>
+        <name>TopicLink</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.TopicLink</qualifiedname>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;label&quot;)]</attributes>
+          <type>string</type>
+          <declname>Label</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;target&quot;)]</attributes>
+          <type>string</type>
+          <declname>Target</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;kind&quot;)]</attributes>
+          <type>string</type>
+          <declname>Kind</declname>
+        </param>
+        <briefdescription>
+<para>One cross-reference in a topic study&apos;s metadata <computeroutput>Related</computeroutput> row, normalised to a slice kind so the view can deep-link (profile/timeline/configuration/topic) or fall back to a plain reference. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="10" column="14" declfile="EnigmaNG.App/Content/TopicLibrary.cs" declline="10" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_content_1aab19ae0f783e4c489c3794626914f68e" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Content.TopicSection</definition>
+        <argsstring>([property:JsonPropertyName(&quot;heading&quot;)] string Heading, [property:JsonPropertyName(&quot;paragraphs&quot;)] IReadOnlyList&lt; string &gt; Paragraphs)</argsstring>
+        <name>TopicSection</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.TopicSection</qualifiedname>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;heading&quot;)]</attributes>
+          <type>string</type>
+          <declname>Heading</declname>
+        </param>
+        <param>
+          <attributes>[property:JsonPropertyName(&quot;paragraphs&quot;)]</attributes>
+          <type>IReadOnlyList&lt; string &gt;</type>
+          <declname>Paragraphs</declname>
+        </param>
+        <briefdescription>
+<para>One <computeroutput>## Heading</computeroutput> section of a topic study: prose paragraphs and bullets (inline markdown already stripped by the generator). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="17" column="14" declfile="EnigmaNG.App/Content/TopicLibrary.cs" declline="17" declcolumn="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="7" column="1"/>
+  </compounddef>
+</doxygen>

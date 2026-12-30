@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Configuration::ConfigurationView</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">UserControl</basecompoundref>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_1a902db73d87fadd1d26d98cff84aea758" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Slices.Configuration.ConfigurationView.ConfigurationView</definition>
+        <argsstring>()</argsstring>
+        <name>ConfigurationView</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configuration.ConfigurationView.ConfigurationView</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configuration/ConfigurationView.axaml.cs" line="11" column="12" bodyfile="EnigmaNG.App/Slices/Configuration/ConfigurationView.axaml.cs" bodystart="11" bodyend="11"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_1ad88f9e0e411510addf180b8eae89e1d3" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Configuration.ConfigurationView.OnSocketClick</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnSocketClick</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configuration.ConfigurationView.OnSocketClick</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configuration/ConfigurationView.axaml.cs" line="13" column="18" bodyfile="EnigmaNG.App/Slices/Configuration/ConfigurationView.axaml.cs" bodystart="13" bodyend="19"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_1a10c180f8d9e27899c00b794e37fa5220" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async void</type>
+        <definition>async void ThePinkMile.Enigmatic.Slices.Configuration.ConfigurationView.OnSave</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnSave</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configuration.ConfigurationView.OnSave</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configuration/ConfigurationView.axaml.cs" line="21" column="24" bodyfile="EnigmaNG.App/Slices/Configuration/ConfigurationView.axaml.cs" bodystart="21" bodyend="27"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_1a58bd18d0d32fa28456e86bd79bb730eb" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async void</type>
+        <definition>async void ThePinkMile.Enigmatic.Slices.Configuration.ConfigurationView.OnApply</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnApply</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configuration.ConfigurationView.OnApply</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configuration/ConfigurationView.axaml.cs" line="29" column="24" bodyfile="EnigmaNG.App/Slices/Configuration/ConfigurationView.axaml.cs" bodystart="29" bodyend="35"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration" kindref="compound">Configuration</ref> slice view. Forwards Save/Apply to the view-model, which builds a <computeroutput>MachineDefinition</computeroutput> and applies it through the hardware REST API (the stubbed device-configuration boundary). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Configuration.ConfigurationView</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>UserControl</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Configuration.ConfigurationView</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>UserControl</label>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Slices/Configuration/ConfigurationView.axaml.cs" line="9" column="15" bodyfile="EnigmaNG.App/Slices/Configuration/ConfigurationView.axaml.cs" bodystart="10" bodyend="36"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_1a902db73d87fadd1d26d98cff84aea758" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configuration::ConfigurationView</scope><name>ConfigurationView</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_1a58bd18d0d32fa28456e86bd79bb730eb" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configuration::ConfigurationView</scope><name>OnApply</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_1a10c180f8d9e27899c00b794e37fa5220" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configuration::ConfigurationView</scope><name>OnSave</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_1ad88f9e0e411510addf180b8eae89e1d3" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configuration::ConfigurationView</scope><name>OnSocketClick</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

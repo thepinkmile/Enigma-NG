@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['nextfasteratturnover_0',['NextFasterAtTurnover',['../namespace_the_pink_mile_1_1_enigmatic_1_1_models.html#a5690f50e1a20e17e56ff644f87640539a11dc6b1e67d35ccca92b665a6aeec9e3',1,'ThePinkMile::Enigmatic::Models']]]
+  ['lampboard_0',['Lampboard',['../namespace_the_pink_mile_1_1_enigmatic_1_1_models.html#a315ef0b342b499d74db25b00ae2385c0afc71a7a3e7a31ca8d54c1f45385f019a',1,'ThePinkMile::Enigmatic::Models']]]
 ];

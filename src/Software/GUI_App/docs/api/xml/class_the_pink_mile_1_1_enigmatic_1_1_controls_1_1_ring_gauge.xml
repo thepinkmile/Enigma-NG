@@ -1,0 +1,271 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Controls::RingGauge</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">Control</basecompoundref>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1aa0d6bb62d83e2fef64be06400ea2395f" prot="public" static="yes" mutable="no">
+        <type>readonly StyledProperty&lt; double &gt;</type>
+        <definition>readonly StyledProperty&lt;double&gt; ThePinkMile.Enigmatic.Controls.RingGauge.ValueProperty</definition>
+        <argsstring></argsstring>
+        <name>ValueProperty</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.ValueProperty</qualifiedname>
+        <initializer>                                                =
+AvaloniaProperty.Register&lt;RingGauge, double&gt;(nameof(Value))</initializer>
+        <briefdescription>
+<para>Current value the arc represents. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/RingGauge.cs" line="15" column="43" bodyfile="EnigmaNG.App/Controls/RingGauge.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1a600252a3147777b1a651ac840f6fbc21" prot="public" static="yes" mutable="no">
+        <type>readonly StyledProperty&lt; double &gt;</type>
+        <definition>readonly StyledProperty&lt;double&gt; ThePinkMile.Enigmatic.Controls.RingGauge.MaximumProperty</definition>
+        <argsstring></argsstring>
+        <name>MaximumProperty</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.MaximumProperty</qualifiedname>
+        <initializer>                                                  =
+AvaloniaProperty.Register&lt;RingGauge, double&gt;(nameof(Maximum), 100.0)</initializer>
+        <briefdescription>
+<para>Full-scale value (arc sweeps 360° at Maximum). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/RingGauge.cs" line="19" column="43" bodyfile="EnigmaNG.App/Controls/RingGauge.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1a12741040f2d8d1d0d6d8a345eba27425" prot="public" static="yes" mutable="no">
+        <type>readonly StyledProperty&lt; IBrush?&gt;</type>
+        <definition>readonly StyledProperty&lt;IBrush?&gt; ThePinkMile.Enigmatic.Controls.RingGauge.RingBrushProperty</definition>
+        <argsstring></argsstring>
+        <name>RingBrushProperty</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.RingBrushProperty</qualifiedname>
+        <initializer>                                                    =
+AvaloniaProperty.Register&lt;RingGauge, IBrush?&gt;(nameof(RingBrush))</initializer>
+        <briefdescription>
+<para>Brush for the progress arc. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/RingGauge.cs" line="23" column="43" bodyfile="EnigmaNG.App/Controls/RingGauge.cs" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1ae2eece01b215e67a41c2e1e848e61bb7" prot="public" static="yes" mutable="no">
+        <type>readonly StyledProperty&lt; IBrush?&gt;</type>
+        <definition>readonly StyledProperty&lt;IBrush?&gt; ThePinkMile.Enigmatic.Controls.RingGauge.TrackBrushProperty</definition>
+        <argsstring></argsstring>
+        <name>TrackBrushProperty</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.TrackBrushProperty</qualifiedname>
+        <initializer>                                                     =
+AvaloniaProperty.Register&lt;RingGauge, IBrush?&gt;(nameof(TrackBrush), Brush.Parse(&quot;#003D33&quot;))</initializer>
+        <briefdescription>
+<para>Brush for the background track ring. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/RingGauge.cs" line="27" column="43" bodyfile="EnigmaNG.App/Controls/RingGauge.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1abd8cde7b5bedb5f9d8410465a05c330b" prot="public" static="yes" mutable="no">
+        <type>readonly StyledProperty&lt; double &gt;</type>
+        <definition>readonly StyledProperty&lt;double&gt; ThePinkMile.Enigmatic.Controls.RingGauge.StrokeThicknessProperty</definition>
+        <argsstring></argsstring>
+        <name>StrokeThicknessProperty</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.StrokeThicknessProperty</qualifiedname>
+        <initializer>                                                          =
+AvaloniaProperty.Register&lt;RingGauge, double&gt;(nameof(StrokeThickness), 14.0)</initializer>
+        <briefdescription>
+<para>Stroke thickness of both rings, in pixels. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/RingGauge.cs" line="31" column="43" bodyfile="EnigmaNG.App/Controls/RingGauge.cs" bodystart="31" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1a48b939f98ad6d9998491226810364175" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Controls.RingGauge.Value</definition>
+        <argsstring></argsstring>
+        <name>Value</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.Value</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/RingGauge.cs" line="34" column="19" bodyfile="EnigmaNG.App/Controls/RingGauge.cs" bodystart="34" bodyend="34"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1a0be893d06873103c4bb2c979c629fb0d" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Controls.RingGauge.Maximum</definition>
+        <argsstring></argsstring>
+        <name>Maximum</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.Maximum</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/RingGauge.cs" line="35" column="19" bodyfile="EnigmaNG.App/Controls/RingGauge.cs" bodystart="35" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1ae6fbe016b75872718271179c077f75be" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>IBrush?</type>
+        <definition>IBrush? ThePinkMile.Enigmatic.Controls.RingGauge.RingBrush</definition>
+        <argsstring></argsstring>
+        <name>RingBrush</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.RingBrush</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/RingGauge.cs" line="36" column="19" bodyfile="EnigmaNG.App/Controls/RingGauge.cs" bodystart="36" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1a99f7ad9607ec863d994bae0c376c1c6b" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>IBrush?</type>
+        <definition>IBrush? ThePinkMile.Enigmatic.Controls.RingGauge.TrackBrush</definition>
+        <argsstring></argsstring>
+        <name>TrackBrush</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.TrackBrush</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/RingGauge.cs" line="37" column="19" bodyfile="EnigmaNG.App/Controls/RingGauge.cs" bodystart="37" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1a72d0b901263f8f05e33065e586344a13" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>double</type>
+        <definition>double ThePinkMile.Enigmatic.Controls.RingGauge.StrokeThickness</definition>
+        <argsstring></argsstring>
+        <name>StrokeThickness</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.StrokeThickness</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/RingGauge.cs" line="38" column="19" bodyfile="EnigmaNG.App/Controls/RingGauge.cs" bodystart="38" bodyend="38"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1afbdf286aa5c202d34b8a8c76c0b5db38" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>static</type>
+        <definition>static ThePinkMile.Enigmatic.Controls.RingGauge.RingGauge</definition>
+        <argsstring>()</argsstring>
+        <name>RingGauge</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.RingGauge</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/RingGauge.cs" line="40" column="12" bodyfile="EnigmaNG.App/Controls/RingGauge.cs" bodystart="40" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1ab21135ed1a5e11a667e8ade286e03841" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Point</type>
+        <definition>static Point ThePinkMile.Enigmatic.Controls.RingGauge.PointOnCircle</definition>
+        <argsstring>(Point center, double radius, double degrees)</argsstring>
+        <name>PointOnCircle</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.PointOnCircle</qualifiedname>
+        <param>
+          <type>Point</type>
+          <declname>center</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>radius</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>degrees</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/RingGauge.cs" line="90" column="26" bodyfile="EnigmaNG.App/Controls/RingGauge.cs" bodystart="90" bodyend="94"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1aeda800e6b7560ddb3cf6370f9d6b755f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>override void</type>
+        <definition>override void ThePinkMile.Enigmatic.Controls.RingGauge.Render</definition>
+        <argsstring>(DrawingContext context)</argsstring>
+        <name>Render</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.Render</qualifiedname>
+        <param>
+          <type>DrawingContext</type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/RingGauge.cs" line="45" column="26" bodyfile="EnigmaNG.App/Controls/RingGauge.cs" bodystart="45" bodyend="88"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Circular ring gauge (wireframe 01 &quot;Live Telemetry&quot; dials): a muted track ring with a coloured progress arc sweeping clockwise from 12 o&apos;clock, sized to the smaller of the control&apos;s dimensions. Centre text is overlaid by the caller (see DashboardView). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Control</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.RingGauge</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>Control</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.RingGauge</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Controls/RingGauge.cs" line="12" column="7" bodyfile="EnigmaNG.App/Controls/RingGauge.cs" bodystart="13" bodyend="95"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1a0be893d06873103c4bb2c979c629fb0d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::RingGauge</scope><name>Maximum</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1a600252a3147777b1a651ac840f6fbc21" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::RingGauge</scope><name>MaximumProperty</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1ab21135ed1a5e11a667e8ade286e03841" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::RingGauge</scope><name>PointOnCircle</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1aeda800e6b7560ddb3cf6370f9d6b755f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::RingGauge</scope><name>Render</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1ae6fbe016b75872718271179c077f75be" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::RingGauge</scope><name>RingBrush</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1a12741040f2d8d1d0d6d8a345eba27425" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::RingGauge</scope><name>RingBrushProperty</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1afbdf286aa5c202d34b8a8c76c0b5db38" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::RingGauge</scope><name>RingGauge</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1a72d0b901263f8f05e33065e586344a13" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::RingGauge</scope><name>StrokeThickness</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1abd8cde7b5bedb5f9d8410465a05c330b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::RingGauge</scope><name>StrokeThicknessProperty</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1a99f7ad9607ec863d994bae0c376c1c6b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::RingGauge</scope><name>TrackBrush</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1ae2eece01b215e67a41c2e1e848e61bb7" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::RingGauge</scope><name>TrackBrushProperty</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1a48b939f98ad6d9998491226810364175" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::RingGauge</scope><name>Value</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge_1aa0d6bb62d83e2fef64be06400ea2395f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::RingGauge</scope><name>ValueProperty</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

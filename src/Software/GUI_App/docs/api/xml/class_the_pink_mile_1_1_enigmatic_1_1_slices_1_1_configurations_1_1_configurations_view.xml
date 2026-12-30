@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsView</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">UserControl</basecompoundref>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_1ad954971d2550b3ff9a81fd609109c5c1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsView.ConfigurationsView</definition>
+        <argsstring>()</argsstring>
+        <name>ConfigurationsView</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsView.ConfigurationsView</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configurations/ConfigurationsView.axaml.cs" line="9" column="12" bodyfile="EnigmaNG.App/Slices/Configurations/ConfigurationsView.axaml.cs" bodystart="9" bodyend="9"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_1a212bce700814631da3b42ee90b6a9fdf" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsView.OnSetCurrent</definition>
+        <argsstring>(object? sender, RoutedEventArgs e)</argsstring>
+        <name>OnSetCurrent</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsView.OnSetCurrent</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>RoutedEventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configurations/ConfigurationsView.axaml.cs" line="11" column="18" bodyfile="EnigmaNG.App/Slices/Configurations/ConfigurationsView.axaml.cs" bodystart="11" bodyend="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Educational <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations" kindref="compound">Configurations</ref> slice view. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsView</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>UserControl</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Slices.Configurations.ConfigurationsView</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>UserControl</label>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Slices/Configurations/ConfigurationsView.axaml.cs" line="7" column="15" bodyfile="EnigmaNG.App/Slices/Configurations/ConfigurationsView.axaml.cs" bodystart="8" bodyend="18"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_1ad954971d2550b3ff9a81fd609109c5c1" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsView</scope><name>ConfigurationsView</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_1a212bce700814631da3b42ee90b6a9fdf" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsView</scope><name>OnSetCurrent</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

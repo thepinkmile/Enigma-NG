@@ -2,10 +2,109 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration" kind="namespace" language="C#">
     <compoundname>ThePinkMile::Enigmatic::Slices::Configuration</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view" prot="public">ThePinkMile::Enigmatic::Slices::Configuration::ConfigurationView</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_model" prot="public">ThePinkMile::Enigmatic::Slices::Configuration::ConfigurationViewModel</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_rotor_slot_view_model" prot="public">ThePinkMile::Enigmatic::Slices::Configuration::RotorSlotViewModel</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1a210476e26b312b16b0a256aa08537baf" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Slices.Configuration.SavedComponent</definition>
+        <argsstring>(string Name, string Category, bool IsHistorical)</argsstring>
+        <name>SavedComponent</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configuration.SavedComponent</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>Name</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>Category</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>IsHistorical</declname>
+        </param>
+        <briefdescription>
+<para>A component available in the Saved Components drawer (Custom mode). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Display name.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Category</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Rotor / Reflector / Plugboard.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>IsHistorical</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>True for historical wirings, false for owner custom components.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configuration/ConfigurationViewModel.cs" line="25" column="14" declfile="EnigmaNG.App/Slices/Configuration/ConfigurationViewModel.cs" declline="25" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1ae7e5d7817f759c95fbdfc2ab896d9915" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Slices.Configuration.CatalogOption</definition>
+        <argsstring>(string Name, MachineDefinition? Definition)</argsstring>
+        <name>CatalogOption</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Configuration.CatalogOption</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>Name</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition" kindref="compound">MachineDefinition</ref>?</type>
+          <declname>Definition</declname>
+        </param>
+        <briefdescription>
+<para>A catalog entry for the &quot;Based on configuration&quot; selector; a null Definition means manual (field-built) configuration. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Display name.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Definition</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The catalogued pipeline, or null for manual mode.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Configuration/ConfigurationViewModel.cs" line="31" column="14" bodyfile="EnigmaNG.App/Slices/Configuration/ConfigurationViewModel.cs" bodystart="31" bodyend="34"/>
+      </memberdef>
+    </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="GUI_App/App.axaml.cs" line="5" column="49"/>
+    <location file="EnigmaNG.App/Slices/Configuration/ConfigurationView.axaml.cs" line="4" column="1"/>
   </compounddef>
 </doxygen>

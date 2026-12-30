@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Hardware::HardwareConnectionSettings</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings_1a13bbbbb95b807d5f548829adaac14884" prot="public" static="yes" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings" kindref="compound">HardwareConnectionSettings</ref></type>
+        <definition>HardwareConnectionSettings ThePinkMile.Enigmatic.Slices.Hardware.HardwareConnectionSettings.Instance</definition>
+        <argsstring></argsstring>
+        <name>Instance</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.HardwareConnectionSettings.Instance</qualifiedname>
+        <initializer>= new()</initializer>
+        <briefdescription>
+<para>Process-wide instance used when no DI instance is injected (tests, harness). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Hardware/HardwareConnectionSettings.cs" line="13" column="46" bodyfile="EnigmaNG.App/Slices/Hardware/HardwareConnectionSettings.cs" bodystart="13" bodyend="13"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings_1a31e01976f60d6353527cb3b7ba708fdc" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string ThePinkMile.Enigmatic.Slices.Hardware.HardwareConnectionSettings.BaseUrl</definition>
+        <argsstring></argsstring>
+        <name>BaseUrl</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.HardwareConnectionSettings.BaseUrl</qualifiedname>
+        <initializer>= &quot;http://127.0.0.1:5219&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Hardware/HardwareConnectionSettings.cs" line="15" column="19" bodyfile="EnigmaNG.App/Slices/Hardware/HardwareConnectionSettings.cs" bodystart="15" bodyend="15"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings_1a42ec90b0e1b5eab69a692816b0f3d190" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int ThePinkMile.Enigmatic.Slices.Hardware.HardwareConnectionSettings.PollMs</definition>
+        <argsstring></argsstring>
+        <name>PollMs</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.HardwareConnectionSettings.PollMs</qualifiedname>
+        <initializer>= 1000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Hardware/HardwareConnectionSettings.cs" line="16" column="16" bodyfile="EnigmaNG.App/Slices/Hardware/HardwareConnectionSettings.cs" bodystart="16" bodyend="16"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Mutable hardware-connection preferences (<ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings" kindref="compound">Settings</ref> slice): the REST API base URL and the telemetry poll interval. The composition root seeds BaseUrl from <computeroutput>ENIGMANG_HARDWARE_API_URL</computeroutput>; the <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings" kindref="compound">Settings</ref> page edits both live — the hardware client resolves the base URL per request and the dashboard re-times its poll timer on the next tick. Instance is the process-wide default when nothing is injected. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Slices/Hardware/HardwareConnectionSettings.cs" line="10" column="7" bodyfile="EnigmaNG.App/Slices/Hardware/HardwareConnectionSettings.cs" bodystart="11" bodyend="17"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings_1a31e01976f60d6353527cb3b7ba708fdc" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Hardware::HardwareConnectionSettings</scope><name>BaseUrl</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings_1a13bbbbb95b807d5f548829adaac14884" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Hardware::HardwareConnectionSettings</scope><name>Instance</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings_1a42ec90b0e1b5eab69a692816b0f3d190" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Hardware::HardwareConnectionSettings</scope><name>PollMs</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

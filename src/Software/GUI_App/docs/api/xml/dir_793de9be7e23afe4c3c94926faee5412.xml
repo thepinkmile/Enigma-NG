@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_793de9be7e23afe4c3c94926faee5412" kind="dir">
+    <compoundname>EnigmaNG.App/Slices/History</compoundname>
+    <innerfile refid="_history_view_8axaml_8cs">HistoryView.axaml.cs</innerfile>
+    <innerfile refid="_history_view_model_8cs">HistoryViewModel.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Slices/History/"/>
+  </compounddef>
+</doxygen>

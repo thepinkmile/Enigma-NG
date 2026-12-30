@@ -1,0 +1,197 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Controls::SocketPaletteConverter</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IValueConverter</basecompoundref>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1aeb91c4c7e3d09ded89111c650ff30473" prot="public" static="yes" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter" kindref="compound">SocketPaletteConverter</ref></type>
+        <definition>readonly SocketPaletteConverter ThePinkMile.Enigmatic.Controls.SocketPaletteConverter.Instance</definition>
+        <argsstring></argsstring>
+        <name>Instance</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SocketPaletteConverter.Instance</qualifiedname>
+        <initializer>= new()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SocketPaletteConverter.cs" line="15" column="51" bodyfile="EnigmaNG.App/Controls/SocketPaletteConverter.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1a65e8a7651f3a8cd6ef27146d6ef6a2a6" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Controls.SocketPaletteConverter.CabledFill</definition>
+        <argsstring></argsstring>
+        <name>CabledFill</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SocketPaletteConverter.CabledFill</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#FFB300&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SocketPaletteConverter.cs" line="17" column="36" bodyfile="EnigmaNG.App/Controls/SocketPaletteConverter.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1ab7a701e9df2e8b3978683393fb6c5237" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Controls.SocketPaletteConverter.UncabledFill</definition>
+        <argsstring></argsstring>
+        <name>UncabledFill</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SocketPaletteConverter.UncabledFill</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#002B22&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SocketPaletteConverter.cs" line="18" column="36" bodyfile="EnigmaNG.App/Controls/SocketPaletteConverter.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1ae1a9e53d69cced1d250b4a911353cf5c" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Controls.SocketPaletteConverter.CabledText</definition>
+        <argsstring></argsstring>
+        <name>CabledText</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SocketPaletteConverter.CabledText</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#001208&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SocketPaletteConverter.cs" line="19" column="36" bodyfile="EnigmaNG.App/Controls/SocketPaletteConverter.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1a6910b7b055993b8da5d4ee4d9ec533ec" prot="private" static="yes" mutable="no">
+        <type>readonly IBrush</type>
+        <definition>readonly IBrush ThePinkMile.Enigmatic.Controls.SocketPaletteConverter.UncabledText</definition>
+        <argsstring></argsstring>
+        <name>UncabledText</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SocketPaletteConverter.UncabledText</qualifiedname>
+        <initializer>= Brush.Parse(&quot;#80CBC4&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SocketPaletteConverter.cs" line="20" column="36" bodyfile="EnigmaNG.App/Controls/SocketPaletteConverter.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1ad59ef150acc6c20f1fe407b550c95d9c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>object?</type>
+        <definition>object? ThePinkMile.Enigmatic.Controls.SocketPaletteConverter.Convert</definition>
+        <argsstring>(object? value, Type targetType, object? parameter, CultureInfo culture)</argsstring>
+        <name>Convert</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SocketPaletteConverter.Convert</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>Type</type>
+          <declname>targetType</declname>
+        </param>
+        <param>
+          <type>object?</type>
+          <declname>parameter</declname>
+        </param>
+        <param>
+          <type>CultureInfo</type>
+          <declname>culture</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SocketPaletteConverter.cs" line="22" column="19" bodyfile="EnigmaNG.App/Controls/SocketPaletteConverter.cs" bodystart="22" bodyend="28"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1a6d9d217bb54e1b5c1ea406672de56aa2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>object?</type>
+        <definition>object? ThePinkMile.Enigmatic.Controls.SocketPaletteConverter.ConvertBack</definition>
+        <argsstring>(object? value, Type targetType, object? parameter, CultureInfo culture)</argsstring>
+        <name>ConvertBack</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Controls.SocketPaletteConverter.ConvertBack</qualifiedname>
+        <param>
+          <type>object?</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>Type</type>
+          <declname>targetType</declname>
+        </param>
+        <param>
+          <type>object?</type>
+          <declname>parameter</declname>
+        </param>
+        <param>
+          <type>CultureInfo</type>
+          <declname>culture</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Controls/SocketPaletteConverter.cs" line="30" column="19" bodyfile="EnigmaNG.App/Controls/SocketPaletteConverter.cs" bodystart="30" bodyend="31"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Steckerbrett socket palette (Configuration screen, wireframe 03): maps the &quot;cabled&quot; boolean to the socket fill or label colour. Parameter &quot;fill&quot; → background; &quot;text&quot; → foreground. Cabled sockets glow amber; uncabled sockets stay dark. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>IValueConverter</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.SocketPaletteConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>IValueConverter</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Controls.SocketPaletteConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>Instance</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>ThePinkMile.Enigmatic.Controls.SocketPaletteConverter</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>Instance</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="EnigmaNG.App/Controls/SocketPaletteConverter.cs" line="13" column="7" bodyfile="EnigmaNG.App/Controls/SocketPaletteConverter.cs" bodystart="14" bodyend="32"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1a65e8a7651f3a8cd6ef27146d6ef6a2a6" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SocketPaletteConverter</scope><name>CabledFill</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1ae1a9e53d69cced1d250b4a911353cf5c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SocketPaletteConverter</scope><name>CabledText</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1ad59ef150acc6c20f1fe407b550c95d9c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SocketPaletteConverter</scope><name>Convert</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1a6d9d217bb54e1b5c1ea406672de56aa2" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SocketPaletteConverter</scope><name>ConvertBack</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1aeb91c4c7e3d09ded89111c650ff30473" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SocketPaletteConverter</scope><name>Instance</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1ab7a701e9df2e8b3978683393fb6c5237" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SocketPaletteConverter</scope><name>UncabledFill</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1a6910b7b055993b8da5d4ee4d9ec533ec" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Controls::SocketPaletteConverter</scope><name>UncabledText</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

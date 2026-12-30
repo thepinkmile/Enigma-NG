@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_5e424e98c1ec69aca6cf82a5c64ff7f3" kind="dir">
+    <compoundname>EnigmaNG.App/Slices</compoundname>
+    <innerdir refid="dir_20a46c5133b46e66468ceba68eea37a6">EnigmaNG.App/Slices/Configuration</innerdir>
+    <innerdir refid="dir_766affa8d016254d3d8f42b5f23b13df">EnigmaNG.App/Slices/Configurations</innerdir>
+    <innerdir refid="dir_01f1d40d8e71f39c3209b8772a4ec3dd">EnigmaNG.App/Slices/Dashboard</innerdir>
+    <innerdir refid="dir_ea9d81f4933ce8ccf8c286cbd24bee52">EnigmaNG.App/Slices/Hardware</innerdir>
+    <innerdir refid="dir_793de9be7e23afe4c3c94926faee5412">EnigmaNG.App/Slices/History</innerdir>
+    <innerdir refid="dir_6c0ee24abcd5b18960c95d76b621edf2">EnigmaNG.App/Slices/LiveModel</innerdir>
+    <innerdir refid="dir_a1c18a1dd8544d34172e93593a68b344">EnigmaNG.App/Slices/Map</innerdir>
+    <innerdir refid="dir_be386fc0093ba8647589b082bc32b234">EnigmaNG.App/Slices/Profiles</innerdir>
+    <innerdir refid="dir_348b94d77350b9a4651fe55b62bdee2e">EnigmaNG.App/Slices/Settings</innerdir>
+    <innerdir refid="dir_316a8d95e96a4808f99e1b0a06e97298">EnigmaNG.App/Slices/Timeline</innerdir>
+    <innerdir refid="dir_4888d8e128dfd2ed220acdae4b7d113e">EnigmaNG.App/Slices/Topics</innerdir>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Slices/"/>
+  </compounddef>
+</doxygen>

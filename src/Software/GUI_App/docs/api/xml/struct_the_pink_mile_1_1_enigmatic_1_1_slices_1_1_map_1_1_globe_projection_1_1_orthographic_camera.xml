@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_orthographic_camera" kind="struct" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Slices::Map::GlobeProjection::OrthographicCamera</compoundname>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_orthographic_camera_1a1df9f6e5233a0d44fd017ad60ffa10b0" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_orthographic_camera" kindref="compound">OrthographicCamera</ref></type>
+        <definition>static OrthographicCamera ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.OrthographicCamera.Create</definition>
+        <argsstring>(double centreLatitude, double centreLongitude)</argsstring>
+        <name>Create</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.OrthographicCamera.Create</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>centreLatitude</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>centreLongitude</declname>
+        </param>
+        <briefdescription>
+<para>Builds the camera for a centre lat/lon (degrees). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeProjection.cs" line="45" column="42" bodyfile="EnigmaNG.App/Slices/Map/GlobeProjection.cs" bodystart="45" bodyend="53"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_orthographic_camera_1afd406c3522ea67c6dacf3934dcf7fbd3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a1e4f746e90dc8cb81c882fa99bbff458" kindref="member">ProjectedPoint</ref></type>
+        <definition>ProjectedPoint ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.OrthographicCamera.Project</definition>
+        <argsstring>(double latitude, double longitude)</argsstring>
+        <name>Project</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.OrthographicCamera.Project</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>latitude</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>longitude</declname>
+        </param>
+        <briefdescription>
+<para>Projects a lat/lon through this camera. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeProjection.cs" line="56" column="31" bodyfile="EnigmaNG.App/Slices/Map/GlobeProjection.cs" bodystart="56" bodyend="57"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_orthographic_camera_1a063b6608b2be23a9afd4ed31ee793261" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a1e4f746e90dc8cb81c882fa99bbff458" kindref="member">ProjectedPoint</ref></type>
+        <definition>ProjectedPoint ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.OrthographicCamera.ProjectPoint</definition>
+        <argsstring>(UnitVector point)</argsstring>
+        <name>ProjectPoint</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.OrthographicCamera.ProjectPoint</qualifiedname>
+        <param>
+          <type><ref refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_unit_vector" kindref="compound">UnitVector</ref></type>
+          <declname>point</declname>
+        </param>
+        <briefdescription>
+<para>Projects a precomputed unit sphere point through this camera. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Map/GlobeProjection.cs" line="60" column="31" bodyfile="EnigmaNG.App/Slices/Map/GlobeProjection.cs" bodystart="60" bodyend="61"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>An orthographic camera: the sub-camera sphere point plus its local East and North basis vectors, precomputed once per frame (the coastline/pin hot path). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Slices/Map/GlobeProjection.cs" line="42" column="27" bodyfile="EnigmaNG.App/Slices/Map/GlobeProjection.cs" bodystart="43" bodyend="62"/>
+    <listofallmembers>
+      <member refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_orthographic_camera_1a1df9f6e5233a0d44fd017ad60ffa10b0" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeProjection::OrthographicCamera</scope><name>Create</name></member>
+      <member refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_orthographic_camera_1afd406c3522ea67c6dacf3934dcf7fbd3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeProjection::OrthographicCamera</scope><name>Project</name></member>
+      <member refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_orthographic_camera_1a063b6608b2be23a9afd4ed31ee793261" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeProjection::OrthographicCamera</scope><name>ProjectPoint</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

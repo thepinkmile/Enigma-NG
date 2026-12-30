@@ -2,10 +2,93 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
   <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles" kind="namespace" language="C#">
     <compoundname>ThePinkMile::Enigmatic::Slices::Profiles</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view" prot="public">ThePinkMile::Enigmatic::Slices::Profiles::ProfilesView</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model" prot="public">ThePinkMile::Enigmatic::Slices::Profiles::ProfilesViewModel</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1af8245dc4934d0b4858881637d04b0562" prot="public" static="no" const="no" explicit="no" inline="no" sealed="yes" virt="non-virtual">
+        <type>record</type>
+        <definition>record ThePinkMile.Enigmatic.Slices.Profiles.CipherProfile</definition>
+        <argsstring>(string Name, string Role, IReadOnlyList&lt; BioItem &gt; Bio, string? Image=null, string? Attribution=null)</argsstring>
+        <name>CipherProfile</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Profiles.CipherProfile</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>Name</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>Role</declname>
+        </param>
+        <param>
+          <type>IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item" kindref="compound">BioItem</ref> &gt;</type>
+          <declname>Bio</declname>
+        </param>
+        <param>
+          <type>string?</type>
+          <declname>Image</declname>
+          <defval>null</defval>
+        </param>
+        <param>
+          <type>string?</type>
+          <declname>Attribution</declname>
+          <defval>null</defval>
+        </param>
+        <briefdescription>
+<para>Display model for one profile: library-sourced name/role/full biography plus the embedded portrait (filename under Assets/Images, or null for a placeholder) and its licence attribution. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Full name.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Role</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Role / nationality label (library <computeroutput>What</computeroutput> lead clause).</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Bio</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Full biography: headings and paragraphs from the content library.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Image</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Embedded portrait filename, or null for a placeholder.</para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Attribution</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Licence attribution shown under the biography (null when none required).</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" line="16" column="14" declfile="EnigmaNG.App/Slices/Profiles/ProfilesViewModel.cs" declline="16" declcolumn="14"/>
+      </memberdef>
+    </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="GUI_App/App.axaml.cs" line="12" column="44"/>
+    <location file="EnigmaNG.App/Slices/Profiles/ProfilesView.axaml.cs" line="3" column="1"/>
   </compounddef>
 </doxygen>

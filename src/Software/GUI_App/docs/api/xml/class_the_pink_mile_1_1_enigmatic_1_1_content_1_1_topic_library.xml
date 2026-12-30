@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_library" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Content::TopicLibrary</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_library_1_1_topic_doc_file" prot="private">ThePinkMile::Enigmatic::Content::TopicLibrary::TopicDocFile</innerclass>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_library_1a324cc75ab7745b16f078dca2d6926a64" prot="private" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.Content.TopicLibrary.ResourceUri</definition>
+        <argsstring></argsstring>
+        <name>ResourceUri</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.TopicLibrary.ResourceUri</qualifiedname>
+        <initializer>= &quot;avares://EnigmaNG.App/<ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_content" kindref="compound">Content</ref>/topics.json&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="45" column="26" bodyfile="EnigmaNG.App/Content/TopicLibrary.cs" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_library_1a80d37ba93d2159fc02694ed757e7de13" prot="private" static="yes" mutable="no">
+        <type>? IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc" kindref="compound">TopicDoc</ref> &gt;</type>
+        <definition>? IReadOnlyList&lt;TopicDoc&gt; ThePinkMile.Enigmatic.Content.TopicLibrary._cache</definition>
+        <argsstring></argsstring>
+        <name>_cache</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.TopicLibrary._cache</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="46" column="34" bodyfile="EnigmaNG.App/Content/TopicLibrary.cs" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_library_1ae24457c80c66569fb0b5331011334e4e" prot="private" static="yes" mutable="no">
+        <type>readonly JsonSerializerOptions</type>
+        <definition>readonly JsonSerializerOptions ThePinkMile.Enigmatic.Content.TopicLibrary.JsonOptions</definition>
+        <argsstring></argsstring>
+        <name>JsonOptions</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.TopicLibrary.JsonOptions</qualifiedname>
+        <initializer>                                                          = new()
+{
+    PropertyNameCaseInsensitive = true,
+}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="69" column="51" bodyfile="EnigmaNG.App/Content/TopicLibrary.cs" bodystart="69" bodyend="72"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_library_1a2d5830e686e418a80df7d35638167c58" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc" kindref="compound">TopicDoc</ref> &gt;</type>
+        <definition>static IReadOnlyList&lt; TopicDoc &gt; ThePinkMile.Enigmatic.Content.TopicLibrary.Load</definition>
+        <argsstring>()</argsstring>
+        <name>Load</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Content.TopicLibrary.Load</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="48" column="33" bodyfile="EnigmaNG.App/Content/TopicLibrary.cs" bodystart="48" bodyend="59"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Runtime content service for the educational Topics (&quot;Learn&quot;) slice. Loads the embedded <computeroutput>topics.json</computeroutput> (generated from the <computeroutput>src\Data\topics</computeroutput> library by <computeroutput>Content/generate_topics.py</computeroutput> — re-run that script after library edits) and caches it for the process lifetime, mirroring ProfileLibrary. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/Content/TopicLibrary.cs" line="43" column="15" bodyfile="EnigmaNG.App/Content/TopicLibrary.cs" bodystart="44" bodyend="73"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_library_1a80d37ba93d2159fc02694ed757e7de13" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::TopicLibrary</scope><name>_cache</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_library_1ae24457c80c66569fb0b5331011334e4e" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::TopicLibrary</scope><name>JsonOptions</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_library_1a2d5830e686e418a80df7d35638167c58" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::TopicLibrary</scope><name>Load</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_library_1a324cc75ab7745b16f078dca2d6926a64" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Content::TopicLibrary</scope><name>ResourceUri</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

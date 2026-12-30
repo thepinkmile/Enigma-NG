@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="dir_e66fdb078c0a6345de045080172cc3b5" kind="dir">
+    <compoundname>EnigmaNG.App</compoundname>
+    <innerdir refid="dir_782b04e6988e319cba89806b3f76f595">EnigmaNG.App/Content</innerdir>
+    <innerdir refid="dir_68c512174966506c4088add6cced62e6">EnigmaNG.App/Controls</innerdir>
+    <innerdir refid="dir_d0ad30d2d07c99c6f2107fc4c9bf95b6">EnigmaNG.App/Shell</innerdir>
+    <innerdir refid="dir_5e424e98c1ec69aca6cf82a5c64ff7f3">EnigmaNG.App/Slices</innerdir>
+    <innerdir refid="dir_f109944091584b99c295a91f9f4e03ca">EnigmaNG.App/Visualization</innerdir>
+    <innerfile refid="_app_8axaml_8cs">App.axaml.cs</innerfile>
+    <innerfile refid="_motion_preference_8cs">MotionPreference.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.App/"/>
+  </compounddef>
+</doxygen>
