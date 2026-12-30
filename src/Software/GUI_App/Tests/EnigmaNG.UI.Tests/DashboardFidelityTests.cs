@@ -195,6 +195,86 @@ public sealed class DashboardFidelityTests
         }
     }
 
+    [AvaloniaFact]
+    public void Dashboard_Content_Is_Scrollable_At_Small_Window_Size()
+    {
+        var vm = new DashboardViewModel(new FidelityStubClient());
+        vm.RefreshAsync().GetAwaiter().GetResult();
+
+        var view = new DashboardView { DataContext = vm };
+        var window = new Avalonia.Controls.Window { Content = view, Width = 900, Height = 500 };
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+
+        try
+        {
+            var scroller = view.GetLogicalDescendants()
+                .OfType<Avalonia.Controls.ScrollViewer>().Single();
+
+            // The panel stack is far taller than a shrunken window: the ScrollViewer
+            // must overflow (Extent > Viewport) and accept scrolling.
+            Assert.True(scroller.Extent.Height > scroller.Viewport.Height,
+                $"expected dashboard content to overflow a 500px window (extent {scroller.Extent.Height}, viewport {scroller.Viewport.Height})");
+
+            scroller.Offset = new Avalonia.Vector(0, scroller.Extent.Height);
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(scroller.Offset.Y > 0, "ScrollViewer should scroll to the bottom");
+
+            // After scrolling down, the bottom-full-width Recent Activity title is
+            // inside the viewport.
+            var recent = view.GetLogicalDescendants()
+                .OfType<Avalonia.Controls.TextBlock>().Single(t => t.Text == "Recent Activity");
+            Assert.True(recent.Bounds.Top >= scroller.Bounds.Top && recent.Bounds.Top <= scroller.Bounds.Bottom,
+                $"Recent Activity should be visible after scrolling (top {recent.Bounds.Top}, viewport {scroller.Bounds.Top}..{scroller.Bounds.Bottom})");
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void Recent_Activity_Is_Bottom_Full_Width_Panel()
+    {
+        var vm = new DashboardViewModel(new FidelityStubClient());
+        vm.RefreshAsync().GetAwaiter().GetResult();
+
+        var view = new DashboardView { DataContext = vm };
+        var window = new Avalonia.Controls.Window { Content = view, Width = 1280, Height = 720 };
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+
+        try
+        {
+            var scroller = view.GetLogicalDescendants()
+                .OfType<Avalonia.Controls.ScrollViewer>().Single();
+            var content = Assert.IsType<Avalonia.Controls.StackPanel>(scroller.Content);
+            var panels = content.Children.OfType<Avalonia.Controls.Border>().ToList();
+            Assert.NotEmpty(panels);
+
+            static Avalonia.Controls.Border? PanelFor(Avalonia.Controls.Border panel, string title) =>
+                panel.GetLogicalDescendants().OfType<Avalonia.Controls.TextBlock>().Any(t => t.Text == title)
+                    ? panel : null;
+
+            // Wireframe 01: Recent Activity is the LAST panel and spans the full
+            // content width (not sharing a row with Thermal Monitor).
+            var recentPanel = panels.Last();
+            Assert.NotNull(PanelFor(recentPanel, "Recent Activity"));
+            Assert.Equal(content.Bounds.Width, recentPanel.Bounds.Width, 1);
+
+            var thermalPanel = panels.Select((p, i) => (p, i))
+                .First(x => PanelFor(x.p, "Thermal Monitor") is not null);
+            Assert.True(panels.IndexOf(recentPanel) > thermalPanel.i,
+                "Recent Activity must come after Thermal Monitor in the panel stack");
+            Assert.True(recentPanel.Bounds.Top >= thermalPanel.p.Bounds.Bottom,
+                "Recent Activity must sit below Thermal Monitor");
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
     /// <summary>Stub reporting no hardware so the demo-telemetry path runs.</summary>
     private sealed class NoHardwareClient : IHardwareClient
     {

@@ -30,48 +30,6 @@
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="20,16" Spacing="16">
 
-            <!-- ============ Power Sources ============ -->
-            <Border Classes="panel">
-                <StackPanel>
-                    <TextBlock Classes="panelTitle" Text="Power Sources" />
-                    <TextBlock Text="{Binding PowerSourcesText}" FontSize="12"
-                               Foreground="{StaticResource NavText}" Margin="0,0,0,10" />
-                    <UniformGrid Columns="3" Rows="1">
-                        <!-- PoE+ -->
-                        <Border Background="{StaticResource CanvasBg}" CornerRadius="6" Padding="12" Margin="0,0,8,0">
-                            <StackPanel Spacing="4">
-                                <TextBlock Text="PoE+ 802.3bt" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" />
-                                <!-- Dynamic readout (wireframe 01 "48V / 0.8A = 38.4W"):
-                                     telemetry-driven in hardware mode, demo-synthesised
-                                     in demo mode, honest fallback otherwise. -->
-                                <TextBlock Text="{Binding PoeDetailText}" FontSize="11" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
-                                <TextBlock Text="{Binding PoeStateText}" FontSize="11" FontWeight="Bold"
-                                           Foreground="{Binding HasHardware, Converter={x:Static controls:SocketPaletteConverter.Instance}, ConverterParameter=text}"
-                                           HorizontalAlignment="Center" />
-                            </StackPanel>
-                        </Border>
-                        <!-- USB-C -->
-                        <Border Background="{StaticResource CanvasBg}" CornerRadius="6" Padding="12" Margin="0,0,8,0">
-                            <StackPanel Spacing="4">
-                                <TextBlock Text="USB-C" FontSize="12" FontWeight="Bold" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
-                                <TextBlock Text="5V — available" FontSize="11" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
-                                <TextBlock Text="{Binding UsbStateText}" FontSize="11"
-                                           Foreground="{StaticResource MutedText}" HorizontalAlignment="Center" />
-                            </StackPanel>
-                        </Border>
-                        <!-- Battery -->
-                        <Border Background="{StaticResource CanvasBg}" CornerRadius="6" Padding="12">
-                            <StackPanel Spacing="4">
-                                <TextBlock Text="Battery" FontSize="12" FontWeight="Bold" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
-                                <TextBlock Text="monitoring (stand-in)" FontSize="11" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
-                                <TextBlock Text="{Binding BatteryStateText}" FontSize="11"
-                                           Foreground="{StaticResource MutedText}" HorizontalAlignment="Center" />
-                            </StackPanel>
-                        </Border>
-                    </UniformGrid>
-                </StackPanel>
-            </Border>
-
             <!-- Active machine configuration (GET /api/configuration via the dashboard
                  refresh; mirrors the shell status-bar "Active Config" readout into the
                  dashboard body per wireframe 01's config emphasis). Demo mode shows a
@@ -131,9 +89,54 @@
                 </StackPanel>
             </Border>
 
-            <!-- ============ Live Telemetry + Signal Encoder ============ -->
-            <Grid ColumnDefinitions="3*,2*">
-                <Border Grid.Column="0" Classes="panel" Margin="0,0,8,0">
+            <!-- Wireframe 01 arrangement: Power Sources (top-left) + Signal Encoder
+                 (top-right), Live Telemetry (bottom-left) + Thermal Monitor
+                 (bottom-right), then Recent Activity full width at the bottom. -->
+            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="3*,2*">
+                <!-- ============ Power Sources (top-left) ============ -->
+                <Border Grid.Row="0" Grid.Column="0" Classes="panel" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Classes="panelTitle" Text="Power Sources" />
+                        <TextBlock Text="{Binding PowerSourcesText}" FontSize="12"
+                                   Foreground="{StaticResource NavText}" Margin="0,0,0,10" />
+                        <UniformGrid Columns="3" Rows="1">
+                            <!-- PoE+ -->
+                            <Border Background="{StaticResource CanvasBg}" CornerRadius="6" Padding="12" Margin="0,0,8,0">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="PoE+ 802.3bt" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" />
+                                    <!-- Dynamic readout (wireframe 01 "48V / 0.8A = 38.4W"):
+                                         telemetry-driven in hardware mode, demo-synthesised
+                                         in demo mode, honest fallback otherwise. -->
+                                    <TextBlock Text="{Binding PoeDetailText}" FontSize="11" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
+                                    <TextBlock Text="{Binding PoeStateText}" FontSize="11" FontWeight="Bold"
+                                               Foreground="{Binding HasHardware, Converter={x:Static controls:SocketPaletteConverter.Instance}, ConverterParameter=text}"
+                                               HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                            <!-- USB-C -->
+                            <Border Background="{StaticResource CanvasBg}" CornerRadius="6" Padding="12" Margin="0,0,8,0">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="USB-C" FontSize="12" FontWeight="Bold" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
+                                    <TextBlock Text="5V — available" FontSize="11" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
+                                    <TextBlock Text="{Binding UsbStateText}" FontSize="11"
+                                               Foreground="{StaticResource MutedText}" HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                            <!-- Battery -->
+                            <Border Background="{StaticResource CanvasBg}" CornerRadius="6" Padding="12">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Battery" FontSize="12" FontWeight="Bold" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
+                                    <TextBlock Text="monitoring (stand-in)" FontSize="11" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
+                                    <TextBlock Text="{Binding BatteryStateText}" FontSize="11"
+                                               Foreground="{StaticResource MutedText}" HorizontalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- ============ Live Telemetry (bottom-left) ============ -->
+                <Border Grid.Row="1" Grid.Column="0" Classes="panel" Margin="0,16,8,0">
                     <StackPanel>
                         <TextBlock Classes="panelTitle" Text="Live Telemetry" />
                         <UniformGrid Columns="2" Rows="1">
@@ -179,7 +182,8 @@
                     </StackPanel>
                 </Border>
 
-                <Border Grid.Column="1" Classes="panel">
+                <!-- ============ Signal Encoder (top-right) ============ -->
+                <Border Grid.Row="0" Grid.Column="1" Classes="panel">
                     <StackPanel Spacing="8">
                         <TextBlock Classes="panelTitle" Text="Signal Encoder" Foreground="#A5D6A7" />
                         <Border Background="#1B5E20" CornerRadius="12" Padding="10,6" HorizontalAlignment="Left">
@@ -226,11 +230,8 @@
                         </StackPanel>
                     </StackPanel>
                 </Border>
-            </Grid>
-
-            <!-- ============ Thermal + Recent Activity ============ -->
-            <Grid ColumnDefinitions="3*,2*">
-                <Border Grid.Column="0" Classes="panel" Margin="0,0,8,0">
+                <!-- ============ Thermal Monitor (bottom-right) ============ -->
+                <Border Grid.Row="1" Grid.Column="1" Classes="panel" Margin="0,16,0,0">
                     <StackPanel>
                         <Grid ColumnDefinitions="Auto,*,Auto">
                             <TextBlock Classes="panelTitle" Text="Thermal Monitor" />
@@ -289,33 +290,34 @@
                         </UniformGrid>
                     </StackPanel>
                 </Border>
-
-                <Border Grid.Column="1" Classes="panel">
-                    <StackPanel>
-                        <TextBlock Classes="panelTitle" Text="Recent Activity" />
-                        <!-- Wireframe 01: two-column activity feed (first half left,
-                             second half right; re-split on every change). -->
-                        <Grid ColumnDefinitions="*,16,*">
-                            <ItemsControl Grid.Column="0" ItemsSource="{Binding ActivityLeft}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate DataType="{x:Type x:String}">
-                                        <TextBlock Text="{Binding .}" FontSize="11" Foreground="{StaticResource NavText}" Margin="0,2"
-                                                   TextWrapping="Wrap" />
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                            <ItemsControl Grid.Column="2" ItemsSource="{Binding ActivityRight}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate DataType="{x:Type x:String}">
-                                        <TextBlock Text="{Binding .}" FontSize="11" Foreground="{StaticResource NavText}" Margin="0,2"
-                                                   TextWrapping="Wrap" />
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </Grid>
-                    </StackPanel>
-                </Border>
             </Grid>
+
+            <!-- ============ Recent Activity (wireframe 01: full width, bottom) ============ -->
+            <Border Classes="panel">
+                <StackPanel>
+                    <TextBlock Classes="panelTitle" Text="Recent Activity" />
+                    <!-- Wireframe 01: two-column activity feed (first half left,
+                         second half right; re-split on every change). -->
+                    <Grid ColumnDefinitions="*,16,*">
+                        <ItemsControl Grid.Column="0" ItemsSource="{Binding ActivityLeft}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type x:String}">
+                                    <TextBlock Text="{Binding .}" FontSize="11" Foreground="{StaticResource NavText}" Margin="0,2"
+                                               TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <ItemsControl Grid.Column="2" ItemsSource="{Binding ActivityRight}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type x:String}">
+                                    <TextBlock Text="{Binding .}" FontSize="11" Foreground="{StaticResource NavText}" Margin="0,2"
+                                               TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </StackPanel>
+            </Border>
 
         </StackPanel>
     </ScrollViewer>
