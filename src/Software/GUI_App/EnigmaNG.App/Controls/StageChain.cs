@@ -8,13 +8,72 @@ using ThePinkMile.Enigmatic.Models;
 namespace ThePinkMile.Enigmatic.Controls;
 
 /// <summary>
-/// Horizontal visual chain of a machine's component pipeline: one rounded chip per stage
-/// (colour-coded by kind), connected by arrows — keyboard → plugboard → rotors → reflector
-/// → lampboard. Used by the Configurations slice to give each educational configuration a
-/// visual representation of its setup.
+/// Horizontal visual chain of a machine's signal path: one rounded chip per traversal
+/// (colour-coded by kind), connected by arrows. The chain follows the real signal route —
+/// keyboard → plugboard → rotors (entry side) → reflector → BACK through the same rotors
+/// in reverse (and any plugboard pass) → lampboard — mirroring the return pass the
+/// <c>MachineSimulator</c> executes after the reflector reversal. Return traversals are
+/// labelled with a "↩ " prefix and keep the colour of their forward traversal.
 /// </summary>
 public sealed class StageChain : Control
 {
+    /// <summary>One chip of the rendered chain: a stage traversal plus its signal direction.</summary>
+    /// <param name="Stage">The pipeline stage this chip represents.</param>
+    /// <param name="IsReturn">True on the post-reflector return pass.</param>
+    /// <param name="ForwardIndex">Index of the stage in the definition's forward signal order.</param>
+    public readonly record struct ChainNode(MachineStageDefinition Stage, bool IsReturn, int ForwardIndex);
+
+    /// <summary>
+    /// Expands a linear stage list into the true signal order: forward stages up to and
+    /// including the reflector, then the return pass (the pre-reflector middle stages in
+    /// reverse — the signal never goes back to the keyboard), then the lampboard. A
+    /// definition without a reflector renders linearly.
+    /// </summary>
+    public static IReadOnlyList<ChainNode> BuildSignalOrder(IReadOnlyList<MachineStageDefinition>? stages)
+    {
+        var order = new List<ChainNode>();
+        if (stages is null || stages.Count == 0)
+        {
+            return order;
+        }
+
+        var reflector = -1;
+        for (var i = 0; i < stages.Count; i++)
+        {
+            if (stages[i].Kind == MachineStageKind.Reflector)
+            {
+                reflector = i;
+                break;
+            }
+        }
+
+        if (reflector < 0)
+        {
+            for (var i = 0; i < stages.Count; i++)
+            {
+                order.Add(new ChainNode(stages[i], IsReturn: false, ForwardIndex: i));
+            }
+
+            return order;
+        }
+
+        // Forward pass: keyboard … reflector.
+        for (var i = 0; i <= reflector; i++)
+        {
+            order.Add(new ChainNode(stages[i], IsReturn: false, ForwardIndex: i));
+        }
+
+        // Return pass: the same stages in reverse (index 0 is the keyboard — the signal
+        // exits to the lampboard instead of returning to the keys).
+        for (var i = reflector - 1; i >= 1; i--)
+        {
+            order.Add(new ChainNode(stages[i], IsReturn: true, ForwardIndex: i));
+        }
+
+        // Lampboard last.
+        order.Add(new ChainNode(stages[^1], IsReturn: false, ForwardIndex: stages.Count - 1));
+        return order;
+    }
     private const double ChipHeight = 34;
     private const double ChipGap = 26;
     private const double ChipPadding = 12;
@@ -37,14 +96,15 @@ public sealed class StageChain : Control
 
     protected override Size MeasureOverride(Size availableSize)
     {
+        var order = BuildSignalOrder(Stages);
         var width = 0.0;
-        foreach (var stage in Stages ?? [])
+        foreach (var node in order)
         {
-            var textWidth = MeasureText(StageLabel(stage)) + ChipPadding * 2;
+            var textWidth = MeasureText(ChipLabel(node)) + ChipPadding * 2;
             width += textWidth;
         }
 
-        var count = (Stages?.Count ?? 0) - 1;
+        var count = order.Count - 1;
         if (count > 0)
         {
             width += count * ChipGap;
@@ -55,21 +115,21 @@ public sealed class StageChain : Control
 
     public override void Render(DrawingContext context)
     {
-        var stages = Stages;
-        if (stages is null || stages.Count == 0)
+        var order = BuildSignalOrder(Stages);
+        if (order.Count == 0)
         {
             return;
         }
 
         var x = 0.0;
         var y = (Bounds.Height - ChipHeight) / 2;
-        for (var i = 0; i < stages.Count; i++)
+        for (var i = 0; i < order.Count; i++)
         {
-            var stage = stages[i];
-            var label = StageLabel(stage);
+            var node = order[i];
+            var label = ChipLabel(node);
             var chipWidth = MeasureText(label) + ChipPadding * 2;
 
-            var fill = GetFill(stage, i);
+            var fill = GetFill(node.Stage, node.ForwardIndex);
             var rect = new Rect(x, y, chipWidth, ChipHeight);
             context.DrawRectangle(fill, null, rect, 8, 8);
             var formatted = new FormattedText(label,
@@ -81,7 +141,7 @@ public sealed class StageChain : Control
             context.DrawText(formatted, new Point(x + ChipPadding, y + (ChipHeight - formatted.Height) / 2));
 
             x += chipWidth;
-            if (i < stages.Count - 1)
+            if (i < order.Count - 1)
             {
                 DrawArrow(context, x + 4, y + ChipHeight / 2, ChipGap - 8);
                 x += ChipGap;
@@ -104,6 +164,9 @@ public sealed class StageChain : Control
 
         context.DrawGeometry(Brush.Parse("#3D6B60"), null, head);
     }
+
+    private static string ChipLabel(ChainNode node) =>
+        (node.IsReturn ? "↩ " : "") + StageLabel(node.Stage);
 
     private static string StageLabel(MachineStageDefinition stage) =>
         string.IsNullOrWhiteSpace(stage.Label) ? stage.Kind.ToString() : stage.Label;

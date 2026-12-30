@@ -1,3 +1,5 @@
+using Avalonia;
+using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using ThePinkMile.Enigmatic.Content;
 
@@ -29,6 +31,13 @@ public sealed record CipherProfile(
 /// </summary>
 public sealed partial class ProfilesViewModel : ObservableObject
 {
+    private const double DefaultPhotoTrackWidth = 160;
+    private const double MinPhotoTrackWidth = 96;
+    private const double MaxPhotoTrackWidth = 560;
+
+    private double _photoTrackWidth = DefaultPhotoTrackWidth;
+
+    [NotifyPropertyChangedFor(nameof(HasImage), nameof(PhotoTrackWidth), nameof(PhotoHeight))]
     [ObservableProperty] private CipherProfile? _selected;
 
     /// <summary>Case-insensitive search over name and role; empty shows every profile.</summary>
@@ -66,6 +75,35 @@ public sealed partial class ProfilesViewModel : ObservableObject
             Selected = FilteredProfiles.FirstOrDefault();
         }
     }
+
+    /// <summary>True when the selected profile carries an embedded portrait. Profiles without
+    /// a portrait render no photo frame at all — the biography fills the pane instead.</summary>
+    public bool HasImage => !string.IsNullOrEmpty(Selected?.Image);
+
+    /// <summary>
+    /// Portrait column width: the width the user dragged to (via the GridSplitter), or zero
+    /// when the selected profile has no portrait so the content column takes the full pane.
+    /// </summary>
+    public GridLength PhotoTrackWidth
+    {
+        get => HasImage ? new GridLength(_photoTrackWidth, GridUnitType.Pixel) : default;
+        set
+        {
+            var next = Math.Clamp(value.IsAbsolute ? value.Value : DefaultPhotoTrackWidth,
+                MinPhotoTrackWidth, MaxPhotoTrackWidth);
+            if (Math.Abs(next - _photoTrackWidth) < 0.5)
+            {
+                return;
+            }
+
+            _photoTrackWidth = next;
+            OnPropertyChanged(nameof(PhotoTrackWidth));
+            OnPropertyChanged(nameof(PhotoHeight));
+        }
+    }
+
+    /// <summary>Portrait height, kept proportional to the user-resized width (default 160 → 200).</summary>
+    public double PhotoHeight => Math.Round(_photoTrackWidth * 1.25);
 
     public ProfilesViewModel() => Selected = Profiles[0];
 

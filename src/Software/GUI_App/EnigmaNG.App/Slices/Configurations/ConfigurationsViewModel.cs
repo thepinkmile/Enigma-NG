@@ -1,3 +1,5 @@
+using Avalonia;
+using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using ThePinkMile.Enigmatic.Models;
 
@@ -61,6 +63,33 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
 
     /// <summary>True when the selected configuration has a period photograph to show.</summary>
     public bool HasPhoto => !string.IsNullOrEmpty(Selected?.Photo);
+
+    private const double DefaultPhotoHeight = 220;
+    private const double MinPhotoHeight = 120;
+    private const double MaxPhotoHeight = 900;
+
+    private double _photoHeight = DefaultPhotoHeight;
+
+    /// <summary>
+    /// Period-photograph track height: no artificial cap — the user drags the handle to give
+    /// the photo as much of the pane as they want (clamped to a usable range).
+    /// </summary>
+    public GridLength PhotoTrackHeight
+    {
+        get => new(_photoHeight, GridUnitType.Pixel);
+        set
+        {
+            var next = Math.Clamp(value.IsAbsolute ? value.Value : DefaultPhotoHeight,
+                MinPhotoHeight, MaxPhotoHeight);
+            if (Math.Abs(next - _photoHeight) < 0.5)
+            {
+                return;
+            }
+
+            _photoHeight = next;
+            OnPropertyChanged(nameof(PhotoTrackHeight));
+        }
+    }
 
     /// <summary>Wireframe-08 rotor/reflector specification table: wiring ids plus turnover
     /// letters resolved from the owning variants (fixed rotors and plugboards annotated).</summary>
