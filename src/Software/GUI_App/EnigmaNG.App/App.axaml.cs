@@ -12,6 +12,7 @@ using ThePinkMile.Enigmatic.Slices.Map;
 using ThePinkMile.Enigmatic.Slices.Profiles;
 using ThePinkMile.Enigmatic.Slices.Settings;
 using ThePinkMile.Enigmatic.Slices.Timeline;
+using ThePinkMile.Enigmatic.Slices.Topics;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ThePinkMile.Enigmatic;
@@ -54,7 +55,9 @@ public partial class App : Application
         base.OnFrameworkInitializationCompleted();
     }
 
-    private static ServiceProvider BuildServices()
+    /// <summary>Builds the app's DI container. Public so the UI test suite can resolve
+    /// the exact registration list the app uses (startup-crash regression guard).</summary>
+    public static ServiceProvider BuildServices()
     {
         var services = new ServiceCollection();
 
@@ -83,6 +86,7 @@ public partial class App : Application
         services.AddSingleton<MapViewModel>();
         services.AddSingleton<ProfilesViewModel>();
         services.AddSingleton<ConfigurationsViewModel>();
+        services.AddSingleton<TopicsViewModel>();
         services.AddSingleton<SettingsViewModel>();
 
         services.AddSingleton<ShellViewModel>();

@@ -1,4 +1,5 @@
 using Avalonia.Headless.XUnit;
+using Microsoft.Extensions.DependencyInjection;
 using ThePinkMile.Enigmatic.HardwareContracts;
 using ThePinkMile.Enigmatic.Models;
 using ThePinkMile.Enigmatic.Shell;
@@ -75,6 +76,21 @@ public class SmokeUiTests
             new ConfigurationsViewModel(),
             new TopicsViewModel(),
             new SettingsViewModel());
+    }
+
+    [AvaloniaFact]
+    public void App_Di_Container_Resolves_Shell_ViewModel()
+    {
+        // Regression guard for the startup crash: ShellViewModel needs every slice VM
+        // registered in App.BuildServices (TopicsViewModel was once missing, so
+        // OnFrameworkInitializationCompleted threw InvalidOperationException for every
+        // launch). Resolving through the app's real container catches any future
+        // unregistered dependency that direct VM construction in tests would miss.
+        using var provider = App.BuildServices();
+        var shell = provider.GetRequiredService<ShellViewModel>();
+
+        Assert.NotNull(shell);
+        Assert.IsType<DashboardViewModel>(shell.CurrentSlice);
     }
 
     [AvaloniaFact]
