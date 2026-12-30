@@ -117,11 +117,11 @@ public partial class MainWindow : Window
     private void ShowRailFlyout(Button button)
     {
         _flyoutContentHovered = false;
-        foreach (var (other, flyout) in _railFlyouts)
+        foreach (var (other, openFlyout) in _railFlyouts)
         {
-            if (!ReferenceEquals(other, button) && flyout is PopupFlyoutBase { IsOpen: true } popupFlyout)
+            if (!ReferenceEquals(other, button) && openFlyout is PopupFlyoutBase { IsOpen: true } siblingFlyout)
             {
-                popupFlyout.Hide();
+                siblingFlyout.Hide();
             }
         }
 

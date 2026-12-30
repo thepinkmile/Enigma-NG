@@ -115,7 +115,14 @@ public sealed class MachineScene : IDisposable
         }
     }
     public bool XRay { get; set; }
-    public float CycleSeconds { get; set; } = 1.8f;
+
+    /// <summary>Master switch for the signal-trace visuals (the SIGNAL TRACE toggle). When
+    /// false, strokes still animate mechanically but the signal route and pulse are never drawn.</summary>
+    public bool TraceEnabled { get; set; } = true;
+
+    // Set by Play: true when this stroke should draw its signal route and travelling pulse.
+    private bool _traceArmed = true;
+    public float CycleSeconds { get; set; } = SignalTraceTiming.DefaultCycleSeconds;
     public bool IsAnimating => _stroke != null && _elapsed < CycleSeconds;
     public event Action<char>? KeyPicked;
     public event Action<char>? PlugPicked;
@@ -193,8 +200,9 @@ public sealed class MachineScene : IDisposable
 
     // Key press and rotor step take a short fixed window; the pulse then travels until the lamp
     // lights, and the key releases while the lamp is lit. The whole trip lasts CycleSeconds.
-    private float StepSeconds => MathF.Min(0.35f, CycleSeconds * 0.25f);
-    private float ArrivalSeconds => CycleSeconds - StepSeconds;
+    private float StepSeconds => SignalTraceTiming.StepSeconds(CycleSeconds);
+    private float ArrivalSeconds => SignalTraceTiming.ArrivalSeconds(CycleSeconds);
+    private float HoldSeconds => SignalTraceTiming.HoldSeconds(CycleSeconds);
 
     // Maps elapsed time onto the original 0..1 key/rotor animation progress (press 0-0.22, held
     // 0.22-0.68, release 0.68-0.9), stretching the held phase across the pulse's travel.
@@ -214,16 +222,9 @@ public sealed class MachineScene : IDisposable
         return CycleSeconds;
     }
 
-    // Fraction of the route the pulse has covered. After arriving, the lit route holds, then the
-    // pulse replays from the key until the next letter.
-    private float PulseFraction(float elapsed)
-    {
-        var travel = ArrivalSeconds - StepSeconds;
-        if (elapsed < ArrivalSeconds) return Math.Clamp((elapsed - StepSeconds) / travel, 0f, 1f);
-        var hold = MathF.Max(0.6f, travel * 0.3f);
-        var replay = (elapsed - ArrivalSeconds) % (hold + travel);
-        return replay < hold ? 1f : (replay - hold) / travel;
-    }
+    // Fraction of the route the pulse has covered. Single pass: the pulse advances once per
+    // stroke and never replays — after the lamp hold the route rests hidden until the next key.
+    private float PulseFraction(float elapsed) => SignalTraceTiming.PulseFraction(elapsed, CycleSeconds);
 
     private void PanCamera(float deltaX, float deltaY)
     {
@@ -330,9 +331,15 @@ public sealed class MachineScene : IDisposable
         Update(0f);
     }
 
-    public void Play(KeyStroke stroke)
+    public void Play(KeyStroke stroke) => Play(stroke, trace: true);
+
+    /// <summary>Plays one stroke in the scene. With <paramref name="trace"/> false the key
+    /// press, rotor step and lamp still animate, but the signal route and travelling pulse are
+    /// not drawn (the Live Model view gates path animations behind an explicit send).</summary>
+    public void Play(KeyStroke stroke, bool trace)
     {
         _stroke = stroke;
+        _traceArmed = trace;
         _elapsed = 0f;
         for (var r = 0; r < 3; r++)
         {
@@ -521,9 +528,13 @@ public sealed class MachineScene : IDisposable
             }
             if (PulseFraction(ArrivalSeconds) != 1f || MechanicalProgress(CycleSeconds) != 1f)
                 throw new InvalidOperationException("The pulse must reach the lamp before the key finishes releasing.");
-            var mid = PulseFraction(ArrivalSeconds + MathF.Max(0.6f, (ArrivalSeconds - StepSeconds) * 0.3f) + 0.001f);
-            if (mid > 0.05f)
-                throw new InvalidOperationException("The pulse must restart from the key after holding at the lamp.");
+            // Single pass: the route holds at the lamp, then rests hidden and the pulse never replays.
+            var rest = ArrivalSeconds + HoldSeconds + 0.5f;
+            if (PulseFraction(rest) != 1f)
+                throw new InvalidOperationException("The single-pass trace must never replay from the key.");
+            if (!SignalTraceTiming.TraceVisible(ArrivalSeconds + HoldSeconds - 0.01f, cycle) ||
+                SignalTraceTiming.TraceVisible(rest, cycle))
+                throw new InvalidOperationException("The trace must hold at the lamp, then rest hidden.");
             foreach (var progress in new[] { 0f, 0.1f, 0.22f, 0.5f, 0.79f })
                 if (MathF.Abs(MechanicalProgress(ElapsedForProgress(progress)) - progress) > 0.0001f)
                     throw new InvalidOperationException("The key timeline mapping must be invertible.");
@@ -1145,7 +1156,9 @@ public sealed class MachineScene : IDisposable
         _routeLength = 0f;
         foreach (var plug in _plugModels) plug.SetDefaultMaterialBaseColor(Brass);
         foreach (var plug in _rearPlugModels) plug.SetDefaultMaterialBaseColor(Brass);
-        if (Exploded && _stroke != null)
+        // Single pass: the route is drawn while the pulse travels plus the lamp hold, then rests.
+        if (Exploded && _stroke != null && _traceArmed && TraceEnabled &&
+            SignalTraceTiming.TraceVisible(_elapsed, CycleSeconds))
         {
             void Segment(Location a, Location b, bool returning, bool cable = false)
             {

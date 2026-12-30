@@ -1,3 +1,4 @@
+using System;
 using System.Text;
 using CommunityToolkit.Mvvm.ComponentModel;
 using ThePinkMile.Enigmatic.Models;
@@ -27,6 +28,17 @@ public sealed partial class LiveModelViewModel : ObservableObject
     [ObservableProperty] private bool _signalTraceOn = true;
     [ObservableProperty] private bool _isExploded;
     [ObservableProperty] private string _configurationName = "Enigma I — Wehrmacht (default)";
+
+    private double _traceSpeed = 1.0;
+
+    /// <summary>Trace animation speed multiplier (0.25×–4×). The view scales both the 3D
+    /// pulse cycle and the right-side path-box hop time by this; slower values stretch the
+    /// single-pass trace so each hop can be followed.</summary>
+    public double TraceSpeed
+    {
+        get => _traceSpeed;
+        set => SetProperty(ref _traceSpeed, Math.Clamp(value, 0.25, 4.0));
+    }
 
     /// <summary>On-screen keyboard letters (A–Z).</summary>
     public IReadOnlyList<char> Keys { get; } = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".ToCharArray();
@@ -61,6 +73,25 @@ public sealed partial class LiveModelViewModel : ObservableObject
         // the 3D scene's rotor labels (review round 2, finding #3).
         RotorPositions = _machine.Positions;
         ActiveTrace = SignalTraceOn ? FormatTrace(stroke) : string.Empty;
+    }
+
+    /// <summary>
+    /// Enciphers the whole submitted text (A–Z letters only, case-insensitive) as one stroke per
+    /// letter and returns those strokes in order so the view can replay them as single-pass
+    /// signal traces. Returns an empty list when the text holds no letters.
+    /// </summary>
+    public IReadOnlyList<KeyStroke> Submit(string? text)
+    {
+        if (string.IsNullOrEmpty(text)) return Array.Empty<KeyStroke>();
+        var strokes = new List<KeyStroke>();
+        foreach (var c in text)
+        {
+            if (!char.IsLetter(c)) continue;
+            PressKey(c);
+            if (LastStroke is { } stroke) strokes.Add(stroke);
+        }
+
+        return strokes;
     }
 
     /// <summary>Clears the logs and resets the rotors to AAA.</summary>

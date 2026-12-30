@@ -13,8 +13,8 @@ public sealed class ExplodedHintConverter : IValueConverter
 
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         value is true
-            ? "Exploded view — components separated; press a key to trace the signal."
-            : "Assembled — press a key to trace the signal through the machine.";
+            ? "Exploded view — components separated; Enter or SEND traces the signal once."
+            : "Assembled — type into INPUT, then Enter or SEND traces the signal once.";
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         throw new NotSupportedException();

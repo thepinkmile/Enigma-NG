@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -10,20 +11,22 @@ namespace ThePinkMile.Enigmatic.Slices.LiveModel;
 /// <summary>
 /// Live Model slice view. Hosts the TinyFFR 3D machine scene (<see cref="MachineScene"/>) driven
 /// by the <c>ThePinkMile.Enigmatic.Models</c> simulator through the <see cref="LabMachine"/>
-/// adapter: on-screen/physical/3D key presses encipher via the view-model and replay in the
-/// scene, the exploded toggle separates the assembly, and the M5 signal-path animation runs
-/// alongside while <see cref="SignalPathVisual"/> highlights the stage in flight.
+/// adapter: key presses encipher via the view-model and replay mechanically in the scene, while
+/// the signal-trace animations (the 3D route pulse and the right-side <see cref="SignalPathChain"/>
+/// walk) run as a SINGLE PASS only when the user submits the INPUT box with Enter or the SEND
+/// button — never automatically, never looping. The trace speed slider scales both animations.
 /// </summary>
 public partial class LiveModelView : UserControl
 {
-    /// <summary>Canonical Enigma signal path node indices: keyboard → plugboard → rotors
-    /// (fast→slow) → reflector, then back through rotors → plugboard → lampboard.</summary>
-    private static readonly int[] SignalSequence = [0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 6];
+    // The right-side chain is walked linearly: KEYBOARD → … → UKW-B → … → LAMPBOARD.
+    private static readonly int[] SignalSequence =
+        [.. Enumerable.Range(0, SignalPathChain.CanonicalNodes.Count)];
 
-    private const double HopMilliseconds = 130;
+    private const double BaseHopMilliseconds = 130;
     private const double TickMilliseconds = 16;
 
     private readonly DispatcherTimer _animTimer;
+    private readonly Queue<KeyStroke> _pendingTraces = new();
     private int _animStep;
     private double _animT;
     private MachineScene? _scene;
@@ -49,7 +52,9 @@ public partial class LiveModelView : UserControl
             if (_viewModel is { } previous) previous.PropertyChanged -= OnViewModelPropertyChanged;
             _viewModel = DataContext as LiveModelViewModel;
             if (_viewModel is { } current) current.PropertyChanged += OnViewModelPropertyChanged;
+            UpdateTraceToggle();
         };
+        UpdateTraceToggle();
     }
 
     private void OnLoaded(object? sender, EventArgs e)
@@ -64,13 +69,35 @@ public partial class LiveModelView : UserControl
         // scene-init failure; genuine native-load failures stay latched via
         // _capabilityUnavailable (review round 2, finding #4).
         _sceneFailed = false;
+        _pendingTraces.Clear();
         ReleaseScene();
     }
 
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(LiveModelViewModel.IsExploded) && _scene is not null && _viewModel is { } vm)
-            _scene.Exploded = vm.IsExploded;
+        if (_viewModel is not { } vm) return;
+        if (e.PropertyName == nameof(LiveModelViewModel.IsExploded))
+        {
+            if (_scene is not null) _scene.Exploded = vm.IsExploded;
+        }
+        else if (e.PropertyName == nameof(LiveModelViewModel.SignalTraceOn))
+        {
+            if (_scene is not null) _scene.TraceEnabled = vm.SignalTraceOn;
+            UpdateTraceToggle();
+            if (!vm.SignalTraceOn)
+            {
+                // Toggling the trace off rests any in-flight trace immediately.
+                _pendingTraces.Clear();
+                ResetPathVisual();
+            }
+        }
+    }
+
+    /// <summary>Keeps the SIGNAL TRACE button label in sync with the toggle state.</summary>
+    private void UpdateTraceToggle()
+    {
+        if (TraceToggle is not null && _viewModel is { } vm)
+            TraceToggle.Content = vm.SignalTraceOn ? "◉ SIGNAL TRACE: ON" : "○ SIGNAL TRACE: OFF";
     }
 
     /// <summary>Builds the TinyFFR scene, seeds it from the current machine state and starts the
@@ -85,6 +112,7 @@ public partial class LiveModelView : UserControl
             _scene.Reset(vm.Machine.Positions, vm.Machine.Rings, vm.Machine.PlugboardPairs);
             _scene.Exploded = vm.IsExploded;
             _scene.XRay = _xray;
+            _scene.TraceEnabled = vm.SignalTraceOn;
             _scene.KeyPicked += letter => Press(letter);
             SceneView.Renderer = _scene.Renderer;
             _loop = _scene.Start(SceneView, _ => { });
@@ -143,9 +171,11 @@ public partial class LiveModelView : UserControl
         if (sender is Button { Content: char c }) Press(c);
     }
 
-    /// <summary>Physical keyboard support: A–Z keys encode like the on-screen keyboard.</summary>
+    /// <summary>Physical keyboard support: A–Z keys encode like the on-screen keyboard. Keys
+    /// consumed by the INPUT text box (handled events) are left alone.</summary>
     private void OnKeyDown(object? sender, Avalonia.Input.KeyEventArgs e)
     {
+        if (e.Handled) return;
         if (e.Key is >= Avalonia.Input.Key.A and <= Avalonia.Input.Key.Z)
         {
             Press(char.ToUpperInvariant((char)('A' + (e.Key - Avalonia.Input.Key.A))));
@@ -153,14 +183,76 @@ public partial class LiveModelView : UserControl
         }
     }
 
+    /// <summary>A plain key press enciphers (mechanical stroke, rotor step, lamp) but does NOT
+    /// run the path animations — those are gated behind Enter / SEND in the INPUT box.</summary>
     private void Press(char c)
     {
         if (DataContext is not LiveModelViewModel vm) return;
 
         vm.PressKey(c);
-        // Replay the stroke in the 3D scene (rotor step, key press, signal pulse, lamp).
-        if (_scene is { } scene && vm.LastStroke is { } stroke) scene.Play(stroke);
-        StartSignalAnimation();
+        if (_scene is { } scene && vm.LastStroke is { } stroke) scene.Play(stroke, trace: false);
+    }
+
+    private void OnInputKeyDown(object? sender, Avalonia.Input.KeyEventArgs e)
+    {
+        if (e.Key is Avalonia.Input.Key.Enter or Avalonia.Input.Key.NumPadEnter)
+        {
+            SendText();
+            e.Handled = true;
+        }
+    }
+
+    private void OnSend(object? sender, RoutedEventArgs e) => SendText();
+
+    /// <summary>Enciphers the INPUT text and queues one single-pass trace animation per letter.</summary>
+    private void SendText()
+    {
+        if (DataContext is not LiveModelViewModel vm) return;
+        var strokes = vm.Submit(InputBox?.Text);
+        if (InputBox is not null) InputBox.Text = string.Empty;
+        if (strokes.Count == 0) return;
+        foreach (var stroke in strokes) _pendingTraces.Enqueue(stroke);
+        AnimateNextTrace();
+    }
+
+    /// <summary>Plays the next queued stroke: the 3D scene runs its single-pass pulse (paced to
+    /// the right-side chain so both animations finish together) and the path boxes walk once.
+    /// With the trace off or reduced motion, the queue drains without animation.</summary>
+    private void AnimateNextTrace()
+    {
+        if (_viewModel is not { } vm || _pendingTraces.Count == 0) return;
+        var stroke = _pendingTraces.Dequeue();
+        if (_scene is { } scene)
+        {
+            if (vm.SignalTraceOn)
+                scene.CycleSeconds = (float)((SignalSequence.Length - 1) * BaseHopMilliseconds /
+                    1000.0 / Math.Max(vm.TraceSpeed, 0.01));
+            scene.Play(stroke, trace: vm.SignalTraceOn && !MotionPreference.ReducedMotion);
+        }
+
+        if (!vm.SignalTraceOn)
+        {
+            ResetPathVisual();
+            AnimateNextTrace(); // drain the remaining strokes without animation
+            return;
+        }
+
+        if (MotionPreference.ReducedMotion)
+        {
+            // Reduced motion: light the final stage directly, no travelling pulse.
+            if (SignalPath is not null)
+            {
+                SignalPath.PulsePosition = -1;
+                SignalPath.ActiveNode = SignalSequence[^1];
+            }
+
+            AnimateNextTrace();
+            return;
+        }
+
+        _animStep = 0;
+        _animT = 0;
+        _animTimer.Start();
     }
 
     private void OnClear(object? sender, RoutedEventArgs e)
@@ -172,7 +264,9 @@ public partial class LiveModelView : UserControl
                 scene.Reset(vm.Machine.Positions, vm.Machine.Rings, vm.Machine.PlugboardPairs);
         }
 
-        StopSignalAnimation();
+        _pendingTraces.Clear();
+        if (InputBox is not null) InputBox.Text = string.Empty;
+        ResetPathVisual();
     }
 
     private void OnToggleTrace(object? sender, RoutedEventArgs e)
@@ -191,26 +285,7 @@ public partial class LiveModelView : UserControl
         if (_scene is not null) _scene.XRay = _xray;
     }
 
-    private void StartSignalAnimation()
-    {
-        if (MotionPreference.ReducedMotion)
-        {
-            // Reduced motion: light the final stage directly, no travelling pulse.
-            if (SignalPath is not null)
-            {
-                SignalPath.PulsePosition = -1;
-                SignalPath.ActiveNode = SignalSequence[^1];
-            }
-
-            return;
-        }
-
-        _animStep = 0;
-        _animT = 0;
-        _animTimer.Start();
-    }
-
-    private void StopSignalAnimation()
+    private void ResetPathVisual()
     {
         _animTimer.Stop();
         if (SignalPath is not null)
@@ -223,20 +298,21 @@ public partial class LiveModelView : UserControl
     private void OnAnimTick(object? sender, EventArgs e)
     {
         if (SignalPath is null)
-        {
             return;
-        }
 
-        _animT += TickMilliseconds / HopMilliseconds;
+        var speed = Math.Max(_viewModel?.TraceSpeed ?? 1.0, 0.01);
+        _animT += TickMilliseconds / (BaseHopMilliseconds / speed);
         while (_animT >= 1.0)
         {
             _animStep++;
             _animT -= 1.0;
             if (_animStep >= SignalSequence.Length - 1)
             {
+                // Single pass complete: rest on the lampboard, then play the next queued stroke.
                 _animTimer.Stop();
                 SignalPath.PulsePosition = -1;
                 SignalPath.ActiveNode = SignalSequence[^1]; // lampboard stays lit
+                AnimateNextTrace();
                 return;
             }
         }

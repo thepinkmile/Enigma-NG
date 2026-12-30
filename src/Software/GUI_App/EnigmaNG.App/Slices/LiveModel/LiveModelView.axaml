@@ -1,7 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:ThePinkMile.Enigmatic.Slices.LiveModel"
-             xmlns:controls="using:ThePinkMile.Enigmatic.Controls"
              xmlns:tiny="using:Egodystonic.TinyFFR.Avalonia"
              x:Class="ThePinkMile.Enigmatic.Slices.LiveModel.LiveModelView"
              x:DataType="vm:LiveModelViewModel"
@@ -32,17 +31,24 @@
         </Style>
     </UserControl.Styles>
 
-    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" Margin="20,16">
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto,Auto" Margin="20,16">
 
         <!-- ============ Toolbar ============ -->
         <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
             <Button Content="◈ EXPLODED VIEW" Click="OnToggleExploded"
                     ToolTip.Tip="Explode / collapse the component view" />
-            <Button Content="◉ SIGNAL TRACE" Click="OnToggleTrace"
-                    ToolTip.Tip="Toggle the text signal trace" />
+            <Button x:Name="TraceToggle" Content="◉ SIGNAL TRACE: ON" Click="OnToggleTrace"
+                    ToolTip.Tip="Enable / disable the signal-trace animations (run on Enter or SEND)" />
             <Button x:Name="XRayButton" Content="◐ X-RAY" Click="OnToggleXRay"
                     ToolTip.Tip="See through the rotor drums and reflector housing" />
-            <TextBlock Text="Press a key below to encode — the pulse traces keyboard → plugboard → rotors → reflector → lampboard."
+            <TextBlock Text="TRACE SPEED" FontSize="10" FontWeight="Bold" Foreground="#80CBC4"
+                       VerticalAlignment="Center" Margin="8,0,0,0" />
+            <Slider Minimum="0.25" Maximum="4" Value="{Binding TraceSpeed}" Width="140"
+                    VerticalAlignment="Center"
+                    ToolTip.Tip="Slow down or speed up the single-pass trace animation" />
+            <TextBlock Text="{Binding TraceSpeed, StringFormat={}{0:0.0}×}" FontSize="11"
+                       Foreground="#80CBC4" VerticalAlignment="Center" MinWidth="30" />
+            <TextBlock Text="Type letters into INPUT, then press Enter or SEND — the signal traces once per stroke."
                        FontSize="11" Foreground="#6E9C8E" VerticalAlignment="Center" Margin="8,0,0,0" />
         </StackPanel>
 
@@ -53,10 +59,12 @@
         <!-- ============ 3D machine + signal path + lamp ============ -->
         <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
             <Border Classes="panel" Margin="0,0,12,0">
-                <StackPanel>
-                    <TextBlock Text="ENIGMA — 3D" FontSize="12" FontWeight="Bold" Foreground="#80CBC4"
-                               Margin="0,0,0,6" />
-                    <Panel Height="300" MinHeight="240">
+                <!-- The canvas fills the panel and resizes with the window; the scene camera
+                     keeps the machine centred. -->
+                <Grid RowDefinitions="Auto,*,Auto">
+                    <TextBlock Grid.Row="0" Text="ENIGMA — 3D" FontSize="12" FontWeight="Bold"
+                               Foreground="#80CBC4" Margin="0,0,0,6" />
+                    <Panel Grid.Row="1" MinHeight="240">
                         <tiny:TinyFfrSceneView x:Name="SceneView" Focusable="True" />
                         <!-- Graceful fallback for platforms without TinyFFR native libraries
                              (natives ship for win-x64 / linux-x64 / osx-arm64 only). -->
@@ -70,11 +78,13 @@
                             </StackPanel>
                         </Border>
                     </Panel>
-                    <TextBlock x:Name="SceneStatus" IsVisible="False" FontSize="10" Foreground="#FFB300"
-                               TextWrapping="Wrap" Margin="0,6,0,0" />
-                    <TextBlock Text="Right-drag to orbit · Shift-drag to pan · wheel to zoom · click a 3D key to type"
-                               FontSize="10" Foreground="#6E9C8E" Margin="0,6,0,0" />
-                </StackPanel>
+                    <StackPanel Grid.Row="2">
+                        <TextBlock x:Name="SceneStatus" IsVisible="False" FontSize="10" Foreground="#FFB300"
+                                   TextWrapping="Wrap" Margin="0,6,0,0" />
+                        <TextBlock Text="Right-drag to orbit · Shift-drag to pan · wheel to zoom · click a 3D key to type"
+                                   FontSize="10" Foreground="#6E9C8E" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Grid>
             </Border>
             <Border Grid.Column="1" Classes="panel" Width="420">
                 <StackPanel VerticalAlignment="Center">
@@ -82,9 +92,9 @@
                                HorizontalAlignment="Center" Margin="0,0,0,6" />
                     <TextBlock Text="{Binding IsExploded, Converter={x:Static vm:ExplodedHintConverter.Instance}}"
                                FontSize="10" Foreground="#6E9C8E" HorizontalAlignment="Center" Margin="0,0,0,8" />
-                    <controls:SignalPathVisual x:Name="SignalPath" Height="140"
-                                               IsExploded="{Binding IsExploded}"
-                                               HorizontalAlignment="Stretch" />
+                    <vm:SignalPathChain x:Name="SignalPath" Height="64"
+                                        IsExploded="{Binding IsExploded}"
+                                        HorizontalAlignment="Stretch" />
 
                     <StackPanel Orientation="Horizontal" Spacing="30" HorizontalAlignment="Center" Margin="0,16,0,0">
                         <StackPanel Spacing="4">
@@ -110,8 +120,18 @@
             </Border>
         </Grid>
 
+        <!-- ============ INPUT box — Enter or SEND runs the single-pass signal trace ============ -->
+        <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto" Margin="0,12,0,0">
+            <TextBlock Text="INPUT" FontSize="10" FontWeight="Bold" Foreground="#80CBC4"
+                       VerticalAlignment="Center" Margin="0,0,10,0" />
+            <TextBox x:Name="InputBox" Grid.Column="1" Watermark="Type A–Z letters, then press Enter or SEND"
+                     FontSize="13" KeyDown="OnInputKeyDown" />
+            <Button Grid.Column="2" Content="SEND ➤" Click="OnSend" Margin="8,0,0,0" Padding="16,8"
+                    ToolTip.Tip="Encode the input and run the signal trace once" />
+        </Grid>
+
         <!-- ============ Plaintext / ciphertext logs ============ -->
-        <StackPanel Grid.Row="3" Margin="0,12,0,0" Spacing="4">
+        <StackPanel Grid.Row="4" Margin="0,12,0,0" Spacing="4">
             <TextBlock Text="⌨  PLAINTEXT — Key presses" FontSize="10" FontWeight="Bold" Foreground="#80CBC4" />
             <Border Background="#001A12" BorderBrush="#004D40" BorderThickness="1" CornerRadius="4" Padding="10,6" MinHeight="30">
                 <TextBlock Text="{Binding PlaintextLog}" FontSize="14" Foreground="#FFB300" FontFamily="Consolas, monospace" />
@@ -123,7 +143,7 @@
         </StackPanel>
 
         <!-- ============ On-screen keyboard ============ -->
-        <Grid Grid.Row="4" ColumnDefinitions="*,Auto" Margin="0,12,0,0">
+        <Grid Grid.Row="5" ColumnDefinitions="*,Auto" Margin="0,12,0,0">
             <ItemsControl ItemsSource="{Binding Keys}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>

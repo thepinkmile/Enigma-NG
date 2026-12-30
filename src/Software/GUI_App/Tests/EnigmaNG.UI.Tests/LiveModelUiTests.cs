@@ -1,5 +1,7 @@
+using System.Linq;
 using Avalonia.Headless.XUnit;
 using ThePinkMile.Enigmatic.Slices.LiveModel;
+using ThePinkMile.Enigmatic.Visualization;
 using Xunit;
 
 namespace ThePinkMile.Enigmatic.UI.Tests;
@@ -48,5 +50,65 @@ public class LiveModelUiTests
     {
         var view = new LiveModelView { DataContext = new LiveModelViewModel() };
         Assert.NotNull(view.Content);
+    }
+
+    [Fact]
+    public void SignalPathChain_Canonical_Order_Enters_Right_Most_Rotor_First()
+    {
+        // Owner-corrected canonical Enigma I chain: keyboard → plugboard → stator → rotor stack
+        // entered from the right (III → II → I) → UKW-B, then back out through the same rotors.
+        Assert.Equal(
+            ["KEYBOARD", "PLUGBOARD", "STATOR", "ROTOR III", "ROTOR II", "ROTOR I", "UKW-B",
+             "ROTOR I", "ROTOR II", "ROTOR III", "STATOR", "PLUGBOARD", "LAMPBOARD"],
+            SignalPathChain.CanonicalNodes);
+    }
+
+    [Fact]
+    public void SignalPathChain_Return_Runs_Through_All_Rotors_Stator_And_Plugboard()
+    {
+        var chain = SignalPathChain.CanonicalNodes;
+        Assert.Equal("UKW-B", chain[6]); // the reflector is the turn-around point
+        Assert.Equal(["ROTOR I", "ROTOR II", "ROTOR III", "STATOR", "PLUGBOARD"], chain[7..^1]);
+        Assert.Equal("LAMPBOARD", chain[^1]);
+    }
+
+    [Fact]
+    public void SignalTraceTiming_Single_Pass_Reaches_Lamp_Then_Rests_Never_Replays()
+    {
+        const float cycle = 1.8f;
+        var arrival = SignalTraceTiming.ArrivalSeconds(cycle);
+        var previous = -1f;
+        for (var t = 0f; t < arrival; t += cycle / 100f)
+        {
+            var fraction = SignalTraceTiming.PulseFraction(t, cycle);
+            Assert.True(fraction >= previous, "The pulse must advance monotonically toward the lamp.");
+            Assert.True(fraction < 1f);
+            previous = fraction;
+        }
+
+        Assert.Equal(1f, SignalTraceTiming.PulseFraction(arrival, cycle));
+        var holdEnd = arrival + SignalTraceTiming.HoldSeconds(cycle);
+        Assert.True(SignalTraceTiming.TraceVisible(arrival - 0.01f, cycle));
+        Assert.True(SignalTraceTiming.TraceVisible(holdEnd - 0.01f, cycle));
+        Assert.False(SignalTraceTiming.TraceVisible(holdEnd + 0.01f, cycle),
+            "The trace must rest (hide) after the lamp hold — not stay persistent.");
+        Assert.Equal(1f, SignalTraceTiming.PulseFraction(holdEnd + 5f, cycle),
+            "The single-pass pulse must never replay from the key.");
+    }
+
+    [Fact]
+    public void LiveModel_Submit_Encodes_Text_And_Returns_One_Stroke_Per_Letter()
+    {
+        var vm = new LiveModelViewModel();
+        var strokes = vm.Submit("h e3l!");
+
+        Assert.Equal("HEL", vm.PlaintextLog);
+        Assert.Equal(3, strokes.Count);
+        Assert.Equal(['H', 'E', 'L'], strokes.Select(s => s.Input));
+
+        // Parity with direct key presses (same machine state evolution).
+        var direct = new LiveModelViewModel();
+        foreach (var c in "HEL") direct.PressKey(c);
+        Assert.Equal(direct.CiphertextLog, vm.CiphertextLog);
     }
 }
