@@ -1,0 +1,39 @@
+# Checkpoint 228 — Post-hibernation recovery, globe + fault-surface completion, production sweep
+
+- **Date:** 2026-12-30
+- **Branch:** `feature/ai-app-gen` (local commits only, never pushed)
+- **Checkpoint HEAD:** `a5123bc`
+- **Trigger:** Owner returned from Christmas holidays; laptop had hibernated 2026-12-24 → 2026-12-30, freezing background agents mid-task. Owner granted extension to ~2027-01-05 with **daily 22:00 UTC check-ins** (working app + everything committed by check-in time, then pause for feedback).
+
+## What happened
+
+### Recovery (coordinator)
+- Assessed post-hibernation state: Alex's Doxygen gate-prep had committed before the freeze (`90b0268` — Doxyfile INPUT updated for the EnigmaNG.App/Desktop split, latent `RECURSIVE = YES` bug fixed, 147 → 412 doc pages, capture harness + USAGE.md updated); Taylor's and Jordan's agents were unresponsive zombies with WIP in the shared tree.
+- Verified build (0 warnings/0 errors) and suites with WIP in tree; single failure was Jordan's stalled dashboard fault-surface test.
+- Committed Taylor's **complete, green globe WIP** as `eb4e7bd` (orthographic projection engine `GlobeProjection.cs`, `GlobeLayer.cs` reusing Natural Earth rings, drag-rotate + wheel-zoom, back-face pin culling, theatre filter parity, 22-case `MapGlobeTests`) — "Working as Taylor" in commit body.
+- Stood down zombie Jordan; its scratch worktree removed and pruned.
+
+### Completion (fresh agents)
+- **`eb4e7bd`** — globe view mode (Taylor; committed by coordinator after verification).
+- **`fdf4e40`** — dashboard hardware health surface (fresh Jordan): ViewModel polls `GetHealthAsync`, HEALTHY/DEGRADED chip, compact fault list, demo-mode cycles the 4 simulated failure profiles, 5 `DashboardHealthTests` fixed and hardened. Closes Avery round-1 finding #7.
+
+### Production sweep (Alex)
+- **Clean-checkout verification at `fdf4e40`:** build 0 warnings/0 errors; Models 70/70, Integration 22/22, UI 115/115 — no phantom dependencies.
+- **Markdownlint:** all docs changed since checkpoint 227 clean. (`PER_OS_BUILD_PLAN.md` has 44 pre-existing errors, predating this checkpoint — untouched.)
+- **Screenshots** (session folder, not committed): dashboard (health chip), map flat, map globe, timeline, topics, live 3D model — all render correctly.
+- **Velopack repack:** vpk 1.2.161 portable; self-contained win-x64 publish + `vpk pack` succeeded (Setup.exe 268 MB, Portable.zip, nupkg in %TEMP%\enigmatic-releases). Unsigned as documented. Nothing uploaded.
+
+### Blocker found + fixed during sweep
+- **Startup crash at `fdf4e40`:** `ShellViewModel` requires `TopicsViewModel` (since migration `750c908`) but it was never registered in DI (`App.axaml.cs`) — unhandled `InvalidOperationException` on every launch/`--slice`. UI tests missed it (direct VM construction).
+- **Fix (`a5123bc`, Jamie):** one-line registration + `BuildServices` made `public static` as a test seam + new regression test `App_Di_Container_Resolves_Shell_ViewModel`. No other unregistered deps. Launch verified: window opens, `--slice Timeline` clean.
+
+## Final state
+- **Tests:** Models 70/70 · UI 116/116 · Integration 22/22 = **208 green**; build 0 warnings/0 errors; app launches on win-x64.
+- **Commits this arc:** `90b0268` (docs gate-prep), `eb4e7bd` (globe), `fdf4e40` (fault surface), `a5123bc` (DI crash fix + guard).
+- **Cadence:** nightly 22:00 UTC check-in schedule active; extension to ~2027-01-05; owner comparing against 3 other models.
+
+## Open items for owner feedback
+- Globe interaction polish (deferred by Taylor, optional).
+- `GUI_App\GUI_App` folder rename fast-follow (blocked by file handles; cosmetic).
+- `PER_OS_BUILD_PLAN.md` pre-existing markdownlint errors (44) — worth a cleanup pass if owner wants.
+- Any end-user feedback from the screenshots before further feature work.

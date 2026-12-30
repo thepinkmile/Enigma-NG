@@ -1194,11 +1194,12 @@ owner-sourced module status LED. Leave the following broader workstreams queued:
 
 ## Next Session Start Point
 
-Follow `.copilot\SESSION_START.md`, then resume from checkpoint **209** and the current handoff.
-First task: review with the owner whether the new consolidated launcher scripts worked (proof
-session); if proven, discuss the online-provider changes and implement llama.cpp consolidation,
-then research/implement the basalt variant. Re-present the parts sourcing table for owner feedback.
-Capture go-decision and instrument inventory are owner-triggered only.
+Follow `.copilot\SESSION_START.md`, then resume from checkpoint **228** and the current handoff.
+Active workstream: **Enigmatic app** on `feature/ai-app-gen` (local commits only, never push),
+dispatched via named Squad-roster members. Cadence: **daily 22:00 UTC check-ins** — working app,
+all suites green, everything committed by check-in time, then PAUSE for owner feedback until the
+extension window ends (~2027-01-05). Next candidates pending owner feedback: globe interaction
+polish, `GUI_App\GUI_App` folder rename, `PER_OS_BUILD_PLAN.md` lint cleanup.
 
 ### Earlier archive and PoC notes (historical)
 

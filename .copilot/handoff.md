@@ -7,6 +7,19 @@ keep near the design docs but is **not** itself a source of design truth.
 
 ## ⏭️ Next Session — Start Here
 
+**2026-12-30 - checkpoint 228.** Follow `.copilot\SESSION_START.md`, then read the current section
+of `.copilot\plan.md` and `.copilot\checkpoints\228-post-hibernation-recovery-and-production-sweep.md`.
+Post-hibernation recovery is COMPLETE: globe view mode (`eb4e7bd`), dashboard hardware health/fault
+surface (`fdf4e40`), Doxygen gate-prep (`90b0268`), and a startup-crash DI fix with regression guard
+(`a5123bc`). Production sweep passed: clean-checkout 207→208 tests green, lint clean, screenshots
+captured (session folder), Velopack repack verified. Cadence: **daily 22:00 UTC check-ins** —
+working app, green suites, everything committed by check-in, then PAUSE for owner feedback until
+~2027-01-05. Open candidates pending owner feedback: globe interaction polish, `GUI_App\GUI_App`
+folder rename, `PER_OS_BUILD_PLAN.md` lint cleanup. **Shared-worktree rule unchanged:** commit with
+explicit pathspecs (`git commit -- <paths>`), never `git add -A`; local commits only, never push.
+
+### Prior handoff (2026-12-24 - checkpoint 227)
+
 **2026-12-24 - checkpoint 227.** Follow `.copilot\SESSION_START.md`, then read the current section
 of `.copilot\plan.md` and `.copilot\checkpoints\227-squad-routed-rebuild-arc.md`. The owner's GUI
 rebuild brief on `feature/ai-app-gen` is being executed by the Squad team as bounded parallel
