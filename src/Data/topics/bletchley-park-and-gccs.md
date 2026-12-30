@@ -45,7 +45,7 @@ Work was organised into huts and sections. The core wartime structure:
 | ------------- | -------- |
 | Hut 4 | Naval intelligence — assessment and distribution of German naval decrypts |
 | Hut 6 | Army and Air Force Enigma decryption |
-| Hut 8 | Naval Enigma (*Himbereicht*; Alan Turing's section from 1940) |
+| Hut 8 | Naval Enigma (Alan Turing's section from 1940) |
 | Hut 3 | Translation, summarising and analysis of Army/Air Force decrypts |
 | Hut 7 | Japanese and Italian codes and ciphers |
 | Hut 11 | Bombe operation and maintenance |

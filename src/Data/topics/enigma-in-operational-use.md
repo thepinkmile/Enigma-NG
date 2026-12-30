@@ -36,11 +36,13 @@ security landscape; every missed or rushed change created the anomalies —
 repeated letters, predictable indicators — that cribs and bombes fed on. Two
 shuffles reshaped the intelligence war:
 
-- The captures of **U-110** (May 1941) and **U-559** (October 1942) handed
-  Hut 8 the current U-boat key documents and procedures outright. U-110's
+- The captures of **U-110** (May 1941) and **U-559** (30 October 1942) handed
+  Hut 8 the U-boat key documents and procedures it lacked. U-110's
   materials let British readers back into the shortened naval signal procedure;
-  U-559's codebooks — at the cost of Fasson's and Grazier's lives — supplied
-  the February 1942 *Shark* keys Hut 8 had not had since the M4 blackout began.
+  U-559's short-weather and short-signal codebooks — at the cost of Fasson's
+  and Grazier's lives — exposed the practice of sending weather traffic in both
+  *Shark* and *Dolphin* keys, and the Navy Ultra cribs they enabled ended the
+  M4 *Shark* blackout in December 1942.
 - The move to the **four-rotor M4** for U-boats on **1 February 1942**, paired
   with the **four-encipherment procedure**, blacked out Atlantic U-boat
   intelligence for most of 1942 — the deepest crisis of the war for Hut 8.

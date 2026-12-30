@@ -56,8 +56,8 @@
           "heading": "Typex — The British Machine",
           "paragraphs": [
             "Typex grew out of pre-war work connecting cipher machinery to the teleprinter networks that carried government and military traffic; it entered RAF service in early 1937 (Mark I). Its design shared the rotor-and-plugboard family resemblance with Enigma — the German press and Allied intelligence often described it loosely as \"an Enigma\" — but diverged in the details that mattered:",
-            "• No reflector. Typex's stepping and exit circuitry differ from Enigma's;",
-            "the machine is not enciphered by the no-self-encipherment property that handed the Poles their first insight.",
+            "• No reflector. Typex stepped via a contact drum and its circuitry was not",
+            "self-reciprocal, so the no-self-encipherment property that handed the Poles their first insight into Enigma did not apply.",
             "• Multiple independent rotor wirings with stop-pin arrangements that gave a",
             "far larger key space than the three-rotor military Enigma.",
             "• Lamp banks and test keys letting operators verify settings — a practical",
@@ -71,8 +71,8 @@
           "heading": "SIGABA — The American Machine",
           "paragraphs": [
             "SIGABA (ECM Mark II; the Navy's equivalent designation followed Army development) was the Signal Intelligence Service's answer to the problem of protecting Washington's most sensitive traffic against the cryptanalytic pressure the Japanese had shown against PURPLE. Under William Friedman's Signal Intelligence Service — with Frank Rowlett among the designers — the machine reached an unusual complexity:",
-            "• Fifteen rotor cylinders: ten cipher wheels, five enciphering wheels, and",
-            "reflector-like cycling stages whose interaction made the stepping effectively non-capturable — irregular cycling driven by star-wheels, so that the stepping sequence could not be predicted or recreated from captured gear.",
+            "• Fifteen rotor cylinders: ten cipher wheels and five enciphering wheels —",
+            "no reflector — with star-wheel-driven irregular cycling that made the stepping effectively non-capturable, so the stepping sequence could not be predicted or recreated from captured gear.",
             "• No reflector path of the Enigma kind, and no letter-fixed property to exploit.",
             "• Adopted for joint Army–Navy service in 1940–41 and used throughout the",
             "war for diplomatic and high-value military traffic; the PURPLE break and the \"Magic\" intercept programme ran alongside it, not on it.",
@@ -82,7 +82,7 @@
         {
           "heading": "The Combined Cipher Machine",
           "paragraphs": [
-            "Anglo-American operational overlap produced the Combined Cipher Machine (CCM) — an adapter that let a Typex and a SIGABA (and, in some accounts, other allied machines) exchange enciphered traffic without shared keys, so that Washington and London could talk in depth without exposing either machine's native keying. It is the clearest hardware symbol of the intelligence alliance that Ultra and Magic fed. Details: configurations/combined-cipher-machine.md."
+            "Anglo-American operational overlap produced the Combined Cipher Machine (CCM) — an adapter that let a Typex and a SIGABA (and, in some accounts, other allied machines) exchange enciphered traffic by translating between the two keying protocols under Combined Communications Board key lists, without either side exposing its machine's internal rotor design. It is the clearest hardware symbol of the intelligence alliance that Ultra and Magic fed. Details: configurations/combined-cipher-machine.md."
           ]
         },
         {
@@ -253,8 +253,8 @@
           "heading": "\"Shuffles\" — The Rhythm of Key Changes",
           "paragraphs": [
             "The Allied cryptanalysts' literature speaks of shuffles: the scheduled changes of ring settings, plugboard wirings and rotor orders that reset each network's keys at day, week or month boundaries. Every shuffle changed the security landscape; every missed or rushed change created the anomalies — repeated letters, predictable indicators — that cribs and bombes fed on. Two shuffles reshaped the intelligence war:",
-            "• The captures of U-110 (May 1941) and U-559 (October 1942) handed",
-            "Hut 8 the current U-boat key documents and procedures outright. U-110's materials let British readers back into the shortened naval signal procedure; U-559's codebooks — at the cost of Fasson's and Grazier's lives — supplied the February 1942 Shark keys Hut 8 had not had since the M4 blackout began.",
+            "• The captures of U-110 (May 1941) and U-559 (30 October 1942) handed",
+            "Hut 8 the U-boat key documents and procedures it lacked. U-110's materials let British readers back into the shortened naval signal procedure; U-559's short-weather and short-signal codebooks — at the cost of Fasson's and Grazier's lives — exposed the practice of sending weather traffic in both Shark and Dolphin keys, and the Navy Ultra cribs they enabled ended the M4 Shark blackout in December 1942.",
             "• The move to the four-rotor M4 for U-boats on 1 February 1942, paired",
             "with the four-encipherment procedure, blacked out Atlantic U-boat intelligence for most of 1942 — the deepest crisis of the war for Hut 8."
           ]
@@ -526,7 +526,7 @@
         {
           "heading": "The Door Slams: December 1938",
           "paragraphs": [
-            "On 1 December 1938 the Germans altered the military Enigma's setup — new rotors and a thinner reflector entering service — and the Polish method lost its purchase. The bureau had for a time read a share of German military traffic; now the window closed. Rejewski later estimated the Bureau had been reading a significant fraction of German military Enigma communications during the window years."
+            "On 1 December 1938 the Germans altered the military Enigma's setup — new rotor wirings entering service (rotors IV and V) — and the Polish method lost its purchase. The bureau had for a time read a share of German military traffic; now the window closed. Rejewski later estimated the Bureau had been reading a significant fraction of German military Enigma communications during the window years."
           ]
         },
         {

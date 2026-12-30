@@ -40,7 +40,7 @@ TypeX was based on the Enigma concept — an electromechanical rotor cipher mach
 
 ### Reflector
 
-- TypeX had a fixed **reflector** (like Enigma), maintaining self-reciprocal encipherment — a message encrypted on one TypeX could be decrypted on an identically set machine
+- TypeX had **no reflector**: its stepping was driven by a contact drum and its circuitry was not self-reciprocal, so a message enciphered on one TypeX could not be reversed by re-running it through an identically set machine
 
 ## Marks and Variants
 

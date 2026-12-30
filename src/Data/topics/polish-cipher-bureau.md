@@ -53,8 +53,8 @@ first "computers" of cryptanalysis:
 
 ## The Door Slams: December 1938
 
-On 1 December 1938 the Germans altered the military Enigma's setup — new rotors
-and a thinner reflector entering service — and the Polish method lost its
+On 1 December 1938 the Germans altered the military Enigma's setup — new rotor
+wirings entering service (rotors IV and V) — and the Polish method lost its
 purchase. The bureau had for a time read a share of German military traffic;
 now the window closed. Rejewski later estimated the Bureau had been reading a
 significant fraction of German military Enigma communications during the

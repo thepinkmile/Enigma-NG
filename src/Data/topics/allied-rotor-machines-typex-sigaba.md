@@ -27,9 +27,9 @@ rotor-and-plugboard family resemblance with Enigma — the German press and Alli
 intelligence often described it loosely as "an Enigma" — but diverged in the
 details that mattered:
 
-- **No reflector.** Typex's stepping and exit circuitry differ from Enigma's;
-  the machine is not enciphered by the no-self-encipherment property that
-  handed the Poles their first insight.
+- **No reflector.** Typex stepped via a contact drum and its circuitry was not
+  self-reciprocal, so the no-self-encipherment property that handed the Poles
+  their first insight into Enigma did not apply.
 - **Multiple independent rotor wirings** with stop-pin arrangements that gave a
   far larger key space than the three-rotor military Enigma.
 - **Lamp banks and test keys** letting operators verify settings — a practical
@@ -52,10 +52,10 @@ pressure the Japanese had shown against PURPLE. Under **William Friedman's**
 Signal Intelligence Service — with **Frank Rowlett** among the designers — the
 machine reached an unusual complexity:
 
-- **Fifteen rotor cylinders**: ten cipher wheels, five enciphering wheels, and
-  reflector-like cycling stages whose interaction made the stepping effectively
-  **non-capturable** — irregular cycling driven by star-wheels, so that the
-  stepping sequence could not be predicted or recreated from captured gear.
+- **Fifteen rotor cylinders**: ten cipher wheels and five enciphering wheels —
+  no reflector — with star-wheel-driven irregular cycling that made the
+  stepping effectively **non-capturable**, so the stepping sequence could not
+  be predicted or recreated from captured gear.
 - No reflector path of the Enigma kind, and no letter-fixed property to exploit.
 - Adopted for **joint Army–Navy service in 1940–41** and used throughout the
   war for diplomatic and high-value military traffic; the PURPLE break and the
@@ -69,9 +69,9 @@ Machine details: [configurations/sigaba.md](../configurations/sigaba.md).
 
 Anglo-American operational overlap produced the
 **Combined Cipher Machine (CCM)** — an adapter that let a Typex and a SIGABA (and, in some accounts,
-other allied machines) exchange enciphered traffic without shared keys, so
-that Washington and London could talk in depth without exposing either
-machine's native keying. It is the clearest hardware symbol of the
+other allied machines) exchange enciphered traffic by translating between the
+two keying protocols under Combined Communications Board key lists, without
+either side exposing its machine's internal rotor design. It is the clearest hardware symbol of the
 intelligence alliance that Ultra and Magic fed. Details:
 [configurations/combined-cipher-machine.md](../configurations/combined-cipher-machine.md).
 

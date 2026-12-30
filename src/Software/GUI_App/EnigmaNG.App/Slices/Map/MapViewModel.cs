@@ -196,7 +196,7 @@ public sealed partial class MapViewModel : ObservableObject
             "Welchman, Alexander and Milner-Barry — the university men recruited into Bletchley's huts — came via Cambridge; the city's mathematical talent fed Hut 6 and Hut 8 directly. Turing's own pre-war work on the Bombe shaped the machine's design.",
             52.20, 0.12, Alliance.Allied, Theatre.Allied, 3),
         new("Bydgoszcz", "Poland",
-            "Polish Cipher Bureau station where Rejewski, Różycki and Zygalski broke the Enigma in 1932. The station's work — and the French and British handover of the results at Pyry in 1939 — stands as the foundation of all later Enigmabreaking.",
+            "Polish Cipher Bureau station where Rejewski, Różycki and Zygalski broke the Enigma in 1932. The station's work — and the French and British handover of the results at Pyry in 1939 — stands as the foundation of all later Enigma-breaking.",
             53.12, 18.00, Alliance.Allied, Theatre.Allied, 2, null, ["Polish breakthrough"]),
         new("Cape Matapan", "Greece",
             "First naval battle decided by Enigma intelligence (March 1941): decrypts of Italian naval signals let the Mediterranean fleet ambush a superior Italian force. The victory closed the Mediterranean to Axis surface reinforcements for months.",
