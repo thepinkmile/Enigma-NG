@@ -20,6 +20,9 @@ public class DashboardConfigurationTests
     {
         public string? ConfigurationJson { get; set; }
 
+        /// <summary>When true, GetConfigurationAsync throws (unreachable-endpoint simulation).</summary>
+        public bool ThrowOnConfiguration { get; set; }
+
         public Task<bool> ProbeAsync(CancellationToken cancellationToken = default) => Task.FromResult(true);
 
         public Task<HardwareStatus?> GetStatusAsync(CancellationToken cancellationToken = default) =>
@@ -38,7 +41,9 @@ public class DashboardConfigurationTests
             Task.FromResult<IReadOnlyList<DeviceEvent>>(Array.Empty<DeviceEvent>());
 
         public Task<string?> GetConfigurationAsync(CancellationToken cancellationToken = default) =>
-            Task.FromResult(ConfigurationJson);
+            ThrowOnConfiguration
+                ? throw new HttpRequestException("connection refused")
+                : Task.FromResult(ConfigurationJson);
 
         public Task<bool> SetConfigurationAsync(string definitionJson, CancellationToken cancellationToken = default) =>
             Task.FromResult(true);
@@ -72,6 +77,15 @@ public class DashboardConfigurationTests
     }
     """;
 
+    private const string TwoPairDefinition = """
+    {
+      "name": "Custom (dashboard test)",
+      "stages": [
+        { "kind": "Plugboard", "plugboardPairs": [[0, 13], [1, 14]] }
+      ]
+    }
+    """;
+
     [AvaloniaFact]
     public void Refresh_Populates_ActiveConfiguration_From_Stored_Definition()
     {
@@ -80,7 +94,67 @@ public class DashboardConfigurationTests
 
         viewModel.RefreshAsync().GetAwaiter().GetResult();
 
-        Assert.Equal("Enigma I (dashboard test) — 3 rotor(s)", viewModel.ActiveConfiguration);
+        // Name + the key settings the payload carries: rotor base order, reflector,
+        // plugboard state (empty pair list => off).
+        Assert.Equal(
+            "Enigma I (dashboard test) — 3 rotor(s) (III II I) · UKW-B · plugboard off",
+            viewModel.ActiveConfiguration);
+    }
+
+    [AvaloniaFact]
+    public void Refresh_Shows_Plugboard_Pair_Count()
+    {
+        var client = new ConfigurationStubHardwareClient { ConfigurationJson = TwoPairDefinition };
+        var viewModel = new DashboardViewModel(client);
+
+        viewModel.RefreshAsync().GetAwaiter().GetResult();
+
+        Assert.Equal("Custom (dashboard test) — plugboard 2", viewModel.ActiveConfiguration);
+    }
+
+    [AvaloniaFact]
+    public void Refresh_Unreachable_Configuration_Shows_Unknown_Until_First_Snapshot()
+    {
+        // Hardware mode, endpoint unreachable on first refresh: honest unknown placeholder
+        // (consistent with the health-unknown chip), not the stored/default label.
+        var client = new ConfigurationStubHardwareClient { ThrowOnConfiguration = true };
+        var viewModel = new DashboardViewModel(client);
+
+        viewModel.RefreshAsync().GetAwaiter().GetResult();
+        Assert.Equal("○ Configuration unknown — endpoint unavailable", viewModel.ActiveConfiguration);
+
+        // Once a snapshot has landed, a later failure keeps the last-known value.
+        client.ThrowOnConfiguration = false;
+        client.ConfigurationJson = ThreeRotorDefinition;
+        viewModel.RefreshAsync().GetAwaiter().GetResult();
+        Assert.Equal(
+            "Enigma I (dashboard test) — 3 rotor(s) (III II I) · UKW-B · plugboard off",
+            viewModel.ActiveConfiguration);
+
+        client.ThrowOnConfiguration = true;
+        viewModel.RefreshAsync().GetAwaiter().GetResult();
+        Assert.Equal(
+            "Enigma I (dashboard test) — 3 rotor(s) (III II I) · UKW-B · plugboard off",
+            viewModel.ActiveConfiguration);
+    }
+
+    [AvaloniaFact]
+    public void Refresh_No_Hardware_Educational_Mode_Shows_Configuration_Unknown()
+    {
+        // Educational mode (no hardware, demo telemetry off): the config strip shows the
+        // honest no-hardware unknown, mirroring the health chip.
+        var viewModel = new DashboardViewModel(new NoHardwareStubClient());
+
+        DemoTelemetry.Enabled = false;
+        try
+        {
+            viewModel.RefreshAsync().GetAwaiter().GetResult();
+            Assert.Equal("○ Configuration unknown — no hardware", viewModel.ActiveConfiguration);
+        }
+        finally
+        {
+            DemoTelemetry.Enabled = false;
+        }
     }
 
     [AvaloniaFact]
@@ -97,8 +171,9 @@ public class DashboardConfigurationTests
     [AvaloniaFact]
     public void Refresh_Demo_Telemetry_Labels_ActiveConfiguration_As_Demo()
     {
-        // No-hardware client: demo synthesis kicks in and must label the active-config
-        // strip as demo (consistent with the other synthetic readouts).
+        // No-hardware client: demo synthesis kicks in and shows a representative demo
+        // profile (nothing is actually applied), labelled as demo like the other
+        // synthetic readouts.
         var client = new NoHardwareStubClient();
         var viewModel = new DashboardViewModel(client);
 
@@ -106,6 +181,7 @@ public class DashboardConfigurationTests
         try
         {
             viewModel.RefreshAsync().GetAwaiter().GetResult();
+            Assert.Contains("Enigma I — Wehrmacht", viewModel.ActiveConfiguration);
             Assert.Contains("(demo)", viewModel.ActiveConfiguration);
         }
         finally

@@ -75,7 +75,8 @@
             <!-- Active machine configuration (GET /api/configuration via the dashboard
                  refresh; mirrors the shell status-bar "Active Config" readout into the
                  dashboard body per wireframe 01's config emphasis). Demo mode shows a
-                 clearly-labelled demo value; educational mode shows the default. -->
+                 clearly-labelled representative demo profile; educational mode and an
+                 unreachable endpoint show the honest "configuration unknown" placeholder. -->
             <Border Classes="panel" Padding="16,10">
                 <Grid ColumnDefinitions="Auto,*">
                     <TextBlock Grid.Column="0" Text="ACTIVE CONFIGURATION" FontSize="11"

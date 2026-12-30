@@ -19,9 +19,10 @@ public sealed partial class DashboardViewModel
         var t = Environment.TickCount64 / 1000.0;
 
         PowerSourcesText = "Demo telemetry — educational mode";
-        // The active-config strip stays visible in demo mode but is clearly labelled
-        // (no machine is applied), consistent with the other demo readouts.
-        ActiveConfiguration = "No configuration applied (demo)";
+        // Representative demo configuration (nothing is actually applied): a canned Enigma I
+        // description through the same formatter as hardware mode, labelled "(demo)" like the
+        // other synthetic readouts.
+        ActiveConfiguration = $"{DescribeActiveConfiguration(DemoConfigurationJson)} (demo)";
         PoeStateText = "● ACTIVE (demo)";
 
         // Dynamic PoE+ readout (wireframe 01 "48V / 0.8A = 38.4W"), demo-synthesised.
@@ -72,6 +73,25 @@ public sealed partial class DashboardViewModel
         SynthesiseDemoActivity();
         ApplyDemoHealthPreview();
     }
+
+    /// <summary>Canned demo machine definition (Enigma I, Wehrmacht-style): the dashboard's
+    /// representative "active configuration" in demo mode, mirroring the synthetic health
+    /// preview and the stand-in's failure-profile configuration names. Not a real stored
+    /// configuration — nothing is applied to any device in demo mode.</summary>
+    private const string DemoConfigurationJson = """
+    {
+      "name": "Enigma I — Wehrmacht",
+      "stages": [
+        { "kind": "Keyboard" },
+        { "kind": "Plugboard", "plugboardPairs": [[0, 16], [1, 17], [2, 18], [3, 19], [4, 20], [5, 21], [6, 22], [7, 23], [8, 24], [9, 25]] },
+        { "kind": "Rotor", "rotorWiringId": "III", "ringSetting": 0, "position": 0 },
+        { "kind": "Rotor", "rotorWiringId": "II", "ringSetting": 0, "position": 0 },
+        { "kind": "Rotor", "rotorWiringId": "I", "ringSetting": 0, "position": 0 },
+        { "kind": "Reflector", "reflectorWiringId": "UKW-B" },
+        { "kind": "Lampboard" }
+      ]
+    }
+    """;
 
     /// <summary>Representative fault samples mirroring the stand-in's simulated failure
     /// profiles (<see cref="HardwareSimulationProfiles"/>), so the degraded health surface

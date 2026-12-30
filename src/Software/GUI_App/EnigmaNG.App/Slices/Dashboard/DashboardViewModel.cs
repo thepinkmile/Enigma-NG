@@ -55,6 +55,10 @@ public sealed partial class DashboardViewModel : ObservableObject
     /// endpoint-unavailable placeholder so a good reading is never overwritten (round-6 #3).</summary>
     private bool _healthSnapshotApplied;
 
+    /// <summary>True once a configuration snapshot has been applied; gates the config
+    /// endpoint-unavailable placeholder (same pattern as the health chip).</summary>
+    private bool _configSnapshotApplied;
+
     [NotifyPropertyChangedFor(nameof(HasHardwareFaults))]
     [ObservableProperty] private IReadOnlyList<HardwareFault> _hardwareFaults = Array.Empty<HardwareFault>();
 
@@ -190,6 +194,8 @@ public sealed partial class DashboardViewModel : ObservableObject
                 IsHardwareDegraded = false;
                 HardwareHealthChip = "○ Health unknown — no hardware";
                 _healthSnapshotApplied = false;
+                ActiveConfiguration = "○ Configuration unknown — no hardware";
+                _configSnapshotApplied = false;
             }
 
             return;
@@ -325,12 +331,16 @@ public sealed partial class DashboardViewModel : ObservableObject
         {
             // Active machine configuration (GET /api/configuration reflects whatever was
             // last applied via PUT /api/configuration or POST /api/configuration/apply).
+            // Same placeholder-gating pattern as the health chip: an unreachable endpoint
+            // shows an honest "config unknown" until the first snapshot lands, then keeps
+            // the last-known value.
             var definition = await _hardware.GetConfigurationAsync(cancellationToken);
             ActiveConfiguration = DescribeActiveConfiguration(definition);
+            _configSnapshotApplied = true;
         }
         catch
         {
-            // Configuration unavailable: keep last-known value.
+            MarkConfigUnavailable();
         }
 
         try
@@ -378,9 +388,23 @@ public sealed partial class DashboardViewModel : ObservableObject
             : $"⚠ DEGRADED — {health.Faults.Count} fault(s){profile}";
     }
 
+    /// <summary>Hardware mode, configuration endpoint unreachable (throw): while no
+    /// snapshot has landed, replace the default placeholder with an honest
+    /// endpoint-unavailable state (mirrors <see cref="MarkHealthUnavailable"/>); once a
+    /// snapshot has been applied, keep the last-known value.</summary>
+    private void MarkConfigUnavailable()
+    {
+        if (!_configSnapshotApplied)
+        {
+            ActiveConfiguration = "○ Configuration unknown — endpoint unavailable";
+        }
+    }
+
     /// <summary>
-    /// Human-readable summary of the stored machine-definition JSON: name plus rotor count
-    /// (e.g. "Enigma I — 3 rotors"); null/blank when no configuration is stored.
+    /// Human-readable summary of the stored machine-definition JSON: the configuration name
+    /// plus the key settings the payload carries — rotor base order, reflector wiring and
+    /// plugboard state (e.g. "Enigma I — 3 rotor(s) (III II I) · UKW-B · plugboard 10");
+    /// "No active configuration" when nothing is stored.
     /// </summary>
     internal static string DescribeActiveConfiguration(string? definitionJson)
     {
@@ -392,24 +416,65 @@ public sealed partial class DashboardViewModel : ObservableObject
         try
         {
             using var doc = System.Text.Json.JsonDocument.Parse(definitionJson);
-            var name = doc.RootElement.TryGetProperty("name", out var nameElement) &&
+            var root = doc.RootElement;
+            var name = root.TryGetProperty("name", out var nameElement) &&
                        nameElement.ValueKind == System.Text.Json.JsonValueKind.String
                 ? nameElement.GetString()
                 : null;
-            var rotorCount = doc.RootElement.TryGetProperty("stages", out var stages) &&
-                             stages.ValueKind == System.Text.Json.JsonValueKind.Array
-                ? stages.EnumerateArray().Count(s =>
-                    s.TryGetProperty("kind", out var kind) &&
-                    kind.ValueKind == System.Text.Json.JsonValueKind.String &&
-                    kind.GetString() == "Rotor")
-                : 0;
 
-            if (string.IsNullOrWhiteSpace(name))
+            var rotors = new List<string>();
+            string? reflector = null;
+            int? plugboardPairs = null;
+            if (root.TryGetProperty("stages", out var stages) &&
+                stages.ValueKind == System.Text.Json.JsonValueKind.Array)
             {
-                return rotorCount > 0 ? $"Active configuration — {rotorCount} rotor(s)" : "Active configuration";
+                foreach (var stage in stages.EnumerateArray())
+                {
+                    if (stage.ValueKind != System.Text.Json.JsonValueKind.Object ||
+                        !stage.TryGetProperty("kind", out var kind) ||
+                        kind.ValueKind != System.Text.Json.JsonValueKind.String)
+                    {
+                        continue;
+                    }
+
+                    switch (kind.GetString())
+                    {
+                        case "Rotor" when stage.TryGetProperty("rotorWiringId", out var wiring) &&
+                                          wiring.ValueKind == System.Text.Json.JsonValueKind.String:
+                            rotors.Add(wiring.GetString() ?? "");
+                            break;
+                        case "Reflector" when stage.TryGetProperty("reflectorWiringId", out var refl) &&
+                                              refl.ValueKind == System.Text.Json.JsonValueKind.String:
+                            reflector = refl.GetString();
+                            break;
+                        case "Plugboard":
+                            plugboardPairs = stage.TryGetProperty("plugboardPairs", out var pairs) &&
+                                             pairs.ValueKind == System.Text.Json.JsonValueKind.Array
+                                ? pairs.EnumerateArray().Count()
+                                : 0;
+                            break;
+                    }
+                }
             }
 
-            return rotorCount > 0 ? $"{name} — {rotorCount} rotor(s)" : name;
+            var details = new List<string>();
+            if (rotors.Count > 0)
+            {
+                details.Add($"{rotors.Count} rotor(s) ({string.Join(' ', rotors)})");
+            }
+
+            if (!string.IsNullOrWhiteSpace(reflector))
+            {
+                details.Add(reflector!);
+            }
+
+            if (plugboardPairs is not null)
+            {
+                details.Add(plugboardPairs > 0 ? $"plugboard {plugboardPairs}" : "plugboard off");
+            }
+
+            var headline = string.IsNullOrWhiteSpace(name) ? "Active configuration" : name!;
+            return details.Count > 0 ? $"{headline} — {string.Join(" · ", details)}" : headline;
         }
         catch (System.Text.Json.JsonException)
         {
