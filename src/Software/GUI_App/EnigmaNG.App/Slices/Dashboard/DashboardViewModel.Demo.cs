@@ -1,3 +1,6 @@
+using ThePinkMile.Enigmatic.HardwareContracts;
+using ThePinkMile.Enigmatic.Slices.Hardware;
+
 namespace ThePinkMile.Enigmatic.Slices.Dashboard;
 
 /// <summary>
@@ -67,6 +70,67 @@ public sealed partial class DashboardViewModel
 
         SynthesiseDemoEncoder();
         SynthesiseDemoActivity();
+        ApplyDemoHealthPreview();
+    }
+
+    /// <summary>Representative fault samples mirroring the stand-in's simulated failure
+    /// profiles (<see cref="HardwareSimulationProfiles"/>), so the degraded health surface
+    /// is demo-able without physical hardware (Avery round-1 #7).</summary>
+    private static readonly (string Profile, HardwareFault[] Faults)[] _demoHealthProfiles =
+    [
+        (HardwareSimulationProfiles.MissingRotorStack,
+        [
+            new HardwareFault("rotor-mini-stack", "COMPONENT_MISSING", "error",
+                "Configuration 'Enigma I — Wehrmacht' requires 3 rotor(s) but no rotor mini-stack was identified."),
+        ]),
+        (HardwareSimulationProfiles.MissingPlugboardBoard,
+        [
+            new HardwareFault("plugboard-board", "COMPONENT_MISSING", "error",
+                "Configuration 'Enigma I — Wehrmacht' includes a plugboard stage but no Cypher-Plugboard board was identified."),
+        ]),
+        (HardwareSimulationProfiles.IncompatibleReflector,
+        [
+            new HardwareFault("reflector-cartridge", "INCOMPATIBLE_VARIANT", "error",
+                "Configuration 'Enigma I — Wehrmacht' requests reflector wiring 'UKW-B-thin' but the identified cartridge (fixed UKW-C, M3 naval) supports UKW-C wiring only."),
+        ]),
+        (HardwareSimulationProfiles.IncompatibleRotorStack,
+        [
+            new HardwareFault("rotor-mini-stack", "INCOMPATIBLE_VARIANT", "error",
+                "Configuration 'Enigma M4 — Kriegsmarine' requires 4 rotor(s) but the identified rotor mini-stack supports only 3."),
+        ]),
+    ];
+
+    private int _demoHealthProfileIndex;
+
+    /// <summary>Demo-only fault-preview cycle: healthy → each simulated failure profile →
+    /// healthy again. No-op in hardware mode (real health comes from GET /api/hardware/health).</summary>
+    public void CycleDemoHealthPreview()
+    {
+        if (HasHardware || !DemoTelemetry.Enabled)
+        {
+            return;
+        }
+
+        _demoHealthProfileIndex = (_demoHealthProfileIndex + 1) % (_demoHealthProfiles.Length + 1);
+        ApplyDemoHealthPreview();
+    }
+
+    /// <summary>Applies the current demo health-preview state (healthy by default, like the
+    /// other demo readouts) to the chip + fault list.</summary>
+    private void ApplyDemoHealthPreview()
+    {
+        if (_demoHealthProfileIndex == 0)
+        {
+            HardwareFaults = Array.Empty<HardwareFault>();
+            IsHardwareDegraded = false;
+            HardwareHealthChip = "● HEALTHY — demo state (synthetic)";
+            return;
+        }
+
+        var (profile, faults) = _demoHealthProfiles[_demoHealthProfileIndex - 1];
+        HardwareFaults = faults;
+        IsHardwareDegraded = true;
+        HardwareHealthChip = $"⚠ DEGRADED — {faults.Length} fault(s) · demo preview: {profile}";
     }
 
     /// <summary>Demo signal-encoder detail: a steadily rising message count and a plausible

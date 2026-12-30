@@ -3,6 +3,7 @@
              xmlns:vm="using:ThePinkMile.Enigmatic.Slices.Dashboard"
              xmlns:controls="using:ThePinkMile.Enigmatic.Controls"
              xmlns:dashboard="using:ThePinkMile.Enigmatic.Slices.Dashboard"
+             xmlns:hc="using:ThePinkMile.Enigmatic.HardwareContracts"
              x:Class="ThePinkMile.Enigmatic.Slices.Dashboard.DashboardView"
              x:DataType="vm:DashboardViewModel"
              Loaded="OnLoaded"
@@ -84,6 +85,49 @@
                                FontWeight="Bold" Foreground="#FFB300" VerticalAlignment="Center"
                                TextTrimming="CharacterEllipsis" />
                 </Grid>
+            </Border>
+
+            <!-- Hardware health / faults (GET /api/hardware/health): status chip
+                 (● HEALTHY / ⚠ DEGRADED — N fault(s)) + compact fault list
+                 (component · severity · message). Hardware mode polls with the normal
+                 refresh cycle; demo mode shows a healthy synthetic state plus an optional
+                 fault-preview cycle over the stand-in's simulated failure profiles. -->
+            <Border Classes="panel" Padding="16,10">
+                <StackPanel Spacing="6">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <TextBlock Grid.Column="0" Text="HARDWARE HEALTH" FontSize="11"
+                                   FontWeight="Bold" Foreground="#80CBC4" VerticalAlignment="Center"
+                                   Margin="0,0,16,0" />
+                        <TextBlock Grid.Column="1" Text="{Binding HardwareHealthChip}" FontSize="12"
+                                   FontWeight="Bold" VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis"
+                                   Foreground="{Binding IsHardwareDegraded, Converter={x:Static dashboard:ThermalWarmBrushConverter.Instance}}" />
+                        <Button Grid.Column="2" Content="⚠ Preview fault profile" Click="OnCycleDemoHealth"
+                                IsVisible="{Binding IsDemoHealthPreviewAvailable}"
+                                ToolTip.Tip="Demo only: cycle the stand-in's simulated failure profiles (POST /api/configuration/apply ?profile=...)"
+                                FontSize="10" Padding="10,4" Margin="12,0,0,0" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding HardwareFaults}"
+                                  IsVisible="{Binding HasHardwareFaults}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type hc:HardwareFault}">
+                                <Border Background="{StaticResource CanvasBg}" CornerRadius="4"
+                                        Padding="10,6" Margin="0,0,0,4">
+                                    <Grid ColumnDefinitions="Auto,Auto,*">
+                                        <TextBlock Text="{Binding ComponentId}" FontSize="11" FontWeight="Bold"
+                                                   Foreground="#FFB300" VerticalAlignment="Top" Margin="0,0,12,0" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Severity, StringFormat='SEVERITY: {0}'}"
+                                                   FontSize="10" Foreground="{StaticResource MutedText}"
+                                                   VerticalAlignment="Top" Margin="0,1,12,0"
+                                                   ToolTip.Tip="{Binding Code}" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Message}" FontSize="11"
+                                                   Foreground="#E0E0E0" TextWrapping="Wrap" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
             </Border>
 
             <!-- ============ Live Telemetry + Signal Encoder ============ -->

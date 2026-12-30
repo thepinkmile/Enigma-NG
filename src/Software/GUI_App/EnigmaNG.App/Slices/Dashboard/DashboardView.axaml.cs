@@ -49,4 +49,13 @@ public partial class DashboardView : UserControl
         _pollTimer = null;
         _vm = null;
     }
+
+    /// <summary>Demo-only fault-preview cycle button (No-Hardware + demo telemetry).</summary>
+    private void OnCycleDemoHealth(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is DashboardViewModel vm)
+        {
+            vm.CycleDemoHealthPreview();
+        }
+    }
 }

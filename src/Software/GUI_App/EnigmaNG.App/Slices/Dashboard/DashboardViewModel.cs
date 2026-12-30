@@ -19,6 +19,7 @@ public sealed partial class DashboardViewModel : ObservableObject
     /// <summary>Telemetry poll interval (ms) honoured by the dashboard poll timer.</summary>
     public int PollMs => _connection?.PollMs ?? 1000;
 
+    [NotifyPropertyChangedFor(nameof(IsDemoHealthPreviewAvailable))]
     [ObservableProperty] private bool _hasHardware;
     [ObservableProperty] private string _poeStateText = "● ACTIVE";
     [ObservableProperty] private string _usbStateText = "○ Standby";
@@ -42,6 +43,24 @@ public sealed partial class DashboardViewModel : ObservableObject
     [ObservableProperty] private string _jtagScanText = "JTAG scan: — ← Link-Beta";
     [ObservableProperty] private string _thermalStatusChip = "○ Awaiting thermal data";
     [ObservableProperty] private bool _isThermalWarm;
+
+    // Hardware health / fault surface (GET /api/hardware/health): status chip + compact
+    // fault list (Avery round-1 #7). Hardware mode polls the endpoint with the normal
+    // refresh cycle; demo mode shows a healthy synthetic state with an optional
+    // fault-preview cycle; educational mode shows the unknown placeholder.
+    [ObservableProperty] private string _hardwareHealthChip = "○ Health unknown — educational mode";
+
+    [NotifyPropertyChangedFor(nameof(HasHardwareFaults))]
+    [ObservableProperty] private IReadOnlyList<HardwareFault> _hardwareFaults = Array.Empty<HardwareFault>();
+
+    [ObservableProperty] private bool _isHardwareDegraded;
+
+    /// <summary>True when the fault list carries at least one entry.</summary>
+    public bool HasHardwareFaults => HardwareFaults.Count > 0;
+
+    /// <summary>True when the demo fault-preview button should be offered
+    /// (No-Hardware mode with demo telemetry enabled).</summary>
+    public bool IsDemoHealthPreviewAvailable => !HasHardware && DemoTelemetry.Enabled;
 
     // System-health gauges (thermal / CPU / RAM), driven by /api/system.
     [ObservableProperty] private string _thermalSummary = "No thermal data (stand-in API)";
@@ -140,6 +159,9 @@ public sealed partial class DashboardViewModel : ObservableObject
                 JtagScanText = "JTAG scan: — ← Link-Beta";
                 ThermalStatusChip = "○ No thermal data";
                 IsThermalWarm = false;
+                HardwareFaults = Array.Empty<HardwareFault>();
+                IsHardwareDegraded = false;
+                HardwareHealthChip = "○ Health unknown — no hardware";
             }
 
             return;
@@ -249,6 +271,23 @@ public sealed partial class DashboardViewModel : ObservableObject
 
         try
         {
+            // Hardware health snapshot (GET /api/hardware/health): identified components
+            // plus faults raised against the stored active configuration. Clients without
+            // the endpoint throw NotSupportedException (IHardwareClient default) or return
+            // null when unreachable — keep the placeholder/last-known chip in that case.
+            var health = await _hardware.GetHealthAsync(cancellationToken);
+            if (health is not null)
+            {
+                ApplyHealth(health);
+            }
+        }
+        catch
+        {
+            // Health unavailable: keep last-known values.
+        }
+
+        try
+        {
             // Active machine configuration (GET /api/configuration reflects whatever was
             // last applied via PUT /api/configuration or POST /api/configuration/apply).
             var definition = await _hardware.GetConfigurationAsync(cancellationToken);
@@ -275,6 +314,21 @@ public sealed partial class DashboardViewModel : ObservableObject
         {
             // Event feed unavailable: keep last-known entries.
         }
+    }
+
+    /// <summary>Applies a health snapshot to the chip + fault list. The stand-in's
+    /// simulated profile name is shown alongside the chip so failure profiles are
+    /// self-describing during demos; real backends leave it empty.</summary>
+    private void ApplyHealth(HardwareHealth health)
+    {
+        HardwareFaults = health.Faults;
+        IsHardwareDegraded = !health.IsHealthy;
+        var profile = string.IsNullOrWhiteSpace(health.ActiveProfile)
+            ? string.Empty
+            : $" · {health.ActiveProfile}";
+        HardwareHealthChip = health.IsHealthy
+            ? $"● HEALTHY — all components compatible{profile}"
+            : $"⚠ DEGRADED — {health.Faults.Count} fault(s){profile}";
     }
 
     /// <summary>
