@@ -44,6 +44,17 @@
 - **Final clean-checkout verification at `f041ef9`** (Casey): build 0/0, 208/208 green, app launches, only lint failure was MD047 in REVIEW_ROUND6.md (fixed with trailing-newline commit alongside this addendum). **Check-in gate: PASS.**
 - Content audit report-only items awaiting owner judgment: unverifiable Barker/Cryptic recruitment anecdote; "Spilltag" term; Hebern 1915-vs-1917 conception + ECVM expansion reconciliation; generate_topics.py table support (hut table silently dropped).
 
+## Addendum 3 (evening, pre-check-in)
+- **`2b85941`** (Jordan) — dashboard **active configuration display** wired: `GetConfigurationAsync` in the refresh cycle, formatted readout (name · rotor order · reflector · plugboard), unknown-state chips, demo canned profile. Owner-requested feature complete end-to-end (apply trigger already existed via `ConfigurationViewModel.ApplyToMachineAsync`).
+- **`902f8a4`** (Quinn) — security review of HardwareApi: 0 critical, 1 High (no authn — deployment gate, checklist included), 2 Medium, 3 Low.
+- **`19ac5d8`** (Jordan) — security hardening F-02/F-04: 1 MiB body cap, RequestAborted tokens, no exception-message echo.
+- Research verdicts applied by Sam in **`96bb7ef`**: Barker/de Sola/Cryptic fabricated → replaced with the documented Jan-1942 Telegraph crossword story (hedged); "Spilltag" cut → Kurzsignalheft/Wetterkurzschlüssel; Hebern 1917 confirmed + ECVM cut everywhere. **All four content judgment items resolved** except generator table support (hut table still silently dropped — owner decision).
+- **`13d08ca`** (Alex) — Doxygen regenerated post-rename (+Tests input, ~336 pages, ECVM gone).
+- **`8fea921`** (Avery) — review round 7: both code commits sound; L-1/L-2 noted.
+- **`a1969e5`** (Jordan) — round-7 polish: rotor placeholder token + test isolation (+1 test).
+- **Final clean-checkout gate at `a1969e5`** (Casey): build 0/0, **212/212 green**, launch OK, lint clean. **Check-in gate: PASS.**
+
 ## Open items for owner feedback
-- The four report-only content items above (verify vs cut).
-- Any end-user feedback from the screenshots before further feature work.
+- generate_topics.py table support (hut table silently dropped from app) — build it or accept prose-only?
+- Security F-01 (API authn) and F-03 (GUI BaseUrl pinning) — deployment decisions.
+- Any end-user feedback from the live app / screenshots.
