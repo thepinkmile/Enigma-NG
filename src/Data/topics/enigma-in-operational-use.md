@@ -69,8 +69,8 @@ Published Ultra histories describe dedicated cipher arrangements devised for
 this purpose — the protection systems usually referred to as **Mammoth** and
 **Biggram** — separate key structures under which the deception traffic was
 enciphered so that a German reader of normal networks could not reconstruct it.
-(These arrangements are documented in the print Ultra literature — Sebag-
-Montefiore and Welchman below — rather than in released files, and the details
+(These arrangements are documented in the print Ultra literature —
+Sebag-Montefiore and Welchman below — rather than in released files, and the details
 remain thinly sourced; treat specifics with caution.) What is well documented
 is the discipline around it: Hut 6's analysis of German reaction to Fortitude
 traffic — the "Q-branch" interest in the fake Fourth Army — was itself read as

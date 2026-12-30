@@ -22,8 +22,8 @@ capture of either in working condition with current keys is known.
 
 **Typex** grew out of pre-war work connecting cipher machinery to the
 teleprinter networks that carried government and military traffic; it entered
-RAF service in early **1937** (Mark I). Its design shared the rotor-and-
-plugboard family resemblance with Enigma — the German press and Allied
+RAF service in early **1937** (Mark I). Its design shared the
+rotor-and-plugboard family resemblance with Enigma — the German press and Allied
 intelligence often described it loosely as "an Enigma" — but diverged in the
 details that mattered:
 
@@ -67,8 +67,8 @@ Machine details: [configurations/sigaba.md](../configurations/sigaba.md).
 
 ## The Combined Cipher Machine
 
-Anglo-American operational overlap produced the **Combined Cipher Machine
-(CCM)** — an adapter that let a Typex and a SIGABA (and, in some accounts,
+Anglo-American operational overlap produced the
+**Combined Cipher Machine (CCM)** — an adapter that let a Typex and a SIGABA (and, in some accounts,
 other allied machines) exchange enciphered traffic without shared keys, so
 that Washington and London could talk in depth without exposing either
 machine's native keying. It is the clearest hardware symbol of the

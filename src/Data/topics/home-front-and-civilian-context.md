@@ -72,8 +72,8 @@ Station X existed inside a total-war society:
 
 ## Why It Matters to the Story
 
-The Enigma story is often told as a gallery of solitary geniuses. The home-
-front record corrects the picture: Ultra was an **industrial** achievement
+The Enigma story is often told as a gallery of solitary geniuses. The
+home-front record corrects the picture: Ultra was an **industrial** achievement
 built on thousands of routine, disciplined, mostly female operators — and it
 ran inside a society that was itself rationing, digging, and blacked out.
 When the secret broke in 1974, what the public met was not just Turing's

@@ -11,8 +11,8 @@
 
 **Edward Hebern**, a California telephone engineer, conceived the idea of an
 electromechanical rotor cipher machine in **1917** — the first such machine,
-predating Scherbius's Enigma patent by a year. His key insight was a **keyboard-
-to-lamp rotor permutation**: keying a letter lit a lamp through a stepping
+predating Scherbius's Enigma patent by a year. His key insight was a
+**keyboard-to-lamp rotor permutation**: keying a letter lit a lamp through a stepping
 rotor stack, and the machine enciphered both ways (no reflector). Hebern
 received **US Patent 1,392,305** in 1921 — the founding patent of the entire
 American rotor-machine tradition, and the subject of the timeline entry
@@ -25,8 +25,8 @@ Navy's **Enemy Code and Cipher Machine (ECVM)** series through the 1920s —
 among the first government rotor machines anywhere. The Navy's cryptologic
 establishment of the period (Friedman's circle, and the Navy's own codebreakers
 such as Agnes Meyer Driscoll) worked in an ecosystem where machine ciphers and
-their weaknesses evolved together. Hebern's commercial company, **Hebern
-Electric Code, Inc.**, pursued civilian and military sales through the 1920s
+their weaknesses evolved together. Hebern's commercial company,
+**Hebern Electric Code, Inc.**, pursued civilian and military sales through the 1920s
 and 1930s, including litigation-era competition with the Army's own
 cipher-machine programmes.
 

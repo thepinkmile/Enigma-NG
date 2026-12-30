@@ -81,7 +81,7 @@ communist regime the Polish achievement was deliberately downplayed — the
 state promoted its own Soviet-aligned intelligence narrative — and full
 recognition in Poland came only after 1989. Rejewski lived to see the story
 widely told before his death in 1980; his permute-tables memoir and the
-bureau's legacy are now central to the accepted history of Enigmabreaking.
+bureau's legacy are now central to the accepted history of Enigma-breaking.
 
 ## Sources
 

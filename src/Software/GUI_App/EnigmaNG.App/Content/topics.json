@@ -55,7 +55,7 @@
         {
           "heading": "Typex — The British Machine",
           "paragraphs": [
-            "Typex grew out of pre-war work connecting cipher machinery to the teleprinter networks that carried government and military traffic; it entered RAF service in early 1937 (Mark I). Its design shared the rotor-and- plugboard family resemblance with Enigma — the German press and Allied intelligence often described it loosely as \"an Enigma\" — but diverged in the details that mattered:",
+            "Typex grew out of pre-war work connecting cipher machinery to the teleprinter networks that carried government and military traffic; it entered RAF service in early 1937 (Mark I). Its design shared the rotor-and-plugboard family resemblance with Enigma — the German press and Allied intelligence often described it loosely as \"an Enigma\" — but diverged in the details that mattered:",
             "• No reflector. Typex's stepping and exit circuitry differ from Enigma's;",
             "the machine is not enciphered by the no-self-encipherment property that handed the Poles their first insight.",
             "• Multiple independent rotor wirings with stop-pin arrangements that gave a",
@@ -82,7 +82,7 @@
         {
           "heading": "The Combined Cipher Machine",
           "paragraphs": [
-            "Anglo-American operational overlap produced the **Combined Cipher Machine (CCM)** — an adapter that let a Typex and a SIGABA (and, in some accounts, other allied machines) exchange enciphered traffic without shared keys, so that Washington and London could talk in depth without exposing either machine's native keying. It is the clearest hardware symbol of the intelligence alliance that Ultra and Magic fed. Details: configurations/combined-cipher-machine.md."
+            "Anglo-American operational overlap produced the Combined Cipher Machine (CCM) — an adapter that let a Typex and a SIGABA (and, in some accounts, other allied machines) exchange enciphered traffic without shared keys, so that Washington and London could talk in depth without exposing either machine's native keying. It is the clearest hardware symbol of the intelligence alliance that Ultra and Magic fed. Details: configurations/combined-cipher-machine.md."
           ]
         },
         {
@@ -268,7 +268,7 @@
         {
           "heading": "Deception and Cipher Security, 1944",
           "paragraphs": [
-            "By 1944 the security argument had come full circle: the Allies now had to protect their own Enigma-era traffic while running the greatest deception in history. Operation Bodyguard — the overall plan to convince Germany that the invasion of Europe would come at Pas-de-Calais (Fortitude North) and not Normandy (Fortitude South) — required that the fabricated reinforcement traffic conveyed through the Double-C system not be decrypted by the Germans, and that real plans be kept out of Ultra's reach where deception depended on secrecy. Published Ultra histories describe dedicated cipher arrangements devised for this purpose — the protection systems usually referred to as Mammoth and Biggram — separate key structures under which the deception traffic was enciphered so that a German reader of normal networks could not reconstruct it. (These arrangements are documented in the print Ultra literature — Sebag- Montefiore and Welchman below — rather than in released files, and the details remain thinly sourced; treat specifics with caution.) What is well documented is the discipline around it: Hut 6's analysis of German reaction to Fortitude traffic — the \"Q-branch\" interest in the fake Fourth Army — was itself read as confirmation that the deception was working."
+            "By 1944 the security argument had come full circle: the Allies now had to protect their own Enigma-era traffic while running the greatest deception in history. Operation Bodyguard — the overall plan to convince Germany that the invasion of Europe would come at Pas-de-Calais (Fortitude North) and not Normandy (Fortitude South) — required that the fabricated reinforcement traffic conveyed through the Double-C system not be decrypted by the Germans, and that real plans be kept out of Ultra's reach where deception depended on secrecy. Published Ultra histories describe dedicated cipher arrangements devised for this purpose — the protection systems usually referred to as Mammoth and Biggram — separate key structures under which the deception traffic was enciphered so that a German reader of normal networks could not reconstruct it. (These arrangements are documented in the print Ultra literature — Sebag-Montefiore and Welchman below — rather than in released files, and the details remain thinly sourced; treat specifics with caution.) What is well documented is the discipline around it: Hut 6's analysis of German reaction to Fortitude traffic — the \"Q-branch\" interest in the fake Fourth Army — was itself read as confirmation that the deception was working."
           ]
         },
         {
@@ -334,13 +334,13 @@
         {
           "heading": "The Invention (1917–1921)",
           "paragraphs": [
-            "Edward Hebern, a California telephone engineer, conceived the idea of an electromechanical rotor cipher machine in 1917 — the first such machine, predating Scherbius's Enigma patent by a year. His key insight was a **keyboard- to-lamp rotor permutation**: keying a letter lit a lamp through a stepping rotor stack, and the machine enciphered both ways (no reflector). Hebern received US Patent 1,392,305 in 1921 — the founding patent of the entire American rotor-machine tradition, and the subject of the timeline entry Hebern patents the first rotor cipher machine."
+            "Edward Hebern, a California telephone engineer, conceived the idea of an electromechanical rotor cipher machine in 1917 — the first such machine, predating Scherbius's Enigma patent by a year. His key insight was a keyboard-to-lamp rotor permutation: keying a letter lit a lamp through a stepping rotor stack, and the machine enciphered both ways (no reflector). Hebern received US Patent 1,392,305 in 1921 — the founding patent of the entire American rotor-machine tradition, and the subject of the timeline entry Hebern patents the first rotor cipher machine."
           ]
         },
         {
           "heading": "The Navy's ECVMs (1920s–1930s)",
           "paragraphs": [
-            "The US Navy saw immediate value. Hebern's design became the basis of the Navy's Enemy Code and Cipher Machine (ECVM) series through the 1920s — among the first government rotor machines anywhere. The Navy's cryptologic establishment of the period (Friedman's circle, and the Navy's own codebreakers such as Agnes Meyer Driscoll) worked in an ecosystem where machine ciphers and their weaknesses evolved together. Hebern's commercial company, **Hebern Electric Code, Inc.**, pursued civilian and military sales through the 1920s and 1930s, including litigation-era competition with the Army's own cipher-machine programmes."
+            "The US Navy saw immediate value. Hebern's design became the basis of the Navy's Enemy Code and Cipher Machine (ECVM) series through the 1920s — among the first government rotor machines anywhere. The Navy's cryptologic establishment of the period (Friedman's circle, and the Navy's own codebreakers such as Agnes Meyer Driscoll) worked in an ecosystem where machine ciphers and their weaknesses evolved together. Hebern's commercial company, Hebern Electric Code, Inc., pursued civilian and military sales through the 1920s and 1930s, including litigation-era competition with the Army's own cipher-machine programmes."
           ]
         },
         {
@@ -439,7 +439,7 @@
         {
           "heading": "Why It Matters to the Story",
           "paragraphs": [
-            "The Enigma story is often told as a gallery of solitary geniuses. The home- front record corrects the picture: Ultra was an industrial achievement built on thousands of routine, disciplined, mostly female operators — and it ran inside a society that was itself rationing, digging, and blacked out. When the secret broke in 1974, what the public met was not just Turing's genius but a whole civilian workforce that had never been allowed to mention its existence."
+            "The Enigma story is often told as a gallery of solitary geniuses. The home-front record corrects the picture: Ultra was an industrial achievement built on thousands of routine, disciplined, mostly female operators — and it ran inside a society that was itself rationing, digging, and blacked out. When the secret broke in 1974, what the public met was not just Turing's genius but a whole civilian workforce that had never been allowed to mention its existence."
           ]
         }
       ],
@@ -538,7 +538,7 @@
         {
           "heading": "The Bureau in War",
           "paragraphs": [
-            "Polish codebreaking staff scattered when the campaign of 1939 ended. Rejewski worked for the French interservice intelligence effort; Różycki died at sea in 1942 when the ship carrying him from occupied Europe to Algeria foundered; Zygalski survived in Warsaw by low-profile civilian work. Under the post-war communist regime the Polish achievement was deliberately downplayed — the state promoted its own Soviet-aligned intelligence narrative — and full recognition in Poland came only after 1989. Rejewski lived to see the story widely told before his death in 1980; his permute-tables memoir and the bureau's legacy are now central to the accepted history of Enigmabreaking."
+            "Polish codebreaking staff scattered when the campaign of 1939 ended. Rejewski worked for the French interservice intelligence effort; Różycki died at sea in 1942 when the ship carrying him from occupied Europe to Algeria foundered; Zygalski survived in Warsaw by low-profile civilian work. Under the post-war communist regime the Polish achievement was deliberately downplayed — the state promoted its own Soviet-aligned intelligence narrative — and full recognition in Poland came only after 1989. Rejewski lived to see the story widely told before his death in 1980; his permute-tables memoir and the bureau's legacy are now central to the accepted history of Enigma-breaking."
           ]
         }
       ],
