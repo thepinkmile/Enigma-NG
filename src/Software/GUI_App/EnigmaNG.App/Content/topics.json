@@ -262,7 +262,7 @@
         {
           "heading": "The U-Boat War's Procedure",
           "paragraphs": [
-            "U-boat radio discipline shaped what the codebreakers saw. Weather and supply reports travelled as short signals — brief, formulaic messages whose repetitive structure was ideal crib material when the current keys were known. The Kriegsmarine periodically tightened procedure (shorter signals, one-time Spilltag keys for special traffic), and each tightening forced Hut 8 to re-solve the puzzle. The human factor mattered as much as the machines: the same captures that yielded key documents came from boarding actions in which Royal Navy volunteers went into the water under fire."
+            "U-boat radio discipline shaped what the codebreakers saw. Weather and supply reports travelled as short signals — brief, formulaic messages whose repetitive structure was ideal crib material when the current keys were known. The Kriegsmarine periodically tightened procedure — issuing fresh Kurzsignalheft short-signal booklets that compressed and encoded U-boat radio traffic, or new Enigma-based Wetterkurzschlüssel weather keys — and each tightening forced Hut 8 to re-solve the puzzle. The human factor mattered as much as the machines: the same captures that yielded key documents came from boarding actions in which Royal Navy volunteers went into the water under fire."
           ]
         },
         {
@@ -302,8 +302,8 @@
     },
     {
       "id": "hebern-lineage-and-esa",
-      "title": "The Hebern Lineage — From ECVM to ESA and the American Rotor Tradition",
-      "summary": "Topic study: Edward Hebern's rotor-machine invention and the American machine tradition it seeded — the Navy's ECVMs, the commercial struggles of Hebern Electric Code, the post-war ESA-branded successors, and the Stecker-free Stepping line (Secor, NL/SS) that carried his ideas into the Cold War",
+      "title": "The Hebern Lineage — From Navy Hebern Machines to ESA and the American Rotor Tradition",
+      "summary": "Topic study: Edward Hebern's rotor-machine invention and the American machine tradition it seeded — the Navy's Hebern machines, the commercial struggles of Hebern Electric Code, the post-war ESA-branded successors, and the Stecker-free Stepping line (Secor, NL/SS) that carried his ideas into the Cold War",
       "when": "1917–1960s",
       "where": "Oakland and San Francisco, California; Washington, D.C.",
       "related": [
@@ -334,13 +334,13 @@
         {
           "heading": "The Invention (1917–1921)",
           "paragraphs": [
-            "Edward Hebern, a California telephone engineer, conceived the idea of an electromechanical rotor cipher machine in 1917 — the first such machine, predating Scherbius's Enigma patent by a year. His key insight was a keyboard-to-lamp rotor permutation: keying a letter lit a lamp through a stepping rotor stack, and the machine enciphered both ways (no reflector). Hebern received US Patent 1,392,305 in 1921 — the founding patent of the entire American rotor-machine tradition, and the subject of the timeline entry Hebern patents the first rotor cipher machine."
+            "Edward Hebern, a California telephone engineer, conceived the idea of an electromechanical rotor cipher machine in 1917 (his first patent application, filed in 1912, covered a non-rotor device) — the first such machine, predating Scherbius's Enigma patent of 1918. His key insight was a keyboard-to-lamp rotor permutation: keying a letter lit a lamp through a stepping rotor stack, and the machine enciphered both ways (no reflector). Hebern received US Patent 1,392,305 in 1921 — the founding patent of the entire American rotor-machine tradition, and the subject of the timeline entry Hebern patents the first rotor cipher machine."
           ]
         },
         {
-          "heading": "The Navy's ECVMs (1920s–1930s)",
+          "heading": "Navy Service (1920s–1930s)",
           "paragraphs": [
-            "The US Navy saw immediate value. Hebern's design became the basis of the Navy's Enemy Code and Cipher Machine (ECVM) series through the 1920s — among the first government rotor machines anywhere. The Navy's cryptologic establishment of the period (Friedman's circle, and the Navy's own codebreakers such as Agnes Meyer Driscoll) worked in an ecosystem where machine ciphers and their weaknesses evolved together. Hebern's commercial company, Hebern Electric Code, Inc., pursued civilian and military sales through the 1920s and 1930s, including litigation-era competition with the Army's own cipher-machine programmes."
+            "The US Navy saw immediate value. Hebern's design became the basis of the Navy's series of Hebern Electric Code Machines through the 1920s — among the first government rotor machines anywhere. The Navy's cryptologic establishment of the period (Friedman's circle, and the Navy's own codebreakers such as Agnes Meyer Driscoll) worked in an ecosystem where machine ciphers and their weaknesses evolved together. Hebern's commercial company, Hebern Electric Code, Inc., pursued civilian and military sales through the 1920s and 1930s, including litigation-era competition with the Army's own cipher-machine programmes."
           ]
         },
         {
@@ -353,7 +353,7 @@
           "heading": "Why the Lineage Matters to This Project",
           "paragraphs": [
             "Three reasons the Hebern tradition earns its place beside Enigma in an educational machine simulator:",
-            "1. Priority: the electromechanical rotor cipher was invented in California before Berlin. Telling the Enigma story without Hebern inverts the chronology. 2. Design contrast: Hebern's no-reflector, keyboard-to-lamp architecture is the clearest comparison point for teaching why Enigma's reflector choice created its fatal symmetry (a letter never enciphers to itself). 3. Institutional contrast: where Enigma was a commercial machine conscripted into military service, the Hebern line grew inside government procurement — Navy ECVMs, Army programmes, Cold War contractors — a pattern that repeats through SIGABA and beyond."
+            "1. Priority: the electromechanical rotor cipher was invented in California before Berlin. Telling the Enigma story without Hebern inverts the chronology. 2. Design contrast: Hebern's no-reflector, keyboard-to-lamp architecture is the clearest comparison point for teaching why Enigma's reflector choice created its fatal symmetry (a letter never enciphers to itself). 3. Institutional contrast: where Enigma was a commercial machine conscripted into military service, the Hebern line grew inside government procurement — Navy Hebern machines, Army programmes, Cold War contractors — a pattern that repeats through SIGABA and beyond."
           ]
         }
       ],
@@ -413,7 +413,7 @@
         {
           "heading": "Recruitment: Crosswords, Classics, and Vacations",
           "paragraphs": [
-            "Recruitment leaned on the assumptions of the day. Mathematicians were sought during Oxford and Cambridge university vacations — the so-called \"Barker's vacations\", after Sam Barker of the Post Office research station who spotted the talent pipeline. The famous Daily Telegraph crossword (set by Dennis de Sola, whom the network's staff nicknamed \"Cryptic\") became a recruiting screen from 1942; classicists were valued for the discipline their papyrology training gave them — Dilly Knox and Mavis Lever both came from Classics. Secrecy shaped even courting: staff were taught to assume they would never explain their work to anyone, including sweethearts and spouses."
+            "Recruitment leaned on the assumptions of the day. Mathematicians were sought during Oxford and Cambridge university vacations, when the leading academics could be approached between terms; classicists were valued for the discipline their papyrology training gave them — Dilly Knox and Mavis Lever both came from Classics. The best-known recruitment anecdote involves a newspaper crossword: in January 1942 the Daily Telegraph's editor Arthur Watson ran a puzzle deliberately framed as a **12-minute challenge** with a £100 prize, and five solvers finished inside the time. Weeks later the War Office wrote to the winners, citing \"a matter of national importance\", and channelled them into codebreaking work connected to Bletchley Park. That account is best treated as a well-told secondary, press sourced story rather than an archival document — but it captures how puzzle solving skill was seen as a recruiting asset. Secrecy shaped even courting: staff were taught to assume they would never explain their work to anyone, including sweethearts and spouses."
           ]
         },
         {

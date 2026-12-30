@@ -1,8 +1,8 @@
-# The Hebern Lineage — From ECVM to ESA and the American Rotor Tradition
+# The Hebern Lineage — From Navy Hebern Machines to ESA and the American Rotor Tradition
 
 | Field | Value |
 | ------- | ------- |
-| What | Topic study: Edward Hebern's rotor-machine invention and the American machine tradition it seeded — the Navy's ECVMs, the commercial struggles of Hebern Electric Code, the post-war ESA-branded successors, and the Stecker-free Stepping line (Secor, NL/SS) that carried his ideas into the Cold War |
+| What | Topic study: Edward Hebern's rotor-machine invention and the American machine tradition it seeded — the Navy's Hebern machines, the commercial struggles of Hebern Electric Code, the post-war ESA-branded successors, and the Stecker-free Stepping line (Secor, NL/SS) that carried his ideas into the Cold War |
 | When | 1917–1960s |
 | Where | Oakland and San Francisco, California; Washington, D.C. |
 | Related | [Hebern rotor patents](../timeline/hebern-rotor-1921.md), [Edward Hebern](../profiles/edward-hebern.md), [William Friedman](../profiles/william-friedman.md), [SIGABA](../configurations/sigaba.md) |
@@ -10,18 +10,19 @@
 ## The Invention (1917–1921)
 
 **Edward Hebern**, a California telephone engineer, conceived the idea of an
-electromechanical rotor cipher machine in **1917** — the first such machine,
-predating Scherbius's Enigma patent by a year. His key insight was a
+electromechanical rotor cipher machine in **1917** (his first patent
+application, filed in 1912, covered a non-rotor device) — the first such
+machine, predating Scherbius's Enigma patent of 1918. His key insight was a
 **keyboard-to-lamp rotor permutation**: keying a letter lit a lamp through a stepping
 rotor stack, and the machine enciphered both ways (no reflector). Hebern
 received **US Patent 1,392,305** in 1921 — the founding patent of the entire
 American rotor-machine tradition, and the subject of the timeline entry
 [Hebern patents the first rotor cipher machine](../timeline/hebern-rotor-1921.md).
 
-## The Navy's ECVMs (1920s–1930s)
+## Navy Service (1920s–1930s)
 
 The US Navy saw immediate value. Hebern's design became the basis of the
-Navy's **Enemy Code and Cipher Machine (ECVM)** series through the 1920s —
+Navy's series of **Hebern Electric Code Machines** through the 1920s —
 among the first government rotor machines anywhere. The Navy's cryptologic
 establishment of the period (Friedman's circle, and the Navy's own codebreakers
 such as Agnes Meyer Driscoll) worked in an ecosystem where machine ciphers and
@@ -56,7 +57,7 @@ educational machine simulator:
    created its fatal symmetry (a letter never enciphers to itself).
 3. **Institutional contrast**: where Enigma was a commercial machine conscripted
    into military service, the Hebern line grew inside government procurement —
-   Navy ECVMs, Army programmes, Cold War contractors — a pattern that repeats
+   Navy Hebern machines, Army programmes, Cold War contractors — a pattern that repeats
    through SIGABA and beyond.
 
 ## Sources

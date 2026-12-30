@@ -72,7 +72,7 @@
 | [William Tutte](profiles/william-tutte.md) | Mathematician; statistical cryptanalysis of the Lorenz "Tunny" cipher underpinning Colossus | b. 1914 | Newcastle upon Tyne/Bletchley, England |
 | [Tommy Flowers](profiles/tommy-flowers.md) | Post Office engineer; built Colossus, the first programmable electronic digital computer | 1905–1998 | Royton/London, England |
 | [Frank Rowlett](profiles/frank-rowlett.md) | SIS/NSA mathematician; co-inventor of the SIGABA's SIGGOO stepping mechanism | 1910–2006 | Danville, Virginia/Washington, D.C. |
-| [Edward Hebern](profiles/edward-hebern.md) | Inventor of the first electromechanical rotor cipher machine; US Navy ECVM lineage | 1881–1952 | Monticello, Indiana/Oakland, California |
+| [Edward Hebern](profiles/edward-hebern.md) | Inventor of the first electromechanical rotor cipher machine; US Navy Hebern-machine lineage | 1881–1952 | Monticello, Indiana/Oakland, California |
 
 ### Support and Intelligence Figures
 
@@ -233,7 +233,7 @@ source lists its licence.
 | [The Polish Cipher Bureau](topics/polish-cipher-bureau.md) | Where Enigma first fell — the 1932 break, the bomba and Zygalski sheets, the 1938 key changes, and the Pyry handover | 1919–1945 |
 | [Enigma in Operational Use](topics/enigma-in-operational-use.md) | Daily keys and shuffles, U-boat procedure and captures, the M4 blackout, and cipher security around D-Day deception | 1926–1945 |
 | [Typex and SIGABA](topics/allied-rotor-machines-typex-sigaba.md) | The Allied rotor machines never broken — British Typex, American SIGABA, and the Combined Cipher Machine | 1936–1950s |
-| [The Hebern Lineage](topics/hebern-lineage-and-esa.md) | Edward Hebern's rotor invention and the American machine tradition — ECVM, ESA, Secor and NL/SS | 1917–1960s |
+| [The Hebern Lineage](topics/hebern-lineage-and-esa.md) | Edward Hebern's rotor invention and the American machine tradition — Navy Hebern machines, ESA, Secor and NL/SS | 1917–1960s |
 | [The Home Front](topics/home-front-and-civilian-context.md) | Women's services at Station X, recruitment and secrecy, and the blackout/rationing/conservation backdrop | 1939–1945 |
 
 ---

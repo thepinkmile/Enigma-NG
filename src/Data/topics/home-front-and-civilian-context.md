@@ -30,14 +30,20 @@ spanned the whole pipeline:
 ## Recruitment: Crosswords, Classics, and Vacations
 
 Recruitment leaned on the assumptions of the day. Mathematicians were sought
-during **Oxford and Cambridge university vacations** — the so-called "Barker's
-vacations", after Sam Barker of the Post Office research station who spotted
-the talent pipeline. The famous **Daily Telegraph crossword** (set by
-Dennis de Sola, whom the network's staff nicknamed "Cryptic") became a
-recruiting screen from 1942; classicists were valued for the discipline their
-papyrology training gave them — Dilly Knox and Mavis Lever both came from
-Classics. Secrecy shaped even courting: staff were taught to assume they would
-never explain their work to anyone, including sweethearts and spouses.
+during **Oxford and Cambridge university vacations**, when the leading
+academics could be approached between terms; classicists were valued for the
+discipline their papyrology training gave them — Dilly Knox and Mavis Lever
+both came from Classics. The best-known recruitment anecdote involves a
+newspaper crossword: in **January 1942** the *Daily Telegraph*'s editor
+**Arthur Watson** ran a puzzle deliberately framed as a **12-minute
+challenge** with a £100 prize, and five solvers finished inside the time.
+Weeks later the **War Office** wrote to the winners, citing "a matter of
+national importance", and channelled them into codebreaking work connected to
+Bletchley Park. That account is best treated as a well-told secondary, press
+sourced story rather than an archival document — but it captures how puzzle
+solving skill was seen as a recruiting asset. Secrecy shaped even courting:
+staff were taught to assume they would never explain their work to anyone,
+including sweethearts and spouses.
 
 ## Life Under the Official Secrets Act
 

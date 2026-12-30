@@ -34,7 +34,7 @@ internal static class TimelineEventsData
 
     public static readonly IReadOnlyList<TimelineEvent> Allied =
     [
-        new(1921, "Hebern rotor patents", "Edward Hebern's US patent 1,392,305 (development from c. 1917) covers the first electromechanical rotor cipher machine; the US Navy's later ECVM line seeds the tradition that produces SIGABA.", Theater.Allied),
+        new(1921, "Hebern rotor patents", "Edward Hebern's US patent 1,392,305 (development from c. 1917) covers the first electromechanical rotor cipher machine; the US Navy's later Hebern-machine line seeds the tradition that produces SIGABA.", Theater.Allied),
         new(1932, "Polish breakthrough", "Rejewski, Różycki and Zygalski reconstruct the Enigma wiring using permutation theory (December 1932); the Polish cyclometer, bomba and Zygalski sheets read German Army traffic until 1938.", Theater.Allied,
             "marian-rejewski.jpg", "Marian Rejewski (1932)", "Marian Rejewski's daughter / CC BY-SA 4.0, via Wikimedia Commons"),
         new(1937, "Spanish Civil War break", "GC&CS breaks the table-only Enigma K on 24 April 1937 — Britain's first Enigma read, proving systematic attack beats table-only machines; kept secret until 2000.", Theater.Allied,

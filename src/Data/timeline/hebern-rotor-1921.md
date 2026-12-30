@@ -19,17 +19,17 @@ realised in electromechanical form years before the Enigma reached market.
 Early Hebern machines had cryptographic weaknesses (including a reciprocal circuit that
 leaked information), and his company struggled commercially.
 
-## The US Navy and the ECVM
+## The US Navy and the Hebern Electric Code Machine
 
-Despite the weaknesses, the US Navy bought into the concept: the **Electro Cryptographic
-Version of the Hebern Machine (ECVM)** entered service in the late 1920s and remained in
-use, modified, into the 1930s. The ECVM line institutionalised rotor-machine expertise inside
+Despite the weaknesses, the US Navy bought into the concept: the Navy's
+**Hebern Electric Code Machine** series entered service in the late 1920s and remained in
+use, modified, into the 1930s. The Navy's Hebern-machine programme institutionalised rotor-machine expertise inside
 American signals intelligence.
 
 ## Why the Date Matters
 
 Hebern's patents forced the European rotor designs into a competitive, patent-laden field and
-proved the concept buildable outside Europe. The institutional knowledge seeded by the ECVM
+proved the concept buildable outside Europe. The institutional knowledge seeded by that Navy
 programme fed directly into the American machine tradition that culminated in the **SIGABA**
 — fifteen rotors, SIGGOO stepping, and never broken in the field during the Second World War.
 

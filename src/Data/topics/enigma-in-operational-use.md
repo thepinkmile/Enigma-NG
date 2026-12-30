@@ -52,9 +52,10 @@ shuffles reshaped the intelligence war:
 U-boat radio discipline shaped what the codebreakers saw. Weather and supply
 reports travelled as **short signals** — brief, formulaic messages whose
 repetitive structure was ideal crib material when the current keys were known.
-The Kriegsmarine periodically tightened procedure (shorter signals,
-one-time **Spilltag** keys for special traffic), and each tightening forced
-Hut 8 to re-solve the puzzle. The human factor mattered as much as the
+The Kriegsmarine periodically tightened procedure — issuing fresh
+**Kurzsignalheft** short-signal booklets that compressed and encoded U-boat
+radio traffic, or new Enigma-based **Wetterkurzschlüssel** weather keys — and
+each tightening forced Hut 8 to re-solve the puzzle. The human factor mattered as much as the
 machines: the same captures that yielded key documents came from boarding
 actions in which Royal Navy volunteers went into the water under fire.
 
