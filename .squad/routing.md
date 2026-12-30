@@ -16,6 +16,7 @@ How to decide who handles what.
 | Programmable-logic firmware | Taylor | VHDL, Quartus Prime, simulation |
 | Product and communications security | Quinn | Threat modeling, secure updates, defensive review |
 | Software quality and Factory Acceptance Testing | Avery | Automated tests, manual tests, FAT |
+| UI/UX usability, layout best practices, flow reviews, usability tests | Rowan | Usability audits, wireframe fidelity, interaction design, end-user devil's advocate |
 
 Preset installation adds concrete routes for the configured team. Add or edit rows
 here only when their agent names also exist in the casting registry.

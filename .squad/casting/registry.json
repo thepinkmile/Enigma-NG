@@ -1,7 +1,7 @@
 {
   "schema": "squad-agent-provenance/v1",
   "schema_version": 1,
-  "revision": 3,
+  "revision": 4,
   "generated_at": "2026-11-04T21:15:32.453Z",
   "agents": {
     "systems-integration-engineer": {
@@ -101,6 +101,16 @@
       "universe": "English first names",
       "created_at": "2026-11-04T21:15:32.453Z",
       "updated_at": "2026-11-04T21:15:32.453Z",
+      "legacy_named": false,
+      "status": "active"
+    },
+    "ui-ux-designer": {
+      "display_name": "Rowan",
+      "persistent_name": "Rowan",
+      "role": "UI/UX Designer",
+      "universe": "English first names",
+      "created_at": "2026-12-30T20:45:00.000Z",
+      "updated_at": "2026-12-30T20:45:00.000Z",
       "legacy_named": false,
       "status": "active"
     }

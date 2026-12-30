@@ -22,6 +22,7 @@
 | Taylor | Firmware Engineer                   | `.squad/agents/firmware-engineer/charter.md`            | Active |
 | Quinn  | Security Officer                    | `.squad/agents/security-officer/charter.md`             | Active |
 | Avery  | Software Tester                     | `.squad/agents/software-tester/charter.md`              | Active |
+| Rowan  | UI/UX Designer                      | `.squad/agents/ui-ux-designer/charter.md`               | Active |
 | Scribe                       | Decision Merger                       | `.squad/agents/scribe/charter.md`                       | Active |
 | Ralph                        | Work Monitor                          | `.squad/agents/ralph/charter.md`                        | Active |
 | Rai                          | RAI Reviewer                          | `.squad/agents/Rai/charter.md`                          | Active |
