@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_demo_telemetry" kind="class" language="C#" prot="public">
     <compoundname>ThePinkMile::Enigmatic::Slices::Hardware::DemoTelemetry</compoundname>
     <sectiondef kind="property">
@@ -19,7 +19,7 @@
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>App-wide demo-telemetry flag (<ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings" kindref="compound">Settings</ref> → Display). When enabled while no hardware is detected, the <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard" kindref="compound">Dashboard</ref> synthesises plausible INA219 / CPU / RAM samples so the dial gauges, ring gauges and thermal graph can be demoed without a device or the stand-in REST API. Values are labelled as demo in the UI; nothing here pretends to be real hardware data. </para>
+<para>App-wide demo-telemetry flag (<ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings" kindref="compound">Settings</ref> → Display). When enabled while no hardware is detected, the <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard" kindref="compound">Dashboard</ref> synthesises plausible INA219 / CPU / RAM samples so the dial gauges, ring gauges and thermal graph can be demoed without a device or the stand-in REST API. Values are labelled as demo in the <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_u_i" kindref="compound">UI</ref>; nothing here pretends to be real hardware data. </para>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['keyboard_0',['Keyboard',['../namespace_the_pink_mile_1_1_enigmatic_1_1_models.html#a315ef0b342b499d74db25b00ae2385c0a6ce4d85a628a88bbdb3ac24a8e5a9c2e',1,'ThePinkMile::Enigmatic::Models']]]
+  ['filteredprofiles_0',['FilteredProfiles',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_model.html#ae41b62b7c825619adca590a7638a3fe4',1,'ThePinkMile::Enigmatic::Slices::Profiles::ProfilesViewModel']]]
 ];

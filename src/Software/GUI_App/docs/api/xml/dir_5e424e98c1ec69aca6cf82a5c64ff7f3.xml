@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="dir_5e424e98c1ec69aca6cf82a5c64ff7f3" kind="dir">
     <compoundname>EnigmaNG.App/Slices</compoundname>
     <innerdir refid="dir_20a46c5133b46e66468ceba68eea37a6">EnigmaNG.App/Slices/Configuration</innerdir>

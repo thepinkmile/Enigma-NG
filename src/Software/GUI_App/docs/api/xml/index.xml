@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.18.0" xml:lang="en-US">
+<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.19.0" xml:lang="en-US">
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant" kind="class"><name>ThePinkMile::Enigmatic::Models::Alpha26HistoricalVariant</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1ac3c169b7f55cf6e92657b2f6b2191b2c" kind="property"><name>Id</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant_1a6dbfe9fd746901636d0950ef5ec92ba6" kind="property"><name>Name</name></member>
@@ -65,6 +65,13 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant_1a9949c6765afe2c18b79a1cf51d71a485" kind="property"><name>Reflectors</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant_1a73787c55b174a3afeb008960dde77c52" kind="function"><name>DefaultStepping</name></member>
   </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests" kind="class"><name>ThePinkMile::Enigmatic::Models::Tests::AlphabetTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests_1a2640e4a9eb6cd471d847057eed81d95d" kind="function"><name>BuiltIn_Alphabets_Have_Expected_Sizes</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests_1a7b455fa50fa7b163bc5561af550a8bdd" kind="function"><name>IndexOf_Is_Case_Insensitive</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests_1aefe221a840aade9ae12286b4154af8d2" kind="function"><name>IndexOf_Returns_MinusOne_For_Absent_Character</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests_1a5b33fd274b8874a865df38e979cc48ed" kind="function"><name>Constructor_Rejects_Duplicate_Characters</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests_1acdfcc1679bfe9ff778f9a7428fd1bcfc" kind="function"><name>At_Rejects_Out_Of_Range</name></member>
+  </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_app" kind="class"><name>ThePinkMile::Enigmatic::App</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_app_1a770591262672b2ce384ada5433da39d6" kind="property"><name>Services</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_app_1ac678c1d5f0a3d3804cc65a13d864ac74" kind="function"><name>Initialize</name></member>
@@ -73,14 +80,13 @@
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant" kind="class"><name>ThePinkMile::Enigmatic::Models::Base6464Variant</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1ac2a20bf503fa56e2d95931fdca2b8412" kind="variable"><name>Catalog</name></member>
-    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1aee122a746d7af4dc0c4b0bef23b3e201" kind="variable"><name>Rotors</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1a7966779a5c6a0c148565217532ba97f0" kind="property"><name>Id</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1ac773b6cd3bb36c6e1197876fb1bd9288" kind="property"><name>Name</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1a4a989dbc425dee008e8ab95cb84d9c71" kind="property"><name>Alphabet</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1aee122a746d7af4dc0c4b0bef23b3e201" kind="property"><name>Rotors</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1a712a42487c9cf89e25d2cb28613a3575" kind="property"><name>Reflectors</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1af19655d5c04f8ea55d347869254fe2f8" kind="function"><name>DefaultStepping</name></member>
-    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1a7c9ea7f073cc4fdde1e40bd576785924" kind="function"><name>LoadCatalog</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1a8ead57414573b0028809052cc72271cc" kind="function"><name>LoadCatalog</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant_1a9df0ba33ca5591b738683bd0858044b0" kind="function"><name>BuildReflector</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item" kind="class"><name>ThePinkMile::Enigmatic::Content::BioItem</name>
@@ -122,6 +128,22 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1a66100cc488283c9b447d7bfb87926f8c" kind="function"><name>ResolveMachineVariant</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1a5031d49c398298996c90aae6be00c147" kind="function"><name>FindVariant</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_loader_1af23f4ca7d425dc442ab4fbb081914889" kind="function"><name>BuildPlugboard</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_configuration_stub_hardware_client" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::ConfigurationStubHardwareClient</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_configuration_stub_hardware_client_1af6196489c053095448edcda8232535c1" kind="property"><name>ConfigurationJson</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_configuration_stub_hardware_client_1a5d2c8928dffc07a5b7a43ac420454a67" kind="property"><name>ThrowOnConfiguration</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_configuration_stub_hardware_client_1a9abcf3e81c2af84f1ee94bdb903e5850" kind="function"><name>ProbeAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_configuration_stub_hardware_client_1a604703d6f28521f1faa480aa81fd69fc" kind="function"><name>GetStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_configuration_stub_hardware_client_1adb54884feb38f8af9f5580b1971a2103" kind="function"><name>GetTelemetryAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_configuration_stub_hardware_client_1ae5cf8d30e238abb3c1d0f5ead364c37b" kind="function"><name>GetSystemStatsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_configuration_stub_hardware_client_1a50109325af38dfefab673f430b769054" kind="function"><name>GetEncoderStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_configuration_stub_hardware_client_1af96978ec72312756bcbad50e2d2e0917" kind="function"><name>GetRecentEventsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_configuration_stub_hardware_client_1aead447394f9570ab352e216cc0dafd6c" kind="function"><name>GetConfigurationAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_configuration_stub_hardware_client_1a11e81bf83c655fa5b20595f89c20416d" kind="function"><name>SetConfigurationAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_configuration_stub_hardware_client_1a48edcd7aa8309a64a64aaff0d2cd4fa7" kind="function"><name>GetHealthAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_configuration_stub_hardware_client_1a774bf2764400e5d4b20f0a266132230c" kind="function"><name>IdentifyComponentsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_configuration_stub_hardware_client_1a9e06382342886e05370129eca0f17f73" kind="function"><name>GetProgrammingStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_configuration_stub_hardware_client_1a9263215c0c3ec576c2b7305ff775fb7c" kind="function"><name>StartProgrammingAsync</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view" kind="class"><name>ThePinkMile::Enigmatic::Slices::Configurations::ConfigurationsView</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view_1ad954971d2550b3ff9a81fd609109c5c1" kind="function"><name>ConfigurationsView</name></member>
@@ -194,6 +216,36 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_model_1a8d4516d0d4f27ea5fbc6532e11bc7c2a" kind="function"><name>FormatScientific</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_model_1a9dedd2b977bda16b5ef5f353de988082" kind="function"><name>CloneStage</name></member>
   </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a74fe0c09fbaac909a49777719594baaf" kind="variable"><name>ThreeRotorDefinition</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a14de47960b8d40f3d456e87a2d980d6e" kind="variable"><name>TwoPairDefinition</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a157b91b89e1a20b9c46c47781c75d142" kind="function"><name>Refresh_Populates_ActiveConfiguration_From_Stored_Definition</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1abe832f6a2d9487cbf68a3dfbffddedf5" kind="function"><name>Refresh_Shows_Plugboard_Pair_Count</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a63bbeea79c2d6334e093f4a471bb9698" kind="function"><name>Refresh_Unreachable_Configuration_Shows_Unknown_Until_First_Snapshot</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a268d9db7f6e5bd6ef5f9d86601bfe8c6" kind="function"><name>Refresh_No_Hardware_Educational_Mode_Shows_Configuration_Unknown</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a7e3212f3dab37cd8c8a4bb0c76ff9ccd" kind="function"><name>Refresh_Keeps_Default_When_No_Configuration_Is_Stored</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1aa023a2f90ffef26d85ea6efec19abea3" kind="function"><name>Refresh_Demo_Telemetry_Labels_ActiveConfiguration_As_Demo</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a424025eef3889a099bfddde5666a5783" kind="function"><name>DashboardView_Renders_ActiveConfiguration_Strip</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::DashboardFidelityTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1aa2209addec4f4dbc31b94a9141cf4104" kind="function"><name>Reading</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1ac97b774976547e6c5e0c80b61e5c2d75" kind="function"><name>Component</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1aee2117d57e66821d63d8f5d47a8c6715" kind="function"><name>Poe_Readout_Is_Dynamic_From_Telemetry_With_Honest_Fallback</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1af88996156bb6b355574f866d2a5fb21d" kind="function"><name>Jtag_Rows_Show_Identified_Component_Count_Or_Placeholder</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1a39311a298ce22ffc7ac44fdcff0c256f" kind="function"><name>Thermal_Monitor_Chip_Flips_Warm_At_The_Threshold</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1af2b43761b20832aab1fb4a0af9271afa" kind="function"><name>Recent_Activity_Splits_Across_Two_Columns_And_Resplits</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1a171449e7d78d7f23aeee693db1af9aff" kind="function"><name>Demo_Mode_Labels_Poe_Jtag_And_Thermal_Chip</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1a7f9527ce0bb3bf5de62c644dd684f61c" kind="function"><name>DashboardView_Renders_Thermal_Monitor_Title_And_Jtag_Rows</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a8e35c547d91607076af5734ce33ba142" kind="property"><name>MissingRotorFault</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a0ff8c03191b66da5fc3353266dd32abc" kind="function"><name>HealthOf</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1add4a64312526b0b7684fa3f12c127dea" kind="function"><name>Refresh_Healthy_Snapshot_Sets_Healthy_Chip_And_Clears_Faults</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a8094ff6fa19a69898e460e277a6a1071" kind="function"><name>Refresh_Degraded_Snapshot_Exposes_Faults_And_Chip_Count</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a964360acd2b7779559cb1fbd2e91473f" kind="function"><name>Refresh_Unavailable_Health_Keeps_Placeholder_Chip</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a8cdb3dd49b6640dce8f7962ab433d882" kind="function"><name>DashboardView_Renders_Health_Chip_And_Fault_List</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a1e83a63b22d9f4852e9d4524193e7f90" kind="function"><name>Demo_Mode_Shows_Healthy_State_And_Fault_Preview_Cycle</name></member>
+  </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view" kind="class"><name>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardView</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_1a2b4bbb271be08c64029bcefa9a29dfa7" kind="variable"><name>_vm</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_1af5618f72f34e388157c158b3e706b7eb" kind="variable"><name>_pollTimer</name></member>
@@ -223,6 +275,8 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ab26bcbee855f9cfc369665c1c6eec207" kind="variable"><name>_thermalStatusChip</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ac99c25c6a65312648cd9a0c104fa0b17" kind="variable"><name>_isThermalWarm</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1af8444c62983b54e8a22e2d09a66b28e8" kind="variable"><name>_hardwareHealthChip</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a4fee98e49eb9d4be37c5a05a051a63fe" kind="variable"><name>_healthSnapshotApplied</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a58c2d68d46a0380211aa27d1f7d5db7b" kind="variable"><name>_configSnapshotApplied</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1abb600510857b63ac58d5e93af2fb9c5c" kind="variable"><name>_hardwareFaults</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a548ac340071cef5198003b1a1c156dd1" kind="variable"><name>_isHardwareDegraded</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a8dc02df60688c4a2df7afb5221981faa" kind="variable"><name>_thermalSummary</name></member>
@@ -242,6 +296,7 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ab9b7e0f6ad6a9894037d7fe8edd61f19" kind="variable"><name>_efuseHistory</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a6fdc8f0d975fd9de6e63240dac2764de" kind="variable"><name>_cpuTemps</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a7696baad8cb7c921e2e5ff29358ae91c" kind="variable"><name>_efuseTemps</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ab6c595e0b005567f73fee6b43d2aefd4" kind="variable"><name>_refreshInFlight</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1acf3b73fd968dce1958e809741e1d4417" kind="variable"><name>_demoHealthProfileIndex</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ac7e5f63ddeb7cfd19f1537a58609b7d7" kind="variable"><name>_demoActivityTemplates</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a898ea990c2919da7632c4ef190d42cc1" kind="property"><name>PollMs</name></member>
@@ -252,11 +307,15 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ad2c737e1daa89f47df06ea155de6e847" kind="property"><name>ActivityRight</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a0760600a01bccdf438d4adae6a297d11" kind="variable"><name>ThermalHistoryCapacity</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1aae02fbbed6f727dda3dc654fafafb66b" kind="variable"><name>PowerModuleFullScaleAmps</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ad2c5e8d81a4286eb4bcc67be3d238027" kind="variable"><name>DemoConfigurationJson</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a0f24af27781bbf7d6b9bc0ddb7c2e641" kind="function"><name>DashboardViewModel</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a3acdac50845f0b5a93efbad1e4d0a715" kind="function"><name>RefreshAsync</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a59afd8a1871e028491132c0a92d78570" kind="function"><name>CycleDemoHealthPreview</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ab3f11be7977a556b2d7e05a2ef9e99f7" kind="function"><name>RebuildActivityColumns</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a941b2230653c0a33678dde39ea9417c8" kind="function"><name>RefreshCoreAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a8057168056e01955853f4d44def0d31a" kind="function"><name>MarkHealthUnavailable</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1af8165b189d85d28ab2d8c7a18cb1d875" kind="function"><name>ApplyHealth</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a6c8e43e7f07cabea115a667bab40d994" kind="function"><name>MarkConfigUnavailable</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a8c4c9bfd02bcfb064fce4ff0b608fb59" kind="function"><name>AppendThermalSample</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1add208d004757d915226df4c845f7a466" kind="function"><name>SynthesiseDemoTelemetry</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ae78bf8bd8a4d15f0be62fd4b063fda68" kind="function"><name>ApplyDemoHealthPreview</name></member>
@@ -268,6 +327,9 @@
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_demo_telemetry" kind="class"><name>ThePinkMile::Enigmatic::Slices::Hardware::DemoTelemetry</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_demo_telemetry_1a1c6a95c84515eefb9b2135ab41a60938" kind="property"><name>Enabled</name></member>
   </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_demo_telemetry_collection" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::DemoTelemetryCollection</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_demo_telemetry_collection_1a7a687120d68419961ec460bb8221631e" kind="variable"><name>Name</name></member>
+  </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter" kind="class"><name>ThePinkMile::Enigmatic::Controls::EmbeddedImageConverter</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter_1aa618b29a77146a589c74e785c84fcc2e" kind="variable"><name>Instance</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter_1a8a3198642769c83c9b5bd6ae911884a8" kind="variable"><name>AvaresPrefix</name></member>
@@ -276,20 +338,62 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter_1a6d9e4d61a3887d01020fefdb8376506f" kind="function"><name>Convert</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_embedded_image_converter_1ac90d4b5d186bdde77b03c8b9bc5e5137" kind="function"><name>ConvertBack</name></member>
   </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_embedded_image_tests" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::EmbeddedImageTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_embedded_image_tests_1a30cdbeb1a6c7fb1efb566a3036425ca3" kind="function"><name>Known_Portrait_Loads_From_Avares_Bundle</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_embedded_image_tests_1ac75b5a830002f9e3ca0a9f41ea701a66" kind="function"><name>Every_Slice_Portrait_Resolves</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_embedded_image_tests_1a45db274fbd993b8c4ec45771d965ad82" kind="function"><name>Missing_Image_Returns_Null_For_Placeholder_Fallback</name></member>
+  </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector_1_1_enigma_i" kind="class"><name>ThePinkMile::Enigmatic::Visualization::Reflector::EnigmaI</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector_1_1_enigma_i_1a7c212bbbb5dd69c6211cc2cdc11e9e15" kind="function"><name>UKW_B</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard" kind="class"><name>ThePinkMile::Enigmatic::Visualization::EnigmaKeyboard</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard_1a4bcd6558d08a924cf6f96bae81a332bd" kind="variable"><name>Rows</name></member>
-    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard_1a5484e6c6afc7f71b25c71657437883b5" kind="variable"><name>Row</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard_1a2f46b13805300cc2e068abf3ae7b9bf3" kind="variable"><name>Glyphs</name></member>
-    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard_1ab8d20989154c9237b2f7923c463a50b2" kind="function"><name>Layout</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard_1afa1d8f9c8fda04f7dde4327745ee8915" kind="function"><name>Layout</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_enigma_keyboard_1a9c7451c5aab75ae5a4c400b340ee3c0f" kind="function"><name>Depression</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_exploded_hint_converter" kind="class"><name>ThePinkMile::Enigmatic::Slices::LiveModel::ExplodedHintConverter</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_exploded_hint_converter_1a0f1adeaabfc51cb55aa2447f1f387965" kind="variable"><name>Instance</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_exploded_hint_converter_1aa229fe223333fd11ce4a10e3065ba715" kind="function"><name>Convert</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_exploded_hint_converter_1a367c4811832d8ec390769f567d4f7a3d" kind="function"><name>ConvertBack</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_fidelity_stub_client" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::DashboardFidelityTests::FidelityStubClient</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_fidelity_stub_client_1ad07e4dd068de6dbc504feb2bc8476e7b" kind="property"><name>Telemetry</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_fidelity_stub_client_1a7d6b7ab1b6ca7f56e965e0c1ef67a044" kind="property"><name>Stats</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_fidelity_stub_client_1a034b11b6c15c013d8a48c84e89881570" kind="property"><name>Components</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_fidelity_stub_client_1afb126bd9da8f0a3465104e9f4b208b40" kind="function"><name>ProbeAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_fidelity_stub_client_1a2f391696b900de6767eae5b887e5b95a" kind="function"><name>GetStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_fidelity_stub_client_1adba33c1a8ab38d3af08f9579e0a62bb8" kind="function"><name>GetTelemetryAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_fidelity_stub_client_1afb3d13519ccd5dacd653889cc5cb48c0" kind="function"><name>GetSystemStatsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_fidelity_stub_client_1ad3f251ddcbeaf04f96e5d93118779af1" kind="function"><name>GetEncoderStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_fidelity_stub_client_1a4559ca71b3eb0d053aae052ba5422614" kind="function"><name>GetRecentEventsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_fidelity_stub_client_1ace3337de37701e761caba77195d938c0" kind="function"><name>GetConfigurationAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_fidelity_stub_client_1a027a644d59ea5121b99329681674e8b5" kind="function"><name>SetConfigurationAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_fidelity_stub_client_1a4895d4add99dbdb2129df61696a337fe" kind="function"><name>GetHealthAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_fidelity_stub_client_1af307d1a90a9e2baced8b893131e754d5" kind="function"><name>IdentifyComponentsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_fidelity_stub_client_1a1cf8a095d105e0fc4dcd7b0b7f3e0f07" kind="function"><name>GetProgrammingStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_fidelity_stub_client_1ab762cc0779244a3b77ee0bc1e6e57739" kind="function"><name>StartProgrammingAsync</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_s0702433bb8fa42bb5553c2d8d2880a5f" kind="class"><name>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature::FixtureData</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_s0702433bb8fa42bb5553c2d8d2880a5f_1a72d4bee9991eceb80e3bb83c4f30ea18" kind="function"><name>InitializeAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_s0702433bb8fa42bb5553c2d8d2880a5f_1aeca9a7fba961bd1e5877cdc7f9c7f6bc" kind="function"><name>DisposeAsync</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware59ba73f01f7393d6aa39f3672acdbda1" kind="class"><name>ThePinkMile::Enigmatic::Integration::Tests::Features::Stand_InHardwareRESTAPIFeature::FixtureData</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware59ba73f01f7393d6aa39f3672acdbda1_1aee37741eadfca5421ed3efab6db4139e" kind="function"><name>InitializeAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware59ba73f01f7393d6aa39f3672acdbda1_1a744608c5d7561d8a94fc373f89455056" kind="function"><name>DisposeAsync</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::FlyoutStubHardwareClient</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1a1f138871c262c22e40833ee5515634f4" kind="property"><name>Detected</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1a32a3cb9f58a1ec3b2bb625466a4f15db" kind="function"><name>ProbeAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1aeeb691df80cbf5f2d645f606fabbc8dc" kind="function"><name>GetStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1a08773cbd47ab7e9cd2553f7a2206746e" kind="function"><name>GetTelemetryAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1a3136641f2ac8b8fca86e4aaa9204a5d2" kind="function"><name>GetSystemStatsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1a9b8c43ce23c7cef1044d13265123d09e" kind="function"><name>GetEncoderStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1aba0eaa0060035176a1a96994995cbf23" kind="function"><name>GetRecentEventsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1ad7fb083c01087650417b5e438a523603" kind="function"><name>GetConfigurationAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1a428dcfe823b7cc13dbc4528da2bff7ba" kind="function"><name>SetConfigurationAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1a45e7a911804050234974cfc50a933458" kind="function"><name>GetProgrammingStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1a5078f27bc42b4523570ab0156ee67c74" kind="function"><name>StartProgrammingAsync</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer" kind="class"><name>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ad9a52e1c15a18c5b146533397cae94cb" kind="variable"><name>SphereShade</name></member>
@@ -314,12 +418,13 @@
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection" kind="class"><name>ThePinkMile::Enigmatic::Slices::Map::GlobeProjection</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a1e4f746e90dc8cb81c882fa99bbff458" kind="variable"><name>ProjectedPoint</name></member>
-    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a9d45511c0e11dee42e1b03e2270b4b79" kind="variable"><name>Latitude</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a2760711c1f686b6076a5cedc73d9eacb" kind="variable"><name>SphereFitFactor</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a4d7ccb71396c6cb07bb658635f0b3914" kind="function"><name>LatLonToUnitVector</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a558d110789996a79965cdfaba32d364e" kind="function"><name>Project</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a17c793b5eeb403abac90787dedd21909" kind="function"><name>HorizonCrossingT</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1ab59bd6c29002df432bd542d834036fb3" kind="function"><name>Slerp</name></member>
-    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a30060bb08cfe11494a93142dc3bb3d5c" kind="function"><name>RotateCentre</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1a3ff2241dd4a5d338b3234d144fc01aa0" kind="function"><name>RotateCentre</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1ae93fd85b78b6c02554fc97c02bd472e0" kind="function"><name>DiscRadius</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client" kind="class"><name>ThePinkMile::Enigmatic::Slices::Hardware::HardwareApiClient</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1a4747d0ccaf90cee6203f67550e891975" kind="variable"><name>_http</name></member>
@@ -341,6 +446,63 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1ae8bd9cef01174ff294f6af66139021dc" kind="function"><name>StartProgrammingAsync</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1adf89898a8210960dbe14cb8a9835d446" kind="function"><name>U</name></member>
   </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests" kind="class"><name>ThePinkMile::Enigmatic::Integration::Tests::HardwareApiSimulationTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1a449f2640389f7996723663c1cac2e72f" kind="variable"><name>_factory</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1a64817afadbf2a2d882be6e83346d2667" kind="variable"><name>_client</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1a1319fd5f9857b3e321732a2cc790eb53" kind="variable"><name>ThreeRotorConfiguration</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1aa95ecc7abaf3f9e26ca8d148f97e47a4" kind="function"><name>HardwareApiSimulationTests</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1abd4e57adab2075b3a94ff8cd92fbcd41" kind="function"><name>Dispose</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1a06918450286108ce804cf965aaa05a73" kind="function"><name>ApplyStoresAndReturnsTheStoredConfiguration</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1aab08369b5418ce39bdcf79d68bad23ae" kind="function"><name>GetConfigurationReflectsTheAppliedConfiguration</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1aaf628c2ac9a61c2b33ba73766529bef3" kind="function"><name>ApplyRejectsAnInvalidConfiguration</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1a35027460379f3f0e5f04fb729bd69b42" kind="function"><name>DefaultProfileIdentifiesTheExpectedComponents</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1a3648f41c15e30355240388660cb1398a" kind="function"><name>DefaultProfileHasNoFaults</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1a5a78a34ca627c7326792fae27ba6b3fb" kind="function"><name>DefaultProfileWithAppliedConfigurationHasNoFaults</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1af40007c4c476972a4d1b0d140797d522" kind="function"><name>IncompatibleReflectorVariantProducesAFault</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1a4c95507fca1ff57bcb6d7a73b4bf0f77" kind="function"><name>MissingPlugboardBoardProducesAFaultOnlyWhenTheConfigurationNeedsIt</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1a0d54b240769b8a70dbcd4b67146fe366" kind="function"><name>MissingRotorStackProducesAFaultForRotorConfigurations</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1a7785520fee48193383fe94cf0b953bbd" kind="function"><name>IncompatibleRotorStackCapacityProducesAFault</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1a54cdf13080e34a267256fddce85bae1a" kind="function"><name>UnknownSimulatedProfileIsRejected</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1af851a9440e4d881aa77fbf50e6f042ca" kind="function"><name>ApplyCanSwitchBackToTheFullyCompatibleProfile</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1a66fd50e4a82097004c4352bac458f6ca" kind="function"><name>ApplyAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests_1aaff30be88b38675e96692ef490ab7a19" kind="function"><name>GetJsonAsync</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps" kind="class"><name>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1adc05ed52b43751ac7fc67dfcfcea5216" kind="variable"><name>_factory</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1ae6db7c4a5e1c75dbb8aa2ba389dba541" kind="variable"><name>_client</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a74de3ae748588dbf708c2ee71d8fcc53" kind="variable"><name>_response</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a32d09bde274e730e75cb417ea0ef17f7" kind="variable"><name>_body</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aca872fc84cd72513e6aaf421a1f88a62" kind="property"><name>Client</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1ad9fb9e1cfc1ed7239907404cf007ac2f" kind="property"><name>SystemStats</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a530ea4e1b42f13efdf5e2cc46a2d2fe2" kind="variable"><name>ValidConfiguration</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a2b71cee622dceb692bffa4413b99d033" kind="function"><name>HardwareApiSteps</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a1c27f12ac87be570e88ad33c0ec23d6c" kind="function"><name>Dispose</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a614bb38a74fd477fa63a98a81fa083d7" kind="function"><name>WhenIGet</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1acc1f5dc68103b08e44bdaca7ba494ea1" kind="function"><name>WhenIPutValidConfiguration</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1ae1043fb4ced89cb3e062747af5c04726" kind="function"><name>WhenIPutText</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aa0263eae8e2dd3c4df83c4e3488575e8" kind="function"><name>WhenIPostForTarget</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a8baab175b1d9ac9d376096029f7ca93b" kind="function"><name>ThenTheResponseStatusIs</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a9e2d3fcde5994802cd2c2b466f4d2f8e" kind="function"><name>ThenTheBodyReportsMode</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a0a2f542c46c8e1029b6f45d140b6ee88" kind="function"><name>ThenHardwareIsDetected</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aef27b0d4de8af723c70ffd87e35e2a7d" kind="function"><name>ThenTheServiceIsMarkedSimulated</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a1e1ba9e365d929843ba9f4e8a612df86" kind="function"><name>ThenThereAreReadings</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aa33284c3fd199c219e655eb0bd808755" kind="function"><name>ThenTheSensorReportsAddress</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a107803c114c67d7d34bd95ac366415f8" kind="function"><name>ThenEveryRotorStackCurrentIsWithin</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1ad2f63f1654405cb0f17a47ad1a179f5f" kind="function"><name>ThenTheStoredConfigurationNamesTheClassicPipeline</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aa4dd2f26d2404e3acda950ee4c635f86" kind="function"><name>ThenNoConfigurationIsStored</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aac4119c250ed8cfa1f002869cb9723e6" kind="function"><name>ThenProgrammingIsNotActive</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a3a70e9818d77c94c5a725ae6e8559e09" kind="function"><name>ThenProgrammingIsReportedUnsupported</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a4b8fa5c3533cb56535b1c85f12142f88" kind="function"><name>ThenTheFeedHasAtLeastEntries</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a6c664262f3d95482a68b7eb4bd0c269e" kind="function"><name>ThenEveryEntryHasATimestampAndAMessage</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a7c740e3cde0ae82d99cc02d5c437e5eb" kind="function"><name>ThenTheCpldIsOnline</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a6f8acd5bffd188f9fab2aa826a5b6633" kind="function"><name>ThenTheEncodedMessageCountIsNonNegative</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1ae23810e8ac00c0c43e3f8604c6e3180a" kind="function"><name>ThenTheLastEncodeLatencyIsBetween</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a37af7ab0f5dda6c558bd530bda1f5cb3" kind="function"><name>ThenTheCpuTemperatureIsBetween</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a290facfbf0e6a634ed4cbb26742e3272" kind="function"><name>ThenTheEfuseTemperatureIsBetween</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a683e8d08c44a7d91e10cc217b4fa755b" kind="function"><name>ThenTheCpuUsageIsBetween</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1af83da0ce8773cc18402c63522cde892a" kind="function"><name>ThenTheRamUsageIsPositiveAndBelowTheTotal</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a111c83b8dcbb6d34a03bb5677f40b32a" kind="function"><name>PutAsync</name></member>
+  </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings" kind="class"><name>ThePinkMile::Enigmatic::Slices::Hardware::HardwareConnectionSettings</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings_1a13bbbbb95b807d5f548829adaac14884" kind="property"><name>Instance</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings_1a31e01976f60d6353527cb3b7ba708fdc" kind="property"><name>BaseUrl</name></member>
@@ -354,7 +516,30 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1a5ae713db9bc72d68f1449c7e08d73269" kind="variable"><name>IncompatibleRotorStack</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles_1aeed5e84da41fb3eb6e93e6b968499157" kind="variable"><name>All</name></member>
   </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::HealthStubHardwareClient</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1ae7b7abaf2817e026b06a5dc8632d9588" kind="property"><name>Health</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1a7a8a25887147c6908d244e0e1aff3404" kind="function"><name>ProbeAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1aa68186d5f48104ad9f8a7f876e7c9b0e" kind="function"><name>GetStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1aaa13daaff6f36e67164f27152a5afe83" kind="function"><name>GetTelemetryAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1a4dafafc1690ffdc1231fcb1787636e18" kind="function"><name>GetSystemStatsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1adfe9f0049a8740a17067990c43d2adcd" kind="function"><name>GetEncoderStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1a2a0025df22c553bf4912b57113bc3a3c" kind="function"><name>GetRecentEventsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1a3cd9308a119766b67dd2dc6ef4db9ea5" kind="function"><name>GetConfigurationAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1a6bf816c996fd5272167b9856dfd37942" kind="function"><name>SetConfigurationAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1ae67c217533fda211417633aa0f4da500" kind="function"><name>GetHealthAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1a09159210e6688285f72e365c63759692" kind="function"><name>GetProgrammingStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1ad8f8e708d0eec5a2faaa23f2b1fb0a30" kind="function"><name>StartProgrammingAsync</name></member>
+  </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines" kind="class"><name>ThePinkMile::Enigmatic::Models::HistoricalMachines</name>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests" kind="class"><name>ThePinkMile::Enigmatic::Models::Tests::HistoricalMachinesTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1a9ac2bfac4d5087ae14066ed39747a9a5" kind="property"><name>Registry</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1ae76288b2ee8d80de1d4e8aefb69e4586" kind="function"><name>New_Variants_Are_Registered</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1a243bf2553d2c12ed52ef380dff6a2ad1" kind="function"><name>Catalog_Definitions_Build_Reciprocal_Simulators</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1a33e6864bca5e3b3edaa9830f005a6937" kind="function"><name>Abwehr_G_Has_No_Plugboard_Stage</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1a03bc7da48a79a50702350912d7f2d372" kind="function"><name>Commercial_D_and_K_Have_No_Plugboard_Stage</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1aa96fe22df83862cae41e34be9c4c88c5" kind="function"><name>M3_Variant_Offers_All_Eight_Rotors_And_Navy_Reflector</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1ab0a98c64020341e26a18c9d4800066c4" kind="function"><name>M4_Definition_Uses_Thin_Naval_Reflector_And_Greek_Wheel</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view" kind="class"><name>ThePinkMile::Enigmatic::Slices::History::HistoryView</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_history_1_1_history_view_1acf0805800416c82fe02eb8af96cd818f" kind="function"><name>HistoryView</name></member>
@@ -440,6 +625,13 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1ab13b684a55a5998cdbbdee28c8a778b8" kind="function"><name>ToRotor</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine_1aa0f7413e4acb5705432d8b2bff1a1752" kind="function"><name>ParseLetters</name></member>
   </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::LabMachineTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests_1a79bcdeb162e78e6fc09bb9d0828980fd" kind="function"><name>Default_EnigmaI_Matches_Golden_Vector</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests_1af4d6a870afbe88104127f701d182fe04" kind="function"><name>Press_Returns_Scene_Shaped_Stroke_With_Nine_Hops</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests_1acfb82ebdb60c5c7f245f15a7d7e05bb5" kind="function"><name>Wirings_Expose_Rotors_I_II_III_In_Scene_Order</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests_1a68c7b677aa6d99e47a5068adb6d14ec4" kind="function"><name>Configure_Rejects_Invalid_Settings_Without_Changing_State</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests_1a60387180bfbecf3c7932d5598cdba47c" kind="function"><name>Same_Settings_Decrypt_The_Ciphertext</name></member>
+  </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_land_ring" kind="class"><name>ThePinkMile::Enigmatic::Controls::LandRing</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_land_ring_1a1520f3b3cbaa5611abecc083a66c9441" kind="property"><name>Rings</name></member>
   </compound>
@@ -452,6 +644,12 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1ae8d8d11ec9aba2ccb79192f86fe43813" kind="property"><name>Image</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1a56848c129819aaf882049fe06f5b8a08" kind="property"><name>Attribution</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1a9b974848970fd48aa785b3f2264eb860" kind="property"><name>Bio</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_live_model_ui_tests" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::LiveModelUiTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_live_model_ui_tests_1abe01bfd92fd967a4227580be80007a6e" kind="function"><name>LiveModel_Default_EnigmaI_Matches_Golden_Vector</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_live_model_ui_tests_1a7c6ae60f198d8287b869d2e579f4c1da" kind="function"><name>LiveModel_Clear_Resets_Logs_And_Rotor_Positions</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_live_model_ui_tests_1a274755728072110693cec1521fa24060" kind="function"><name>LiveModel_NonLetter_Keys_Are_Ignored</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_live_model_ui_tests_1a22639b2f96a8e034570d483320cca40a" kind="function"><name>LiveModelView_Instantiates_With_DataContext</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view" kind="class"><name>ThePinkMile::Enigmatic::Slices::LiveModel::LiveModelView</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_live_model_1_1_live_model_view_1adf1d92dc73c50f47ecec632e347d3ac5" kind="variable"><name>SignalSequence</name></member>
@@ -565,8 +763,6 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1ab4a9a839230379570d09ca15620e8a8b" kind="variable"><name>IdleWireRadius</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a243b9b334884fb17591b9a84571c476f" kind="variable"><name>HeadRadius</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a14e0a6d0efebc2bc11f0b407f02ce28b" kind="variable"><name>ReflectorB</name></member>
-    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1ab19fba5b5634b0f5fc3303420ed9c18d" kind="variable"><name>Fulcrum</name></member>
-    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a93c03d96a05ecea8d078f34e7d6764e8" kind="variable"><name>Rear</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a02f5aa014f0b284e43e498df5b4a632b" kind="variable"><name>_captions</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a0527e8e7ec8e5eb39c9dfe616fde0235" kind="variable"><name>_factory</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a055938b7e2fcb54fed34217532f88c9e" kind="variable"><name>_scene</name></member>
@@ -683,7 +879,7 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a847935b87865ee9cef69e6298340f8e1" kind="function"><name>UpdatePath</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1aa7d8f460023b6d27f255d2e61758014e" kind="function"><name>BuildWires</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1abb89ae93296ab1d24e5c7436bd130aa9" kind="function"><name>UpdateRouteTubes</name></member>
-    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a437b5790704d546d521ebf5f866711fe" kind="function"><name>RotorDrivePose</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1ae70e01d383e31feaeba97a384fd4932a" kind="function"><name>RotorDrivePose</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1aab3f29255b19875286d9812cb2cc49e9" kind="function"><name>KeyPosition</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a395d470c34ce5e5ddd7f00e8359140ed" kind="function"><name>LampPosition</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a4b16a4609b00adef7e92b6c37a253c79" kind="function"><name>RotorX</name></member>
@@ -767,14 +963,50 @@
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_clusterer" kind="class"><name>ThePinkMile::Enigmatic::Slices::Map::MapClusterer</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_clusterer_1a3302b82504c63b57e9cbef957be93a82" kind="function"><name>Cluster</name></member>
   </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::MapClusteringTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1a1fbbeffc1debb1ee738f42f13b0261d2" kind="variable"><name>Radius</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1a42deb89877c73b2b1aa00194f8fee1c5" kind="function"><name>ClusterAll</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1ac34c3d2b11296179f90c263da2a6751d" kind="function"><name>Nearby_Locations_Merge_At_Low_Scale</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1abc80c696edb2c8f674e6bd13d5e4c776" kind="function"><name>Locations_Separate_Into_Individual_Pins_At_High_Scale</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1a8002a04eebb1d05957b5ec1b94e5cd46" kind="function"><name>Clustering_Preserves_Every_Visible_Location_Exactly_Once</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1a5ae30dbc4b4f6873fe5fcb2ab3db28ee" kind="function"><name>Theatre_Filter_Is_Applied_Before_Clustering</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1a88f0a20a2206c928fdb56e5a11470427" kind="function"><name>Cluster_Centroid_Is_The_Members_Mean_Screen_Position</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1acdc518a2501bea1ecd5ca84d64ba3824" kind="function"><name>MapView_Reclusters_On_Scale_Changes_And_Keeps_Everyone_Represented</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::MapGlobeTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a20ea6884760128bff3be58d2541a5e07" kind="variable"><name>Eps</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a2dc96c449100d6d137ca35e0dfdef406" kind="function"><name>LatLonToUnitVector_Matches_Golden_Cases</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a5609c670a850187397f62f3af7ccc48e" kind="function"><name>OrthographicCamera_Centre0_0_Projects_Golden_Cases</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1acd1a5cc7959716f8ca663af8d18cd1a0" kind="function"><name>OrthographicCamera_CentredOn_Bletchley_Places_It_At_Disc_Centre</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a2ce4cb565b1fc9cdbd3cbddce3799db0" kind="function"><name>OrthographicCamera_CentredOn_Bletchley_Culls_FarSide_And_Keeps_Known_Pins</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1acae7478d3c678b51b19928fc54e735fc" kind="function"><name>HorizonCrossing_Clips_Edge_Onto_The_Limb</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a3aeaea3a639ccf6eece382f106b8d4c5" kind="function"><name>HorizonCrossing_No_Crossing_When_Both_Endpoints_On_Same_Side</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a7492175ce97e083054ddc49da32a353e" kind="function"><name>RotateCentre_Clamps_Latitude_And_Wraps_Longitude</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a3335f9e484c19efe19754a827cb08d98" kind="function"><name>ViewModel_Globe_Defaults_To_Flat_Mode_With_European_Centre</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a07744737a2fec5b064d66da3e4996b24" kind="function"><name>ViewModel_Toggling_Globe_On_Centres_On_Selection_And_Hint_Flips</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1ae82c9f2ea27a2921807f6e2a7a3450bb" kind="function"><name>ViewModel_CentreGlobeOn_Moves_Camera_And_Zoom_Clamps</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a162ba5b1a18ae75008e28c37810f369b" kind="function"><name>MapView_GlobeMode_Shows_One_Pin_Per_Location_With_FarSide_Culled</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a86e4e5ee794d4aef00977b154adf4c6d" kind="function"><name>MapView_GlobeMode_Pin_Projection_Matches_Centre_Maths</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::MapProjectionTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a2b257664f210de3e2c3e2ed2c69e88a1" kind="function"><name>Projection_Known_Anchors_Match_Equirectangular_Formula</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a4ef989a691596cc5d0433890eb6c5ddc" kind="function"><name>Projection_RoundTrips_Through_Inverse</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a74e5177271b31ae34a1784fcb5fb1643" kind="function"><name>Coastline_Data_Parses_To_Fully_Within_Canvas</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a84aba060a7bc751ad1db5b31c9361781" kind="function"><name>ViewModel_Projection_Matches_Coastline_Layer_Projection</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a83920e017337e86cc0afcb99ac10a376" kind="function"><name>All_Locations_Carry_Real_Coordinates_Within_Valid_Ranges</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1ad0cb61b0323d0608538f9019fd66536f" kind="function"><name>Theatre_Filter_Chips_Narrow_Pins_And_Keep_Selection_Valid</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1aebd66713685a922889f7a9ef505af371" kind="function"><name>Every_Location_Covers_A_Wireframe_Theatre_And_Projection_Still_Holds</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a35f62e9cc2a2fc71e0da55f5eee07f12" kind="function"><name>MapView_Constructs_With_Vector_Base_Layer</name></member>
+  </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view" kind="class"><name>ThePinkMile::Enigmatic::Slices::Map::MapView</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a502e482a749fd7c799dacbbba57c9d76" kind="variable"><name>SelectedFill</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a24f883a29ce546cfafbc808ce41b8441" kind="variable"><name>SelectedStroke</name></member>
-    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1abc284953ce554d0651274cdb5ee055b6" kind="variable"><name>Fill</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a472c7d53094ca7494a8c15cc8b8ee7a0" kind="variable"><name>ZoomStep</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a9eea834ddeb3b8ee490b7a247d7d05ed" kind="variable"><name>ClusterRadius</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a91329931b754c4ce103b6bed4810a33c" kind="variable"><name>_scale</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a699826b7081c2e22b6df527e1b740857" kind="variable"><name>_translate</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1ad12525327e53b8c000120cb15c9b99a1" kind="variable"><name>_worldLayer</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a7c2f6b9dd3e395017a2e95b4bbe42971" kind="variable"><name>_globeLayer</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a720aad3b07d0b752e4ab1a6cf4befa62" kind="variable"><name>_pinOverlay</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a8bdf39105151bca5c1f31757a0cec56f" kind="variable"><name>_pins</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a775529563e6574b17d9c99d6b11bf9f9" kind="variable"><name>_clusters</name></member>
@@ -788,17 +1020,22 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1ab9c9404f2294339737b99632fe52bf1b" kind="property"><name>PinCountForTest</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a03929d217ac537f9f63bdbada3ce74ff" kind="property"><name>ClusterCountForTest</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a93550c695b5c66100e22601fa731a4d8" kind="property"><name>ClusteredMemberCountForTest</name></member>
-    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a3ad58a324ffabc5e99f6ad1f3185c311" kind="function"><name>TheatreColors</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1ac2f677c48b4d7689b5dc75f0a5f68e51" kind="property"><name>VisiblePinCountForTest</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1abc2f8a42f1cba7c2b7a0efc476762cb7" kind="function"><name>TheatreColors</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a859555fd3924d01d6018128e8e734ec6" kind="function"><name>PinEntry</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a09acb7f313552bb4a20daa1e714f140b" kind="function"><name>ClusterEntry</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1abde245846f8421dc637971df58a4f5cc" kind="function"><name>OnDataContextChanged</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1ab94682aa92aa748fa2d07966c77a7430" kind="function"><name>OnLoaded</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a5c5556124fb7dffdc4080fbbf5aa6265" kind="function"><name>InitializeFromViewModel</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1ac839565954dfdc782bd4f9f31346ef71" kind="function"><name>ApplyViewMode</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1ade935ffcdb39c987c7ebc1f0a87553e7" kind="function"><name>UpdateGlobeVisuals</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a38bf1ce7efdbe4b14188ad5e3e8dac01" kind="function"><name>GlobeRadius</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a336cd17987010f89d8703b90a30cf43c" kind="function"><name>CentreOnSelected</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a6b3ba2a422ac9dbf427bc0beff26f0ad" kind="function"><name>SeparationScaleFor</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1aff47fd807c40e73067d738e7ac8797f6" kind="function"><name>ZoomToCluster</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a25f850eecaf41e5927179147e17855d7" kind="function"><name>FitCameraIfNeeded</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a6d34db0c7aa51536661cc4e12fc757f6" kind="function"><name>ApplyCamera</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1aa9bacb0e1524a573024de8e00acd0649" kind="function"><name>OnToggleGlobe</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a4961c43d3ed48a94710b2341084da740" kind="function"><name>OnWheel</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1af3b9eda5d7c6287df59103c17a15ab96" kind="function"><name>OnPressed</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_1a7a13e3564f8b69beeeff99abebbaf39b" kind="function"><name>OnMoved</name></member>
@@ -847,6 +1084,46 @@
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_motion_preference" kind="class"><name>ThePinkMile::Enigmatic::MotionPreference</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_motion_preference_1a9206451ebbfeb7ee0a5d4003968ea22d" kind="property"><name>ReducedMotion</name></member>
   </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_no_hardware_client" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::DashboardFidelityTests::NoHardwareClient</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_no_hardware_client_1a2a3c9aa3e4d448985125dda241aca952" kind="function"><name>ProbeAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_no_hardware_client_1a37748bcf0b3c669b0d23c2f8fb25ad73" kind="function"><name>GetStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_no_hardware_client_1a77e000d913f239fb8cbdfd8ceda8a4b5" kind="function"><name>GetTelemetryAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_no_hardware_client_1ab0867e899e53f80447703732e92d4829" kind="function"><name>GetSystemStatsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_no_hardware_client_1acef74c1d78abc11263a8b8bf786fe468" kind="function"><name>GetEncoderStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_no_hardware_client_1aae26481d9031af9696a1bbfe925c8c28" kind="function"><name>GetRecentEventsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_no_hardware_client_1a0ed8f86ebf2e3bb590147f6092f560cf" kind="function"><name>GetConfigurationAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_no_hardware_client_1a79145b0645cbca5e6c7eaa52badec298" kind="function"><name>SetConfigurationAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_no_hardware_client_1a7e62b0e7a7c1383b22a7f32374da64a2" kind="function"><name>GetHealthAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_no_hardware_client_1abc617ad8c948b2b86aca463e43a4935e" kind="function"><name>IdentifyComponentsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_no_hardware_client_1a936f8fb0d104528756b2f51fb674a055" kind="function"><name>GetProgrammingStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_no_hardware_client_1a1207b75c740094788605dce7e96d3f45" kind="function"><name>StartProgrammingAsync</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_no_hardware_health_stub_client" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::NoHardwareHealthStubClient</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_no_hardware_health_stub_client_1a93e423e748d5dd6c268f1e71765539dc" kind="function"><name>ProbeAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_no_hardware_health_stub_client_1a7df25e2dc9013046b4b106458def5975" kind="function"><name>GetStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_no_hardware_health_stub_client_1a29f3423bcea98f6a94865eb4e2a2e6cb" kind="function"><name>GetTelemetryAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_no_hardware_health_stub_client_1a07630a66d152c6c68db01959cda2df7b" kind="function"><name>GetSystemStatsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_no_hardware_health_stub_client_1a710f93db81b8efb36e65dd9dfc7790b8" kind="function"><name>GetEncoderStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_no_hardware_health_stub_client_1ab54820c56380a5f739c45cf860effe74" kind="function"><name>GetRecentEventsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_no_hardware_health_stub_client_1a80a4732952dc3782bb4a46622434d9cf" kind="function"><name>GetConfigurationAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_no_hardware_health_stub_client_1ad88bb4d8684480ea2317b7eb1a9cf101" kind="function"><name>SetConfigurationAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_no_hardware_health_stub_client_1ac85148adc9a3f3da7450d0ca021f8e5d" kind="function"><name>GetProgrammingStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_no_hardware_health_stub_client_1a4e932e44e7bc020fc76bd66afa7c4bd4" kind="function"><name>StartProgrammingAsync</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::NoHardwareStubClient</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a4405a1139e657a0e048d3342dda0ec77" kind="function"><name>ProbeAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a1264665bd6edfe2611774b84bd38f478" kind="function"><name>GetStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a2ac60057d85b839a7e58d20bd53fc8fe" kind="function"><name>GetTelemetryAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a78cc80c2b96da903ee4e792115f09f34" kind="function"><name>GetSystemStatsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1afe897bce03db29bb52104d0e744fd842" kind="function"><name>GetEncoderStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1ab27ee3d5884bba5fa5e0d09c864125bc" kind="function"><name>GetRecentEventsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1ab0cac4a011690243c78acb184fb441ca" kind="function"><name>GetConfigurationAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1afd21487a30aa70103f463d0cdff4c4d6" kind="function"><name>SetConfigurationAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a48feddbbca2fb0aed81b5461ae8151a5" kind="function"><name>GetHealthAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1ad1ec3a6163765f931088f0ce0037addc" kind="function"><name>IdentifyComponentsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a2f1e93ed86a6437c2dab6735ec4344e5" kind="function"><name>GetProgrammingStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1ab851be6561638adc01cf13cf4829c4a3" kind="function"><name>StartProgrammingAsync</name></member>
+  </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant" kind="class"><name>ThePinkMile::Enigmatic::Models::Numeric10Variant</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a08d3b7ff8bfbabdfc0231ea8f5359f0d" kind="property"><name>Id</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_numeric10_variant_1a64039d55d23a0e3fb2eebc4b3f1f510d" kind="property"><name>Name</name></member>
@@ -882,6 +1159,10 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_profile_library_1a7e5d89e0c4f4625eb33990d5e1c10046" kind="variable"><name>_cache</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_profile_library_1a4125d783d1df7265f5a2093b6cefde3b" kind="function"><name>Load</name></member>
   </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_profiles_library_tests" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::ProfilesLibraryTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_profiles_library_tests_1a39b523786cd5fd63b056dff60ed987f8" kind="function"><name>Profiles_Load_From_Content_Library_With_Full_Biographies</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_profiles_library_tests_1ad6940cdf1720777934b5872a51aae46a" kind="function"><name>Known_Figures_Carry_Portraits_And_Disputed_Assets_Are_Excluded</name></member>
+  </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view" kind="class"><name>ThePinkMile::Enigmatic::Slices::Profiles::ProfilesView</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_profiles_1_1_profiles_view_1af10b4ae54a6e3254d44b406726830105" kind="function"><name>ProfilesView</name></member>
   </compound>
@@ -899,6 +1180,30 @@
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_program" kind="class"><name>ThePinkMile::Enigmatic::Program</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_program_1af54a4669861a6ea2751d66a79dd8977d" kind="function"><name>BuildAvaloniaApp</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_program_1ad36c005c4639958431dc82391674f992" kind="function"><name>Main</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a86c89fcfeaec733912b170e89d8d2bde" kind="function"><name>CreateShell</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a14e95b7ac00300466cf1f3c190abe6ff" kind="function"><name>ShowShell</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1ab9791dd5f45fd3c280cca86bdf2f3db6" kind="function"><name>FindButton</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a40903238cabaae8fafc9421ddc54a258" kind="function"><name>GetRailFlyout</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1ae34d96051664106db3a6e03cb355f55a" kind="function"><name>FlyoutContent</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1aedacfd3bc49cac5be842abbbcb5a411c" kind="function"><name>FindFlyoutItem</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1aa6bcea1db2ece1c07de87d1d60d39269" kind="function"><name>CountFlyoutItems</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a2935fb8ba72bbfd0a945c16d27cb02cf" kind="function"><name>FindNamedItemsControl</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a5cd04eef7cb3d08fd0e0e0254e086c7c" kind="function"><name>Click</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a2467a81ec24dccfee3697e2b1fde477d" kind="function"><name>IsHeadlessPopupLimitation</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1ac431e2bfd370f1842943cbe4a249b96b" kind="function"><name>Collapsed_Rail_Section_Headers_Carry_Submenu_Flyouts</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1ad1bfe403c70c3831b68690b506980477" kind="function"><name>Hardware_Flyout_And_Rail_Carry_Saved_Configurations_List</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a8fe0604172f813c0534311617cbd4ba5" kind="function"><name>Educational_Flyout_No_Longer_Lists_History_Or_LiveModel</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a0177617234bb0517e3a0b138c431491f" kind="function"><name>Collapsed_Rail_Click_On_Section_Header_Opens_Flyout</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a29c74e254cab41bf23988794af49b128" kind="function"><name>Expanded_Rail_Click_Still_Toggles_Inline_Subnav_No_Flyout</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a6dfd31799d6f9400a271e4bc40dad594" kind="function"><name>Flyout_Subitem_Click_Navigates_And_Closes_Flyout</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1aa813e0722bbe89f245c43c1025c4bad8" kind="function"><name>Saved_Configuration_Opens_Hardware_Configuration_With_That_Config_Selected</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a63fa26638d37c7ea6622927ca6c1fc46" kind="function"><name>Descriptive_Saved_Configuration_Is_Listed_But_Not_Openable</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a1206047eee57c5f4b59fee5113effbfd" kind="function"><name>NoHardware_Mode_Hardware_Section_Still_Reachable_For_History_And_LiveModel</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1aed712c6f765f39a963c411a3da61a9d4" kind="function"><name>Navigate_Expands_Wireframe_Section_For_Each_Slice</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a2d3f5cfa5206aa2de061f8665d90b3a3" kind="function"><name>History_And_LiveModel_Headers_Track_Active_Machine_With_Fallback</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a9f1b39604a9b730d10cf2ebbd4125aa1" kind="function"><name>Topics_Is_Wired_Under_Educational_And_Routes_Deep_Links</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector" kind="class"><name>ThePinkMile::Enigmatic::Visualization::Reflector</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector_1a229c0a6e86dc2b4fc6cd29bb6a20a134" kind="variable"><name>_wiring</name></member>
@@ -945,6 +1250,15 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a3aa8b877520ecbb55085bd3933438039" kind="function"><name>Step</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a9d190a144f28a496b49b486f4a6515c7" kind="function"><name>Reset</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a245dddf215d6123d6b42a574d1b14f1f" kind="function"><name>Mod</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests" kind="class"><name>ThePinkMile::Enigmatic::Models::Tests::RotorStageTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a3090bb0514cfcdba49a20f1b50cec74d" kind="function"><name>RotorI</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a402592fbae2b709aa1e98661fc33bb8e" kind="function"><name>Forward_At_Zero_Ring_Pos_Maps_A_To_E</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a8555550e64ab40a5f21042c0103e910b" kind="function"><name>Backward_Undoes_Forward</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a1f40559e100af7efb0c87e971681c9cf" kind="function"><name>Position_And_Ring_Shift_The_Wiring</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a9729283ffb91d4dce2fee57d05c74308" kind="function"><name>Step_Wraps_In_Both_Directions</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a624d93645d226e36f5682bed965002d5" kind="function"><name>IsAtTurnover_Reflects_Position</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1aedddf6eec35453629fab39cd1e75f431" kind="function"><name>Generic_Domain_Size_Is_Not_Hardcoded</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view" kind="class"><name>ThePinkMile::Enigmatic::Slices::Settings::SettingsView</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_1aa5b071aa8178cb7c2ebb887633ed81c4" kind="function"><name>SettingsView</name></member>
@@ -1071,12 +1385,55 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a8040e706cd8e38518ab193203866bd80" kind="function"><name>RotorStackCapacity</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1a90da565b23de5e20da7bb4b9fe5ad0ef" kind="function"><name>EvaluateFaults</name></member>
   </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests" kind="class"><name>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1afc43a75f784d7ade4f4fe0f5add1bdf8" kind="variable"><name>RotorI</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a98b433a349e6328015b5a96373c0dde8" kind="variable"><name>RotorII</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1aa32c56dd624b965f9a7083f0f98d2cf2" kind="variable"><name>RotorIII</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a3522cd3a35723425c73763c9dcb3f2f3" kind="variable"><name>Ukwb</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a99fb90875642598b0bdc8fcd5242d5bc" kind="function"><name>EnigmaI</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a99856b29ef61ad90018602e9a10033af" kind="function"><name>DefaultEnigmaI</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1ac4253c82b44774ec0931d1807d7fa464" kind="function"><name>Golden_Vectors_Match_The_Reference_Oracle</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1ae469953f61fc7c7e8e8c73eb2b6683a0" kind="function"><name>Plugboard_Round_Trips_And_Stays_Symmetric</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1afeb83a209671dffe0b6c1bb7a88995bf" kind="function"><name>OneWay_Plugboard_Is_Accepted_And_TwoInverse_Passes_Are_Reciprocal</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a2eaba7f6ca112f20a97543694263f313" kind="function"><name>Different_Rotor_Order_Changes_Output_As_Expected</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a05546d738fb72c4f344861c7d6ed637f" kind="function"><name>Ring_And_Position_Settings_Match_The_Oracle</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1ab41c671a09d6089911c8a042f2c9fe83" kind="function"><name>Encode_Then_Decode_Round_Trips_With_Position_Reset</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a050f43daa52e7eeae886ed58e64685bc" kind="function"><name>Middle_Rotor_Anomaly_Shows_In_Live_Positions</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1af8dc11cf625f9a3bcc76852cbcf2fc3c" kind="function"><name>Trace_Records_Forward_And_Return_Hops</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1aca9fd385eff00cdc149f633d1a962e3b" kind="function"><name>Plugboard_After_Reflector_Is_Traversed_On_The_Return_Path</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1aec7782f0850f246e9be6a95a1e07987a" kind="function"><name>Unknown_Character_Is_Rejected</name></member>
+  </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter" kind="class"><name>ThePinkMile::Enigmatic::Shell::SliceToForegroundConverter</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter_1adcc6f5ad53e358283e434c60fffddd91" kind="variable"><name>Instance</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter_1a5769c9b5550e525a50ed5b82ca9f621c" kind="variable"><name>ActiveBrush</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter_1a1f69a58934afa3d04329425860338eaa" kind="variable"><name>InactiveBrush</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter_1a83d81e082c46b11edfdc64f4ef92e78d" kind="function"><name>Convert</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter_1a13f4dea1ab9d5dd597453a21b32ba898" kind="function"><name>ConvertBack</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_smoke_steps" kind="class"><name>ThePinkMile::Enigmatic::Integration::Tests::Steps::SmokeSteps</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_smoke_steps_1a81f08b4ae3260767c51013ecd131fbc5" kind="function"><name>ThenTheHarnessIsOperational</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a2ed9759048f25a31d1bf2e1de1eb395e" kind="function"><name>CreateShell</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1aa2c6c32efc02ae8eb0e87d6ad20f4d0a" kind="function"><name>App_Di_Container_Resolves_Shell_ViewModel</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a6f97cbe6ed94e706f902b85a99cfcab8" kind="function"><name>MainWindow_Opens_With_Title</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1acae5672f95788d55fbe7d274e4879f4f" kind="function"><name>Shell_Falls_Back_To_NoHardware_Mode_When_Api_Unreachable</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a0af7676462dd11ae09b4006f0bf6b95c" kind="function"><name>Shell_Refuses_Hardware_Slices_In_NoHardware_Mode</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a60ded2a28cf5b6739b38e54906696ecd" kind="function"><name>Shell_Navigates_Between_Slices_When_Hardware_Present</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a133c8817a4bab9261bd7ef060965c1bd" kind="function"><name>Configuration_ApplyToMachine_Builds_Accepted_Definition</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a2b5461501fb750ae9939d994faf535ef" kind="function"><name>LiveModelView_Constructs_Binds_And_Toggles_Exploded</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a5d47c22ba4b2e50fe5324839a1902b2c" kind="function"><name>Configurations_Set_Current_Hands_Off_To_Hardware_Configuration</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a6142f5eefb77014a3943158ea505352c" kind="function"><name>Hardware_Configuration_Catalog_Load_Prefills_And_Locks_Rotor_Types</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a27173249c85117600df847278e5fd80d" kind="function"><name>Configurations_Rotor_Spec_Table_Resolves_Turnovers_From_Variants</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a14ce8bf30801f50b60611010126390bf" kind="function"><name>Configuration_Key_Space_Reflects_Plugboard_And_Selection</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a8cb2a41af8dbc39b0893f0963ef95436" kind="function"><name>History_Machine_Selector_Regenerates_Spec_Table</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1aff46fcced37cf8126fada86ec6bde5b4" kind="function"><name>Configuration_SocketGrid_Toggles_Pairs</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1ac6f4a44a3b754da7d2d056103311c269" kind="function"><name>Settings_ResetToDefaults_Restores_Documented_Values</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a63b7aae053f2b271319ba4d02005e98a" kind="function"><name>Profiles_Search_Filters_List_And_Keeps_Selection_Valid</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1aed6523c9fa8cca4cf92fec97f1b5a4f3" kind="function"><name>MachineScene_Constructs_And_Exploded_Flag_Toggles</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a09521930a8615e4d58dc4108471b0840" kind="function"><name>Map_Theatre_Filter_Narrows_Visible_Locations</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a494d6b2eb4810521d9e2bf45aa9cdd78" kind="function"><name>Demo_Telemetry_Fills_Dashboard_Gauges_In_NoHardware_Mode</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a85bac615a966542dffaf7d45046ddae3" kind="function"><name>Settings_Proxies_Live_Hardware_Connection_Settings</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter" kind="class"><name>ThePinkMile::Enigmatic::Controls::SocketPaletteConverter</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1aeb91c4c7e3d09ded89111c650ff30473" kind="variable"><name>Instance</name></member>
@@ -1086,6 +1443,24 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1a6910b7b055993b8da5d4ee4d9ec533ec" kind="variable"><name>UncabledText</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1ad59ef150acc6c20f1fe407b550c95d9c" kind="function"><name>Convert</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter_1a6d9d217bb54e1b5c1ea406672de56aa2" kind="function"><name>ConvertBack</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature" kind="class"><name>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1aeaeb3804b0401a5ae9eb4e650303a2cc" kind="variable"><name>testRunner</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1aa5a2a3eff71e8a6502ec2ba35e121562" kind="variable"><name>_testOutputHelper</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1ac1ade461d6777ae97f76d82aa1f46327" kind="variable"><name>featureTags</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1adc7d844c739287f7d16d0cce30636e6e" kind="variable"><name>featureInfo</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1a213c0490566f24f37c3dbe970bde99ad" kind="function"><name>SolutionScaffoldSmokeTestFeature</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1abb6d740b3c80d914bc2ac4a821cc91b8" kind="function"><name>TestInitializeAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1abd411916c30f31cc429302e728888fa2" kind="function"><name>TestTearDownAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1acc29398432aa5b2268e30b2a59f82dd8" kind="function"><name>ScenarioInitialize</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1a3d51629ff4aadee141531839e341cfef" kind="function"><name>ScenarioStartAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1a568d5631a012905b0267917cc60ac41f" kind="function"><name>ScenarioCleanupAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1af1ba05b8d8f8f2425cc8c1d04abd61d3" kind="function"><name>TheBDDHarnessExecutesATriviallyTrueAssertion</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1ad67d9a723e75895dfc39787815a4e7bc" kind="function"><name>FeatureSetupAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1af141b84768ceeda8f6a0c8d96b300a7a" kind="function"><name>FeatureTearDownAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1ad49d4eefa95f097b54dd6536146f8e40" kind="function"><name>InitializeCucumberMessages</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1a0f7c0879c6b67e43ddeda931646eba9b" kind="function"><name>InitializeAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1a8e9ba280c31b878c6d95c6f2b25e0cdb" kind="function"><name>DisposeAsync</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain" kind="class"><name>ThePinkMile::Enigmatic::Controls::StageChain</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a8d66abc871e3b2e3573b8dde22d33017" kind="variable"><name>ChipHeight</name></member>
@@ -1102,8 +1477,46 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a522b93b8e4411241e9a30b99993d43be" kind="function"><name>Render</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain_1a99c8f262a4a8cb4dffb75440bb807fb9" kind="function"><name>MeasureText</name></member>
   </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature" kind="class"><name>ThePinkMile::Enigmatic::Integration::Tests::Features::Stand_InHardwareRESTAPIFeature</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1ad23500b30830c998358d94fb1d651c6d" kind="variable"><name>testRunner</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1a5b721edb3c1d0fccec710d065cc38a95" kind="variable"><name>_testOutputHelper</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1a0cad15201545d7ed1e7460fb1f280938" kind="variable"><name>featureTags</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1a13d29fca96784f2c39c3d6df3721eebd" kind="variable"><name>featureInfo</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1adcb1120e03762280f656b9c5f960ee23" kind="function"><name>Stand_InHardwareRESTAPIFeature</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1ad8b439402e998ada393fb2fbba04dfa1" kind="function"><name>TestInitializeAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1a6cbb2e726eb8148b7990187af5f64332" kind="function"><name>TestTearDownAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1a2f7897e20ad7eaa6c1e8c5ae54057f23" kind="function"><name>ScenarioInitialize</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1a482b34d62b80ee3ed12d251f047cc213" kind="function"><name>ScenarioStartAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1ae8960089730b15dca2595afc1b1d97f3" kind="function"><name>ScenarioCleanupAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1ac973a9ef137f91ab992cacea29b2ad4b" kind="function"><name>TheStand_InAPIReportsHealthy</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1ab5512b57ff81cd36bdd9775781df0259" kind="function"><name>HardwareStatusReportsTheSimulatedMachine</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1a77a89ea5e15657714d797a19966f0b20" kind="function"><name>TelemetryReturnsBothINA219SensorsWithSpec_PlausibleValues</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1a12d9ba58af11dffdb7baf75b07523e96" kind="function"><name>SystemStatsReturnsGaugeValuesInPlausibleRanges</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1a37d9ce02a04fbd0eea691a0e739edba0" kind="function"><name>EncoderStatusReportsAHealthyCPLD</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1a3f3952ae2bbc530f31f1319d1a5d42d1" kind="function"><name>TheDeviceEventFeedReturnsRecentEntries</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1a5fb81c5a88d33046110d5cc0cd6bb87a" kind="function"><name>AValidMachineConfigurationRound_Trips</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1a1b5cfcfbfe562e2bcd7bbd5a7383be8d" kind="function"><name>AnInvalidConfigurationIsRejected</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1a389d685a97e150995833660c3b5266a5" kind="function"><name>ProgrammingIsStubbedInTheStand_In</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1afb9f3c3add519b26613461ca38757022" kind="function"><name>FeatureSetupAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1a70a29b2490cce78790a51f35e7bbafe9" kind="function"><name>FeatureTearDownAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1a6ec688c26cde3d34f46ba235ccae07c9" kind="function"><name>InitializeCucumberMessages</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1a6cfcdd5278ed2408d4c6e85e8d6b4dfd" kind="function"><name>InitializeAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature_1a8b84e44a9979737eee33999916ef29b0" kind="function"><name>DisposeAsync</name></member>
+  </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_engine" kind="class"><name>ThePinkMile::Enigmatic::Models::SteppingEngine</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_engine_1aadf0678a643f2df9d8a88faafa7804ad" kind="function"><name>StepKey</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests" kind="class"><name>ThePinkMile::Enigmatic::Models::Tests::SteppingEngineTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1afa569d97a149f6841880db0cb462ef57" kind="function"><name>Classic3</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1af3a5f621659f238149bd1d4a5937cf8e" kind="function"><name>Fast_Rotor_Steps_On_Every_Press</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1a472d0f642f41e6d0204a35343d51cc5a" kind="function"><name>Middle_Steps_When_Fast_Is_At_Turnover</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1a3e9f2613aa41820465afb5c81f80eef1" kind="function"><name>Middle_Rotor_Anomaly_Matches_Oracle_Trace</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1acd39d89fad4d9537b8acc8d78c2c7db3" kind="function"><name>Custom_Rule_Can_Step_Backward_With_Magnitude</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1adffec19108eb435e240a4a0613a9713f" kind="function"><name>PerPosition_Step_Profile_Overrides_Uniform_Direction_And_Magnitude</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1a5140a318d550d95579cbd53a6f3e38be" kind="function"><name>PerPosition_Step_Falls_Back_To_Uniform_Outside_Profile_Range</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1a28290348a43c57238e35e0497236860e" kind="function"><name>Zero_Magnitude_Is_A_No_Op_Move</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1aa41899fa3f73ff2b4a95c5ca982415b1" kind="function"><name>Rule_Set_Count_Must_Match_Rotor_Count</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1a009cadc58464891ab4906f7fcfd50bb3" kind="function"><name>Empty_Trigger_List_Is_Rejected</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set" kind="class"><name>ThePinkMile::Enigmatic::Models::SteppingRuleSet</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_1a3c57ad934007aa08f4a7324794abea9e" kind="property"><name>Rules</name></member>
@@ -1131,6 +1544,19 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_string_to_bool_converter_1a7d57a85da46f4463833d9d06ee6f56e4" kind="variable"><name>Instance</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_string_to_bool_converter_1a2ce417c10a618cd35f3ae2ceef5f7ca0" kind="function"><name>Convert</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_string_to_bool_converter_1a8258c90c670090de3e7254169b055b37" kind="function"><name>ConvertBack</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::StubHardwareClient</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a150ef38ea02df33c715ae3cb5e198cd7" kind="property"><name>Detected</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1ae2a64f60d137be13191901f103fbbbd6" kind="function"><name>ProbeAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a18d33dd92128aa59500d206019b7dee0" kind="function"><name>GetStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1adcec1a6b42c91f40b581172465c3898f" kind="function"><name>GetTelemetryAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a62da82d205f130c7971638a4447321bc" kind="function"><name>GetSystemStatsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1ae1dadf3fbf7368ecc9fa9bf7c620af20" kind="function"><name>GetEncoderStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1ad61111c236bf61101beed6b1999bb0f2" kind="function"><name>GetRecentEventsAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a1cd713d37648ef4da19e0bc8d1bf9af0" kind="function"><name>GetConfigurationAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a96cccdf4ede0b3f2e4867b535c393f8a" kind="function"><name>SetConfigurationAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a2d37d8c9b0cff4fe02e22a322f49bc9c" kind="function"><name>GetProgrammingStatusAsync</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a8dc6514a1bb510feba874bf5332442a2" kind="function"><name>StartProgrammingAsync</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter" kind="class"><name>ThePinkMile::Enigmatic::Slices::Map::TheatreToBrushConverter</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter_1a48e71a72ab75a04f7c20379ee771cbaf" kind="variable"><name>Instance</name></member>
@@ -1165,10 +1591,24 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_thermal_warm_brush_converter_1a7da9a90ce2c11993a3ae3b185acb52d0" kind="function"><name>Convert</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_thermal_warm_brush_converter_1a7ff09d09f7b92ae735df1c208eb10e32" kind="function"><name>ConvertBack</name></member>
   </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_throwing_health_client" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::ThrowingHealthClient</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_throwing_health_client_1a16276a3c4ded4716d8bdad0e86dc51f5" kind="function"><name>GetHealthAsync</name></member>
+  </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_events_data" kind="class"><name>ThePinkMile::Enigmatic::Slices::Timeline::TimelineEventsData</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_events_data_1a1f780f03eab894286048e2bfe7a0194d" kind="variable"><name>German</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_events_data_1a9cf0b956e1c5b2bfa64adbe4d9651d7a" kind="variable"><name>AsiaPacific</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_events_data_1ab60915018fe8bf46906e2408305f11f4" kind="variable"><name>Allied</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_fidelity_tests" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::TimelineFidelityTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_fidelity_tests_1a94cf09e15faa4b52ed09d64965c8de40" kind="function"><name>ShowView</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_fidelity_tests_1a55c752e8d37bb53e087db7d1a3b08864" kind="function"><name>Click</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_fidelity_tests_1a4c232d930a40d06850f23cabc1381ed9" kind="function"><name>Click</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_fidelity_tests_1a365b05ae1b01c9bf94cd18c239d0aa63" kind="function"><name>ZoomLevelIndex_Spans_The_Seven_Dots_Monotonically</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_fidelity_tests_1a62c5e0dcb0c4df3cc731523899d1e5ec" kind="function"><name>ShowAllTheatres_Restores_Every_Track</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_fidelity_tests_1acd71b2cf8694407bc2d81ff1e54494ab" kind="function"><name>View_Renders_Seven_Zoom_Dots_And_Three_Theatre_Chips</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_fidelity_tests_1a89435833c6930a4503a9bb998a6eb01d" kind="function"><name>All_Chip_Restores_Tracks_And_Toggling_A_Chip_Filters_It</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_fidelity_tests_1a870e20c9348c5deba7399c0a5bb30f4d" kind="function"><name>Detail_Pane_Sits_Right_And_Shows_The_Selected_Event</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_fidelity_tests_1affa9593f6c1283a89034e753096cdb6b" kind="function"><name>Markers_Are_Tiered_By_Zoom_Level</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view" kind="class"><name>ThePinkMile::Enigmatic::Slices::Timeline::TimelineView</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_1ac0206e34aa8304da219e61bcaea89111" kind="variable"><name>GermanBrush</name></member>
@@ -1218,6 +1658,11 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a64af9b420826d7daebd4a3baba3be865" kind="function"><name>VisibleEvents</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model_1a00da9fa0373b90bf047d1d92b142bcda" kind="function"><name>BuildTicks</name></member>
   </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_zoom_tests" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::TimelineZoomTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_zoom_tests_1ade716cb3f100d9a2e52a28aba56401a6" kind="function"><name>TrackWidth_Grows_With_Zoom</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_zoom_tests_1a7bc2c411906e312597919c3d2415a1f9" kind="function"><name>Ruler_Densifies_When_Zoomed_In</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_zoom_tests_1a4ea262702c956aaa1277211b252f7de4" kind="function"><name>Zoom_Is_Clamped</name></member>
+  </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc" kind="class"><name>ThePinkMile::Enigmatic::Content::TopicDoc</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1a35eb2d1edd23a0c7b2149ddbcf5bb451" kind="property"><name>Id</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc_1ae4e062490f502a38bfed50dd6f8d3ae7" kind="property"><name>Title</name></member>
@@ -1239,6 +1684,13 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_library_1ae24457c80c66569fb0b5331011334e4e" kind="variable"><name>JsonOptions</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_library_1a2d5830e686e418a80df7d35638167c58" kind="function"><name>Load</name></member>
   </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::TopicsLibraryTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests_1a657f8d598dfb73fe529947fb60a10830" kind="function"><name>TopicLibrary_Loads_All_Six_Topic_Studies</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests_1a422feb547ecd632cc5ec1e9ac5ed2f42" kind="function"><name>Polish_Topic_Related_Links_Resolve_Against_Profiles</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests_1a9549cd93b485c21d3a7e3139b826da9b" kind="function"><name>Strachey_Profile_Is_Present_In_Library_And_ViewModel</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests_1ab1b310952d62a7f1249730754eab7966" kind="function"><name>TopicsView_Renders_Selected_Card_And_Rail</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests_1a7c8fe4f077e32e66b2ca287b2749f47f" kind="function"><name>RelatedLinkActivation_Hook_Forwards_Chip_Clicks</name></member>
+  </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view" kind="class"><name>ThePinkMile::Enigmatic::Slices::Topics::TopicsView</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_1ae48a23ed527362951625e4d493ddbdbe" kind="function"><name>TopicsView</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_1a079d3061ab2c566e6f3fc8822676d60c" kind="function"><name>OnLinkChipClick</name></member>
@@ -1256,8 +1708,21 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a3f572702fc949473da89d6b8de6e4b05" kind="function"><name>ResolveTimelineEvent</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model_1a080ce97d54a5cab5b6ab97a3a4e2bd21" kind="function"><name>IdEquals</name></member>
   </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_ui_test_bootstrap" kind="class"><name>ThePinkMile::Enigmatic::UI::Tests::UiTestBootstrap</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_ui_test_bootstrap_1a1a8a331d3419944e926b082eeac1d4ee" kind="function"><name>SetLenientGlyphRasterization</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_ui_test_bootstrap_1aa2aa1d9c90e040dac5e7c9cf4711a28a" kind="function"><name>BuildAvaloniaApp</name></member>
+  </compound>
   <compound refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_unit_vector" kind="struct"><name>ThePinkMile::Enigmatic::Slices::Map::GlobeProjection::UnitVector</name>
     <member refid="struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_unit_vector_1a8702b91d8d1b0e925f059042c236a898" kind="function"><name>DotWith</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests" kind="class"><name>ThePinkMile::Enigmatic::Models::Tests::VariantCatalogTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1a8bba01ede3937938d536f50947dbdf03" kind="function"><name>Base6464Variant_Loads_Curated_Slice</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1a803dae97d9a08386b41d7883044df420" kind="function"><name>Base6464Variant_Reflectors_Are_FixedPointFree_Involutions</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1a654ce3395c1ab57a8043bc583b50f54d" kind="function"><name>ConfigurationCatalog_Builds_Historical_And_Custom_Definitions</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1a96527d23ca2947f5cf3c4900ab4cc08e" kind="function"><name>EnigmaI_Definition_Loads_To_The_Golden_Vector</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1ae5b3dd5ca6875227f83268cf3a6fa789" kind="function"><name>Every_Catalog_Configuration_Builds_A_Pipeline_With_The_Declared_Rotor_Count</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1adb5d346245edbbde97bd917bfdbbeee8" kind="function"><name>Custom_Configurations_Encode_Deterministically</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1a594204b8e74d3a6a2ccc90620a693474" kind="function"><name>Custom_Configuration_Wiring_References_Resolve_In_Variant</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry" kind="class"><name>ThePinkMile::Enigmatic::Models::VariantRegistry</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a4346ffe904c2c2449d43d114496d29b3" kind="variable"><name>_variants</name></member>
@@ -1278,6 +1743,14 @@
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a54273956902debf877c671d6bf2ea89d" kind="function"><name>Identity</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1aef24bf33be34aca5779b82c6c2430011" kind="function"><name>FromCharacterMap</name></member>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1acedb2a284e0a414cd1b982df861d2830" kind="function"><name>FromPairs</name></member>
+  </compound>
+  <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests" kind="class"><name>ThePinkMile::Enigmatic::Models::Tests::WiringTests</name>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a41eb23aeddf086c8e2d2f1bdc56a5608" kind="function"><name>Identity_Maps_Every_Position_To_Itself</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a39196e276152b12d915f39cfae344a69" kind="function"><name>Constructor_Rejects_Non_Permutations</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a2d83ec37545a4b3f1d2e722ec3208389" kind="function"><name>FromCharacterMap_Builds_Rotor_I_Wiring</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a942cb39fd21ffa7037affa905927f5d0" kind="function"><name>FromCharacterMap_Rejects_Unknown_Characters_And_Wrong_Length</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a94bfc20f55d124569d0e89506aa62fa4" kind="function"><name>Inverse_Undoes_The_Mapping</name></member>
+    <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a397815ca644b1af90cba5232f0ba61d8" kind="function"><name>FromPairs_Builds_Involution_And_Rejects_Bad_Pairs</name></member>
   </compound>
   <compound refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data" kind="class"><name>ThePinkMile::Enigmatic::Controls::WorldMapData</name>
     <member refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data_1aae7b11ce8f02389d477b5d35a40e3b24" kind="variable"><name>WorldWidth</name></member>
@@ -1310,6 +1783,10 @@
   <compound refid="namespace_avalonia_1_1_controls_1_1_shapes" kind="namespace"><name>Avalonia::Controls::Shapes</name>
   </compound>
   <compound refid="namespace_avalonia_1_1_data_1_1_converters" kind="namespace"><name>Avalonia::Data::Converters</name>
+  </compound>
+  <compound refid="namespace_avalonia_1_1_headless" kind="namespace"><name>Avalonia::Headless</name>
+  </compound>
+  <compound refid="namespace_avalonia_1_1_headless_1_1_x_unit" kind="namespace"><name>Avalonia::Headless::XUnit</name>
   </compound>
   <compound refid="namespace_avalonia_1_1_input" kind="namespace"><name>Avalonia::Input</name>
   </compound>
@@ -1347,7 +1824,13 @@
   </compound>
   <compound refid="namespace_egodystonic_1_1_tiny_f_f_r_1_1_world" kind="namespace"><name>Egodystonic::TinyFFR::World</name>
   </compound>
+  <compound refid="namespaceglobal" kind="namespace"><name>global</name>
+  </compound>
+  <compound refid="namespace_microsoft_1_1_asp_net_core_1_1_mvc_1_1_testing" kind="namespace"><name>Microsoft::AspNetCore::Mvc::Testing</name>
+  </compound>
   <compound refid="namespace_microsoft_1_1_extensions_1_1_dependency_injection" kind="namespace"><name>Microsoft::Extensions::DependencyInjection</name>
+  </compound>
+  <compound refid="namespace_reqnroll" kind="namespace"><name>Reqnroll</name>
   </compound>
   <compound refid="namespace_system" kind="namespace"><name>System</name>
   </compound>
@@ -1363,9 +1846,13 @@
   </compound>
   <compound refid="namespace_system_1_1_linq" kind="namespace"><name>System::Linq</name>
   </compound>
+  <compound refid="namespace_system_1_1_net" kind="namespace"><name>System::Net</name>
+  </compound>
   <compound refid="namespace_system_1_1_net_1_1_http_1_1_json" kind="namespace"><name>System::Net::Http::Json</name>
   </compound>
   <compound refid="namespace_system_1_1_reflection" kind="namespace"><name>System::Reflection</name>
+  </compound>
+  <compound refid="namespace_system_1_1_runtime_1_1_compiler_services" kind="namespace"><name>System::Runtime::CompilerServices</name>
   </compound>
   <compound refid="namespace_system_1_1_runtime_1_1_interop_services" kind="namespace"><name>System::Runtime::InteropServices</name>
   </compound>
@@ -1404,6 +1891,14 @@
     <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a7b42902c0a4a0b1bdac88582aa649164" kind="function"><name>EncoderStatus</name></member>
     <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a5a22fa8d34df29d55f6e2226f7671df2" kind="function"><name>SystemStats</name></member>
   </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_integration" kind="namespace"><name>ThePinkMile::Enigmatic::Integration</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests" kind="namespace"><name>ThePinkMile::Enigmatic::Integration::Tests</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features" kind="namespace"><name>ThePinkMile::Enigmatic::Integration::Tests::Features</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps" kind="namespace"><name>ThePinkMile::Enigmatic::Integration::Tests::Steps</name>
+  </compound>
   <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models" kind="namespace"><name>ThePinkMile::Enigmatic::Models</name>
     <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a315ef0b342b499d74db25b00ae2385c0" kind="enum"><name>MachineStageKind</name></member>
     <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a315ef0b342b499d74db25b00ae2385c0a6ce4d85a628a88bbdb3ac24a8e5a9c2e" kind="enumvalue"><name>Keyboard</name></member>
@@ -1423,6 +1918,8 @@
     <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5e5f73e70eef6eac03eae53bf74dafc9" kind="function"><name>SimulatedKeyStroke</name></member>
     <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a5792625e158dc7792cbbdc5761f8a724" kind="function"><name>RotorWiringInfo</name></member>
     <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1a1bd9f64bbe721c20c4b3e4fe0cb26ed6" kind="function"><name>ReflectorWiringInfo</name></member>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests" kind="namespace"><name>ThePinkMile::Enigmatic::Models::Tests</name>
   </compound>
   <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_shell" kind="namespace"><name>ThePinkMile::Enigmatic::Shell</name>
     <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_shell_1a6b31c7186647dbd72c0ea251507a0e5b" kind="enum"><name>SliceId</name></member>
@@ -1486,6 +1983,10 @@
   <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics" kind="namespace"><name>ThePinkMile::Enigmatic::Slices::Topics</name>
     <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1ac30c9a960030ba65a20869b2b6b136d8" kind="function"><name>ResolvedTopicLink</name></member>
   </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_u_i" kind="namespace"><name>ThePinkMile::Enigmatic::UI</name>
+  </compound>
+  <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests" kind="namespace"><name>ThePinkMile::Enigmatic::UI::Tests</name>
+  </compound>
   <compound refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization" kind="namespace"><name>ThePinkMile::Enigmatic::Visualization</name>
     <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1a7d6652075813db1727e85f557db000b6" kind="enum"><name>SignalStage</name></member>
     <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1a7d6652075813db1727e85f557db000b6a88183b946cc5f0e8c96b2e66e1c74a7e" kind="enumvalue"><name>Unknown</name></member>
@@ -1498,6 +1999,8 @@
     <member refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization_1ac3eef2e52eb7028908bd602bb2bd1e25" kind="function"><name>KeyStroke</name></member>
   </compound>
   <compound refid="namespace_velopack" kind="namespace"><name>Velopack</name>
+  </compound>
+  <compound refid="namespace_xunit" kind="namespace"><name>Xunit</name>
   </compound>
   <compound refid="_app_8axaml_8cs" kind="file"><name>App.axaml.cs</name>
   </compound>
@@ -1607,10 +2110,13 @@
   </compound>
   <compound refid="_machine_scene_8cs" kind="file"><name>MachineScene.cs</name>
   </compound>
+  <compound refid="_enigma_n_g_8_desktop_2_program_8cs" kind="file"><name>Program.cs</name>
+  </compound>
   <compound refid="_enigma_n_g_8_hardware_api_2_program_8cs" kind="file"><name>Program.cs</name>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a2f78352277081c620fd4cf92a5ce15e5" kind="variable"><name>builder</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a7b225fcb720e4d5ed2bbf60e28a25e6d" kind="variable"><name>app</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1ac135f01e34424a75936c3f2b25a2e3b1" kind="function"><name>UseUrls</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1afcc955b6337ef17425d07cb68d357a58" kind="function"><name>ConfigureKestrel</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a5571953d0312fd4d4b0312ab4ac87a8e" kind="function"><name>AddSingleton&lt; IHardwareService &gt;</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a6aefcca0a0a88ff816b87fe81de17f10" kind="function"><name>MapGet</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1afd6445fd38199272625300c95ad63daa" kind="function"><name>MapGet</name></member>
@@ -1619,16 +2125,14 @@
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a2b99743c273f0f14aee0175e3db81002" kind="function"><name>MapGet</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a9f70c3ec7ec83d0a1c1a6a9420ad9a4c" kind="function"><name>MapGet</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1ac43ce2f89396683343acd3978816dbb8" kind="function"><name>MapGet</name></member>
-    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a82fec54138cdc19083ebefacbdd8f51f" kind="function"><name>MapPut</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a95143f90216ff653558e928577242549" kind="function"><name>MapPut</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1ab1bda4b9cfe5b48a149fd9d6401ff6a5" kind="function"><name>MapGet</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a265e61c79965e117772aa85ee6839295" kind="function"><name>MapGet</name></member>
-    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1aa6be644cf7ffe288d36d9defedc3222c" kind="function"><name>MapPost</name></member>
+    <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a320c595a68f88232d2a975637ee06a7a" kind="function"><name>MapPost</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1a62be9090ec5d77d66c45f71ca89fd99f" kind="function"><name>MapGet</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1ad0ba0637698fd1c50b2462a31962b527" kind="function"><name>MapPost</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1aaa3dbf02e269c3ef7e8546d290c6b3dd" kind="function"><name>Run</name></member>
     <member refid="_enigma_n_g_8_hardware_api_2_program_8cs_1ac8ccb3d78d962401c8ee03dbb927718f" kind="function"><name>ProgrammingStartRequest</name></member>
-  </compound>
-  <compound refid="_g_u_i___app_2_program_8cs" kind="file"><name>Program.cs</name>
   </compound>
   <compound refid="_i_hardware_service_8cs" kind="file"><name>IHardwareService.cs</name>
   </compound>
@@ -1660,6 +2164,64 @@
   </compound>
   <compound refid="_wiring_8cs" kind="file"><name>Wiring.cs</name>
   </compound>
+  <compound refid="_hardware_api_8feature_8cs" kind="file"><name>HardwareApi.feature.cs</name>
+  </compound>
+  <compound refid="_smoke_8feature_8cs" kind="file"><name>Smoke.feature.cs</name>
+  </compound>
+  <compound refid="_hardware_api_simulation_tests_8cs" kind="file"><name>HardwareApiSimulationTests.cs</name>
+  </compound>
+  <compound refid="_hardware_api_steps_8cs" kind="file"><name>HardwareApiSteps.cs</name>
+  </compound>
+  <compound refid="_smoke_steps_8cs" kind="file"><name>SmokeSteps.cs</name>
+  </compound>
+  <compound refid="_alphabet_tests_8cs" kind="file"><name>AlphabetTests.cs</name>
+  </compound>
+  <compound refid="_historical_machines_tests_8cs" kind="file"><name>HistoricalMachinesTests.cs</name>
+  </compound>
+  <compound refid="_rotor_stage_tests_8cs" kind="file"><name>RotorStageTests.cs</name>
+  </compound>
+  <compound refid="_simulator_tests_8cs" kind="file"><name>SimulatorTests.cs</name>
+  </compound>
+  <compound refid="_stepping_engine_tests_8cs" kind="file"><name>SteppingEngineTests.cs</name>
+  </compound>
+  <compound refid="_variant_catalog_tests_8cs" kind="file"><name>VariantCatalogTests.cs</name>
+  </compound>
+  <compound refid="_wiring_tests_8cs" kind="file"><name>WiringTests.cs</name>
+  </compound>
+  <compound refid="_dashboard_configuration_tests_8cs" kind="file"><name>DashboardConfigurationTests.cs</name>
+  </compound>
+  <compound refid="_dashboard_fidelity_tests_8cs" kind="file"><name>DashboardFidelityTests.cs</name>
+  </compound>
+  <compound refid="_dashboard_health_tests_8cs" kind="file"><name>DashboardHealthTests.cs</name>
+  </compound>
+  <compound refid="_demo_telemetry_collection_8cs" kind="file"><name>DemoTelemetryCollection.cs</name>
+  </compound>
+  <compound refid="_embedded_image_tests_8cs" kind="file"><name>EmbeddedImageTests.cs</name>
+  </compound>
+  <compound refid="_lab_machine_tests_8cs" kind="file"><name>LabMachineTests.cs</name>
+  </compound>
+  <compound refid="_live_model_ui_tests_8cs" kind="file"><name>LiveModelUiTests.cs</name>
+  </compound>
+  <compound refid="_map_clustering_tests_8cs" kind="file"><name>MapClusteringTests.cs</name>
+  </compound>
+  <compound refid="_map_globe_tests_8cs" kind="file"><name>MapGlobeTests.cs</name>
+  </compound>
+  <compound refid="_map_projection_tests_8cs" kind="file"><name>MapProjectionTests.cs</name>
+  </compound>
+  <compound refid="_profiles_library_tests_8cs" kind="file"><name>ProfilesLibraryTests.cs</name>
+  </compound>
+  <compound refid="_rail_flyout_tests_8cs" kind="file"><name>RailFlyoutTests.cs</name>
+  </compound>
+  <compound refid="_smoke_ui_tests_8cs" kind="file"><name>SmokeUiTests.cs</name>
+  </compound>
+  <compound refid="_timeline_fidelity_tests_8cs" kind="file"><name>TimelineFidelityTests.cs</name>
+  </compound>
+  <compound refid="_timeline_zoom_tests_8cs" kind="file"><name>TimelineZoomTests.cs</name>
+  </compound>
+  <compound refid="_topics_library_tests_8cs" kind="file"><name>TopicsLibraryTests.cs</name>
+  </compound>
+  <compound refid="_ui_test_bootstrap_8cs" kind="file"><name>UiTestBootstrap.cs</name>
+  </compound>
   <compound refid="dir_20a46c5133b46e66468ceba68eea37a6" kind="dir"><name>EnigmaNG.App/Slices/Configuration</name>
   </compound>
   <compound refid="dir_766affa8d016254d3d8f42b5f23b13df" kind="dir"><name>EnigmaNG.App/Slices/Configurations</name>
@@ -1672,13 +2234,21 @@
   </compound>
   <compound refid="dir_e66fdb078c0a6345de045080172cc3b5" kind="dir"><name>EnigmaNG.App</name>
   </compound>
+  <compound refid="dir_00861839b9ee3c55a710596eb0d641a4" kind="dir"><name>EnigmaNG.Desktop</name>
+  </compound>
   <compound refid="dir_8c0bd1e230880f6a838cd9b8f4518de6" kind="dir"><name>EnigmaNG.HardwareApi</name>
   </compound>
   <compound refid="dir_bd7c141c1c4c8c71bbbb5fd90f7e3e5b" kind="dir"><name>EnigmaNG.HardwareContracts</name>
   </compound>
+  <compound refid="dir_af424370c2cf9bd02116e936f6a63e77" kind="dir"><name>Tests/EnigmaNG.Integration.Tests</name>
+  </compound>
   <compound refid="dir_2190d81fa20eb50d45a1ced59515fd1a" kind="dir"><name>EnigmaNG.Models</name>
   </compound>
-  <compound refid="dir_fd7b0320871195d968e6f80017d1e880" kind="dir"><name>GUI_App</name>
+  <compound refid="dir_15b7999fa1e21c24abafe3278b0ba4e8" kind="dir"><name>Tests/EnigmaNG.Models.Tests</name>
+  </compound>
+  <compound refid="dir_7748785472cacdaf1530bc174b600c75" kind="dir"><name>Tests/EnigmaNG.UI.Tests</name>
+  </compound>
+  <compound refid="dir_47a02da59cb95cb396beadd1690e4a3b" kind="dir"><name>Tests/EnigmaNG.Integration.Tests/Features</name>
   </compound>
   <compound refid="dir_ea9d81f4933ce8ccf8c286cbd24bee52" kind="dir"><name>EnigmaNG.App/Slices/Hardware</name>
   </compound>
@@ -1697,6 +2267,10 @@
   <compound refid="dir_d0ad30d2d07c99c6f2107fc4c9bf95b6" kind="dir"><name>EnigmaNG.App/Shell</name>
   </compound>
   <compound refid="dir_5e424e98c1ec69aca6cf82a5c64ff7f3" kind="dir"><name>EnigmaNG.App/Slices</name>
+  </compound>
+  <compound refid="dir_f6a47452e8fa78367dfc17d90a0b35f6" kind="dir"><name>Tests/EnigmaNG.Integration.Tests/Steps</name>
+  </compound>
+  <compound refid="dir_33c78a012c8d08979f57a54a07694c46" kind="dir"><name>Tests</name>
   </compound>
   <compound refid="dir_316a8d95e96a4808f99e1b0a06e97298" kind="dir"><name>EnigmaNG.App/Slices/Timeline</name>
   </compound>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual" kind="class" language="C#" prot="public" sealed="yes">
     <compoundname>ThePinkMile::Enigmatic::Controls::SignalPathVisual</compoundname>
     <basecompoundref prot="public" virt="non-virtual">Control</basecompoundref>
@@ -239,7 +239,7 @@
         <name>IsExplodedProperty</name>
         <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.IsExplodedProperty</qualifiedname>
         <initializer>                                                     =
-AvaloniaProperty.Register&lt;SignalPathVisual, bool&gt;(nameof(IsExploded))</initializer>
+AvaloniaProperty.Register&lt;<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual" kindref="compound">SignalPathVisual</ref>, bool&gt;(nameof(IsExploded))</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -255,7 +255,7 @@ AvaloniaProperty.Register&lt;SignalPathVisual, bool&gt;(nameof(IsExploded))</ini
         <name>PulsePositionProperty</name>
         <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.PulsePositionProperty</qualifiedname>
         <initializer>                                                        =
-AvaloniaProperty.Register&lt;SignalPathVisual, double&gt;(nameof(PulsePosition), -1.0)</initializer>
+AvaloniaProperty.Register&lt;<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual" kindref="compound">SignalPathVisual</ref>, double&gt;(nameof(PulsePosition), -1.0)</initializer>
         <briefdescription>
 <para>Continuous pulse position along the chain (0 = keyboard … 6 = lampboard); negative hides it. </para>
         </briefdescription>
@@ -272,7 +272,7 @@ AvaloniaProperty.Register&lt;SignalPathVisual, double&gt;(nameof(PulsePosition),
         <name>ActiveNodeProperty</name>
         <qualifiedname>ThePinkMile.Enigmatic.Controls.SignalPathVisual.ActiveNodeProperty</qualifiedname>
         <initializer>                                                     =
-AvaloniaProperty.Register&lt;SignalPathVisual, int&gt;(nameof(ActiveNode), -1)</initializer>
+AvaloniaProperty.Register&lt;<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual" kindref="compound">SignalPathVisual</ref>, int&gt;(nameof(ActiveNode), -1)</initializer>
         <briefdescription>
 <para>Node index to highlight (amber), or -1 for none. </para>
         </briefdescription>

@@ -1,5 +1,6 @@
 var namespace_the_pink_mile_1_1_enigmatic_1_1_models =
 [
+    [ "Tests", "namespace_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests.html", "namespace_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests" ],
     [ "Alpha26HistoricalVariant", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant.html", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant" ],
     [ "Base6464Variant", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant.html", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant" ],
     [ "ConfigurationCatalog", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog.html", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog" ],

@@ -17,7 +17,7 @@
   <xsd:complexType name="compounddefType">
     <xsd:sequence>
       <xsd:element name="compoundname" type="xsd:string"/>
-      <xsd:element name="title" type="xsd:string" minOccurs="0" />
+      <xsd:element name="title" type="docTitleType" minOccurs="0" />
       <xsd:element name="basecompoundref" type="compoundRefType" minOccurs="0" maxOccurs="unbounded" />
       <xsd:element name="derivedcompoundref" type="compoundRefType" minOccurs="0" maxOccurs="unbounded" />
       <xsd:element name="includes" type="incType" minOccurs="0" maxOccurs="unbounded" />
@@ -30,8 +30,8 @@
       <xsd:element name="innerclass" type="refType" minOccurs="0" maxOccurs="unbounded" />
       <xsd:element name="innerconcept" type="refType" minOccurs="0" maxOccurs="unbounded" />
       <xsd:element name="innernamespace" type="refType" minOccurs="0" maxOccurs="unbounded" />
-      <xsd:element name="innerpage" type="refType" minOccurs="0" maxOccurs="unbounded" />
-      <xsd:element name="innergroup" type="refType" minOccurs="0" maxOccurs="unbounded" />
+      <xsd:element name="innerpage" type="titleRefType" minOccurs="0" maxOccurs="unbounded" />
+      <xsd:element name="innergroup" type="titleRefType" minOccurs="0" maxOccurs="unbounded" />
       <xsd:element name="qualifier" type="xsd:string" minOccurs="0" maxOccurs="unbounded" />
       <xsd:element name="templateparamlist" type="templateparamlistType" minOccurs="0" />
       <xsd:element name="sectiondef" type="sectiondefType" minOccurs="0" maxOccurs="unbounded" />
@@ -59,6 +59,7 @@
     <xsd:attribute name="inline" type="DoxBool" use="optional"/>
     <xsd:attribute name="sealed" type="DoxBool" use="optional"/>
     <xsd:attribute name="abstract" type="DoxBool" use="optional"/>
+    <xsd:attribute name="ref" type="DoxBool" use="optional"/>
   </xsd:complexType>
 
   <xsd:complexType name="listofallmembersType">
@@ -153,6 +154,13 @@
         <xsd:attribute name="inline" type="DoxBool" use="optional"/>
       </xsd:extension>
     </xsd:simpleContent>
+  </xsd:complexType>
+
+  <xsd:complexType name="titleRefType" mixed="true">
+    <xsd:group ref="docTitleCmdGroup" minOccurs="0" maxOccurs="unbounded" />
+    <xsd:attribute name="refid" type="xsd:string" />
+    <xsd:attribute name="prot" type="DoxProtectionKind" use="optional"/>
+    <xsd:attribute name="inline" type="DoxBool" use="optional"/>
   </xsd:complexType>
 
   <xsd:complexType name="refTextType">
@@ -293,7 +301,7 @@
 
   <xsd:complexType name="descriptionType" mixed="true">
     <xsd:sequence>
-      <xsd:element name="title" type="xsd:string" minOccurs="0"/>	    
+      <xsd:element name="title" type="docTitleType" minOccurs="0"/>
       <xsd:element name="para" type="docParaType" minOccurs="0" maxOccurs="unbounded" />
       <xsd:element name="internal" type="docInternalType" minOccurs="0" maxOccurs="unbounded"/>
       <xsd:element name="sect1" type="docSect1Type" minOccurs="0" maxOccurs="unbounded" />
@@ -389,12 +397,48 @@
     <xsd:attribute name="external" type="xsd:string" use="optional"/>
   </xsd:complexType>
 
-  <xsd:complexType name="listingType">
-    <xsd:sequence>
-      <xsd:element name="codeline" type="codelineType" minOccurs="0" maxOccurs="unbounded" />
-    </xsd:sequence>
+  <xsd:complexType name="listingType" mixed="true">
+    <xsd:choice minOccurs="0" maxOccurs="unbounded">
+      <xsd:element name="codeline" type="codelineType" />
+      <xsd:element name="a" type="htmlAnchorType" />
+      <xsd:element name="iframe" type="htmlIFrameType" />
+    </xsd:choice>
     <xsd:attribute name="filename" type="xsd:string" use="optional"/>
   </xsd:complexType>
+
+  <xsd:complexType name="htmlAnchorType" mixed="true">
+    <xsd:sequence minOccurs="0">
+      <xsd:choice minOccurs="0" maxOccurs="unbounded">
+        <xsd:element name="svg" type="htmlSvgType"/>
+        <xsd:element name="span" type="htmlSpanType"/>
+      </xsd:choice>
+    </xsd:sequence>
+    <xsd:attribute name="href" type="xsd:string" use="optional"/>
+    <xsd:attribute name="style" type="xsd:string" use="optional"/>
+  </xsd:complexType>
+
+  <xsd:complexType name="htmlIFrameType">
+    <xsd:attribute name="width" type="xsd:string" use="optional"/>
+    <xsd:attribute name="height" type="xsd:string" use="optional"/>
+    <xsd:attribute name="src" type="xsd:string" use="optional"/>
+  </xsd:complexType>
+
+  <xsd:complexType name="htmlSvgType" mixed="true">
+    <xsd:sequence minOccurs="0">
+      <xsd:element name="path" type="htmlPathType" minOccurs="0" maxOccurs="unbounded"/>
+    </xsd:sequence>
+    <xsd:attribute name="width" type="xsd:string" use="optional"/>
+    <xsd:attribute name="height" type="xsd:string" use="optional"/>
+    <xsd:attribute name="viewBox" type="xsd:string" use="optional"/>
+    <xsd:attribute name="fill" type="xsd:string" use="optional"/>
+    <xsd:attribute name="aria-hidden" type="xsd:string" use="optional"/>
+  </xsd:complexType>
+
+  <xsd:complexType name="htmlPathType">
+    <xsd:attribute name="d" type="xsd:string" use="optional"/>
+  </xsd:complexType>
+
+  <xsd:complexType name="htmlSpanType" mixed="true"/>
 
   <xsd:complexType name="codelineType">
     <xsd:sequence>
@@ -1275,7 +1319,7 @@
 
   <xsd:complexType name="docCaptionType" mixed="true">
     <xsd:group ref="docTitleCmdGroup" minOccurs="0" maxOccurs="unbounded" />
-    <xsd:attribute name="id" type="xsd:string" /> 
+    <xsd:attribute name="id" type="xsd:string" />
   </xsd:complexType>
 
   <xsd:simpleType name="range_1_6">
@@ -1339,7 +1383,7 @@
 
   <xsd:complexType name="docTocItemType" mixed="true">
     <xsd:group ref="docTitleCmdGroup" minOccurs="0" maxOccurs="unbounded" />
-    <xsd:attribute name="id" type="xsd:string" /> 
+    <xsd:attribute name="id" type="xsd:string" />
   </xsd:complexType>
 
   <xsd:complexType name="docTocListType">
@@ -1352,14 +1396,14 @@
     <xsd:sequence>
       <xsd:element name="para" type="docParaType" minOccurs="0" maxOccurs="unbounded" />
     </xsd:sequence>
-    <xsd:attribute name="langid" type="xsd:string" /> 
+    <xsd:attribute name="langid" type="xsd:string" />
   </xsd:complexType>
 
   <xsd:complexType name="docParamListType">
     <xsd:sequence>
       <xsd:element name="parameteritem" type="docParamListItem" minOccurs="0" maxOccurs="unbounded" />
     </xsd:sequence>
-    <xsd:attribute name="kind" type="DoxParamListKind" /> 
+    <xsd:attribute name="kind" type="DoxParamListKind" />
   </xsd:complexType>
 
   <xsd:complexType name="docParamListItem">
@@ -1394,7 +1438,7 @@
       <xsd:element name="xreftitle" type="xsd:string" minOccurs="0" maxOccurs="unbounded" />
       <xsd:element name="xrefdescription" type="descriptionType" />
     </xsd:sequence>
-    <xsd:attribute name="id" type="xsd:string" /> 
+    <xsd:attribute name="id" type="xsd:string" />
   </xsd:complexType>
 
   <xsd:complexType name="docCopyType">
@@ -1403,7 +1447,7 @@
       <xsd:element name="sect1" type="docSect1Type" minOccurs="0" maxOccurs="unbounded" />
       <xsd:element name="internal" type="docInternalType" minOccurs="0" />
     </xsd:sequence>
-    <xsd:attribute name="link" type="xsd:string" /> 
+    <xsd:attribute name="link" type="xsd:string" />
   </xsd:complexType>
 
   <xsd:complexType name="docDetailsType">
@@ -1567,6 +1611,7 @@
     <xsd:restriction base="xsd:string">
       <xsd:enumeration value="class" />
       <xsd:enumeration value="struct" />
+      <xsd:enumeration value="record" />
       <xsd:enumeration value="union" />
       <xsd:enumeration value="interface" />
       <xsd:enumeration value="protocol" />

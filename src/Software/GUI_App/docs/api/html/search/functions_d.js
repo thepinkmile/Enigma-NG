@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['opensavedconfiguration_0',['OpenSavedConfiguration',['../class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model.html#a7fceb1e1bd01b953733e3a4380cfdf44',1,'ThePinkMile::Enigmatic::Shell::ShellViewModel']]]
+  ['zoomdotcount_0',['ZoomDotCount',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model.html#a4e5092fdd1076eb1ce44e308c3548cd8',1,'ThePinkMile::Enigmatic::Slices::Timeline::TimelineViewModel']]]
 ];

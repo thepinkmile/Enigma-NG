@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxyfile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="doxyfile.xsd" version="1.18.0" xml:lang="en-US">
+<doxyfile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="doxyfile.xsd" version="1.19.0" xml:lang="en-US">
   <option  id='DOXYFILE_ENCODING' default='yes' type='string'><value><![CDATA[UTF-8]]></value></option>
   <option  id='PROJECT_NAME' default='no' type='string'><value><![CDATA[Enigmatic]]></value></option>
   <option  id='PROJECT_NUMBER' default='no' type='string'><value><![CDATA[0.1.0]]></value></option>
@@ -67,6 +67,7 @@
   <option  id='SUBGROUPING' default='yes' type='bool'><value>YES</value></option>
   <option  id='INLINE_GROUPED_CLASSES' default='yes' type='bool'><value>NO</value></option>
   <option  id='INLINE_SIMPLE_STRUCTS' default='yes' type='bool'><value>NO</value></option>
+  <option  id='TAGLESS_NAMESTYLE' default='yes' type='string'><value>marker</value></option>
   <option  id='TYPEDEF_HIDES_STRUCT' default='yes' type='bool'><value>NO</value></option>
   <option  id='LOOKUP_CACHE_SIZE' default='yes' type='int'><value>0</value></option>
   <option  id='NUM_PROC_THREADS' default='yes' type='int'><value>1</value></option>
@@ -133,9 +134,10 @@
   <option  id='INPUT' default='no' type='stringlist'>
     <value><![CDATA[EnigmaNG.Models]]></value>
     <value><![CDATA[EnigmaNG.App]]></value>
-    <value><![CDATA[GUI_App]]></value>
+    <value><![CDATA[EnigmaNG.Desktop]]></value>
     <value><![CDATA[EnigmaNG.HardwareContracts]]></value>
     <value><![CDATA[EnigmaNG.HardwareApi]]></value>
+    <value><![CDATA[Tests]]></value>
   </option>
   <option  id='INPUT_ENCODING' default='yes' type='string'><value><![CDATA[UTF-8]]></value></option>
   <option  id='INPUT_FILE_ENCODING' default='yes' type='stringlist'>
@@ -187,6 +189,9 @@
   <option  id='CLANG_DATABASE_PATH' default='yes' type='string'><value><![CDATA[]]></value></option>
   <option  id='ALPHABETICAL_INDEX' default='yes' type='bool'><value>YES</value></option>
   <option  id='IGNORE_PREFIX' default='yes' type='stringlist'>
+  </option>
+  <option  id='COMPILER_EXPLORER' default='yes' type='bool'><value>NO</value></option>
+  <option  id='COMPILER_EXPLORER_PATH' default='yes' type='stringlist'>
   </option>
   <option  id='GENERATE_HTML' default='yes' type='bool'><value>YES</value></option>
   <option  id='HTML_OUTPUT' default='yes' type='string'><value><![CDATA[html]]></value></option>
@@ -359,6 +364,8 @@
   <option  id='DIAFILE_DIRS' default='yes' type='stringlist'>
   </option>
   <option  id='PLANTUML_JAR_PATH' default='yes' type='string'><value><![CDATA[]]></value></option>
+  <option  id='PLANTUML_JAVA_PATH' default='yes' type='string'><value><![CDATA[]]></value></option>
+  <option  id='PLANTUML_TOOL' default='yes' type='string'><value><![CDATA[]]></value></option>
   <option  id='PLANTUML_CFG_FILE' default='yes' type='string'><value><![CDATA[]]></value></option>
   <option  id='PLANTUML_INCLUDE_PATH' default='yes' type='stringlist'>
   </option>

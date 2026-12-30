@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::MapClusteringTests</compoundname>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1a1fbbeffc1debb1ee738f42f13b0261d2" prot="private" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double ThePinkMile.Enigmatic.UI.Tests.MapClusteringTests.Radius</definition>
+        <argsstring></argsstring>
+        <name>Radius</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapClusteringTests.Radius</qualifiedname>
+        <initializer>= 56</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" line="15" column="26" bodyfile="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1a42deb89877c73b2b1aa00194f8fee1c5" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1af7d8ed14356af4d9ef4669cd65abe09f" kindref="member">MapCluster</ref> &gt;</type>
+        <definition>static IReadOnlyList&lt; MapCluster &gt; ThePinkMile.Enigmatic.UI.Tests.MapClusteringTests.ClusterAll</definition>
+        <argsstring>(MapViewModel vm, double scale, string filter=&quot;All&quot;)</argsstring>
+        <name>ClusterAll</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapClusteringTests.ClusterAll</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_model" kindref="compound">MapViewModel</ref></type>
+          <declname>vm</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>scale</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>filter</declname>
+          <defval>&quot;All&quot;</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" line="17" column="34" bodyfile="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" bodystart="17" bodyend="21"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1ac34c3d2b11296179f90c263da2a6751d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapClusteringTests.Nearby_Locations_Merge_At_Low_Scale</definition>
+        <argsstring>()</argsstring>
+        <name>Nearby_Locations_Merge_At_Low_Scale</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapClusteringTests.Nearby_Locations_Merge_At_Low_Scale</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" line="24" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" bodystart="24" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1abc80c696edb2c8f674e6bd13d5e4c776" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapClusteringTests.Locations_Separate_Into_Individual_Pins_At_High_Scale</definition>
+        <argsstring>()</argsstring>
+        <name>Locations_Separate_Into_Individual_Pins_At_High_Scale</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapClusteringTests.Locations_Separate_Into_Individual_Pins_At_High_Scale</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" line="40" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" bodystart="40" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1a8002a04eebb1d05957b5ec1b94e5cd46" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapClusteringTests.Clustering_Preserves_Every_Visible_Location_Exactly_Once</definition>
+        <argsstring>()</argsstring>
+        <name>Clustering_Preserves_Every_Visible_Location_Exactly_Once</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapClusteringTests.Clustering_Preserves_Every_Visible_Location_Exactly_Once</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" line="52" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" bodystart="52" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1a5ae30dbc4b4f6873fe5fcb2ab3db28ee" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapClusteringTests.Theatre_Filter_Is_Applied_Before_Clustering</definition>
+        <argsstring>()</argsstring>
+        <name>Theatre_Filter_Is_Applied_Before_Clustering</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapClusteringTests.Theatre_Filter_Is_Applied_Before_Clustering</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" line="64" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" bodystart="64" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1a88f0a20a2206c928fdb56e5a11470427" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapClusteringTests.Cluster_Centroid_Is_The_Members_Mean_Screen_Position</definition>
+        <argsstring>()</argsstring>
+        <name>Cluster_Centroid_Is_The_Members_Mean_Screen_Position</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapClusteringTests.Cluster_Centroid_Is_The_Members_Mean_Screen_Position</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" line="77" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" bodystart="77" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1acdc518a2501bea1ecd5ca84d64ba3824" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapClusteringTests.MapView_Reclusters_On_Scale_Changes_And_Keeps_Everyone_Represented</definition>
+        <argsstring>()</argsstring>
+        <name>MapView_Reclusters_On_Scale_Changes_And_Keeps_Everyone_Represented</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapClusteringTests.MapView_Reclusters_On_Scale_Changes_And_Keeps_Everyone_Represented</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" line="92" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" bodystart="92" bodyend="109"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Map zoom-clustering tests: at low zoom, pins closer than the screen-space cluster radius merge into count badges; at higher zoom they separate. The clusterer is pure logic over the same equirectangular projection the pins use, and the theatre filter is always applied before clustering. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" line="13" column="7" bodyfile="Tests/EnigmaNG.UI.Tests/MapClusteringTests.cs" bodystart="14" bodyend="110"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1a88f0a20a2206c928fdb56e5a11470427" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapClusteringTests</scope><name>Cluster_Centroid_Is_The_Members_Mean_Screen_Position</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1a42deb89877c73b2b1aa00194f8fee1c5" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapClusteringTests</scope><name>ClusterAll</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1a8002a04eebb1d05957b5ec1b94e5cd46" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapClusteringTests</scope><name>Clustering_Preserves_Every_Visible_Location_Exactly_Once</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1abc80c696edb2c8f674e6bd13d5e4c776" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapClusteringTests</scope><name>Locations_Separate_Into_Individual_Pins_At_High_Scale</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1acdc518a2501bea1ecd5ca84d64ba3824" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapClusteringTests</scope><name>MapView_Reclusters_On_Scale_Changes_And_Keeps_Everyone_Represented</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1ac34c3d2b11296179f90c263da2a6751d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapClusteringTests</scope><name>Nearby_Locations_Merge_At_Low_Scale</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1a1fbbeffc1debb1ee738f42f13b0261d2" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapClusteringTests</scope><name>Radius</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests_1a5ae30dbc4b4f6873fe5fcb2ab3db28ee" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapClusteringTests</scope><name>Theatre_Filter_Is_Applied_Before_Clustering</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_embedded_image_tests" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::EmbeddedImageTests</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_embedded_image_tests_1a30cdbeb1a6c7fb1efb566a3036425ca3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.EmbeddedImageTests.Known_Portrait_Loads_From_Avares_Bundle</definition>
+        <argsstring>()</argsstring>
+        <name>Known_Portrait_Loads_From_Avares_Bundle</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.EmbeddedImageTests.Known_Portrait_Loads_From_Avares_Bundle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/EmbeddedImageTests.cs" line="17" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/EmbeddedImageTests.cs" bodystart="17" bodyend="23"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_embedded_image_tests_1ac75b5a830002f9e3ca0a9f41ea701a66" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.EmbeddedImageTests.Every_Slice_Portrait_Resolves</definition>
+        <argsstring>()</argsstring>
+        <name>Every_Slice_Portrait_Resolves</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.EmbeddedImageTests.Every_Slice_Portrait_Resolves</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/EmbeddedImageTests.cs" line="26" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/EmbeddedImageTests.cs" bodystart="26" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_embedded_image_tests_1a45db274fbd993b8c4ec45771d965ad82" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.EmbeddedImageTests.Missing_Image_Returns_Null_For_Placeholder_Fallback</definition>
+        <argsstring>()</argsstring>
+        <name>Missing_Image_Returns_Null_For_Placeholder_Fallback</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.EmbeddedImageTests.Missing_Image_Returns_Null_For_Placeholder_Fallback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/EmbeddedImageTests.cs" line="48" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/EmbeddedImageTests.cs" bodystart="48" bodyend="54"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Verifies the embedded-image pipeline: every portrait referenced by the educational slices must resolve from the app&apos;s avares bundle (EnigmaNG.Desktop.csproj links src\Data\images as Assets/Images/*). A regression here is silent at runtime (the converter swallows failures and shows a placeholder), so it is pinned by a test. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/EmbeddedImageTests.cs" line="14" column="7" bodyfile="Tests/EnigmaNG.UI.Tests/EmbeddedImageTests.cs" bodystart="15" bodyend="55"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_embedded_image_tests_1ac75b5a830002f9e3ca0a9f41ea701a66" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::EmbeddedImageTests</scope><name>Every_Slice_Portrait_Resolves</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_embedded_image_tests_1a30cdbeb1a6c7fb1efb566a3036425ca3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::EmbeddedImageTests</scope><name>Known_Portrait_Loads_From_Avares_Bundle</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_embedded_image_tests_1a45db274fbd993b8c4ec45771d965ad82" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::EmbeddedImageTests</scope><name>Missing_Image_Returns_Null_For_Placeholder_Fallback</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

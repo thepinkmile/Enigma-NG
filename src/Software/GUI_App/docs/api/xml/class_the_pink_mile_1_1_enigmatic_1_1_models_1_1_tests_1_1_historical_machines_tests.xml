@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Models::Tests::HistoricalMachinesTests</compoundname>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1a9ac2bfac4d5087ae14066ed39747a9a5" prot="private" static="yes" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry" kindref="compound">VariantRegistry</ref></type>
+        <definition>VariantRegistry ThePinkMile.Enigmatic.Models.Tests.HistoricalMachinesTests.Registry</definition>
+        <argsstring></argsstring>
+        <name>Registry</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.HistoricalMachinesTests.Registry</qualifiedname>
+        <initializer>= <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry_1a3675744588224efd73a53ec7ca7c7921" kindref="member">VariantRegistry.CreateWithBuiltIns</ref>()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/HistoricalMachinesTests.cs" line="13" column="36" bodyfile="Tests/EnigmaNG.Models.Tests/HistoricalMachinesTests.cs" bodystart="13" bodyend="13"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1ae76288b2ee8d80de1d4e8aefb69e4586" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.HistoricalMachinesTests.New_Variants_Are_Registered</definition>
+        <argsstring>(string variantId)</argsstring>
+        <name>New_Variants_Are_Registered</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.HistoricalMachinesTests.New_Variants_Are_Registered</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>variantId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/HistoricalMachinesTests.cs" line="23" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/HistoricalMachinesTests.cs" bodystart="23" bodyend="26"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1a243bf2553d2c12ed52ef380dff6a2ad1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.HistoricalMachinesTests.Catalog_Definitions_Build_Reciprocal_Simulators</definition>
+        <argsstring>(string definitionId, int expectedRotorStages)</argsstring>
+        <name>Catalog_Definitions_Build_Reciprocal_Simulators</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.HistoricalMachinesTests.Catalog_Definitions_Build_Reciprocal_Simulators</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>definitionId</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>expectedRotorStages</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/HistoricalMachinesTests.cs" line="39" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/HistoricalMachinesTests.cs" bodystart="39" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1a33e6864bca5e3b3edaa9830f005a6937" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.HistoricalMachinesTests.Abwehr_G_Has_No_Plugboard_Stage</definition>
+        <argsstring>()</argsstring>
+        <name>Abwehr_G_Has_No_Plugboard_Stage</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.HistoricalMachinesTests.Abwehr_G_Has_No_Plugboard_Stage</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/HistoricalMachinesTests.cs" line="55" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/HistoricalMachinesTests.cs" bodystart="55" bodyend="59"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1a03bc7da48a79a50702350912d7f2d372" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.HistoricalMachinesTests.Commercial_D_and_K_Have_No_Plugboard_Stage</definition>
+        <argsstring>(string definitionId)</argsstring>
+        <name>Commercial_D_and_K_Have_No_Plugboard_Stage</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.HistoricalMachinesTests.Commercial_D_and_K_Have_No_Plugboard_Stage</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>definitionId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/HistoricalMachinesTests.cs" line="64" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/HistoricalMachinesTests.cs" bodystart="64" bodyend="68"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1aa96fe22df83862cae41e34be9c4c88c5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.HistoricalMachinesTests.M3_Variant_Offers_All_Eight_Rotors_And_Navy_Reflector</definition>
+        <argsstring>()</argsstring>
+        <name>M3_Variant_Offers_All_Eight_Rotors_And_Navy_Reflector</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.HistoricalMachinesTests.M3_Variant_Offers_All_Eight_Rotors_And_Navy_Reflector</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/HistoricalMachinesTests.cs" line="71" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/HistoricalMachinesTests.cs" bodystart="71" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1ab0a98c64020341e26a18c9d4800066c4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.HistoricalMachinesTests.M4_Definition_Uses_Thin_Naval_Reflector_And_Greek_Wheel</definition>
+        <argsstring>()</argsstring>
+        <name>M4_Definition_Uses_Thin_Naval_Reflector_And_Greek_Wheel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.HistoricalMachinesTests.M4_Definition_Uses_Thin_Naval_Reflector_And_Greek_Wheel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/HistoricalMachinesTests.cs" line="84" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/HistoricalMachinesTests.cs" bodystart="84" bodyend="90"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Pins the library-sourced historical machine variants (M4 naval, Zählwerk A28, K Railway) and their catalog definitions: registration, pipeline shape and reflector reciprocity through the real simulator. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.Models.Tests/HistoricalMachinesTests.cs" line="11" column="7" bodyfile="Tests/EnigmaNG.Models.Tests/HistoricalMachinesTests.cs" bodystart="12" bodyend="91"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1a33e6864bca5e3b3edaa9830f005a6937" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::HistoricalMachinesTests</scope><name>Abwehr_G_Has_No_Plugboard_Stage</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1a243bf2553d2c12ed52ef380dff6a2ad1" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::HistoricalMachinesTests</scope><name>Catalog_Definitions_Build_Reciprocal_Simulators</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1a03bc7da48a79a50702350912d7f2d372" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::HistoricalMachinesTests</scope><name>Commercial_D_and_K_Have_No_Plugboard_Stage</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1aa96fe22df83862cae41e34be9c4c88c5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::HistoricalMachinesTests</scope><name>M3_Variant_Offers_All_Eight_Rotors_And_Navy_Reflector</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1ab0a98c64020341e26a18c9d4800066c4" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::HistoricalMachinesTests</scope><name>M4_Definition_Uses_Thin_Naval_Reflector_And_Greek_Wheel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1ae76288b2ee8d80de1d4e8aefb69e4586" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::HistoricalMachinesTests</scope><name>New_Variants_Are_Registered</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests_1a9ac2bfac4d5087ae14066ed39747a9a5" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::HistoricalMachinesTests</scope><name>Registry</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Models::Tests::RotorStageTests</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a3090bb0514cfcdba49a20f1b50cec74d" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage" kindref="compound">RotorStage</ref></type>
+        <definition>static RotorStage ThePinkMile.Enigmatic.Models.Tests.RotorStageTests.RotorI</definition>
+        <argsstring>(int position=0, int ring=0)</argsstring>
+        <name>RotorI</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.RotorStageTests.RotorI</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>position</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>ring</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/RotorStageTests.cs" line="5" column="31" bodyfile="Tests/EnigmaNG.Models.Tests/RotorStageTests.cs" bodystart="5" bodyend="6"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a402592fbae2b709aa1e98661fc33bb8e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.RotorStageTests.Forward_At_Zero_Ring_Pos_Maps_A_To_E</definition>
+        <argsstring>()</argsstring>
+        <name>Forward_At_Zero_Ring_Pos_Maps_A_To_E</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.RotorStageTests.Forward_At_Zero_Ring_Pos_Maps_A_To_E</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/RotorStageTests.cs" line="9" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/RotorStageTests.cs" bodystart="9" bodyend="13"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a8555550e64ab40a5f21042c0103e910b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.RotorStageTests.Backward_Undoes_Forward</definition>
+        <argsstring>()</argsstring>
+        <name>Backward_Undoes_Forward</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.RotorStageTests.Backward_Undoes_Forward</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/RotorStageTests.cs" line="16" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/RotorStageTests.cs" bodystart="16" bodyend="24"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a1f40559e100af7efb0c87e971681c9cf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.RotorStageTests.Position_And_Ring_Shift_The_Wiring</definition>
+        <argsstring>()</argsstring>
+        <name>Position_And_Ring_Shift_The_Wiring</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.RotorStageTests.Position_And_Ring_Shift_The_Wiring</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/RotorStageTests.cs" line="27" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/RotorStageTests.cs" bodystart="27" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a9729283ffb91d4dce2fee57d05c74308" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.RotorStageTests.Step_Wraps_In_Both_Directions</definition>
+        <argsstring>()</argsstring>
+        <name>Step_Wraps_In_Both_Directions</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.RotorStageTests.Step_Wraps_In_Both_Directions</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/RotorStageTests.cs" line="38" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/RotorStageTests.cs" bodystart="38" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a624d93645d226e36f5682bed965002d5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.RotorStageTests.IsAtTurnover_Reflects_Position</definition>
+        <argsstring>()</argsstring>
+        <name>IsAtTurnover_Reflects_Position</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.RotorStageTests.IsAtTurnover_Reflects_Position</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/RotorStageTests.cs" line="50" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/RotorStageTests.cs" bodystart="50" bodyend="56"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1aedddf6eec35453629fab39cd1e75f431" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.RotorStageTests.Generic_Domain_Size_Is_Not_Hardcoded</definition>
+        <argsstring>()</argsstring>
+        <name>Generic_Domain_Size_Is_Not_Hardcoded</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.RotorStageTests.Generic_Domain_Size_Is_Not_Hardcoded</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/RotorStageTests.cs" line="59" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/RotorStageTests.cs" bodystart="59" bodyend="66"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.Models.Tests/RotorStageTests.cs" line="3" column="7" bodyfile="Tests/EnigmaNG.Models.Tests/RotorStageTests.cs" bodystart="4" bodyend="67"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a8555550e64ab40a5f21042c0103e910b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::RotorStageTests</scope><name>Backward_Undoes_Forward</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a402592fbae2b709aa1e98661fc33bb8e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::RotorStageTests</scope><name>Forward_At_Zero_Ring_Pos_Maps_A_To_E</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1aedddf6eec35453629fab39cd1e75f431" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::RotorStageTests</scope><name>Generic_Domain_Size_Is_Not_Hardcoded</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a624d93645d226e36f5682bed965002d5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::RotorStageTests</scope><name>IsAtTurnover_Reflects_Position</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a1f40559e100af7efb0c87e971681c9cf" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::RotorStageTests</scope><name>Position_And_Ring_Shift_The_Wiring</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a3090bb0514cfcdba49a20f1b50cec74d" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::RotorStageTests</scope><name>RotorI</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests_1a9729283ffb91d4dce2fee57d05c74308" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::RotorStageTests</scope><name>Step_Wraps_In_Both_Directions</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

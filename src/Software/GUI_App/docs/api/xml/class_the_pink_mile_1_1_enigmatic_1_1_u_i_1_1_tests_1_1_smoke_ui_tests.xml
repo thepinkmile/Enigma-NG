@@ -1,0 +1,321 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a2ed9759048f25a31d1bf2e1de1eb395e" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model" kindref="compound">ShellViewModel</ref></type>
+        <definition>static ShellViewModel ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.CreateShell</definition>
+        <argsstring>(bool hardwareDetected)</argsstring>
+        <name>CreateShell</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.CreateShell</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>hardwareDetected</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="65" column="35" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="65" bodyend="80"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1aa2c6c32efc02ae8eb0e87d6ad20f4d0a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.App_Di_Container_Resolves_Shell_ViewModel</definition>
+        <argsstring>()</argsstring>
+        <name>App_Di_Container_Resolves_Shell_ViewModel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.App_Di_Container_Resolves_Shell_ViewModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="83" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="83" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a6f97cbe6ed94e706f902b85a99cfcab8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.MainWindow_Opens_With_Title</definition>
+        <argsstring>()</argsstring>
+        <name>MainWindow_Opens_With_Title</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.MainWindow_Opens_With_Title</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="98" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="98" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1acae5672f95788d55fbe7d274e4879f4f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Shell_Falls_Back_To_NoHardware_Mode_When_Api_Unreachable</definition>
+        <argsstring>()</argsstring>
+        <name>Shell_Falls_Back_To_NoHardware_Mode_When_Api_Unreachable</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Shell_Falls_Back_To_NoHardware_Mode_When_Api_Unreachable</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="114" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="114" bodyend="124"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a0af7676462dd11ae09b4006f0bf6b95c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Shell_Refuses_Hardware_Slices_In_NoHardware_Mode</definition>
+        <argsstring>()</argsstring>
+        <name>Shell_Refuses_Hardware_Slices_In_NoHardware_Mode</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Shell_Refuses_Hardware_Slices_In_NoHardware_Mode</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="127" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="127" bodyend="154"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a60ded2a28cf5b6739b38e54906696ecd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Shell_Navigates_Between_Slices_When_Hardware_Present</definition>
+        <argsstring>()</argsstring>
+        <name>Shell_Navigates_Between_Slices_When_Hardware_Present</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Shell_Navigates_Between_Slices_When_Hardware_Present</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="157" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="157" bodyend="172"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a133c8817a4bab9261bd7ef060965c1bd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Configuration_ApplyToMachine_Builds_Accepted_Definition</definition>
+        <argsstring>()</argsstring>
+        <name>Configuration_ApplyToMachine_Builds_Accepted_Definition</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Configuration_ApplyToMachine_Builds_Accepted_Definition</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="175" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="175" bodyend="182"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a2b5461501fb750ae9939d994faf535ef" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.LiveModelView_Constructs_Binds_And_Toggles_Exploded</definition>
+        <argsstring>()</argsstring>
+        <name>LiveModelView_Constructs_Binds_And_Toggles_Exploded</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.LiveModelView_Constructs_Binds_And_Toggles_Exploded</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="185" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="185" bodyend="202"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a5d47c22ba4b2e50fe5324839a1902b2c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Configurations_Set_Current_Hands_Off_To_Hardware_Configuration</definition>
+        <argsstring>()</argsstring>
+        <name>Configurations_Set_Current_Hands_Off_To_Hardware_Configuration</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Configurations_Set_Current_Hands_Off_To_Hardware_Configuration</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="205" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="205" bodyend="227"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a6142f5eefb77014a3943158ea505352c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Hardware_Configuration_Catalog_Load_Prefills_And_Locks_Rotor_Types</definition>
+        <argsstring>()</argsstring>
+        <name>Hardware_Configuration_Catalog_Load_Prefills_And_Locks_Rotor_Types</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Hardware_Configuration_Catalog_Load_Prefills_And_Locks_Rotor_Types</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="230" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="230" bodyend="246"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a27173249c85117600df847278e5fd80d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Configurations_Rotor_Spec_Table_Resolves_Turnovers_From_Variants</definition>
+        <argsstring>()</argsstring>
+        <name>Configurations_Rotor_Spec_Table_Resolves_Turnovers_From_Variants</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Configurations_Rotor_Spec_Table_Resolves_Turnovers_From_Variants</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="249" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="249" bodyend="265"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a14ce8bf30801f50b60611010126390bf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Configuration_Key_Space_Reflects_Plugboard_And_Selection</definition>
+        <argsstring>()</argsstring>
+        <name>Configuration_Key_Space_Reflects_Plugboard_And_Selection</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Configuration_Key_Space_Reflects_Plugboard_And_Selection</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="268" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="268" bodyend="284"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a8cb2a41af8dbc39b0893f0963ef95436" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.History_Machine_Selector_Regenerates_Spec_Table</definition>
+        <argsstring>()</argsstring>
+        <name>History_Machine_Selector_Regenerates_Spec_Table</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.History_Machine_Selector_Regenerates_Spec_Table</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="287" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="287" bodyend="306"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1aff46fcced37cf8126fada86ec6bde5b4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Configuration_SocketGrid_Toggles_Pairs</definition>
+        <argsstring>()</argsstring>
+        <name>Configuration_SocketGrid_Toggles_Pairs</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Configuration_SocketGrid_Toggles_Pairs</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="309" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="309" bodyend="329"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1ac6f4a44a3b754da7d2d056103311c269" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Settings_ResetToDefaults_Restores_Documented_Values</definition>
+        <argsstring>()</argsstring>
+        <name>Settings_ResetToDefaults_Restores_Documented_Values</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Settings_ResetToDefaults_Restores_Documented_Values</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="332" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="332" bodyend="358"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a63b7aae053f2b271319ba4d02005e98a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Profiles_Search_Filters_List_And_Keeps_Selection_Valid</definition>
+        <argsstring>()</argsstring>
+        <name>Profiles_Search_Filters_List_And_Keeps_Selection_Valid</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Profiles_Search_Filters_List_And_Keeps_Selection_Valid</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="361" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="361" bodyend="375"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1aed6523c9fa8cca4cf92fec97f1b5a4f3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.MachineScene_Constructs_And_Exploded_Flag_Toggles</definition>
+        <argsstring>()</argsstring>
+        <name>MachineScene_Constructs_And_Exploded_Flag_Toggles</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.MachineScene_Constructs_And_Exploded_Flag_Toggles</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="378" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="378" bodyend="393"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a09521930a8615e4d58dc4108471b0840" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Map_Theatre_Filter_Narrows_Visible_Locations</definition>
+        <argsstring>()</argsstring>
+        <name>Map_Theatre_Filter_Narrows_Visible_Locations</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Map_Theatre_Filter_Narrows_Visible_Locations</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="396" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="396" bodyend="411"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a494d6b2eb4810521d9e2bf45aa9cdd78" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Demo_Telemetry_Fills_Dashboard_Gauges_In_NoHardware_Mode</definition>
+        <argsstring>()</argsstring>
+        <name>Demo_Telemetry_Fills_Dashboard_Gauges_In_NoHardware_Mode</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Demo_Telemetry_Fills_Dashboard_Gauges_In_NoHardware_Mode</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="414" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="414" bodyend="439"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a85bac615a966542dffaf7d45046ddae3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Settings_Proxies_Live_Hardware_Connection_Settings</definition>
+        <argsstring>()</argsstring>
+        <name>Settings_Proxies_Live_Hardware_Connection_Settings</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests.Settings_Proxies_Live_Hardware_Connection_Settings</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="442" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="442" bodyend="462"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="63" column="7" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="64" bodyend="463"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1aa2c6c32efc02ae8eb0e87d6ad20f4d0a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>App_Di_Container_Resolves_Shell_ViewModel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a133c8817a4bab9261bd7ef060965c1bd" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>Configuration_ApplyToMachine_Builds_Accepted_Definition</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a14ce8bf30801f50b60611010126390bf" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>Configuration_Key_Space_Reflects_Plugboard_And_Selection</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1aff46fcced37cf8126fada86ec6bde5b4" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>Configuration_SocketGrid_Toggles_Pairs</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a27173249c85117600df847278e5fd80d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>Configurations_Rotor_Spec_Table_Resolves_Turnovers_From_Variants</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a5d47c22ba4b2e50fe5324839a1902b2c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>Configurations_Set_Current_Hands_Off_To_Hardware_Configuration</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a2ed9759048f25a31d1bf2e1de1eb395e" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>CreateShell</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a494d6b2eb4810521d9e2bf45aa9cdd78" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>Demo_Telemetry_Fills_Dashboard_Gauges_In_NoHardware_Mode</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a6142f5eefb77014a3943158ea505352c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>Hardware_Configuration_Catalog_Load_Prefills_And_Locks_Rotor_Types</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a8cb2a41af8dbc39b0893f0963ef95436" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>History_Machine_Selector_Regenerates_Spec_Table</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a2b5461501fb750ae9939d994faf535ef" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>LiveModelView_Constructs_Binds_And_Toggles_Exploded</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1aed6523c9fa8cca4cf92fec97f1b5a4f3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>MachineScene_Constructs_And_Exploded_Flag_Toggles</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a6f97cbe6ed94e706f902b85a99cfcab8" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>MainWindow_Opens_With_Title</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a09521930a8615e4d58dc4108471b0840" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>Map_Theatre_Filter_Narrows_Visible_Locations</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a63b7aae053f2b271319ba4d02005e98a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>Profiles_Search_Filters_List_And_Keeps_Selection_Valid</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a85bac615a966542dffaf7d45046ddae3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>Settings_Proxies_Live_Hardware_Connection_Settings</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1ac6f4a44a3b754da7d2d056103311c269" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>Settings_ResetToDefaults_Restores_Documented_Values</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1acae5672f95788d55fbe7d274e4879f4f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>Shell_Falls_Back_To_NoHardware_Mode_When_Api_Unreachable</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a60ded2a28cf5b6739b38e54906696ecd" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>Shell_Navigates_Between_Slices_When_Hardware_Present</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests_1a0af7676462dd11ae09b4006f0bf6b95c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</scope><name>Shell_Refuses_Hardware_Slices_In_NoHardware_Mode</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

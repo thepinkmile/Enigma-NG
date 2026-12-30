@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['encoderstatus_0',['EncoderStatus',['../namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts.html#a7b42902c0a4a0b1bdac88582aa649164',1,'ThePinkMile::Enigmatic::HardwareContracts']]],
-  ['executekey_1',['ExecuteKey',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator.html#a2d7736c3953a57699f31fb47d01c3291',1,'ThePinkMile::Enigmatic::Models::MachineSimulator']]],
-  ['executetext_2',['ExecuteText',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator.html#a67147bb712747fb7f22305b6c60fac27',1,'ThePinkMile::Enigmatic::Models::MachineSimulator']]]
+  ['incompatiblereflector_0',['IncompatibleReflector',['../class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles.html#a92f0d6d1a8a619e440e56141dd6fe06b',1,'ThePinkMile::Enigmatic::HardwareContracts::HardwareSimulationProfiles']]],
+  ['incompatiblerotorstack_1',['IncompatibleRotorStack',['../class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles.html#a5ae713db9bc72d68f1449c7e08d73269',1,'ThePinkMile::Enigmatic::HardwareContracts::HardwareSimulationProfiles']]]
 ];

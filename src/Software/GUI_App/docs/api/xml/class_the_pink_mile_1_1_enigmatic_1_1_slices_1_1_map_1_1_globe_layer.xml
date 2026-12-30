@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer" kind="class" language="C#" prot="public" sealed="yes">
     <compoundname>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</compoundname>
     <basecompoundref prot="public" virt="non-virtual">Control</basecompoundref>
@@ -120,14 +120,14 @@
         <argsstring></argsstring>
         <name>_centreLatitude</name>
         <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer._centreLatitude</qualifiedname>
-        <initializer>= 47.5</initializer>
+        <initializer>= (<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_view_model_1a97ad30bda7068baa431155b8fe537d0d" kindref="member">MapViewModel.MinLat</ref> + MapViewModel.MaxLat) / 2</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="56" column="20" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="56" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="58" column="20" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="58" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1aafbd1687c7daa6fb6d672e4dd263aea2" prot="private" static="no" mutable="no">
         <type>double</type>
@@ -135,14 +135,14 @@
         <argsstring></argsstring>
         <name>_centreLongitude</name>
         <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer._centreLongitude</qualifiedname>
-        <initializer>= 15</initializer>
+        <initializer>= (MapViewModel.MinLon + MapViewModel.MaxLon) / 2</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="57" column="20" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="57" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="59" column="20" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="59" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a0cc934f1854b3e5463e29b14123c8639" prot="private" static="no" mutable="no">
         <type>double</type>
@@ -157,7 +157,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="58" column="20" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="58" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="60" column="20" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="60" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="property">
@@ -174,7 +174,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="61" column="19" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="62" bodyend="65"/>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="63" column="19" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="64" bodyend="67"/>
       </memberdef>
       <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1af5bbf63ebcaa4ab7efc00cc1338131bc" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
         <type>double</type>
@@ -189,7 +189,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="68" column="19" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="69" bodyend="72"/>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="70" column="19" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="71" bodyend="74"/>
       </memberdef>
       <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1aea7ddde24f33d11ee574452c7c627e0d" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
         <type>double</type>
@@ -204,7 +204,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="75" column="19" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="76" bodyend="79"/>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="77" column="19" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="78" bodyend="81"/>
       </memberdef>
       <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a399a21d2c6f02980e3e5b6215166761c" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>double</type>
@@ -213,13 +213,13 @@
         <name>SphereRadius</name>
         <qualifiedname>ThePinkMile.Enigmatic.Slices.Map.GlobeLayer.SphereRadius</qualifiedname>
         <briefdescription>
-<para>Test/geometry hook: the sphere disc radius in pixels for the current bounds and zoom (0.46 of the shorter side, Google-Earth-style fit with margin). </para>
+<para>Test/geometry hook: the sphere disc radius in pixels for the current bounds and zoom — computed by the shared GlobeProjection.DiscRadius helper so the view&apos;s pin projection can never desync from the drawn sphere. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="83" column="19" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="83" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="86" column="19" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="86" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -235,7 +235,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="85" column="34" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="85" bodyend="108"/>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="88" column="34" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="88" bodyend="111"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ae0677fecfd83d32c38c207a33fbcafa6" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -274,7 +274,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="173" column="25" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="173" bodyend="214"/>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="176" column="25" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="176" bodyend="217"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1a9f21a7e05a86b9c8b3004e8c6da89d33" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -313,7 +313,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="218" column="25" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="218" bodyend="247"/>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="221" column="25" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="221" bodyend="250"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ae654291733f16db5c28d729bfa46d5ce" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>IReadOnlyList&lt;(double Latitude, double Longitude)&gt;</type>
@@ -343,7 +343,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="249" column="34" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="249" bodyend="259"/>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="252" column="34" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="252" bodyend="262"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1ac007b23bc6b18cbba9173d51f9e23397" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Point</type>
@@ -374,7 +374,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="263" column="26" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="263" bodyend="264"/>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="266" column="26" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="266" bodyend="267"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -394,7 +394,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="110" column="26" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="110" bodyend="168"/>
+        <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="113" column="26" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="113" bodyend="171"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -425,7 +425,7 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="22" column="7" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="23" bodyend="265"/>
+    <location file="EnigmaNG.App/Slices/Map/GlobeLayer.cs" line="22" column="7" bodyfile="EnigmaNG.App/Slices/Map/GlobeLayer.cs" bodystart="23" bodyend="268"/>
     <listofallmembers>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1aa274185b9395bbf5762df6c7a48f4a2a" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>_centreLatitude</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer_1aafbd1687c7daa6fb6d672e4dd263aea2" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</scope><name>_centreLongitude</name></member>

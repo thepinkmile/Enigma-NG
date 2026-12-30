@@ -1,0 +1,4 @@
+var class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature =
+[
+    [ "FixtureData", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_s0702433bb8fa42bb5553c2d8d2880a5f.html", null ]
+];

@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_profiles_library_tests" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::ProfilesLibraryTests</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_profiles_library_tests_1a39b523786cd5fd63b056dff60ed987f8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.ProfilesLibraryTests.Profiles_Load_From_Content_Library_With_Full_Biographies</definition>
+        <argsstring>()</argsstring>
+        <name>Profiles_Load_From_Content_Library_With_Full_Biographies</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.ProfilesLibraryTests.Profiles_Load_From_Content_Library_With_Full_Biographies</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/ProfilesLibraryTests.cs" line="15" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/ProfilesLibraryTests.cs" bodystart="15" bodyend="27"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_profiles_library_tests_1ad6940cdf1720777934b5872a51aae46a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.ProfilesLibraryTests.Known_Figures_Carry_Portraits_And_Disputed_Assets_Are_Excluded</definition>
+        <argsstring>()</argsstring>
+        <name>Known_Figures_Carry_Portraits_And_Disputed_Assets_Are_Excluded</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.ProfilesLibraryTests.Known_Figures_Carry_Portraits_And_Disputed_Assets_Are_Excluded</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/ProfilesLibraryTests.cs" line="30" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/ProfilesLibraryTests.cs" bodystart="30" bodyend="40"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Pins the runtime content integration for the Profiles slice: the embedded profiles.json (generated from src\Data by Content/generate_profiles.py) must load, carry full biographies, and honour the manifest&apos;s licence exclusions. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/ProfilesLibraryTests.cs" line="12" column="7" bodyfile="Tests/EnigmaNG.UI.Tests/ProfilesLibraryTests.cs" bodystart="13" bodyend="41"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_profiles_library_tests_1ad6940cdf1720777934b5872a51aae46a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::ProfilesLibraryTests</scope><name>Known_Figures_Carry_Portraits_And_Disputed_Assets_Are_Excluded</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_profiles_library_tests_1a39b523786cd5fd63b056dff60ed987f8" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::ProfilesLibraryTests</scope><name>Profiles_Load_From_Content_Library_With_Full_Biographies</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

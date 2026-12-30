@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_app" kind="class" language="C#" prot="public">
     <compoundname>ThePinkMile::Enigmatic::App</compoundname>
     <basecompoundref prot="public" virt="non-virtual">Application</basecompoundref>
@@ -18,7 +18,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/App.axaml.cs" line="22" column="29" bodyfile="EnigmaNG.App/App.axaml.cs" bodystart="22" bodyend="22"/>
+        <location file="EnigmaNG.App/App.axaml.cs" line="23" column="29" bodyfile="EnigmaNG.App/App.axaml.cs" bodystart="23" bodyend="23"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -34,7 +34,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/App.axaml.cs" line="24" column="26" bodyfile="EnigmaNG.App/App.axaml.cs" bodystart="24" bodyend="24"/>
+        <location file="EnigmaNG.App/App.axaml.cs" line="25" column="26" bodyfile="EnigmaNG.App/App.axaml.cs" bodystart="25" bodyend="25"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_app_1a6c6b2e4822666eb57a2f8293f9f25417" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>override void</type>
@@ -48,23 +48,24 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/App.axaml.cs" line="26" column="26" bodyfile="EnigmaNG.App/App.axaml.cs" bodystart="26" bodyend="55"/>
+        <location file="EnigmaNG.App/App.axaml.cs" line="27" column="26" bodyfile="EnigmaNG.App/App.axaml.cs" bodystart="27" bodyend="56"/>
       </memberdef>
     </sectiondef>
-    <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_app_1afb29264b84361046770fa49182f658ef" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_app_1afb29264b84361046770fa49182f658ef" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>ServiceProvider</type>
         <definition>static ServiceProvider ThePinkMile.Enigmatic.App.BuildServices</definition>
         <argsstring>()</argsstring>
         <name>BuildServices</name>
         <qualifiedname>ThePinkMile.Enigmatic.App.BuildServices</qualifiedname>
         <briefdescription>
+<para>Builds the app&apos;s DI container. Public so the <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_u_i" kindref="compound">UI</ref> test suite can resolve the exact registration list the app uses (startup-crash regression guard). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/App.axaml.cs" line="57" column="36" bodyfile="EnigmaNG.App/App.axaml.cs" bodystart="57" bodyend="92"/>
+        <location file="EnigmaNG.App/App.axaml.cs" line="60" column="35" bodyfile="EnigmaNG.App/App.axaml.cs" bodystart="60" bodyend="96"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -93,9 +94,9 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="EnigmaNG.App/App.axaml.cs" line="19" column="15" bodyfile="EnigmaNG.App/App.axaml.cs" bodystart="20" bodyend="93"/>
+    <location file="EnigmaNG.App/App.axaml.cs" line="20" column="15" bodyfile="EnigmaNG.App/App.axaml.cs" bodystart="21" bodyend="97"/>
     <listofallmembers>
-      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_app_1afb29264b84361046770fa49182f658ef" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::App</scope><name>BuildServices</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_app_1afb29264b84361046770fa49182f658ef" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::App</scope><name>BuildServices</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_app_1ac678c1d5f0a3d3804cc65a13d864ac74" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::App</scope><name>Initialize</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_app_1a6c6b2e4822666eb57a2f8293f9f25417" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::App</scope><name>OnFrameworkInitializationCompleted</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_app_1a770591262672b2ce384ada5433da39d6" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::App</scope><name>Services</name></member>

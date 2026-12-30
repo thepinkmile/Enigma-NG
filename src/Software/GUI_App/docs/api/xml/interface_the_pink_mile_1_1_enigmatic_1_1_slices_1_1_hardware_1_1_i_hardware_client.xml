@@ -1,8 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client" kind="interface" language="C#" prot="public">
     <compoundname>ThePinkMile::Enigmatic::Slices::Hardware::IHardwareClient</compoundname>
     <derivedcompoundref refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client" prot="public" virt="non-virtual">ThePinkMile.Enigmatic.Slices.Hardware.HardwareApiClient</derivedcompoundref>
+    <derivedcompoundref refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client" prot="public" virt="non-virtual">ThePinkMile.Enigmatic.UI.Tests.FlyoutStubHardwareClient</derivedcompoundref>
+    <derivedcompoundref refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client" prot="public" virt="non-virtual">ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient</derivedcompoundref>
     <sectiondef kind="public-func">
       <memberdef kind="function" id="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a0f6063b8eaf8f79d1e7c45f4fff48c15" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>Task&lt; bool &gt;</type>
@@ -11,6 +13,8 @@
         <name>ProbeAsync</name>
         <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.ProbeAsync</qualifiedname>
         <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1a3ac2cd93594f20b0c8db7c2b38abb294">ProbeAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1a32a3cb9f58a1ec3b2bb625466a4f15db">ProbeAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1ae2a64f60d137be13191901f103fbbbd6">ProbeAsync</reimplementedby>
         <param>
           <type>CancellationToken</type>
           <declname>cancellationToken</declname>
@@ -32,6 +36,8 @@
         <name>GetStatusAsync</name>
         <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetStatusAsync</qualifiedname>
         <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1a53b55ec76000be7f981f075213d99460">GetStatusAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1aeeb691df80cbf5f2d645f606fabbc8dc">GetStatusAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a18d33dd92128aa59500d206019b7dee0">GetStatusAsync</reimplementedby>
         <param>
           <type>CancellationToken</type>
           <declname>cancellationToken</declname>
@@ -52,6 +58,8 @@
         <name>GetTelemetryAsync</name>
         <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetTelemetryAsync</qualifiedname>
         <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1af22ecca7821754a3ed7213f55dd2e16d">GetTelemetryAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1a08773cbd47ab7e9cd2553f7a2206746e">GetTelemetryAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1adcec1a6b42c91f40b581172465c3898f">GetTelemetryAsync</reimplementedby>
         <param>
           <type>CancellationToken</type>
           <declname>cancellationToken</declname>
@@ -72,6 +80,8 @@
         <name>GetSystemStatsAsync</name>
         <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetSystemStatsAsync</qualifiedname>
         <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1a3a73ee87af2f1f00641d40abf942be80">GetSystemStatsAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1a3136641f2ac8b8fca86e4aaa9204a5d2">GetSystemStatsAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a62da82d205f130c7971638a4447321bc">GetSystemStatsAsync</reimplementedby>
         <param>
           <type>CancellationToken</type>
           <declname>cancellationToken</declname>
@@ -93,6 +103,8 @@
         <name>GetEncoderStatusAsync</name>
         <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetEncoderStatusAsync</qualifiedname>
         <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1a6ce5d14d3b03b656333f6c325c28c055">GetEncoderStatusAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1a9b8c43ce23c7cef1044d13265123d09e">GetEncoderStatusAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1ae1dadf3fbf7368ecc9fa9bf7c620af20">GetEncoderStatusAsync</reimplementedby>
         <param>
           <type>CancellationToken</type>
           <declname>cancellationToken</declname>
@@ -114,6 +126,8 @@
         <name>GetRecentEventsAsync</name>
         <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetRecentEventsAsync</qualifiedname>
         <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1aee966358f59e82a130f4a8992990dbc7">GetRecentEventsAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1aba0eaa0060035176a1a96994995cbf23">GetRecentEventsAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1ad61111c236bf61101beed6b1999bb0f2">GetRecentEventsAsync</reimplementedby>
         <param>
           <type>CancellationToken</type>
           <declname>cancellationToken</declname>
@@ -135,6 +149,8 @@
         <name>GetConfigurationAsync</name>
         <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetConfigurationAsync</qualifiedname>
         <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1adafc274c4ae8301bf6db7f474a4f7423">GetConfigurationAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1ad7fb083c01087650417b5e438a523603">GetConfigurationAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a1cd713d37648ef4da19e0bc8d1bf9af0">GetConfigurationAsync</reimplementedby>
         <param>
           <type>CancellationToken</type>
           <declname>cancellationToken</declname>
@@ -156,6 +172,8 @@
         <name>SetConfigurationAsync</name>
         <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.SetConfigurationAsync</qualifiedname>
         <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1a56d3e123786bf080233e4cdafd7dd081">SetConfigurationAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1a428dcfe823b7cc13dbc4528da2bff7ba">SetConfigurationAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a96cccdf4ede0b3f2e4867b535c393f8a">SetConfigurationAsync</reimplementedby>
         <param>
           <type>string</type>
           <declname>definitionJson</declname>
@@ -283,6 +301,8 @@
         <name>GetProgrammingStatusAsync</name>
         <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.GetProgrammingStatusAsync</qualifiedname>
         <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1a5fe378a121caac33ffe9633643c4c683">GetProgrammingStatusAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1a45e7a911804050234974cfc50a933458">GetProgrammingStatusAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a2d37d8c9b0cff4fe02e22a322f49bc9c">GetProgrammingStatusAsync</reimplementedby>
         <param>
           <type>CancellationToken</type>
           <declname>cancellationToken</declname>
@@ -303,6 +323,8 @@
         <name>StartProgrammingAsync</name>
         <qualifiedname>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient.StartProgrammingAsync</qualifiedname>
         <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client_1ae8bd9cef01174ff294f6af66139021dc">StartProgrammingAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client_1a5078f27bc42b4523570ab0156ee67c74">StartProgrammingAsync</reimplementedby>
+        <reimplementedby refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a8dc6514a1bb510feba874bf5332442a2">StartProgrammingAsync</reimplementedby>
         <param>
           <type>string</type>
           <declname>target</declname>
@@ -334,6 +356,18 @@
       <node id="2">
         <label>ThePinkMile.Enigmatic.Slices.Hardware.HardwareApiClient</label>
         <link refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>ThePinkMile.Enigmatic.UI.Tests.FlyoutStubHardwareClient</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>

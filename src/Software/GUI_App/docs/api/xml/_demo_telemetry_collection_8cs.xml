@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="_demo_telemetry_collection_8cs" kind="file" language="C#">
+    <compoundname>DemoTelemetryCollection.cs</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_demo_telemetry_collection" prot="public">ThePinkMile::Enigmatic::UI::Tests::DemoTelemetryCollection</innerclass>
+    <innernamespace refid="namespace_the_pink_mile">ThePinkMile</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic">ThePinkMile::Enigmatic</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_u_i">ThePinkMile::Enigmatic::UI</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests">ThePinkMile::Enigmatic::UI::Tests</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">using<sp/></highlight><highlight class="normal">Xunit;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests" kindref="compound">ThePinkMile.Enigmatic.UI.Tests</ref>;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal">[CollectionDefinition(<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_demo_telemetry_collection" kindref="compound">DemoTelemetryCollection</ref>.Name,<sp/>DisableParallelization<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">)]</highlight></codeline>
+<codeline lineno="12" refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_demo_telemetry_collection" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">sealed</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_demo_telemetry_collection" kindref="compound">DemoTelemetryCollection</ref></highlight></codeline>
+<codeline lineno="13"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>Name<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;DemoTelemetry&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="15"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="Tests/EnigmaNG.UI.Tests/DemoTelemetryCollection.cs"/>
+  </compounddef>
+</doxygen>

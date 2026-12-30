@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_live_model_ui_tests" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::LiveModelUiTests</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_live_model_ui_tests_1abe01bfd92fd967a4227580be80007a6e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.LiveModelUiTests.LiveModel_Default_EnigmaI_Matches_Golden_Vector</definition>
+        <argsstring>()</argsstring>
+        <name>LiveModel_Default_EnigmaI_Matches_Golden_Vector</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.LiveModelUiTests.LiveModel_Default_EnigmaI_Matches_Golden_Vector</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/LiveModelUiTests.cs" line="14" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/LiveModelUiTests.cs" bodystart="14" bodyend="22"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_live_model_ui_tests_1a7c6ae60f198d8287b869d2e579f4c1da" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.LiveModelUiTests.LiveModel_Clear_Resets_Logs_And_Rotor_Positions</definition>
+        <argsstring>()</argsstring>
+        <name>LiveModel_Clear_Resets_Logs_And_Rotor_Positions</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.LiveModelUiTests.LiveModel_Clear_Resets_Logs_And_Rotor_Positions</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/LiveModelUiTests.cs" line="25" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/LiveModelUiTests.cs" bodystart="25" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_live_model_ui_tests_1a274755728072110693cec1521fa24060" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.LiveModelUiTests.LiveModel_NonLetter_Keys_Are_Ignored</definition>
+        <argsstring>()</argsstring>
+        <name>LiveModel_NonLetter_Keys_Are_Ignored</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.LiveModelUiTests.LiveModel_NonLetter_Keys_Are_Ignored</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/LiveModelUiTests.cs" line="38" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/LiveModelUiTests.cs" bodystart="38" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_live_model_ui_tests_1a22639b2f96a8e034570d483320cca40a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.LiveModelUiTests.LiveModelView_Instantiates_With_DataContext</definition>
+        <argsstring>()</argsstring>
+        <name>LiveModelView_Instantiates_With_DataContext</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.LiveModelUiTests.LiveModelView_Instantiates_With_DataContext</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/LiveModelUiTests.cs" line="47" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/LiveModelUiTests.cs" bodystart="47" bodyend="51"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Live Model slice tests: proves the <computeroutput><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models" kindref="compound">ThePinkMile.Enigmatic.Models</ref></computeroutput> simulator is wired correctly to the <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_u_i" kindref="compound">UI</ref> view-model (golden vector, clear/reset, view instantiation). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/LiveModelUiTests.cs" line="11" column="7" bodyfile="Tests/EnigmaNG.UI.Tests/LiveModelUiTests.cs" bodystart="12" bodyend="52"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_live_model_ui_tests_1a7c6ae60f198d8287b869d2e579f4c1da" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::LiveModelUiTests</scope><name>LiveModel_Clear_Resets_Logs_And_Rotor_Positions</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_live_model_ui_tests_1abe01bfd92fd967a4227580be80007a6e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::LiveModelUiTests</scope><name>LiveModel_Default_EnigmaI_Matches_Golden_Vector</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_live_model_ui_tests_1a274755728072110693cec1521fa24060" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::LiveModelUiTests</scope><name>LiveModel_NonLetter_Keys_Are_Ignored</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_live_model_ui_tests_1a22639b2f96a8e034570d483320cca40a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::LiveModelUiTests</scope><name>LiveModelView_Instantiates_With_DataContext</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

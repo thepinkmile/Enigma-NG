@@ -1,0 +1,254 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::MapGlobeTests</compoundname>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a20ea6884760128bff3be58d2541a5e07" prot="private" static="yes" mutable="no">
+        <type>const double</type>
+        <definition>const double ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.Eps</definition>
+        <argsstring></argsstring>
+        <name>Eps</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.Eps</qualifiedname>
+        <initializer>= 1e-9</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" line="15" column="26" bodyfile="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a2dc96c449100d6d137ca35e0dfdef406" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.LatLonToUnitVector_Matches_Golden_Cases</definition>
+        <argsstring>(double lat, double lon, double x, double y, double z)</argsstring>
+        <name>LatLonToUnitVector_Matches_Golden_Cases</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.LatLonToUnitVector_Matches_Golden_Cases</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>lat</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>lon</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>z</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" line="23" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" bodystart="23" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a5609c670a850187397f62f3af7ccc48e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.OrthographicCamera_Centre0_0_Projects_Golden_Cases</definition>
+        <argsstring>(double lat, double lon, double expectedX, double expectedY, bool expectedVisible)</argsstring>
+        <name>OrthographicCamera_Centre0_0_Projects_Golden_Cases</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.OrthographicCamera_Centre0_0_Projects_Golden_Cases</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>lat</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>lon</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>expectedX</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>expectedY</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>expectedVisible</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" line="40" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" bodystart="40" bodyend="48"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1acd1a5cc7959716f8ca663af8d18cd1a0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.OrthographicCamera_CentredOn_Bletchley_Places_It_At_Disc_Centre</definition>
+        <argsstring>()</argsstring>
+        <name>OrthographicCamera_CentredOn_Bletchley_Places_It_At_Disc_Centre</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.OrthographicCamera_CentredOn_Bletchley_Places_It_At_Disc_Centre</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" line="51" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" bodystart="51" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a2ce4cb565b1fc9cdbd3cbddce3799db0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.OrthographicCamera_CentredOn_Bletchley_Culls_FarSide_And_Keeps_Known_Pins</definition>
+        <argsstring>()</argsstring>
+        <name>OrthographicCamera_CentredOn_Bletchley_Culls_FarSide_And_Keeps_Known_Pins</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.OrthographicCamera_CentredOn_Bletchley_Culls_FarSide_And_Keeps_Known_Pins</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" line="64" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" bodystart="64" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1acae7478d3c678b51b19928fc54e735fc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.HorizonCrossing_Clips_Edge_Onto_The_Limb</definition>
+        <argsstring>()</argsstring>
+        <name>HorizonCrossing_Clips_Edge_Onto_The_Limb</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.HorizonCrossing_Clips_Edge_Onto_The_Limb</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" line="85" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" bodystart="85" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a3aeaea3a639ccf6eece382f106b8d4c5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.HorizonCrossing_No_Crossing_When_Both_Endpoints_On_Same_Side</definition>
+        <argsstring>()</argsstring>
+        <name>HorizonCrossing_No_Crossing_When_Both_Endpoints_On_Same_Side</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.HorizonCrossing_No_Crossing_When_Both_Endpoints_On_Same_Side</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" line="106" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" bodystart="106" bodyend="112"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a7492175ce97e083054ddc49da32a353e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.RotateCentre_Clamps_Latitude_And_Wraps_Longitude</definition>
+        <argsstring>()</argsstring>
+        <name>RotateCentre_Clamps_Latitude_And_Wraps_Longitude</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.RotateCentre_Clamps_Latitude_And_Wraps_Longitude</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" line="115" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" bodystart="115" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a3335f9e484c19efe19754a827cb08d98" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.ViewModel_Globe_Defaults_To_Flat_Mode_With_European_Centre</definition>
+        <argsstring>()</argsstring>
+        <name>ViewModel_Globe_Defaults_To_Flat_Mode_With_European_Centre</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.ViewModel_Globe_Defaults_To_Flat_Mode_With_European_Centre</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" line="126" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" bodystart="126" bodyend="134"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a07744737a2fec5b064d66da3e4996b24" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.ViewModel_Toggling_Globe_On_Centres_On_Selection_And_Hint_Flips</definition>
+        <argsstring>()</argsstring>
+        <name>ViewModel_Toggling_Globe_On_Centres_On_Selection_And_Hint_Flips</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.ViewModel_Toggling_Globe_On_Centres_On_Selection_And_Hint_Flips</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" line="137" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" bodystart="137" bodyend="148"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1ae82c9f2ea27a2921807f6e2a7a3450bb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.ViewModel_CentreGlobeOn_Moves_Camera_And_Zoom_Clamps</definition>
+        <argsstring>()</argsstring>
+        <name>ViewModel_CentreGlobeOn_Moves_Camera_And_Zoom_Clamps</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.ViewModel_CentreGlobeOn_Moves_Camera_And_Zoom_Clamps</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" line="151" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" bodystart="151" bodyend="164"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a162ba5b1a18ae75008e28c37810f369b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.MapView_GlobeMode_Shows_One_Pin_Per_Location_With_FarSide_Culled</definition>
+        <argsstring>()</argsstring>
+        <name>MapView_GlobeMode_Shows_One_Pin_Per_Location_With_FarSide_Culled</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.MapView_GlobeMode_Shows_One_Pin_Per_Location_With_FarSide_Culled</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" line="167" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" bodystart="167" bodyend="190"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a86e4e5ee794d4aef00977b154adf4c6d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.MapView_GlobeMode_Pin_Projection_Matches_Centre_Maths</definition>
+        <argsstring>()</argsstring>
+        <name>MapView_GlobeMode_Pin_Projection_Matches_Centre_Maths</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests.MapView_GlobeMode_Pin_Projection_Matches_Centre_Maths</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" line="193" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" bodystart="193" bodyend="203"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Globe view-mode tests: golden lat/lon → orthographic projection cases (the pin-accuracy requirement — pins project through the same maths the globe layer draws), horizon clipping, camera rotation, VM camera state, and the view-level toggle behaviour (no clustering in globe mode, far-side pins culled, flat mode unaffected). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" line="13" column="7" bodyfile="Tests/EnigmaNG.UI.Tests/MapGlobeTests.cs" bodystart="14" bodyend="204"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a20ea6884760128bff3be58d2541a5e07" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapGlobeTests</scope><name>Eps</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1acae7478d3c678b51b19928fc54e735fc" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapGlobeTests</scope><name>HorizonCrossing_Clips_Edge_Onto_The_Limb</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a3aeaea3a639ccf6eece382f106b8d4c5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapGlobeTests</scope><name>HorizonCrossing_No_Crossing_When_Both_Endpoints_On_Same_Side</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a2dc96c449100d6d137ca35e0dfdef406" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapGlobeTests</scope><name>LatLonToUnitVector_Matches_Golden_Cases</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a86e4e5ee794d4aef00977b154adf4c6d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapGlobeTests</scope><name>MapView_GlobeMode_Pin_Projection_Matches_Centre_Maths</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a162ba5b1a18ae75008e28c37810f369b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapGlobeTests</scope><name>MapView_GlobeMode_Shows_One_Pin_Per_Location_With_FarSide_Culled</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a5609c670a850187397f62f3af7ccc48e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapGlobeTests</scope><name>OrthographicCamera_Centre0_0_Projects_Golden_Cases</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a2ce4cb565b1fc9cdbd3cbddce3799db0" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapGlobeTests</scope><name>OrthographicCamera_CentredOn_Bletchley_Culls_FarSide_And_Keeps_Known_Pins</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1acd1a5cc7959716f8ca663af8d18cd1a0" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapGlobeTests</scope><name>OrthographicCamera_CentredOn_Bletchley_Places_It_At_Disc_Centre</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a7492175ce97e083054ddc49da32a353e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapGlobeTests</scope><name>RotateCentre_Clamps_Latitude_And_Wraps_Longitude</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1ae82c9f2ea27a2921807f6e2a7a3450bb" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapGlobeTests</scope><name>ViewModel_CentreGlobeOn_Moves_Camera_And_Zoom_Clamps</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a3335f9e484c19efe19754a827cb08d98" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapGlobeTests</scope><name>ViewModel_Globe_Defaults_To_Flat_Mode_With_European_Centre</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests_1a07744737a2fec5b064d66da3e4996b24" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapGlobeTests</scope><name>ViewModel_Toggling_Globe_On_Centres_On_Selection_And_Hint_Flips</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

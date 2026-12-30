@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware59ba73f01f7393d6aa39f3672acdbda1" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Integration::Tests::Features::Stand_InHardwareRESTAPIFeature::FixtureData</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">object</basecompoundref>
+    <basecompoundref prot="public" virt="non-virtual">global.XunitIAsyncLifetime</basecompoundref>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware59ba73f01f7393d6aa39f3672acdbda1_1aee37741eadfca5421ed3efab6db4139e" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime.</type>
+        <definition>async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime. ThePinkMile.Enigmatic.Integration.Tests.Features.Stand_InHardwareRESTAPIFeature.FixtureData.InitializeAsync</definition>
+        <argsstring>()</argsstring>
+        <name>InitializeAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.Stand_InHardwareRESTAPIFeature.FixtureData.InitializeAsync</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/HardwareApi.feature.cs" line="507" column="79" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/HardwareApi.feature.cs" bodystart="507" bodyend="510"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware59ba73f01f7393d6aa39f3672acdbda1_1a744608c5d7561d8a94fc373f89455056" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime.</type>
+        <definition>async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime. ThePinkMile.Enigmatic.Integration.Tests.Features.Stand_InHardwareRESTAPIFeature.FixtureData.DisposeAsync</definition>
+        <argsstring>()</argsstring>
+        <name>DisposeAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.Stand_InHardwareRESTAPIFeature.FixtureData.DisposeAsync</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/HardwareApi.feature.cs" line="512" column="79" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/HardwareApi.feature.cs" bodystart="512" bodyend="515"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Integration.Tests.Features.Stand_InHardwareRESTAPIFeature.FixtureData</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware59ba73f01f7393d6aa39f3672acdbda1"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>global.XunitIAsyncLifetime</label>
+      </node>
+      <node id="2">
+        <label>object</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Integration.Tests.Features.Stand_InHardwareRESTAPIFeature.FixtureData</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware59ba73f01f7393d6aa39f3672acdbda1"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>global.XunitIAsyncLifetime</label>
+      </node>
+      <node id="2">
+        <label>object</label>
+      </node>
+    </collaborationgraph>
+    <location file="Tests/EnigmaNG.Integration.Tests/Features/HardwareApi.feature.cs" line="504" column="15" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/HardwareApi.feature.cs" bodystart="505" bodyend="516"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware59ba73f01f7393d6aa39f3672acdbda1_1a744608c5d7561d8a94fc373f89455056" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::Stand_InHardwareRESTAPIFeature::FixtureData</scope><name>DisposeAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware59ba73f01f7393d6aa39f3672acdbda1_1aee37741eadfca5421ed3efab6db4139e" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::Stand_InHardwareRESTAPIFeature::FixtureData</scope><name>InitializeAsync</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

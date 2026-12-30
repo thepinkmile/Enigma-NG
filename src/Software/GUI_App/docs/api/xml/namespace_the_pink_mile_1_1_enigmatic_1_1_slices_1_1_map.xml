@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map" kind="namespace" language="C#">
     <compoundname>ThePinkMile::Enigmatic::Slices::Map</compoundname>
     <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer" prot="public">ThePinkMile::Enigmatic::Slices::Map::GlobeLayer</innerclass>
@@ -36,7 +36,7 @@
           </detaileddescription>
         </enumvalue>
         <briefdescription>
-<para>Which side a location belonged to. Retained as data provenance; the map UI is theatre-driven (wireframe 06), but the alliance still records the historical polarity. </para>
+<para>Which side a location belonged to. Retained as data provenance; the map <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_u_i" kindref="compound">UI</ref> is theatre-driven (wireframe 06), but the alliance still records the historical polarity. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -239,7 +239,7 @@
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a96c4410186467e44ab4c889c1d338283" kindref="member">Alliance</ref></parametername>
+<parametername>Alliance</parametername>
 </parameternamelist>
 <parameterdescription>
 <para>Side of the conflict (data provenance).</para>
@@ -247,7 +247,7 @@
 </parameteritem>
 <parameteritem>
 <parameternamelist>
-<parametername><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a50f6d677e6f63611a65082c287fafd76" kindref="member">Theatre</ref></parametername>
+<parametername>Theatre</parametername>
 </parameternamelist>
 <parameterdescription>
 <para><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map" kindref="compound">Map</ref> category (wireframe 06 filter chip + pin colour).</para>

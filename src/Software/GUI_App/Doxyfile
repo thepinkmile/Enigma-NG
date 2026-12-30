@@ -16,8 +16,10 @@ PROJECT_NUMBER         = 0.1.0
 
 # Source to document (the solution's projects), recursively. Since the per-OS restructure
 # (checkpoint 288f0a9 / commits 750c908, c468079): EnigmaNG.App is the core library
-# (slices, shell, controls, visualization) and GUI_App is the slim EnigmaNG.Desktop head.
-INPUT                  = EnigmaNG.Models EnigmaNG.App GUI_App EnigmaNG.HardwareContracts EnigmaNG.HardwareApi
+# (slices, shell, controls, visualization) and EnigmaNG.Desktop is the slim app head
+# (renamed from the old GUI_App/GUI_App folder in d28d23c). Tests are included so
+# dashboard/integration test classes are documented alongside the sources.
+INPUT                  = EnigmaNG.Models EnigmaNG.App EnigmaNG.Desktop EnigmaNG.HardwareContracts EnigmaNG.HardwareApi Tests
 RECURSIVE              = YES
 FILE_PATTERNS          = *.cs
 EXCLUDE_PATTERNS       = */bin/* */obj/* *.g.cs

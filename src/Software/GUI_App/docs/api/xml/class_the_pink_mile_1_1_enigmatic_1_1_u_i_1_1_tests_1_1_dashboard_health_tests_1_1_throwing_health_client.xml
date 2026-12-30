@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_throwing_health_client" kind="class" language="C#" prot="private" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::ThrowingHealthClient</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.HealthStubHardwareClient</basecompoundref>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_throwing_health_client_1a16276a3c4ded4716d8bdad0e86dc51f5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>override Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ae03658f84462ebecae3504c115e6d37f" kindref="member">HardwareHealth</ref>?&gt;</type>
+        <definition>override Task&lt; HardwareHealth?&gt; ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.ThrowingHealthClient.GetHealthAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetHealthAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.ThrowingHealthClient.GetHealthAsync</qualifiedname>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" line="61" column="30" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" bodystart="61" bodyend="62"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Hardware-present client (probe true) whose health endpoint throws NotSupportedException — exercises the refresh swallow path (round-6 #4). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.ThrowingHealthClient</label>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient</label>
+        <link refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client"/>
+      </node>
+      <node id="2">
+        <label>ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.HealthStubHardwareClient</label>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.ThrowingHealthClient</label>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient</label>
+        <link refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client"/>
+      </node>
+      <node id="2">
+        <label>ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.HealthStubHardwareClient</label>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" line="59" column="12" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" bodystart="60" bodyend="63"/>
+    <listofallmembers>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1af0c8cdfbed89795666672c92fb765c62" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::ThrowingHealthClient</scope><name>ApplyConfigurationAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1a3cd9308a119766b67dd2dc6ef4db9ea5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::ThrowingHealthClient</scope><name>GetConfigurationAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1adfe9f0049a8740a17067990c43d2adcd" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::ThrowingHealthClient</scope><name>GetEncoderStatusAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_throwing_health_client_1a16276a3c4ded4716d8bdad0e86dc51f5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::ThrowingHealthClient</scope><name>GetHealthAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1a09159210e6688285f72e365c63759692" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::ThrowingHealthClient</scope><name>GetProgrammingStatusAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1a2a0025df22c553bf4912b57113bc3a3c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::ThrowingHealthClient</scope><name>GetRecentEventsAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1aa68186d5f48104ad9f8a7f876e7c9b0e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::ThrowingHealthClient</scope><name>GetStatusAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1a4dafafc1690ffdc1231fcb1787636e18" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::ThrowingHealthClient</scope><name>GetSystemStatsAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1aaa13daaff6f36e67164f27152a5afe83" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::ThrowingHealthClient</scope><name>GetTelemetryAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1ae7b7abaf2817e026b06a5dc8632d9588" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::ThrowingHealthClient</scope><name>Health</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1afc8a5171275773a84197a9d7279e6191" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::ThrowingHealthClient</scope><name>IdentifyComponentsAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1a7a8a25887147c6908d244e0e1aff3404" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::ThrowingHealthClient</scope><name>ProbeAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1a6bf816c996fd5272167b9856dfd37942" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::ThrowingHealthClient</scope><name>SetConfigurationAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client_1ad8f8e708d0eec5a2faaa23f2b1fb0a30" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::ThrowingHealthClient</scope><name>StartProgrammingAsync</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

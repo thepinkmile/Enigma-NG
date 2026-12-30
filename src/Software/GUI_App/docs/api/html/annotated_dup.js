@@ -31,7 +31,29 @@ var annotated_dup =
         [ "HardwareContracts", "namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts.html", [
           [ "HardwareSimulationProfiles", "class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles.html", "class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles" ]
         ] ],
+        [ "Integration", "namespace_the_pink_mile_1_1_enigmatic_1_1_integration.html", [
+          [ "Tests", "namespace_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests.html", [
+            [ "Features", "namespace_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features.html", [
+              [ "SolutionScaffoldSmokeTestFeature", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature.html", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature" ],
+              [ "Stand_InHardwareRESTAPIFeature", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature.html", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature" ]
+            ] ],
+            [ "Steps", "namespace_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps.html", [
+              [ "HardwareApiSteps", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps.html", null ],
+              [ "SmokeSteps", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_smoke_steps.html", null ]
+            ] ],
+            [ "HardwareApiSimulationTests", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests.html", null ]
+          ] ]
+        ] ],
         [ "Models", "namespace_the_pink_mile_1_1_enigmatic_1_1_models.html", [
+          [ "Tests", "namespace_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests.html", [
+            [ "AlphabetTests", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests.html", null ],
+            [ "HistoricalMachinesTests", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests.html", null ],
+            [ "RotorStageTests", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests.html", null ],
+            [ "SimulatorTests", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests.html", null ],
+            [ "SteppingEngineTests", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests.html", null ],
+            [ "VariantCatalogTests", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests.html", null ],
+            [ "WiringTests", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests.html", null ]
+          ] ],
           [ "Alpha26HistoricalVariant", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant.html", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_alpha26_historical_variant" ],
           [ "Base6464Variant", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant.html", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_base6464_variant" ],
           [ "ConfigurationCatalog", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog.html", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_configuration_catalog" ],
@@ -112,6 +134,29 @@ var annotated_dup =
           [ "Topics", "namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics.html", [
             [ "TopicsView", "class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view.html", null ],
             [ "TopicsViewModel", "class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model.html", "class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model" ]
+          ] ]
+        ] ],
+        [ "UI", "namespace_the_pink_mile_1_1_enigmatic_1_1_u_i.html", [
+          [ "Tests", "namespace_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests.html", [
+            [ "DashboardConfigurationTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests.html", null ],
+            [ "DashboardFidelityTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests.html", null ],
+            [ "DashboardHealthTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests.html", null ],
+            [ "DemoTelemetryCollection", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_demo_telemetry_collection.html", null ],
+            [ "EmbeddedImageTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_embedded_image_tests.html", null ],
+            [ "FlyoutStubHardwareClient", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client.html", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client" ],
+            [ "LabMachineTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests.html", null ],
+            [ "LiveModelUiTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_live_model_ui_tests.html", null ],
+            [ "MapClusteringTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests.html", null ],
+            [ "MapGlobeTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests.html", null ],
+            [ "MapProjectionTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests.html", null ],
+            [ "ProfilesLibraryTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_profiles_library_tests.html", null ],
+            [ "RailFlyoutTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests.html", null ],
+            [ "SmokeUiTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests.html", null ],
+            [ "StubHardwareClient", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client.html", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client" ],
+            [ "TimelineFidelityTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_fidelity_tests.html", null ],
+            [ "TimelineZoomTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_zoom_tests.html", null ],
+            [ "TopicsLibraryTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests.html", null ],
+            [ "UiTestBootstrap", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_ui_test_bootstrap.html", null ]
           ] ]
         ] ],
         [ "Visualization", "namespace_the_pink_mile_1_1_enigmatic_1_1_visualization.html", [

@@ -1,0 +1,178 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_configuration_stub_hardware_client" prot="private">ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::ConfigurationStubHardwareClient</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client" prot="private">ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::NoHardwareStubClient</innerclass>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a74fe0c09fbaac909a49777719594baaf" prot="private" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.ThreeRotorDefinition</definition>
+        <argsstring></argsstring>
+        <name>ThreeRotorDefinition</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.ThreeRotorDefinition</qualifiedname>
+        <initializer>                                          = &quot;&quot;&quot;
+{
+  &quot;id&quot;: &quot;enigma-i-dashboard-test&quot;,
+  &quot;name&quot;: &quot;Enigma I (dashboard test)&quot;,
+  &quot;stages&quot;: [
+    { &quot;kind&quot;: &quot;Keyboard&quot; },
+    { &quot;kind&quot;: &quot;Plugboard&quot;, &quot;plugboardPairs&quot;: [] },
+    { &quot;kind&quot;: &quot;Rotor&quot;, &quot;rotorWiringId&quot;: &quot;III&quot;, &quot;ringSetting&quot;: 0, &quot;position&quot;: 0 },
+    { &quot;kind&quot;: &quot;Rotor&quot;, &quot;rotorWiringId&quot;: &quot;II&quot;, &quot;ringSetting&quot;: 0, &quot;position&quot;: 0 },
+    { &quot;kind&quot;: &quot;Rotor&quot;, &quot;rotorWiringId&quot;: &quot;I&quot;, &quot;ringSetting&quot;: 0, &quot;position&quot;: 0 },
+    { &quot;kind&quot;: &quot;Reflector&quot;, &quot;reflectorWiringId&quot;: &quot;UKW-B&quot; },
+    { &quot;kind&quot;: &quot;Lampboard&quot; }
+  ]
+}
+&quot;&quot;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="64" column="26" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a14de47960b8d40f3d456e87a2d980d6e" prot="private" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.TwoPairDefinition</definition>
+        <argsstring></argsstring>
+        <name>TwoPairDefinition</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.TwoPairDefinition</qualifiedname>
+        <initializer>                                       = &quot;&quot;&quot;
+{
+  &quot;name&quot;: &quot;Custom (dashboard test)&quot;,
+  &quot;stages&quot;: [
+    { &quot;kind&quot;: &quot;Plugboard&quot;, &quot;plugboardPairs&quot;: [[0, 13], [1, 14]] }
+  ]
+}
+&quot;&quot;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="80" column="26" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="80" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a157b91b89e1a20b9c46c47781c75d142" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.Refresh_Populates_ActiveConfiguration_From_Stored_Definition</definition>
+        <argsstring>()</argsstring>
+        <name>Refresh_Populates_ActiveConfiguration_From_Stored_Definition</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.Refresh_Populates_ActiveConfiguration_From_Stored_Definition</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="90" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="90" bodyend="102"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1abe832f6a2d9487cbf68a3dfbffddedf5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.Refresh_Shows_Plugboard_Pair_Count</definition>
+        <argsstring>()</argsstring>
+        <name>Refresh_Shows_Plugboard_Pair_Count</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.Refresh_Shows_Plugboard_Pair_Count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="105" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="105" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a63bbeea79c2d6334e093f4a471bb9698" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.Refresh_Unreachable_Configuration_Shows_Unknown_Until_First_Snapshot</definition>
+        <argsstring>()</argsstring>
+        <name>Refresh_Unreachable_Configuration_Shows_Unknown_Until_First_Snapshot</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.Refresh_Unreachable_Configuration_Shows_Unknown_Until_First_Snapshot</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="116" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="116" bodyend="139"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a268d9db7f6e5bd6ef5f9d86601bfe8c6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.Refresh_No_Hardware_Educational_Mode_Shows_Configuration_Unknown</definition>
+        <argsstring>()</argsstring>
+        <name>Refresh_No_Hardware_Educational_Mode_Shows_Configuration_Unknown</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.Refresh_No_Hardware_Educational_Mode_Shows_Configuration_Unknown</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="142" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="142" bodyend="158"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a7e3212f3dab37cd8c8a4bb0c76ff9ccd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.Refresh_Keeps_Default_When_No_Configuration_Is_Stored</definition>
+        <argsstring>()</argsstring>
+        <name>Refresh_Keeps_Default_When_No_Configuration_Is_Stored</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.Refresh_Keeps_Default_When_No_Configuration_Is_Stored</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="161" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="161" bodyend="169"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1aa023a2f90ffef26d85ea6efec19abea3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.Refresh_Demo_Telemetry_Labels_ActiveConfiguration_As_Demo</definition>
+        <argsstring>()</argsstring>
+        <name>Refresh_Demo_Telemetry_Labels_ActiveConfiguration_As_Demo</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.Refresh_Demo_Telemetry_Labels_ActiveConfiguration_As_Demo</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="172" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="172" bodyend="191"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a424025eef3889a099bfddde5666a5783" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.DashboardView_Renders_ActiveConfiguration_Strip</definition>
+        <argsstring>()</argsstring>
+        <name>DashboardView_Renders_ActiveConfiguration_Strip</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.DashboardView_Renders_ActiveConfiguration_Strip</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="194" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="194" bodyend="223"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Dashboard active-configuration population: the dashboard refresh surfaces the stored machine configuration (as served by GET /api/configuration after an apply) as a human-readable summary, and keeps a sensible default when nothing is stored. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="16" column="7" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="17" bodyend="263"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a424025eef3889a099bfddde5666a5783" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests</scope><name>DashboardView_Renders_ActiveConfiguration_Strip</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1aa023a2f90ffef26d85ea6efec19abea3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests</scope><name>Refresh_Demo_Telemetry_Labels_ActiveConfiguration_As_Demo</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a7e3212f3dab37cd8c8a4bb0c76ff9ccd" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests</scope><name>Refresh_Keeps_Default_When_No_Configuration_Is_Stored</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a268d9db7f6e5bd6ef5f9d86601bfe8c6" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests</scope><name>Refresh_No_Hardware_Educational_Mode_Shows_Configuration_Unknown</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a157b91b89e1a20b9c46c47781c75d142" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests</scope><name>Refresh_Populates_ActiveConfiguration_From_Stored_Definition</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1abe832f6a2d9487cbf68a3dfbffddedf5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests</scope><name>Refresh_Shows_Plugboard_Pair_Count</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a63bbeea79c2d6334e093f4a471bb9698" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests</scope><name>Refresh_Unreachable_Configuration_Shows_Unknown_Until_First_Snapshot</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a74fe0c09fbaac909a49777719594baaf" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests</scope><name>ThreeRotorDefinition</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1a14de47960b8d40f3d456e87a2d980d6e" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests</scope><name>TwoPairDefinition</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

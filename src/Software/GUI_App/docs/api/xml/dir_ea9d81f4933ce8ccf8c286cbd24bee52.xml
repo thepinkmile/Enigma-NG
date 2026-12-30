@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="dir_ea9d81f4933ce8ccf8c286cbd24bee52" kind="dir">
     <compoundname>EnigmaNG.App/Slices/Hardware</compoundname>
     <innerfile refid="_demo_telemetry_8cs">DemoTelemetry.cs</innerfile>

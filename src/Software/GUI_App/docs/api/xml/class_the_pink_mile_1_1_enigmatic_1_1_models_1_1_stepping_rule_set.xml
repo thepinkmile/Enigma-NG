@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set" kind="class" language="C#" prot="public" sealed="yes">
     <compoundname>ThePinkMile::Enigmatic::Models::SteppingRuleSet</compoundname>
     <sectiondef kind="property">
@@ -55,7 +55,7 @@
     </sectiondef>
     <sectiondef kind="public-static-func">
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_1ae3c1ea500cf71038f90fca5cc435f994" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>SteppingRuleSet</type>
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set" kindref="compound">SteppingRuleSet</ref></type>
         <definition>static SteppingRuleSet ThePinkMile.Enigmatic.Models.SteppingRuleSet.HistoricalClassic</definition>
         <argsstring>(int rotorCount)</argsstring>
         <name>HistoricalClassic</name>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features" kind="namespace" language="C#">
+    <compoundname>ThePinkMile::Enigmatic::Integration::Tests::Features</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature" prot="public">ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature" prot="public">ThePinkMile::Enigmatic::Integration::Tests::Features::Stand_InHardwareRESTAPIFeature</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.Integration.Tests/Features/HardwareApi.feature.cs" line="14" column="1"/>
+  </compounddef>
+</doxygen>

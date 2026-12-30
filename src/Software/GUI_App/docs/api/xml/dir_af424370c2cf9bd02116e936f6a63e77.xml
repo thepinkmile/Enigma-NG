@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="dir_af424370c2cf9bd02116e936f6a63e77" kind="dir">
+    <compoundname>Tests/EnigmaNG.Integration.Tests</compoundname>
+    <innerdir refid="dir_47a02da59cb95cb396beadd1690e4a3b">Tests/EnigmaNG.Integration.Tests/Features</innerdir>
+    <innerdir refid="dir_f6a47452e8fa78367dfc17d90a0b35f6">Tests/EnigmaNG.Integration.Tests/Steps</innerdir>
+    <innerfile refid="_hardware_api_simulation_tests_8cs">HardwareApiSimulationTests.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.Integration.Tests/"/>
+  </compounddef>
+</doxygen>

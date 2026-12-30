@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="dir_15b7999fa1e21c24abafe3278b0ba4e8" kind="dir">
+    <compoundname>Tests/EnigmaNG.Models.Tests</compoundname>
+    <innerfile refid="_alphabet_tests_8cs">AlphabetTests.cs</innerfile>
+    <innerfile refid="_historical_machines_tests_8cs">HistoricalMachinesTests.cs</innerfile>
+    <innerfile refid="_rotor_stage_tests_8cs">RotorStageTests.cs</innerfile>
+    <innerfile refid="_simulator_tests_8cs">SimulatorTests.cs</innerfile>
+    <innerfile refid="_stepping_engine_tests_8cs">SteppingEngineTests.cs</innerfile>
+    <innerfile refid="_variant_catalog_tests_8cs">VariantCatalogTests.cs</innerfile>
+    <innerfile refid="_wiring_tests_8cs">WiringTests.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.Models.Tests/"/>
+  </compounddef>
+</doxygen>

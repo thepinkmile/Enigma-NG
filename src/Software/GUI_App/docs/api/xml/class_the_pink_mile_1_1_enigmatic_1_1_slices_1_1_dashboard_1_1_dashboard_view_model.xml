@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model" kind="class" language="C#" prot="public" sealed="yes">
     <compoundname>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</compoundname>
     <basecompoundref prot="public" virt="non-virtual">ObservableObject</basecompoundref>
@@ -298,7 +298,37 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="51" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="51" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="52" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a4fee98e49eb9d4be37c5a05a051a63fe" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.Dashboard.DashboardViewModel._healthSnapshotApplied</definition>
+        <argsstring></argsstring>
+        <name>_healthSnapshotApplied</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Dashboard.DashboardViewModel._healthSnapshotApplied</qualifiedname>
+        <briefdescription>
+<para>True once a hardware health snapshot has been applied; gates the endpoint-unavailable placeholder so a good reading is never overwritten (round-6 #3). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="56" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a58c2d68d46a0380211aa27d1f7d5db7b" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.Dashboard.DashboardViewModel._configSnapshotApplied</definition>
+        <argsstring></argsstring>
+        <name>_configSnapshotApplied</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Dashboard.DashboardViewModel._configSnapshotApplied</qualifiedname>
+        <briefdescription>
+<para>True once a configuration snapshot has been applied; gates the config endpoint-unavailable placeholder (same pattern as the health chip). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="60" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="60" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1abb600510857b63ac58d5e93af2fb9c5c" prot="private" static="no" mutable="no">
         <type>IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ab5860748dd9149535f836a0b7b34910a" kindref="member">HardwareFault</ref> &gt;</type>
@@ -313,7 +343,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="54" column="28" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="54" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="63" column="28" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="63" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a548ac340071cef5198003b1a1c156dd1" prot="private" static="no" mutable="no">
         <type>bool</type>
@@ -327,7 +357,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="56" column="19" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="56" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="65" column="19" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="65" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a8dc02df60688c4a2df7afb5221981faa" prot="private" static="no" mutable="no">
         <type>string</type>
@@ -342,7 +372,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="66" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="66" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="75" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="75" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1adf0bdf3b233d48bfd53ecb26f4d4c208" prot="private" static="no" mutable="no">
         <type>string</type>
@@ -357,7 +387,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="67" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="67" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="76" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="76" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a0a9e9bd45f0aced0cbe578ef8378aed0" prot="private" static="no" mutable="no">
         <type>string</type>
@@ -372,7 +402,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="68" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="68" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="77" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="77" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a5d7a100a817760ee8a32ab92a7f650a7" prot="private" static="no" mutable="no">
         <type>double</type>
@@ -386,7 +416,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="69" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="69" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="78" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="78" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a076e272e432d5ead929d513947f4126e" prot="private" static="no" mutable="no">
         <type>string</type>
@@ -401,7 +431,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="70" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="70" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="79" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="79" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a66f7bc2ab1bf7aa466f6c297937493e8" prot="private" static="no" mutable="no">
         <type>double</type>
@@ -415,7 +445,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="71" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="71" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="80" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="80" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1aefb80fa3d8556ff81cae097b79d1650d" prot="private" static="no" mutable="no">
         <type>string</type>
@@ -430,7 +460,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="72" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="72" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="81" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="81" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1abd0fcea0da205569cca4c15e2f8af847" prot="private" static="no" mutable="no">
         <type>string</type>
@@ -445,7 +475,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="73" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="73" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="82" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="82" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a1ec2b6b2ed75e71840b9d11a3e7aa0b4" prot="private" static="no" mutable="no">
         <type>string</type>
@@ -460,7 +490,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="74" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="74" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="83" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="83" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a78f3f1fb5eae513104f3133b2446e49e" prot="private" static="no" mutable="no">
         <type>double</type>
@@ -474,7 +504,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="77" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="77" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="86" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="86" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1adb6be3a6a8094927ca9486623368f494" prot="private" static="no" mutable="no">
         <type>double</type>
@@ -489,7 +519,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="78" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="78" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="87" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="87" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a3f28016bc86b725f1b72ad91023fbcda" prot="private" static="no" mutable="no">
         <type>double</type>
@@ -503,7 +533,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="79" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="79" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="88" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="88" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a4d5fbb1ae8eb1223c3b090874f3e2052" prot="private" static="no" mutable="no">
         <type>string</type>
@@ -518,7 +548,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="80" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="80" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="89" column="21" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="89" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a97b05f1f59029ec86f6b61fdc26fe6ea" prot="private" static="no" mutable="no">
         <type>IReadOnlyList&lt; double &gt;</type>
@@ -533,7 +563,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="83" column="28" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="83" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="92" column="28" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="92" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ab9b7e0f6ad6a9894037d7fe8edd61f19" prot="private" static="no" mutable="no">
         <type>IReadOnlyList&lt; double &gt;</type>
@@ -548,7 +578,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="84" column="28" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="84" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="93" column="28" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="93" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a6fdc8f0d975fd9de6e63240dac2764de" prot="private" static="no" mutable="no">
         <type>readonly List&lt; double &gt;</type>
@@ -563,7 +593,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="86" column="27" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="86" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="95" column="27" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="95" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a7696baad8cb7c921e2e5ff29358ae91c" prot="private" static="no" mutable="no">
         <type>readonly List&lt; double &gt;</type>
@@ -578,7 +608,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="87" column="27" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="87" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="96" column="27" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="96" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ab6c595e0b005567f73fee6b43d2aefd4" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.Slices.Dashboard.DashboardViewModel._refreshInFlight</definition>
+        <argsstring></argsstring>
+        <name>_refreshInFlight</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Dashboard.DashboardViewModel._refreshInFlight</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="158" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="158" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1acf3b73fd968dce1958e809741e1d4417" prot="private" static="no" mutable="no">
         <type>int</type>
@@ -592,7 +636,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" line="103" column="17" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" bodystart="103" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" line="123" column="17" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" bodystart="123" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ac7e5f63ddeb7cfd19f1537a58609b7d7" prot="private" static="no" mutable="no">
         <type>readonly string[]</type>
@@ -617,7 +661,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" line="148" column="29" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" bodystart="148" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" line="168" column="29" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" bodystart="168" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="property">
@@ -649,7 +693,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="59" column="17" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="59" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="68" column="17" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="68" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ad949759ae451a8e21c3178a4c922fbd7" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>bool</type>
@@ -664,7 +708,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="63" column="17" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="63" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="72" column="17" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="72" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1aced081de46ee4e68edcaec0427581b1d" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>ObservableCollection&lt; string &gt;</type>
@@ -685,7 +729,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="92" column="33" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="92" bodyend="97"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="101" column="33" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="101" bodyend="106"/>
       </memberdef>
       <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a8465dc403a3bab3e16e6f5e80daf7376" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>ObservableCollection&lt; string &gt;</type>
@@ -700,7 +744,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="101" column="33" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="101" bodyend="101"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="110" column="33" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="110" bodyend="110"/>
       </memberdef>
       <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ad2c737e1daa89f47df06ea155de6e847" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
         <type>ObservableCollection&lt; string &gt;</type>
@@ -715,7 +759,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="102" column="33" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="102" bodyend="102"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="111" column="33" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="111" bodyend="111"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-attrib">
@@ -732,7 +776,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="88" column="23" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="88" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="97" column="23" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="97" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1aae02fbbed6f727dda3dc654fafafb66b" prot="private" static="yes" mutable="no">
         <type>const double</type>
@@ -747,7 +791,36 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="89" column="26" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="89" bodyend="-1"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="98" column="26" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="98" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ad2c5e8d81a4286eb4bcc67be3d238027" prot="private" static="yes" mutable="no">
+        <type>const string</type>
+        <definition>const string ThePinkMile.Enigmatic.Slices.Dashboard.DashboardViewModel.DemoConfigurationJson</definition>
+        <argsstring></argsstring>
+        <name>DemoConfigurationJson</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Dashboard.DashboardViewModel.DemoConfigurationJson</qualifiedname>
+        <initializer>                                           = &quot;&quot;&quot;
+{
+  &quot;name&quot;: &quot;Enigma I — Wehrmacht&quot;,
+  &quot;stages&quot;: [
+    { &quot;kind&quot;: &quot;Keyboard&quot; },
+    { &quot;kind&quot;: &quot;Plugboard&quot;, &quot;plugboardPairs&quot;: [[0, 16], [1, 17], [2, 18], [3, 19], [4, 20], [5, 21], [6, 22], [7, 23], [8, 24], [9, 25]] },
+    { &quot;kind&quot;: &quot;Rotor&quot;, &quot;rotorWiringId&quot;: &quot;III&quot;, &quot;ringSetting&quot;: 0, &quot;position&quot;: 0 },
+    { &quot;kind&quot;: &quot;Rotor&quot;, &quot;rotorWiringId&quot;: &quot;II&quot;, &quot;ringSetting&quot;: 0, &quot;position&quot;: 0 },
+    { &quot;kind&quot;: &quot;Rotor&quot;, &quot;rotorWiringId&quot;: &quot;I&quot;, &quot;ringSetting&quot;: 0, &quot;position&quot;: 0 },
+    { &quot;kind&quot;: &quot;Reflector&quot;, &quot;reflectorWiringId&quot;: &quot;UKW-B&quot; },
+    { &quot;kind&quot;: &quot;Lampboard&quot; }
+  ]
+}
+&quot;&quot;&quot;</initializer>
+        <briefdescription>
+<para>Canned demo machine definition (Enigma I, Wehrmacht-style): the dashboard&apos;s representative &quot;active configuration&quot; in demo mode, mirroring the synthetic health preview and the stand-in&apos;s failure-profile configuration names. Not a real stored configuration — nothing is applied to any device in demo mode. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" line="81" column="26" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" bodystart="81" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -772,7 +845,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="104" column="12" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="104" bodyend="110"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="113" column="12" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="113" bodyend="119"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a3acdac50845f0b5a93efbad1e4d0a715" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>async Task</type>
@@ -786,13 +859,13 @@
           <defval>default</defval>
         </param>
         <briefdescription>
-<para>Pulls status + telemetry + system stats once; safe to call repeatedly on a timer. </para>
+<para>Pulls status + telemetry + system stats once; safe to call repeatedly on a timer. A tick is skipped while a previous refresh is still in flight, so a slow endpoint can&apos;t overlap polls and pile up requests. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="129" column="23" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="129" bodyend="317"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="140" column="23" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="140" bodyend="156"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a59afd8a1871e028491132c0a92d78570" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -807,7 +880,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" line="107" column="17" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" bodystart="107" bodyend="116"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" line="127" column="17" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" bodystart="127" bodyend="136"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -823,7 +896,41 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="112" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="112" bodyend="126"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="121" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="121" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a941b2230653c0a33678dde39ea9417c8" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async Task</type>
+        <definition>async Task ThePinkMile.Enigmatic.Slices.Dashboard.DashboardViewModel.RefreshCoreAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>RefreshCoreAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Dashboard.DashboardViewModel.RefreshCoreAsync</qualifiedname>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="160" column="24" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="160" bodyend="362"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a8057168056e01955853f4d44def0d31a" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Dashboard.DashboardViewModel.MarkHealthUnavailable</definition>
+        <argsstring>()</argsstring>
+        <name>MarkHealthUnavailable</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Dashboard.DashboardViewModel.MarkHealthUnavailable</qualifiedname>
+        <briefdescription>
+<para><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware" kindref="compound">Hardware</ref> mode, health endpoint unreachable (null snapshot or throw): while no snapshot has landed, replace the educational-mode placeholder with an honest endpoint-unavailable state (round-6 #3); once a snapshot has been applied, keep the last-known chip. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="368" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="368" bodyend="374"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1af8165b189d85d28ab2d8c7a18cb1d875" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -842,7 +949,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="322" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="322" bodyend="332"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="379" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="379" bodyend="389"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a6c8e43e7f07cabea115a667bab40d994" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Slices.Dashboard.DashboardViewModel.MarkConfigUnavailable</definition>
+        <argsstring>()</argsstring>
+        <name>MarkConfigUnavailable</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Slices.Dashboard.DashboardViewModel.MarkConfigUnavailable</qualifiedname>
+        <briefdescription>
+<para><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware" kindref="compound">Hardware</ref> mode, configuration endpoint unreachable (throw): while no snapshot has landed, replace the default placeholder with an honest endpoint-unavailable state (mirrors MarkHealthUnavailable); once a snapshot has been applied, keep the last-known value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="395" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="395" bodyend="401"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a8c4c9bfd02bcfb064fce4ff0b608fb59" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -865,7 +987,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="375" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="375" bodyend="391"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="487" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="487" bodyend="503"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1add208d004757d915226df4c845f7a466" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -880,7 +1002,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" line="17" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" bodystart="17" bodyend="74"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" line="17" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" bodystart="17" bodyend="75"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ae78bf8bd8a4d15f0be62fd4b063fda68" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -895,7 +1017,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" line="120" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" bodystart="120" bodyend="134"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" line="140" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" bodystart="140" bodyend="154"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a4fc59245f2aca060024203d67999fe39" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -910,7 +1032,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" line="138" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" bodystart="138" bodyend="146"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" line="158" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" bodystart="158" bodyend="166"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a151cd331d12846fcf6dc672a36251f92" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -925,7 +1047,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" line="162" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" bodystart="162" bodyend="171"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" line="182" column="18" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" bodystart="182" bodyend="191"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="package-static-func">
@@ -940,13 +1062,13 @@
           <declname>definitionJson</declname>
         </param>
         <briefdescription>
-<para>Human-readable summary of the stored machine-definition JSON: name plus rotor count (e.g. &quot;Enigma I — 3 rotors&quot;); null/blank when no configuration is stored. </para>
+<para>Human-readable summary of the stored machine-definition JSON: the configuration name plus the key settings the payload carries — rotor base order, reflector wiring and plugboard state (e.g. &quot;Enigma I — 3 rotor(s) (III II I) · UKW-B · plugboard 10&quot;); &quot;No active configuration&quot; when nothing is stored. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="338" column="28" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="338" bodyend="371"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="409" column="28" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="409" bodyend="483"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
@@ -971,7 +1093,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" line="79" column="20"/>
+        <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.Demo.cs" line="99" column="20"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1002,10 +1124,11 @@
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="14" column="14" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="15" bodyend="392"/>
+    <location file="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" line="14" column="14" bodyfile="EnigmaNG.App/Slices/Dashboard/DashboardViewModel.cs" bodystart="15" bodyend="504"/>
     <listofallmembers>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a1ec2b6b2ed75e71840b9d11a3e7aa0b4" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_activeConfiguration</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ab3704edae61862b1bb678399c5573116" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_batteryStateText</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a58c2d68d46a0380211aa27d1f7d5db7b" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_configSnapshotApplied</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a460f5ef8b65e011dc3af51f7f5aeefff" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_connection</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a26ca142f933f21b6ba5e95ab0379e36d" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_cpldState</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a97b05f1f59029ec86f6b61fdc26fe6ea" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_cpuHistory</name></member>
@@ -1024,6 +1147,7 @@
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1abb600510857b63ac58d5e93af2fb9c5c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_hardwareFaults</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1af8444c62983b54e8a22e2d09a66b28e8" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_hardwareHealthChip</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a0d49d4d17fe519a62af75e9ff6b172e3" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_hasHardware</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a4fee98e49eb9d4be37c5a05a051a63fe" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_healthSnapshotApplied</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a548ac340071cef5198003b1a1c156dd1" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_isHardwareDegraded</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ac99c25c6a65312648cd9a0c104fa0b17" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_isThermalWarm</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a14b949edfb26acad61a7e967a65de72c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_jtagDeviceText</name></member>
@@ -1038,6 +1162,7 @@
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a66f7bc2ab1bf7aa466f6c297937493e8" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_ramUsagePercent</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1abd0fcea0da205569cca4c15e2f8af847" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_ramUsagePercentText</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1aefb80fa3d8556ff81cae097b79d1650d" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_ramUsageText</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ab6c595e0b005567f73fee6b43d2aefd4" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_refreshInFlight</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a0e08790e18adf812280983e29bbd3e18" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_rotorStackDetail</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1add2fa32bcbc22535f2850fbe5b43f723" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_rotorStackPower</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1adb6be3a6a8094927ca9486623368f494" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>_rotorStackPowerMax</name></member>
@@ -1053,14 +1178,18 @@
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1af8165b189d85d28ab2d8c7a18cb1d875" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>ApplyHealth</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a59afd8a1871e028491132c0a92d78570" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>CycleDemoHealthPreview</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a0f24af27781bbf7d6b9bc0ddb7c2e641" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>DashboardViewModel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ad2c5e8d81a4286eb4bcc67be3d238027" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>DemoConfigurationJson</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a95ee77b4e9334bce5097c252ed127caa" prot="package" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>DescribeActiveConfiguration</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a9841ccb075ec08970ecc697d496653df" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>HasHardwareFaults</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ad949759ae451a8e21c3178a4c922fbd7" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>IsDemoHealthPreviewAvailable</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a6c8e43e7f07cabea115a667bab40d994" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>MarkConfigUnavailable</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a8057168056e01955853f4d44def0d31a" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>MarkHealthUnavailable</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a898ea990c2919da7632c4ef190d42cc1" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>PollMs</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1aae02fbbed6f727dda3dc654fafafb66b" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>PowerModuleFullScaleAmps</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ad39ec08d0822c1e1bed446f0b01a7f1f" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>readonly</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1ab3f11be7977a556b2d7e05a2ef9e99f7" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>RebuildActivityColumns</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a3acdac50845f0b5a93efbad1e4d0a715" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>RefreshAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a941b2230653c0a33678dde39ea9417c8" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>RefreshCoreAsync</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a151cd331d12846fcf6dc672a36251f92" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>SynthesiseDemoActivity</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1a4fc59245f2aca060024203d67999fe39" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>SynthesiseDemoEncoder</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_dashboard_view_model_1add208d004757d915226df4c845f7a466" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Slices::Dashboard::DashboardViewModel</scope><name>SynthesiseDemoTelemetry</name></member>

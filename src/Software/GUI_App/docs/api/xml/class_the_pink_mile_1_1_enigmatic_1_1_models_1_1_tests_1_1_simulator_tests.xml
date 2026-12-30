@@ -1,0 +1,344 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</compoundname>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1afc43a75f784d7ade4f4fe0f5add1bdf8" prot="private" static="yes" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
+        <definition>readonly Wiring ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.RotorI</definition>
+        <argsstring></argsstring>
+        <name>RotorI</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.RotorI</qualifiedname>
+        <initializer>= <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1aef24bf33be34aca5779b82c6c2430011" kindref="member">Wiring.FromCharacterMap</ref>(&quot;EKMFLGDQVZNTOWYHXUSPAIBRCJ&quot;, <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ad193dd2be8a9ec72458b0a79765a50e2" kindref="member">MachineAlphabet.Alpha26</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" line="9" column="36" bodyfile="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a98b433a349e6328015b5a96373c0dde8" prot="private" static="yes" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
+        <definition>readonly Wiring ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.RotorII</definition>
+        <argsstring></argsstring>
+        <name>RotorII</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.RotorII</qualifiedname>
+        <initializer>= <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1aef24bf33be34aca5779b82c6c2430011" kindref="member">Wiring.FromCharacterMap</ref>(&quot;AJDKSIRUXBLHWTMCQGZNPYFVOE&quot;, <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ad193dd2be8a9ec72458b0a79765a50e2" kindref="member">MachineAlphabet.Alpha26</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" line="10" column="36" bodyfile="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1aa32c56dd624b965f9a7083f0f98d2cf2" prot="private" static="yes" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
+        <definition>readonly Wiring ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.RotorIII</definition>
+        <argsstring></argsstring>
+        <name>RotorIII</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.RotorIII</qualifiedname>
+        <initializer>= <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1aef24bf33be34aca5779b82c6c2430011" kindref="member">Wiring.FromCharacterMap</ref>(&quot;BDFHJLCPRTXVZNYEIWGAKMUSQO&quot;, <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ad193dd2be8a9ec72458b0a79765a50e2" kindref="member">MachineAlphabet.Alpha26</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" line="11" column="36" bodyfile="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a3522cd3a35723425c73763c9dcb3f2f3" prot="private" static="yes" mutable="no">
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
+        <definition>readonly Wiring ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Ukwb</definition>
+        <argsstring></argsstring>
+        <name>Ukwb</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Ukwb</qualifiedname>
+        <initializer>= <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1aef24bf33be34aca5779b82c6c2430011" kindref="member">Wiring.FromCharacterMap</ref>(&quot;YRUHQSLDPXNGOKMIEBFZCWVJAT&quot;, <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ad193dd2be8a9ec72458b0a79765a50e2" kindref="member">MachineAlphabet.Alpha26</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" line="12" column="36" bodyfile="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a99fb90875642598b0bdc8fcd5242d5bc" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator" kindref="compound">MachineSimulator</ref></type>
+        <definition>static MachineSimulator ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.EnigmaI</definition>
+        <argsstring>(Wiring fast, Wiring middle, Wiring slow, int fastPos, int midPos, int slowPos, int fastRing, int midRing, int slowRing, Wiring? reflector=null,(int, int)[]? plugPairs=null, bool plugboardAfterReflector=false, int fastTurn=21, int midTurn=4, int slowTurn=16, Wiring? plugboardWiring=null)</argsstring>
+        <name>EnigmaI</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.EnigmaI</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
+          <declname>fast</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
+          <declname>middle</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
+          <declname>slow</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>fastPos</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>midPos</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>slowPos</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>fastRing</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>midRing</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>slowRing</declname>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref>?</type>
+          <declname>reflector</declname>
+          <defval>null</defval>
+        </param>
+        <param>
+          <type>(int, int)?[]</type>
+          <declname>plugPairs</declname>
+          <defval>null</defval>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>plugboardAfterReflector</declname>
+          <defval>false</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>fastTurn</declname>
+          <defval>21</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>midTurn</declname>
+          <defval>4</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>slowTurn</declname>
+          <defval>16</defval>
+        </param>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref>?</type>
+          <declname>plugboardWiring</declname>
+          <defval>null</defval>
+        </param>
+        <briefdescription>
+<para>Builds a classic Enigma pipeline. Signal order from the keyboard: [Keyboard, Plugboard, fast rotor, ..., slow rotor, Reflector, Lampboard]. positions/rings are given left-to-right (slow-to-fast) like the historical notation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" line="19" column="37" bodyfile="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" bodystart="19" bodyend="42"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a99856b29ef61ad90018602e9a10033af" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_simulator" kindref="compound">MachineSimulator</ref></type>
+        <definition>static MachineSimulator ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.DefaultEnigmaI</definition>
+        <argsstring>()</argsstring>
+        <name>DefaultEnigmaI</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.DefaultEnigmaI</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" line="44" column="37" bodyfile="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" bodystart="44" bodyend="45"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1ac4253c82b44774ec0931d1807d7fa464" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Golden_Vectors_Match_The_Reference_Oracle</definition>
+        <argsstring>(string input, string expected)</argsstring>
+        <name>Golden_Vectors_Match_The_Reference_Oracle</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Golden_Vectors_Match_The_Reference_Oracle</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>input</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>expected</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" line="50" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" bodystart="50" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1ae469953f61fc7c7e8e8c73eb2b6683a0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Plugboard_Round_Trips_And_Stays_Symmetric</definition>
+        <argsstring>()</argsstring>
+        <name>Plugboard_Round_Trips_And_Stays_Symmetric</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Plugboard_Round_Trips_And_Stays_Symmetric</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" line="56" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" bodystart="56" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1afeb83a209671dffe0b6c1bb7a88995bf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.OneWay_Plugboard_Is_Accepted_And_TwoInverse_Passes_Are_Reciprocal</definition>
+        <argsstring>()</argsstring>
+        <name>OneWay_Plugboard_Is_Accepted_And_TwoInverse_Passes_Are_Reciprocal</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.OneWay_Plugboard_Is_Accepted_And_TwoInverse_Passes_Are_Reciprocal</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" line="79" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" bodystart="79" bodyend="107"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a2eaba7f6ca112f20a97543694263f313" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Different_Rotor_Order_Changes_Output_As_Expected</definition>
+        <argsstring>()</argsstring>
+        <name>Different_Rotor_Order_Changes_Output_As_Expected</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Different_Rotor_Order_Changes_Output_As_Expected</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" line="110" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" bodystart="110" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a05546d738fb72c4f344861c7d6ed637f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Ring_And_Position_Settings_Match_The_Oracle</definition>
+        <argsstring>()</argsstring>
+        <name>Ring_And_Position_Settings_Match_The_Oracle</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Ring_And_Position_Settings_Match_The_Oracle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" line="120" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" bodystart="120" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1ab41c671a09d6089911c8a042f2c9fe83" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Encode_Then_Decode_Round_Trips_With_Position_Reset</definition>
+        <argsstring>()</argsstring>
+        <name>Encode_Then_Decode_Round_Trips_With_Position_Reset</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Encode_Then_Decode_Round_Trips_With_Position_Reset</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" line="130" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" bodystart="130" bodyend="137"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a050f43daa52e7eeae886ed58e64685bc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Middle_Rotor_Anomaly_Shows_In_Live_Positions</definition>
+        <argsstring>()</argsstring>
+        <name>Middle_Rotor_Anomaly_Shows_In_Live_Positions</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Middle_Rotor_Anomaly_Shows_In_Live_Positions</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" line="140" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" bodystart="140" bodyend="159"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1af8dc11cf625f9a3bcc76852cbcf2fc3c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Trace_Records_Forward_And_Return_Hops</definition>
+        <argsstring>()</argsstring>
+        <name>Trace_Records_Forward_And_Return_Hops</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Trace_Records_Forward_And_Return_Hops</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" line="162" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" bodystart="162" bodyend="173"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1aca9fd385eff00cdc149f633d1a962e3b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Plugboard_After_Reflector_Is_Traversed_On_The_Return_Path</definition>
+        <argsstring>()</argsstring>
+        <name>Plugboard_After_Reflector_Is_Traversed_On_The_Return_Path</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Plugboard_After_Reflector_Is_Traversed_On_The_Return_Path</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" line="176" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" bodystart="176" bodyend="194"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1aec7782f0850f246e9be6a95a1e07987a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Unknown_Character_Is_Rejected</definition>
+        <argsstring>()</argsstring>
+        <name>Unknown_Character_Is_Rejected</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SimulatorTests.Unknown_Character_Is_Rejected</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" line="197" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" bodystart="197" bodyend="201"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Enigma I replica tests. Golden vectors were verified against the CodeBreakers reference implementation (oracle run 2026-12-22, see TASK_LOG) before being embedded. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" line="7" column="7" bodyfile="Tests/EnigmaNG.Models.Tests/SimulatorTests.cs" bodystart="8" bodyend="202"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a99856b29ef61ad90018602e9a10033af" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</scope><name>DefaultEnigmaI</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a2eaba7f6ca112f20a97543694263f313" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</scope><name>Different_Rotor_Order_Changes_Output_As_Expected</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1ab41c671a09d6089911c8a042f2c9fe83" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</scope><name>Encode_Then_Decode_Round_Trips_With_Position_Reset</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a99fb90875642598b0bdc8fcd5242d5bc" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</scope><name>EnigmaI</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1ac4253c82b44774ec0931d1807d7fa464" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</scope><name>Golden_Vectors_Match_The_Reference_Oracle</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a050f43daa52e7eeae886ed58e64685bc" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</scope><name>Middle_Rotor_Anomaly_Shows_In_Live_Positions</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1afeb83a209671dffe0b6c1bb7a88995bf" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</scope><name>OneWay_Plugboard_Is_Accepted_And_TwoInverse_Passes_Are_Reciprocal</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1aca9fd385eff00cdc149f633d1a962e3b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</scope><name>Plugboard_After_Reflector_Is_Traversed_On_The_Return_Path</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1ae469953f61fc7c7e8e8c73eb2b6683a0" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</scope><name>Plugboard_Round_Trips_And_Stays_Symmetric</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a05546d738fb72c4f344861c7d6ed637f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</scope><name>Ring_And_Position_Settings_Match_The_Oracle</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1afc43a75f784d7ade4f4fe0f5add1bdf8" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</scope><name>RotorI</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a98b433a349e6328015b5a96373c0dde8" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</scope><name>RotorII</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1aa32c56dd624b965f9a7083f0f98d2cf2" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</scope><name>RotorIII</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1af8dc11cf625f9a3bcc76852cbcf2fc3c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</scope><name>Trace_Records_Forward_And_Return_Hops</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1a3522cd3a35723425c73763c9dcb3f2f3" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</scope><name>Ukwb</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests_1aec7782f0850f246e9be6a95a1e07987a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</scope><name>Unknown_Character_Is_Rejected</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

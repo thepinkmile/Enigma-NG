@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Models::Tests::AlphabetTests</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests_1a2640e4a9eb6cd471d847057eed81d95d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.AlphabetTests.BuiltIn_Alphabets_Have_Expected_Sizes</definition>
+        <argsstring>()</argsstring>
+        <name>BuiltIn_Alphabets_Have_Expected_Sizes</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.AlphabetTests.BuiltIn_Alphabets_Have_Expected_Sizes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/AlphabetTests.cs" line="6" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/AlphabetTests.cs" bodystart="6" bodyend="11"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests_1a7b455fa50fa7b163bc5561af550a8bdd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.AlphabetTests.IndexOf_Is_Case_Insensitive</definition>
+        <argsstring>(char value, int expected)</argsstring>
+        <name>IndexOf_Is_Case_Insensitive</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.AlphabetTests.IndexOf_Is_Case_Insensitive</qualifiedname>
+        <param>
+          <type>char</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>expected</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/AlphabetTests.cs" line="19" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/AlphabetTests.cs" bodystart="19" bodyend="22"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests_1aefe221a840aade9ae12286b4154af8d2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.AlphabetTests.IndexOf_Returns_MinusOne_For_Absent_Character</definition>
+        <argsstring>()</argsstring>
+        <name>IndexOf_Returns_MinusOne_For_Absent_Character</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.AlphabetTests.IndexOf_Returns_MinusOne_For_Absent_Character</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/AlphabetTests.cs" line="25" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/AlphabetTests.cs" bodystart="25" bodyend="28"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests_1a5b33fd274b8874a865df38e979cc48ed" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.AlphabetTests.Constructor_Rejects_Duplicate_Characters</definition>
+        <argsstring>()</argsstring>
+        <name>Constructor_Rejects_Duplicate_Characters</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.AlphabetTests.Constructor_Rejects_Duplicate_Characters</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/AlphabetTests.cs" line="31" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/AlphabetTests.cs" bodystart="31" bodyend="34"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests_1acdfcc1679bfe9ff778f9a7428fd1bcfc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.AlphabetTests.At_Rejects_Out_Of_Range</definition>
+        <argsstring>()</argsstring>
+        <name>At_Rejects_Out_Of_Range</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.AlphabetTests.At_Rejects_Out_Of_Range</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/AlphabetTests.cs" line="37" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/AlphabetTests.cs" bodystart="37" bodyend="41"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.Models.Tests/AlphabetTests.cs" line="3" column="7" bodyfile="Tests/EnigmaNG.Models.Tests/AlphabetTests.cs" bodystart="4" bodyend="42"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests_1acdfcc1679bfe9ff778f9a7428fd1bcfc" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::AlphabetTests</scope><name>At_Rejects_Out_Of_Range</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests_1a2640e4a9eb6cd471d847057eed81d95d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::AlphabetTests</scope><name>BuiltIn_Alphabets_Have_Expected_Sizes</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests_1a5b33fd274b8874a865df38e979cc48ed" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::AlphabetTests</scope><name>Constructor_Rejects_Duplicate_Characters</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests_1a7b455fa50fa7b163bc5561af550a8bdd" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::AlphabetTests</scope><name>IndexOf_Is_Case_Insensitive</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests_1aefe221a840aade9ae12286b4154af8d2" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::AlphabetTests</scope><name>IndexOf_Returns_MinusOne_For_Absent_Character</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::DashboardFidelityTests</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_fidelity_stub_client" prot="private">ThePinkMile::Enigmatic::UI::Tests::DashboardFidelityTests::FidelityStubClient</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1_1_no_hardware_client" prot="private">ThePinkMile::Enigmatic::UI::Tests::DashboardFidelityTests::NoHardwareClient</innerclass>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1aa2209addec4f4dbc31b94a9141cf4104" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ae79c91370bbf0c3fc2d3b79cec06b709" kindref="member">TelemetryReading</ref></type>
+        <definition>static TelemetryReading ThePinkMile.Enigmatic.UI.Tests.DashboardFidelityTests.Reading</definition>
+        <argsstring>(string sensorId, string rail, double volts, double amps)</argsstring>
+        <name>Reading</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardFidelityTests.Reading</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>sensorId</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>rail</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>volts</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>amps</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" line="66" column="37" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" bodystart="66" bodyend="67"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1ac97b774976547e6c5e0c80b61e5c2d75" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a934fbdf533557f55b400ddc56494e2b5" kindref="member">HardwareComponentInfo</ref></type>
+        <definition>static HardwareComponentInfo ThePinkMile.Enigmatic.UI.Tests.DashboardFidelityTests.Component</definition>
+        <argsstring>(bool present)</argsstring>
+        <name>Component</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardFidelityTests.Component</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>present</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" line="69" column="42" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" bodystart="69" bodyend="70"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1aee2117d57e66821d63d8f5d47a8c6715" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardFidelityTests.Poe_Readout_Is_Dynamic_From_Telemetry_With_Honest_Fallback</definition>
+        <argsstring>()</argsstring>
+        <name>Poe_Readout_Is_Dynamic_From_Telemetry_With_Honest_Fallback</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardFidelityTests.Poe_Readout_Is_Dynamic_From_Telemetry_With_Honest_Fallback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" line="73" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" bodystart="73" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1af88996156bb6b355574f866d2a5fb21d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardFidelityTests.Jtag_Rows_Show_Identified_Component_Count_Or_Placeholder</definition>
+        <argsstring>()</argsstring>
+        <name>Jtag_Rows_Show_Identified_Component_Count_Or_Placeholder</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardFidelityTests.Jtag_Rows_Show_Identified_Component_Count_Or_Placeholder</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" line="90" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" bodystart="90" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1a39311a298ce22ffc7ac44fdcff0c256f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardFidelityTests.Thermal_Monitor_Chip_Flips_Warm_At_The_Threshold</definition>
+        <argsstring>()</argsstring>
+        <name>Thermal_Monitor_Chip_Flips_Warm_At_The_Threshold</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardFidelityTests.Thermal_Monitor_Chip_Flips_Warm_At_The_Threshold</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" line="109" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" bodystart="109" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1af2b43761b20832aab1fb4a0af9271afa" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardFidelityTests.Recent_Activity_Splits_Across_Two_Columns_And_Resplits</definition>
+        <argsstring>()</argsstring>
+        <name>Recent_Activity_Splits_Across_Two_Columns_And_Resplits</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardFidelityTests.Recent_Activity_Splits_Across_Two_Columns_And_Resplits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" line="131" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" bodystart="131" bodyend="147"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1a171449e7d78d7f23aeee693db1af9aff" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardFidelityTests.Demo_Mode_Labels_Poe_Jtag_And_Thermal_Chip</definition>
+        <argsstring>()</argsstring>
+        <name>Demo_Mode_Labels_Poe_Jtag_And_Thermal_Chip</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardFidelityTests.Demo_Mode_Labels_Poe_Jtag_And_Thermal_Chip</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" line="150" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" bodystart="150" bodyend="167"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1a7f9527ce0bb3bf5de62c644dd684f61c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardFidelityTests.DashboardView_Renders_Thermal_Monitor_Title_And_Jtag_Rows</definition>
+        <argsstring>()</argsstring>
+        <name>DashboardView_Renders_Thermal_Monitor_Title_And_Jtag_Rows</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardFidelityTests.DashboardView_Renders_Thermal_Monitor_Title_And_Jtag_Rows</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" line="170" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" bodystart="170" bodyend="196"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Wireframe-01 dashboard fidelity (WIREFRAME_FIDELITY_AUDIT GAP #5): dynamic PoE+ readout, JTAG device-count/scan rows, the Thermal Monitor status chip and the two-column Recent Activity split. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" line="17" column="7" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardFidelityTests.cs" bodystart="18" bodyend="238"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1ac97b774976547e6c5e0c80b61e5c2d75" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardFidelityTests</scope><name>Component</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1a7f9527ce0bb3bf5de62c644dd684f61c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardFidelityTests</scope><name>DashboardView_Renders_Thermal_Monitor_Title_And_Jtag_Rows</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1a171449e7d78d7f23aeee693db1af9aff" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardFidelityTests</scope><name>Demo_Mode_Labels_Poe_Jtag_And_Thermal_Chip</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1af88996156bb6b355574f866d2a5fb21d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardFidelityTests</scope><name>Jtag_Rows_Show_Identified_Component_Count_Or_Placeholder</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1aee2117d57e66821d63d8f5d47a8c6715" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardFidelityTests</scope><name>Poe_Readout_Is_Dynamic_From_Telemetry_With_Honest_Fallback</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1aa2209addec4f4dbc31b94a9141cf4104" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardFidelityTests</scope><name>Reading</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1af2b43761b20832aab1fb4a0af9271afa" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardFidelityTests</scope><name>Recent_Activity_Splits_Across_Two_Columns_And_Resplits</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests_1a39311a298ce22ffc7ac44fdcff0c256f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardFidelityTests</scope><name>Thermal_Monitor_Chip_Flips_Warm_At_The_Threshold</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="dir_00861839b9ee3c55a710596eb0d641a4" kind="dir">
+    <compoundname>EnigmaNG.Desktop</compoundname>
+    <innerfile refid="_enigma_n_g_8_desktop_2_program_8cs">Program.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="EnigmaNG.Desktop/"/>
+  </compounddef>
+</doxygen>

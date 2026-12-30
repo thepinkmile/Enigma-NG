@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="dir_f6a47452e8fa78367dfc17d90a0b35f6" kind="dir">
+    <compoundname>Tests/EnigmaNG.Integration.Tests/Steps</compoundname>
+    <innerfile refid="_hardware_api_steps_8cs">HardwareApiSteps.cs</innerfile>
+    <innerfile refid="_smoke_steps_8cs">SmokeSteps.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.Integration.Tests/Steps/"/>
+  </compounddef>
+</doxygen>

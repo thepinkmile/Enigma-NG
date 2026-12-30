@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_health_stub_hardware_client" prot="private">ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::HealthStubHardwareClient</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_throwing_health_client" prot="private">ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::ThrowingHealthClient</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1_1_no_hardware_health_stub_client" prot="private">ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests::NoHardwareHealthStubClient</innerclass>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a8e35c547d91607076af5734ce33ba142" prot="private" static="yes" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ab5860748dd9149535f836a0b7b34910a" kindref="member">HardwareFault</ref></type>
+        <definition>HardwareFault ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.MissingRotorFault</definition>
+        <argsstring></argsstring>
+        <name>MissingRotorFault</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.MissingRotorFault</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" line="103" column="34" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" bodystart="103" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a0ff8c03191b66da5fc3353266dd32abc" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ae03658f84462ebecae3504c115e6d37f" kindref="member">HardwareHealth</ref></type>
+        <definition>static HardwareHealth ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.HealthOf</definition>
+        <argsstring>(bool isHealthy, params HardwareFault[] faults)</argsstring>
+        <name>HealthOf</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.HealthOf</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>isHealthy</declname>
+        </param>
+        <param>
+          <type>params <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ab5860748dd9149535f836a0b7b34910a" kindref="member">HardwareFault</ref>[]</type>
+          <declname>faults</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" line="98" column="35" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" bodystart="98" bodyend="101"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1add4a64312526b0b7684fa3f12c127dea" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.Refresh_Healthy_Snapshot_Sets_Healthy_Chip_And_Clears_Faults</definition>
+        <argsstring>()</argsstring>
+        <name>Refresh_Healthy_Snapshot_Sets_Healthy_Chip_And_Clears_Faults</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.Refresh_Healthy_Snapshot_Sets_Healthy_Chip_And_Clears_Faults</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" line="108" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" bodystart="108" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a8094ff6fa19a69898e460e277a6a1071" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.Refresh_Degraded_Snapshot_Exposes_Faults_And_Chip_Count</definition>
+        <argsstring>()</argsstring>
+        <name>Refresh_Degraded_Snapshot_Exposes_Faults_And_Chip_Count</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.Refresh_Degraded_Snapshot_Exposes_Faults_And_Chip_Count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" line="123" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" bodystart="123" bodyend="139"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a964360acd2b7779559cb1fbd2e91473f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.Refresh_Unavailable_Health_Keeps_Placeholder_Chip</definition>
+        <argsstring>()</argsstring>
+        <name>Refresh_Unavailable_Health_Keeps_Placeholder_Chip</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.Refresh_Unavailable_Health_Keeps_Placeholder_Chip</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" line="142" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" bodystart="142" bodyend="166"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a8cdb3dd49b6640dce8f7962ab433d882" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.DashboardView_Renders_Health_Chip_And_Fault_List</definition>
+        <argsstring>()</argsstring>
+        <name>DashboardView_Renders_Health_Chip_And_Fault_List</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.DashboardView_Renders_Health_Chip_And_Fault_List</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" line="169" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" bodystart="169" bodyend="211"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a1e83a63b22d9f4852e9d4524193e7f90" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.Demo_Mode_Shows_Healthy_State_And_Fault_Preview_Cycle</definition>
+        <argsstring>()</argsstring>
+        <name>Demo_Mode_Shows_Healthy_State_And_Fault_Preview_Cycle</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests.Demo_Mode_Shows_Healthy_State_And_Fault_Preview_Cycle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" line="214" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" bodystart="214" bodyend="247"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Dashboard hardware health / fault surface (GET /api/hardware/health, Avery round-1 finding #7): status chip states (healthy / degraded / unknown), fault list rendering, graceful degradation when the endpoint is unavailable, and the demo-mode fault-preview cycle over the stand-in&apos;s simulated failure profiles. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" line="17" column="7" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardHealthTests.cs" bodystart="18" bodyend="248"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a8cdb3dd49b6640dce8f7962ab433d882" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests</scope><name>DashboardView_Renders_Health_Chip_And_Fault_List</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a1e83a63b22d9f4852e9d4524193e7f90" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests</scope><name>Demo_Mode_Shows_Healthy_State_And_Fault_Preview_Cycle</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a0ff8c03191b66da5fc3353266dd32abc" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests</scope><name>HealthOf</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a8e35c547d91607076af5734ce33ba142" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests</scope><name>MissingRotorFault</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a8094ff6fa19a69898e460e277a6a1071" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests</scope><name>Refresh_Degraded_Snapshot_Exposes_Faults_And_Chip_Count</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1add4a64312526b0b7684fa3f12c127dea" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests</scope><name>Refresh_Healthy_Snapshot_Sets_Healthy_Chip_And_Clears_Faults</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests_1a964360acd2b7779559cb1fbd2e91473f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests</scope><name>Refresh_Unavailable_Health_Keeps_Placeholder_Chip</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

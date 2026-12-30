@@ -1,0 +1,4 @@
+var class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature =
+[
+    [ "FixtureData", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware59ba73f01f7393d6aa39f3672acdbda1.html", null ]
+];

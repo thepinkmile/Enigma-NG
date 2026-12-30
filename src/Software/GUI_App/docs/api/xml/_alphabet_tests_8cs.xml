@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="_alphabet_tests_8cs" kind="file" language="C#">
+    <compoundname>AlphabetTests.cs</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests" prot="public">ThePinkMile::Enigmatic::Models::Tests::AlphabetTests</innerclass>
+    <innernamespace refid="namespace_the_pink_mile">ThePinkMile</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic">ThePinkMile::Enigmatic</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models">ThePinkMile::Enigmatic::Models</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests">ThePinkMile::Enigmatic::Models::Tests</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1" refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests" refkind="compound"><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests" kindref="compound">ThePinkMile.Enigmatic.Models.Tests</ref>;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3" refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests" kindref="compound">AlphabetTests</ref></highlight></codeline>
+<codeline lineno="4"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"><sp/><sp/><sp/><sp/>[Fact]</highlight></codeline>
+<codeline lineno="6"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>BuiltIn_Alphabets_Have_Expected_Sizes()</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Assert.Equal(10,<sp/><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref>.<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a3f7735a5cf0a2009b62d624893f76f1c" kindref="member">Numeric10</ref>.<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1aae7ef0ec27f69bd17096f1390d55ad0a" kindref="member">Size</ref>);</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Assert.Equal(26,<sp/><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref>.<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ad193dd2be8a9ec72458b0a79765a50e2" kindref="member">Alpha26</ref>.<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1aae7ef0ec27f69bd17096f1390d55ad0a" kindref="member">Size</ref>);</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Assert.Equal(64,<sp/><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref>.<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a3d18535a7a012c345504181242b52904" kindref="member">Base64_64</ref>.<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1aae7ef0ec27f69bd17096f1390d55ad0a" kindref="member">Size</ref>);</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/>[Theory]</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/>[InlineData(</highlight><highlight class="charliteral">&apos;a&apos;</highlight><highlight class="normal">,<sp/>0)]</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/>[InlineData(</highlight><highlight class="charliteral">&apos;A&apos;</highlight><highlight class="normal">,<sp/>0)]</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/>[InlineData(</highlight><highlight class="charliteral">&apos;z&apos;</highlight><highlight class="normal">,<sp/>25)]</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/>[InlineData(</highlight><highlight class="charliteral">&apos;+&apos;</highlight><highlight class="normal">,<sp/>62)]</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/>[InlineData(</highlight><highlight class="charliteral">&apos;/&apos;</highlight><highlight class="normal">,<sp/>63)]</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>IndexOf_Is_Case_Insensitive(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>value,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>expected)</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Assert.Equal(expected,<sp/><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref>.<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a3d18535a7a012c345504181242b52904" kindref="member">Base64_64</ref>.<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a8fc2453696a7f33898b646fe741bd14d" kindref="member">IndexOf</ref>(value));</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/>[Fact]</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>IndexOf_Returns_MinusOne_For_Absent_Character()</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Assert.Equal(-1,<sp/><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref>.<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a3f7735a5cf0a2009b62d624893f76f1c" kindref="member">Numeric10</ref>.<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a8fc2453696a7f33898b646fe741bd14d" kindref="member">IndexOf</ref>(</highlight><highlight class="charliteral">&apos;A&apos;</highlight><highlight class="normal">));</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/>[Fact]</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>Constructor_Rejects_Duplicate_Characters()</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Assert.Throws&lt;ArgumentException&gt;(()<sp/>=&gt;<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref>(</highlight><highlight class="stringliteral">&quot;bad&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;Bad&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;AAB&quot;</highlight><highlight class="normal">));</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/>[Fact]</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>At_Rejects_Out_Of_Range()</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Assert.Throws&lt;ArgumentOutOfRangeException&gt;(()<sp/>=&gt;<sp/><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref>.<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ad193dd2be8a9ec72458b0a79765a50e2" kindref="member">Alpha26</ref>.<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a93a5d44b8edc68ec18014dc8da8b35eb" kindref="member">At</ref>(26));</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Assert.Throws&lt;ArgumentOutOfRangeException&gt;(()<sp/>=&gt;<sp/><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref>.<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ad193dd2be8a9ec72458b0a79765a50e2" kindref="member">Alpha26</ref>.<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a93a5d44b8edc68ec18014dc8da8b35eb" kindref="member">At</ref>(-1));</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="42"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="Tests/EnigmaNG.Models.Tests/AlphabetTests.cs"/>
+  </compounddef>
+</doxygen>

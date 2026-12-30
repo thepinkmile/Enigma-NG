@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge" kind="class" language="C#" prot="public" sealed="yes">
     <compoundname>ThePinkMile::Enigmatic::Controls::RingGauge</compoundname>
     <basecompoundref prot="public" virt="non-virtual">Control</basecompoundref>
@@ -11,7 +11,7 @@
         <name>ValueProperty</name>
         <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.ValueProperty</qualifiedname>
         <initializer>                                                =
-AvaloniaProperty.Register&lt;RingGauge, double&gt;(nameof(Value))</initializer>
+AvaloniaProperty.Register&lt;<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge" kindref="compound">RingGauge</ref>, double&gt;(nameof(Value))</initializer>
         <briefdescription>
 <para>Current value the arc represents. </para>
         </briefdescription>
@@ -28,7 +28,7 @@ AvaloniaProperty.Register&lt;RingGauge, double&gt;(nameof(Value))</initializer>
         <name>MaximumProperty</name>
         <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.MaximumProperty</qualifiedname>
         <initializer>                                                  =
-AvaloniaProperty.Register&lt;RingGauge, double&gt;(nameof(Maximum), 100.0)</initializer>
+AvaloniaProperty.Register&lt;<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge" kindref="compound">RingGauge</ref>, double&gt;(nameof(Maximum), 100.0)</initializer>
         <briefdescription>
 <para>Full-scale value (arc sweeps 360° at Maximum). </para>
         </briefdescription>
@@ -45,7 +45,7 @@ AvaloniaProperty.Register&lt;RingGauge, double&gt;(nameof(Maximum), 100.0)</init
         <name>RingBrushProperty</name>
         <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.RingBrushProperty</qualifiedname>
         <initializer>                                                    =
-AvaloniaProperty.Register&lt;RingGauge, IBrush?&gt;(nameof(RingBrush))</initializer>
+AvaloniaProperty.Register&lt;<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge" kindref="compound">RingGauge</ref>, IBrush?&gt;(nameof(RingBrush))</initializer>
         <briefdescription>
 <para>Brush for the progress arc. </para>
         </briefdescription>
@@ -62,7 +62,7 @@ AvaloniaProperty.Register&lt;RingGauge, IBrush?&gt;(nameof(RingBrush))</initiali
         <name>TrackBrushProperty</name>
         <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.TrackBrushProperty</qualifiedname>
         <initializer>                                                     =
-AvaloniaProperty.Register&lt;RingGauge, IBrush?&gt;(nameof(TrackBrush), Brush.Parse(&quot;#003D33&quot;))</initializer>
+AvaloniaProperty.Register&lt;<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge" kindref="compound">RingGauge</ref>, IBrush?&gt;(nameof(TrackBrush), Brush.Parse(&quot;#003D33&quot;))</initializer>
         <briefdescription>
 <para>Brush for the background track ring. </para>
         </briefdescription>
@@ -79,7 +79,7 @@ AvaloniaProperty.Register&lt;RingGauge, IBrush?&gt;(nameof(TrackBrush), Brush.Pa
         <name>StrokeThicknessProperty</name>
         <qualifiedname>ThePinkMile.Enigmatic.Controls.RingGauge.StrokeThicknessProperty</qualifiedname>
         <initializer>                                                          =
-AvaloniaProperty.Register&lt;RingGauge, double&gt;(nameof(StrokeThickness), 14.0)</initializer>
+AvaloniaProperty.Register&lt;<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge" kindref="compound">RingGauge</ref>, double&gt;(nameof(StrokeThickness), 14.0)</initializer>
         <briefdescription>
 <para>Stroke thickness of both rings, in pixels. </para>
         </briefdescription>

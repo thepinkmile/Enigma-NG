@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests" kind="namespace" language="C#">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests" prot="public">ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests" prot="public">ThePinkMile::Enigmatic::UI::Tests::DashboardFidelityTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests" prot="public">ThePinkMile::Enigmatic::UI::Tests::DashboardHealthTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_demo_telemetry_collection" prot="public">ThePinkMile::Enigmatic::UI::Tests::DemoTelemetryCollection</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_embedded_image_tests" prot="public">ThePinkMile::Enigmatic::UI::Tests::EmbeddedImageTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client" prot="public">ThePinkMile::Enigmatic::UI::Tests::FlyoutStubHardwareClient</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests" prot="public">ThePinkMile::Enigmatic::UI::Tests::LabMachineTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_live_model_ui_tests" prot="public">ThePinkMile::Enigmatic::UI::Tests::LiveModelUiTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests" prot="public">ThePinkMile::Enigmatic::UI::Tests::MapClusteringTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests" prot="public">ThePinkMile::Enigmatic::UI::Tests::MapGlobeTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests" prot="public">ThePinkMile::Enigmatic::UI::Tests::MapProjectionTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_profiles_library_tests" prot="public">ThePinkMile::Enigmatic::UI::Tests::ProfilesLibraryTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests" prot="public">ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests" prot="public">ThePinkMile::Enigmatic::UI::Tests::SmokeUiTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client" prot="public">ThePinkMile::Enigmatic::UI::Tests::StubHardwareClient</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_fidelity_tests" prot="public">ThePinkMile::Enigmatic::UI::Tests::TimelineFidelityTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_zoom_tests" prot="public">ThePinkMile::Enigmatic::UI::Tests::TimelineZoomTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests" prot="public">ThePinkMile::Enigmatic::UI::Tests::TopicsLibraryTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_ui_test_bootstrap" prot="public">ThePinkMile::Enigmatic::UI::Tests::UiTestBootstrap</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="8" column="1"/>
+  </compounddef>
+</doxygen>

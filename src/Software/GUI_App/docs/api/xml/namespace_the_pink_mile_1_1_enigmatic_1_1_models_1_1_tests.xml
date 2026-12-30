@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests" kind="namespace" language="C#">
+    <compoundname>ThePinkMile::Enigmatic::Models::Tests</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests" prot="public">ThePinkMile::Enigmatic::Models::Tests::AlphabetTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests" prot="public">ThePinkMile::Enigmatic::Models::Tests::HistoricalMachinesTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests" prot="public">ThePinkMile::Enigmatic::Models::Tests::RotorStageTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests" prot="public">ThePinkMile::Enigmatic::Models::Tests::SimulatorTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests" prot="public">ThePinkMile::Enigmatic::Models::Tests::SteppingEngineTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests" prot="public">ThePinkMile::Enigmatic::Models::Tests::VariantCatalogTests</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests" prot="public">ThePinkMile::Enigmatic::Models::Tests::WiringTests</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.Models.Tests/AlphabetTests.cs" line="1" column="1"/>
+  </compounddef>
+</doxygen>

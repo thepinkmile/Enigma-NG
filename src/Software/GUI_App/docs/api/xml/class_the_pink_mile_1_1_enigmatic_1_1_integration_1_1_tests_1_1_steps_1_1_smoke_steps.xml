@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_smoke_steps" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Integration::Tests::Steps::SmokeSteps</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_smoke_steps_1a81f08b4ae3260767c51013ecd131fbc5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.SmokeSteps.ThenTheHarnessIsOperational</definition>
+        <argsstring>()</argsstring>
+        <name>ThenTheHarnessIsOperational</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.SmokeSteps.ThenTheHarnessIsOperational</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/SmokeSteps.cs" line="10" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/SmokeSteps.cs" bodystart="10" bodyend="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.Integration.Tests/Steps/SmokeSteps.cs" line="7" column="7" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/SmokeSteps.cs" bodystart="8" bodyend="11"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_smoke_steps_1a81f08b4ae3260767c51013ecd131fbc5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::SmokeSteps</scope><name>ThenTheHarnessIsOperational</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

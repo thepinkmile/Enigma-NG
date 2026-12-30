@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="dir_7748785472cacdaf1530bc174b600c75" kind="dir">
+    <compoundname>Tests/EnigmaNG.UI.Tests</compoundname>
+    <innerfile refid="_dashboard_configuration_tests_8cs">DashboardConfigurationTests.cs</innerfile>
+    <innerfile refid="_dashboard_fidelity_tests_8cs">DashboardFidelityTests.cs</innerfile>
+    <innerfile refid="_dashboard_health_tests_8cs">DashboardHealthTests.cs</innerfile>
+    <innerfile refid="_demo_telemetry_collection_8cs">DemoTelemetryCollection.cs</innerfile>
+    <innerfile refid="_embedded_image_tests_8cs">EmbeddedImageTests.cs</innerfile>
+    <innerfile refid="_lab_machine_tests_8cs">LabMachineTests.cs</innerfile>
+    <innerfile refid="_live_model_ui_tests_8cs">LiveModelUiTests.cs</innerfile>
+    <innerfile refid="_map_clustering_tests_8cs">MapClusteringTests.cs</innerfile>
+    <innerfile refid="_map_globe_tests_8cs">MapGlobeTests.cs</innerfile>
+    <innerfile refid="_map_projection_tests_8cs">MapProjectionTests.cs</innerfile>
+    <innerfile refid="_profiles_library_tests_8cs">ProfilesLibraryTests.cs</innerfile>
+    <innerfile refid="_rail_flyout_tests_8cs">RailFlyoutTests.cs</innerfile>
+    <innerfile refid="_smoke_ui_tests_8cs">SmokeUiTests.cs</innerfile>
+    <innerfile refid="_timeline_fidelity_tests_8cs">TimelineFidelityTests.cs</innerfile>
+    <innerfile refid="_timeline_zoom_tests_8cs">TimelineZoomTests.cs</innerfile>
+    <innerfile refid="_topics_library_tests_8cs">TopicsLibraryTests.cs</innerfile>
+    <innerfile refid="_ui_test_bootstrap_8cs">UiTestBootstrap.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/"/>
+  </compounddef>
+</doxygen>

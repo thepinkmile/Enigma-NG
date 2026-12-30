@@ -1,0 +1,288 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client" kind="class" language="C#" prot="private" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::NoHardwareStubClient</compoundname>
+    <basecompoundref refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client" prot="public" virt="non-virtual">ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient</basecompoundref>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a4405a1139e657a0e048d3342dda0ec77" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; bool &gt;</type>
+        <definition>Task&lt; bool &gt; ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.ProbeAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>ProbeAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.ProbeAsync</qualifiedname>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="228" column="21" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="228" bodyend="228"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a1264665bd6edfe2611774b84bd38f478" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a68893b6328289bac76553b4516888213" kindref="member">HardwareStatus</ref>?&gt;</type>
+        <definition>Task&lt; HardwareStatus?&gt; ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.GetStatusAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetStatusAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.GetStatusAsync</qualifiedname>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="230" column="21" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="230" bodyend="231"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a2ac60057d85b839a7e58d20bd53fc8fe" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ae79c91370bbf0c3fc2d3b79cec06b709" kindref="member">TelemetryReading</ref> &gt; &gt;</type>
+        <definition>Task&lt; IReadOnlyList&lt; TelemetryReading &gt; &gt; ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.GetTelemetryAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetTelemetryAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.GetTelemetryAsync</qualifiedname>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="233" column="21" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="233" bodyend="234"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a78cc80c2b96da903ee4e792115f09f34" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a5a22fa8d34df29d55f6e2226f7671df2" kindref="member">SystemStats</ref>?&gt;</type>
+        <definition>Task&lt; SystemStats?&gt; ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.GetSystemStatsAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetSystemStatsAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.GetSystemStatsAsync</qualifiedname>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="236" column="21" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="236" bodyend="237"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1afe897bce03db29bb52104d0e744fd842" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a7b42902c0a4a0b1bdac88582aa649164" kindref="member">EncoderStatus</ref>?&gt;</type>
+        <definition>Task&lt; EncoderStatus?&gt; ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.GetEncoderStatusAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetEncoderStatusAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.GetEncoderStatusAsync</qualifiedname>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="239" column="21" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="239" bodyend="240"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1ab27ee3d5884bba5fa5e0d09c864125bc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a41c0dc1491f7b79d211d911719b3b325" kindref="member">DeviceEvent</ref> &gt; &gt;</type>
+        <definition>Task&lt; IReadOnlyList&lt; DeviceEvent &gt; &gt; ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.GetRecentEventsAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetRecentEventsAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.GetRecentEventsAsync</qualifiedname>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="242" column="21" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="242" bodyend="243"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1ab0cac4a011690243c78acb184fb441ca" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; string?&gt;</type>
+        <definition>Task&lt; string?&gt; ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.GetConfigurationAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetConfigurationAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.GetConfigurationAsync</qualifiedname>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="245" column="21" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="245" bodyend="246"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1afd21487a30aa70103f463d0cdff4c4d6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; bool &gt;</type>
+        <definition>Task&lt; bool &gt; ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.SetConfigurationAsync</definition>
+        <argsstring>(string definitionJson, CancellationToken cancellationToken=default)</argsstring>
+        <name>SetConfigurationAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.SetConfigurationAsync</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>definitionJson</declname>
+        </param>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="248" column="21" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="248" bodyend="249"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a48feddbbca2fb0aed81b5461ae8151a5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ae03658f84462ebecae3504c115e6d37f" kindref="member">HardwareHealth</ref>?&gt;</type>
+        <definition>Task&lt; HardwareHealth?&gt; ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.GetHealthAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetHealthAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.GetHealthAsync</qualifiedname>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="251" column="21" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="251" bodyend="252"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1ad1ec3a6163765f931088f0ce0037addc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a934fbdf533557f55b400ddc56494e2b5" kindref="member">HardwareComponentInfo</ref> &gt; &gt;</type>
+        <definition>Task&lt; IReadOnlyList&lt; HardwareComponentInfo &gt; &gt; ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.IdentifyComponentsAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>IdentifyComponentsAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.IdentifyComponentsAsync</qualifiedname>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="254" column="21" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="254" bodyend="255"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a2f1e93ed86a6437c2dab6735ec4344e5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a9b1729e0f60c479586b43615aec72bcb" kindref="member">ProgrammingStatus</ref> &gt;</type>
+        <definition>Task&lt; ProgrammingStatus &gt; ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.GetProgrammingStatusAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetProgrammingStatusAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.GetProgrammingStatusAsync</qualifiedname>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="257" column="21" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="257" bodyend="258"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1ab851be6561638adc01cf13cf4829c4a3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a9b1729e0f60c479586b43615aec72bcb" kindref="member">ProgrammingStatus</ref> &gt;</type>
+        <definition>Task&lt; ProgrammingStatus &gt; ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.StartProgrammingAsync</definition>
+        <argsstring>(string target, CancellationToken cancellationToken=default)</argsstring>
+        <name>StartProgrammingAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient.StartProgrammingAsync</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="260" column="21" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="260" bodyend="261"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Stub that reports no hardware so the demo-telemetry path runs. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient</label>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient</label>
+        <link refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests.NoHardwareStubClient</label>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient</label>
+        <link refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client"/>
+      </node>
+    </collaborationgraph>
+    <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="226" column="12" bodyfile="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" bodystart="227" bodyend="262"/>
+    <listofallmembers>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1af0c8cdfbed89795666672c92fb765c62" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::NoHardwareStubClient</scope><name>ApplyConfigurationAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1ab0cac4a011690243c78acb184fb441ca" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::NoHardwareStubClient</scope><name>GetConfigurationAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1afe897bce03db29bb52104d0e744fd842" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::NoHardwareStubClient</scope><name>GetEncoderStatusAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a48feddbbca2fb0aed81b5461ae8151a5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::NoHardwareStubClient</scope><name>GetHealthAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a2f1e93ed86a6437c2dab6735ec4344e5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::NoHardwareStubClient</scope><name>GetProgrammingStatusAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1ab27ee3d5884bba5fa5e0d09c864125bc" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::NoHardwareStubClient</scope><name>GetRecentEventsAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a1264665bd6edfe2611774b84bd38f478" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::NoHardwareStubClient</scope><name>GetStatusAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a78cc80c2b96da903ee4e792115f09f34" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::NoHardwareStubClient</scope><name>GetSystemStatsAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a2ac60057d85b839a7e58d20bd53fc8fe" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::NoHardwareStubClient</scope><name>GetTelemetryAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1ad1ec3a6163765f931088f0ce0037addc" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::NoHardwareStubClient</scope><name>IdentifyComponentsAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1a4405a1139e657a0e048d3342dda0ec77" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::NoHardwareStubClient</scope><name>ProbeAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1afd21487a30aa70103f463d0cdff4c4d6" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::NoHardwareStubClient</scope><name>SetConfigurationAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests_1_1_no_hardware_stub_client_1ab851be6561638adc01cf13cf4829c4a3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::DashboardConfigurationTests::NoHardwareStubClient</scope><name>StartProgrammingAsync</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

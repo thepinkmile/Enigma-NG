@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::LabMachineTests</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests_1a79bcdeb162e78e6fc09bb9d0828980fd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.LabMachineTests.Default_EnigmaI_Matches_Golden_Vector</definition>
+        <argsstring>()</argsstring>
+        <name>Default_EnigmaI_Matches_Golden_Vector</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.LabMachineTests.Default_EnigmaI_Matches_Golden_Vector</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/LabMachineTests.cs" line="14" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/LabMachineTests.cs" bodystart="14" bodyend="19"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests_1af4d6a870afbe88104127f701d182fe04" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.LabMachineTests.Press_Returns_Scene_Shaped_Stroke_With_Nine_Hops</definition>
+        <argsstring>()</argsstring>
+        <name>Press_Returns_Scene_Shaped_Stroke_With_Nine_Hops</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.LabMachineTests.Press_Returns_Scene_Shaped_Stroke_With_Nine_Hops</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/LabMachineTests.cs" line="22" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/LabMachineTests.cs" bodystart="22" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests_1acfb82ebdb60c5c7f245f15a7d7e05bb5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.LabMachineTests.Wirings_Expose_Rotors_I_II_III_In_Scene_Order</definition>
+        <argsstring>()</argsstring>
+        <name>Wirings_Expose_Rotors_I_II_III_In_Scene_Order</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.LabMachineTests.Wirings_Expose_Rotors_I_II_III_In_Scene_Order</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/LabMachineTests.cs" line="48" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/LabMachineTests.cs" bodystart="48" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests_1a68c7b677aa6d99e47a5068adb6d14ec4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.LabMachineTests.Configure_Rejects_Invalid_Settings_Without_Changing_State</definition>
+        <argsstring>()</argsstring>
+        <name>Configure_Rejects_Invalid_Settings_Without_Changing_State</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.LabMachineTests.Configure_Rejects_Invalid_Settings_Without_Changing_State</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/LabMachineTests.cs" line="57" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/LabMachineTests.cs" bodystart="57" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests_1a60387180bfbecf3c7932d5598cdba47c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.LabMachineTests.Same_Settings_Decrypt_The_Ciphertext</definition>
+        <argsstring>()</argsstring>
+        <name>Same_Settings_Decrypt_The_Ciphertext</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.LabMachineTests.Same_Settings_Decrypt_The_Ciphertext</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/LabMachineTests.cs" line="73" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/LabMachineTests.cs" bodystart="73" bodyend="83"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests" kindref="compound">Tests</ref> for the LabMachine adapter that lets the ported CodeBreakers TinyFFR <computeroutput><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene" kindref="compound">MachineScene</ref></computeroutput> drive the app&apos;s <computeroutput>EnigmaNG.Models</computeroutput> simulator: golden vector parity with the classic Enigma I behaviour, scene-convention stroke shape and settings validation. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/LabMachineTests.cs" line="11" column="7" bodyfile="Tests/EnigmaNG.UI.Tests/LabMachineTests.cs" bodystart="12" bodyend="84"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests_1a68c7b677aa6d99e47a5068adb6d14ec4" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::LabMachineTests</scope><name>Configure_Rejects_Invalid_Settings_Without_Changing_State</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests_1a79bcdeb162e78e6fc09bb9d0828980fd" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::LabMachineTests</scope><name>Default_EnigmaI_Matches_Golden_Vector</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests_1af4d6a870afbe88104127f701d182fe04" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::LabMachineTests</scope><name>Press_Returns_Scene_Shaped_Stroke_With_Nine_Hops</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests_1a60387180bfbecf3c7932d5598cdba47c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::LabMachineTests</scope><name>Same_Settings_Decrypt_The_Ciphertext</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests_1acfb82ebdb60c5c7f245f15a7d7e05bb5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::LabMachineTests</scope><name>Wirings_Expose_Rotors_I_II_III_In_Scene_Order</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

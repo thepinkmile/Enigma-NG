@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="namespace_avalonia_1_1_headless_1_1_x_unit" kind="namespace" language="C#">
+    <compoundname>Avalonia::Headless::XUnit</compoundname>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/DashboardConfigurationTests.cs" line="1" column="30"/>
+  </compounddef>
+</doxygen>

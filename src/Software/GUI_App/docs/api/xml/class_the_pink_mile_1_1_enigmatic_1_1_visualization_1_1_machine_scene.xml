@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene" kind="class" language="C#" prot="public" sealed="yes">
     <compoundname>ThePinkMile::Enigmatic::Visualization::MachineScene</compoundname>
     <basecompoundref prot="public" virt="non-virtual">IDisposable</basecompoundref>
@@ -304,34 +304,6 @@
         <inbodydescription>
         </inbodydescription>
         <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="77" column="39" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="77" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1ab19fba5b5634b0f5fc3303420ed9c18d" prot="private" static="yes" mutable="no">
-        <type>Location</type>
-        <definition>Location ThePinkMile.Enigmatic.Visualization.MachineScene.Fulcrum</definition>
-        <argsstring></argsstring>
-        <name>Fulcrum</name>
-        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineScene.Fulcrum</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="656" column="29" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="656" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a93c03d96a05ecea8d078f34e7d6764e8" prot="private" static="yes" mutable="no">
-        <type>Location Location</type>
-        <definition>Location Location ThePinkMile.Enigmatic.Visualization.MachineScene.Rear</definition>
-        <argsstring></argsstring>
-        <name>Rear</name>
-        <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineScene.Rear</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="656" column="46" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="656" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -2221,9 +2193,9 @@ mouse.KeyIsCurrentlyDown(KeyboardOrMouseKey.RightShift)</initializer>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-static-func">
-      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a437b5790704d546d521ebf5f866711fe" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>Location Location Location Tip</type>
-        <definition>static Location Location Location Tip ThePinkMile.Enigmatic.Visualization.MachineScene.RotorDrivePose</definition>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1ae70e01d383e31feaeba97a384fd4932a" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>(Location Fulcrum, Location Rear, Location Tip)</type>
+        <definition>static (Location Fulcrum, Location Rear, Location Tip) ThePinkMile.Enigmatic.Visualization.MachineScene.RotorDrivePose</definition>
         <argsstring>(float progress, float advance, float explosion)</argsstring>
         <name>RotorDrivePose</name>
         <qualifiedname>ThePinkMile.Enigmatic.Visualization.MachineScene.RotorDrivePose</qualifiedname>
@@ -2245,7 +2217,7 @@ mouse.KeyIsCurrentlyDown(KeyboardOrMouseKey.RightShift)</initializer>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="656" column="64" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="656" bodyend="681"/>
+        <location file="EnigmaNG.App/Visualization/MachineScene.cs" line="656" column="21" bodyfile="EnigmaNG.App/Visualization/MachineScene.cs" bodystart="656" bodyend="681"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1aab3f29255b19875286d9812cb2cc49e9" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>Location</type>
@@ -2629,7 +2601,6 @@ mouse.KeyIsCurrentlyDown(KeyboardOrMouseKey.RightShift)</initializer>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1ab4152a372ac026cbd533e4e4081ba209" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>Exploded</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a8ea0e6aecbe48f2c33c1a6c40d42b47a" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>FixedContact</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1ada0e06dffed016affa24b60594ef54ec" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>ForwardColor</name></member>
-      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1ab19fba5b5634b0f5fc3303420ed9c18d" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>Fulcrum</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a243b9b334884fb17591b9a84571c476f" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>HeadRadius</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a255cb3cc92da467ac0d0c936894327f2" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>HideLine</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a7af0ab57fb3dca86d6d164861917f917" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>IdleSamples</name></member>
@@ -2662,7 +2633,6 @@ mouse.KeyIsCurrentlyDown(KeyboardOrMouseKey.RightShift)</initializer>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1ae584d8452ab72c17ae80da415e97acb4" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>PlugPosition</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1ad36fa0f9c12bd99e3586010d614d8fa8" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>Progress</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a7c28f1f1e98516b28089238d9489fde7" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>PulseFraction</name></member>
-      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a93c03d96a05ecea8d078f34e7d6764e8" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>Rear</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a2bd91a66242a837815d69021330d783d" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>RearPlugPosition</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a14e0a6d0efebc2bc11f0b407f02ce28b" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>ReflectorB</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a9b3b8aaa7a13803ae61a2c641efd9c00" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>ReflectorContact</name></member>
@@ -2672,7 +2642,7 @@ mouse.KeyIsCurrentlyDown(KeyboardOrMouseKey.RightShift)</initializer>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a965a3eb9fa895c83cf280871da32686a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>Reset</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1aa57047e5d4a5ed9dff475a5fe64f109e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>ResetCamera</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a8ffa104339016d278d155261e6b2c772" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>ReturnColor</name></member>
-      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a437b5790704d546d521ebf5f866711fe" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>RotorDrivePose</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1ae70e01d383e31feaeba97a384fd4932a" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>RotorDrivePose</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1aafdaf3bf8eb5128d6dbe192fb275cb95" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>RotorNames</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1a4b16a4609b00adef7e92b6c37a253c79" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>RotorX</name></member>
       <member refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene_1abb446a31f46c45e4795811dadd551cf0" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Visualization::MachineScene</scope><name>RouteCapacity</name></member>

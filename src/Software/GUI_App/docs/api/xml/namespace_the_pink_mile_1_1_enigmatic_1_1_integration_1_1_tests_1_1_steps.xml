@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="namespace_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps" kind="namespace" language="C#">
+    <compoundname>ThePinkMile::Enigmatic::Integration::Tests::Steps</compoundname>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps" prot="public">ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</innerclass>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_smoke_steps" prot="public">ThePinkMile::Enigmatic::Integration::Tests::Steps::SmokeSteps</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="8" column="1"/>
+  </compounddef>
+</doxygen>

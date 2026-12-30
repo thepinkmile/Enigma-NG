@@ -1,5 +1,6 @@
 var hierarchy =
 [
+    [ "ThePinkMile.Enigmatic.Models.Tests.AlphabetTests", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_alphabet_tests.html", null ],
     [ "Application", null, [
       [ "ThePinkMile.Enigmatic.App", "class_the_pink_mile_1_1_enigmatic_1_1_app.html", null ]
     ] ],
@@ -14,17 +15,27 @@ var hierarchy =
       [ "ThePinkMile.Enigmatic.Controls.WorldMapLayer", "class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_layer.html", null ],
       [ "ThePinkMile.Enigmatic.Slices.Map.GlobeLayer", "class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_layer.html", null ]
     ] ],
+    [ "ThePinkMile.Enigmatic.UI.Tests.DashboardConfigurationTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_configuration_tests.html", null ],
+    [ "ThePinkMile.Enigmatic.UI.Tests.DashboardFidelityTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_fidelity_tests.html", null ],
+    [ "ThePinkMile.Enigmatic.UI.Tests.DashboardHealthTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_dashboard_health_tests.html", null ],
     [ "ThePinkMile.Enigmatic.Slices.Hardware.DemoTelemetry", "class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_demo_telemetry.html", null ],
+    [ "ThePinkMile.Enigmatic.UI.Tests.DemoTelemetryCollection", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_demo_telemetry_collection.html", null ],
+    [ "ThePinkMile.Enigmatic.UI.Tests.EmbeddedImageTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_embedded_image_tests.html", null ],
     [ "ThePinkMile.Enigmatic.Visualization.Reflector.EnigmaI", "class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector_1_1_enigma_i.html", null ],
     [ "ThePinkMile.Enigmatic.Slices.Map.GlobeProjection", "class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection.html", null ],
     [ "ThePinkMile.Enigmatic.Slices.Hardware.HardwareConnectionSettings", "class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_connection_settings.html", null ],
     [ "ThePinkMile.Enigmatic.HardwareContracts.HardwareSimulationProfiles", "class_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1_1_hardware_simulation_profiles.html", null ],
     [ "ThePinkMile.Enigmatic.Models.HistoricalMachines", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines.html", null ],
+    [ "ThePinkMile.Enigmatic.Models.Tests.HistoricalMachinesTests", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_historical_machines_tests.html", null ],
     [ "IDisposable", null, [
+      [ "ThePinkMile.Enigmatic.Integration.Tests.HardwareApiSimulationTests", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_hardware_api_simulation_tests.html", null ],
+      [ "ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps.html", null ],
       [ "ThePinkMile.Enigmatic.Visualization.MachineScene", "class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_machine_scene.html", null ]
     ] ],
     [ "ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient", "interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client.html", [
-      [ "ThePinkMile.Enigmatic.Slices.Hardware.HardwareApiClient", "class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client.html", null ]
+      [ "ThePinkMile.Enigmatic.Slices.Hardware.HardwareApiClient", "class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_hardware_api_client.html", null ],
+      [ "ThePinkMile.Enigmatic.UI.Tests.FlyoutStubHardwareClient", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client.html", null ],
+      [ "ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client.html", null ]
     ] ],
     [ "ThePinkMile.Enigmatic.HardwareApi.Services.IHardwareService", "interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service.html", [
       [ "ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService", "class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service.html", null ]
@@ -52,8 +63,10 @@ var hierarchy =
       [ "ThePinkMile.Enigmatic.Slices.Map.TheatreToBrushConverter", "class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter.html", null ]
     ] ],
     [ "ThePinkMile.Enigmatic.Visualization.LabMachine", "class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_lab_machine.html", null ],
+    [ "ThePinkMile.Enigmatic.UI.Tests.LabMachineTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_lab_machine_tests.html", null ],
     [ "ThePinkMile.Enigmatic.Controls.LandRing", "class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_land_ring.html", null ],
     [ "ThePinkMile.Enigmatic.Content.LibraryProfile", "class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile.html", null ],
+    [ "ThePinkMile.Enigmatic.UI.Tests.LiveModelUiTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_live_model_ui_tests.html", null ],
     [ "ThePinkMile.Enigmatic.Models.MachineAlphabet", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet.html", null ],
     [ "ThePinkMile.Enigmatic.Models.MachineDefinition", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_definition.html", null ],
     [ "ThePinkMile.Enigmatic.Models.MachinePipeline", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_pipeline.html", null ],
@@ -61,7 +74,16 @@ var hierarchy =
     [ "ThePinkMile.Enigmatic.Models.MachineStage", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage.html", null ],
     [ "ThePinkMile.Enigmatic.Models.MachineStageDefinition", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_stage_definition.html", null ],
     [ "ThePinkMile.Enigmatic.Slices.Map.MapClusterer", "class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_map_clusterer.html", null ],
+    [ "ThePinkMile.Enigmatic.UI.Tests.MapClusteringTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_clustering_tests.html", null ],
+    [ "ThePinkMile.Enigmatic.UI.Tests.MapGlobeTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_globe_tests.html", null ],
+    [ "ThePinkMile.Enigmatic.UI.Tests.MapProjectionTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests.html", null ],
     [ "ThePinkMile.Enigmatic.MotionPreference", "class_the_pink_mile_1_1_enigmatic_1_1_motion_preference.html", null ],
+    [ "object", null, [
+      [ "ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature.html", null ],
+      [ "ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.FixtureData", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_s0702433bb8fa42bb5553c2d8d2880a5f.html", null ],
+      [ "ThePinkMile.Enigmatic.Integration.Tests.Features.Stand_InHardwareRESTAPIFeature", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature.html", null ],
+      [ "ThePinkMile.Enigmatic.Integration.Tests.Features.Stand_InHardwareRESTAPIFeature.FixtureData", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware59ba73f01f7393d6aa39f3672acdbda1.html", null ]
+    ] ],
     [ "ObservableObject", null, [
       [ "ThePinkMile.Enigmatic.Shell.ShellViewModel", "class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model.html", null ],
       [ "ThePinkMile.Enigmatic.Slices.Configuration.ConfigurationViewModel", "class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_model.html", null ],
@@ -78,16 +100,27 @@ var hierarchy =
     ] ],
     [ "ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.OrthographicCamera", "struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_orthographic_camera.html", null ],
     [ "ThePinkMile.Enigmatic.Content.ProfileLibrary", "class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_profile_library.html", null ],
+    [ "ThePinkMile.Enigmatic.UI.Tests.ProfilesLibraryTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_profiles_library_tests.html", null ],
     [ "Program", "class_program.html", null ],
+    [ "ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests.html", null ],
     [ "ThePinkMile.Enigmatic.Visualization.Reflector", "class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector.html", null ],
     [ "ThePinkMile.Enigmatic.Models.RotorStage", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage.html", null ],
+    [ "ThePinkMile.Enigmatic.Models.Tests.RotorStageTests", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests.html", null ],
+    [ "ThePinkMile.Enigmatic.Models.Tests.SimulatorTests", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests.html", null ],
+    [ "ThePinkMile.Enigmatic.Integration.Tests.Steps.SmokeSteps", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_smoke_steps.html", null ],
+    [ "ThePinkMile.Enigmatic.UI.Tests.SmokeUiTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests.html", null ],
     [ "ThePinkMile.Enigmatic.Models.SteppingEngine", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_engine.html", null ],
+    [ "ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests.html", null ],
     [ "ThePinkMile.Enigmatic.Models.SteppingRuleSet", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set.html", null ],
     [ "ThePinkMile.Enigmatic.Models.SteppingRuleSetDefinition", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_definition.html", null ],
     [ "ThePinkMile.Enigmatic.Models.StepRule", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule.html", null ],
     [ "ThePinkMile.Enigmatic.Models.StepRuleDefinition", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_definition.html", null ],
+    [ "ThePinkMile.Enigmatic.UI.Tests.TimelineFidelityTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_fidelity_tests.html", null ],
+    [ "ThePinkMile.Enigmatic.UI.Tests.TimelineZoomTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_zoom_tests.html", null ],
     [ "ThePinkMile.Enigmatic.Content.TopicDoc", "class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc.html", null ],
     [ "ThePinkMile.Enigmatic.Content.TopicLibrary", "class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_library.html", null ],
+    [ "ThePinkMile.Enigmatic.UI.Tests.TopicsLibraryTests", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests.html", null ],
+    [ "ThePinkMile.Enigmatic.UI.Tests.UiTestBootstrap", "class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_ui_test_bootstrap.html", null ],
     [ "ThePinkMile.Enigmatic.Slices.Map.GlobeProjection.UnitVector", "struct_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_globe_projection_1_1_unit_vector.html", null ],
     [ "UserControl", null, [
       [ "ThePinkMile.Enigmatic.Slices.Configuration.ConfigurationView", "class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view.html", null ],
@@ -101,10 +134,22 @@ var hierarchy =
       [ "ThePinkMile.Enigmatic.Slices.Timeline.TimelineView", "class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view.html", null ],
       [ "ThePinkMile.Enigmatic.Slices.Topics.TopicsView", "class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view.html", null ]
     ] ],
+    [ "ThePinkMile.Enigmatic.Models.Tests.VariantCatalogTests", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests.html", null ],
     [ "ThePinkMile.Enigmatic.Models.VariantRegistry", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_variant_registry.html", null ],
     [ "Window", null, [
       [ "ThePinkMile.Enigmatic.Shell.MainWindow", "class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window.html", null ]
     ] ],
     [ "ThePinkMile.Enigmatic.Models.Wiring", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring.html", null ],
-    [ "ThePinkMile.Enigmatic.Controls.WorldMapData", "class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data.html", null ]
+    [ "ThePinkMile.Enigmatic.Models.Tests.WiringTests", "class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests.html", null ],
+    [ "ThePinkMile.Enigmatic.Controls.WorldMapData", "class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_world_map_data.html", null ],
+    [ "global.XunitIAsyncLifetime", null, [
+      [ "ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature.html", null ],
+      [ "ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.FixtureData", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_s0702433bb8fa42bb5553c2d8d2880a5f.html", null ],
+      [ "ThePinkMile.Enigmatic.Integration.Tests.Features.Stand_InHardwareRESTAPIFeature", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature.html", null ],
+      [ "ThePinkMile.Enigmatic.Integration.Tests.Features.Stand_InHardwareRESTAPIFeature.FixtureData", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware59ba73f01f7393d6aa39f3672acdbda1.html", null ]
+    ] ],
+    [ "global.XunitIClassFixture", null, [
+      [ "ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature.html", null ],
+      [ "ThePinkMile.Enigmatic.Integration.Tests.Features.Stand_InHardwareRESTAPIFeature", "class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature.html", null ]
+    ] ]
 ];

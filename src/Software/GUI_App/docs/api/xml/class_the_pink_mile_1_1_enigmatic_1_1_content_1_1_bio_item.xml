@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item" kind="class" language="C#" prot="public" sealed="yes">
     <compoundname>ThePinkMile::Enigmatic::Content::BioItem</compoundname>
     <sectiondef kind="property">
-      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item_1af066caf1a74e10774a2c9d39f2a532e2" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item_1af066caf1a74e10774a2c9d39f2a532e2" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no" initonly="yes">
         <type>string</type>
         <definition>string ThePinkMile.Enigmatic.Content.BioItem.Text</definition>
         <argsstring></argsstring>
@@ -18,7 +18,7 @@
         </inbodydescription>
         <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="16" column="19" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="16" bodyend="16"/>
       </memberdef>
-      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item_1ab7b49d663fdf7a98065ebea4b8a7d622" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item_1ab7b49d663fdf7a98065ebea4b8a7d622" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no" initonly="yes">
         <type>bool</type>
         <definition>bool ThePinkMile.Enigmatic.Content.BioItem.Heading</definition>
         <argsstring></argsstring>

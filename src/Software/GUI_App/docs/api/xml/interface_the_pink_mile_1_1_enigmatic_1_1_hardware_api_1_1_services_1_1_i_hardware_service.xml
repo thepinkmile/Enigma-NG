@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kind="interface" language="C#" prot="public">
     <compoundname>ThePinkMile::Enigmatic::HardwareApi::Services::IHardwareService</compoundname>
     <derivedcompoundref refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service" prot="public" virt="non-virtual">ThePinkMile.Enigmatic.HardwareApi.Services.SimulatedHardwareService</derivedcompoundref>

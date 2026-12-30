@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kind="class" language="C#" prot="public" sealed="yes">
     <compoundname>ThePinkMile::Enigmatic::Models::Wiring</compoundname>
     <sectiondef kind="private-attrib">
@@ -99,7 +99,7 @@
         <location file="EnigmaNG.Models/Wiring.cs" line="27" column="12" bodyfile="EnigmaNG.Models/Wiring.cs" bodystart="27" bodyend="46"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1ab7ffff14c2d2872e6fe821b586ab2a14" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>Wiring</type>
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
         <definition>Wiring ThePinkMile.Enigmatic.Models.Wiring.Inverse</definition>
         <argsstring>()</argsstring>
         <name>Inverse</name>
@@ -116,7 +116,7 @@
     </sectiondef>
     <sectiondef kind="public-static-func">
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1a54273956902debf877c671d6bf2ea89d" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>Wiring</type>
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
         <definition>static Wiring ThePinkMile.Enigmatic.Models.Wiring.Identity</definition>
         <argsstring>(int size)</argsstring>
         <name>Identity</name>
@@ -135,7 +135,7 @@
         <location file="EnigmaNG.Models/Wiring.cs" line="49" column="26" bodyfile="EnigmaNG.Models/Wiring.cs" bodystart="49" bodyend="53"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1aef24bf33be34aca5779b82c6c2430011" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>Wiring</type>
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
         <definition>static Wiring ThePinkMile.Enigmatic.Models.Wiring.FromCharacterMap</definition>
         <argsstring>(string map, MachineAlphabet alphabet)</argsstring>
         <name>FromCharacterMap</name>
@@ -158,7 +158,7 @@
         <location file="EnigmaNG.Models/Wiring.cs" line="59" column="26" bodyfile="EnigmaNG.Models/Wiring.cs" bodystart="59" bodyend="77"/>
       </memberdef>
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring_1acedb2a284e0a414cd1b982df861d2830" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>Wiring</type>
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
         <definition>static Wiring ThePinkMile.Enigmatic.Models.Wiring.FromPairs</definition>
         <argsstring>(int size, params(int A, int B)[] pairs)</argsstring>
         <name>FromPairs</name>

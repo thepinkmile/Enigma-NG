@@ -1,0 +1,401 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a86c89fcfeaec733912b170e89d8d2bde" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model" kindref="compound">ShellViewModel</ref></type>
+        <definition>static ShellViewModel ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.CreateShell</definition>
+        <argsstring>(bool hardwareDetected)</argsstring>
+        <name>CreateShell</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.CreateShell</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>hardwareDetected</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="69" column="35" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="69" bodyend="84"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a14e95b7ac00300466cf1f3c190abe6ff" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>(<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_main_window" kindref="compound">MainWindow</ref> Window, <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model" kindref="compound">ShellViewModel</ref> <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_shell" kindref="compound">Shell</ref>)</type>
+        <definition>static (MainWindow Window, ShellViewModel Shell) ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.ShowShell</definition>
+        <argsstring>(bool hardwareDetected)</argsstring>
+        <name>ShowShell</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.ShowShell</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>hardwareDetected</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="86" column="21" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="86" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1ab9791dd5f45fd3c280cca86bdf2f3db6" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Button</type>
+        <definition>static Button ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.FindButton</definition>
+        <argsstring>(ILogical root, string name)</argsstring>
+        <name>FindButton</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.FindButton</qualifiedname>
+        <param>
+          <type>ILogical</type>
+          <declname>root</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="98" column="27" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="98" bodyend="99"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a40903238cabaae8fafc9421ddc54a258" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Flyout</type>
+        <definition>static Flyout ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.GetRailFlyout</definition>
+        <argsstring>(Button button)</argsstring>
+        <name>GetRailFlyout</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.GetRailFlyout</qualifiedname>
+        <param>
+          <type>Button</type>
+          <declname>button</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="101" column="27" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="101" bodyend="102"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1ae34d96051664106db3a6e03cb355f55a" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Control</type>
+        <definition>static Control ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.FlyoutContent</definition>
+        <argsstring>(Flyout flyout)</argsstring>
+        <name>FlyoutContent</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.FlyoutContent</qualifiedname>
+        <param>
+          <type>Flyout</type>
+          <declname>flyout</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="104" column="28" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="104" bodyend="105"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1aedacfd3bc49cac5be842abbbcb5a411c" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Button</type>
+        <definition>static Button ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.FindFlyoutItem</definition>
+        <argsstring>(Flyout flyout, string name)</argsstring>
+        <name>FindFlyoutItem</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.FindFlyoutItem</qualifiedname>
+        <param>
+          <type>Flyout</type>
+          <declname>flyout</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="107" column="27" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="107" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1aa6bcea1db2ece1c07de87d1d60d39269" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static int ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.CountFlyoutItems</definition>
+        <argsstring>(Flyout flyout)</argsstring>
+        <name>CountFlyoutItems</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.CountFlyoutItems</qualifiedname>
+        <param>
+          <type>Flyout</type>
+          <declname>flyout</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="110" column="24" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="110" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a2935fb8ba72bbfd0a945c16d27cb02cf" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>ItemsControl</type>
+        <definition>static ItemsControl ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.FindNamedItemsControl</definition>
+        <argsstring>(ILogical root, string name)</argsstring>
+        <name>FindNamedItemsControl</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.FindNamedItemsControl</qualifiedname>
+        <param>
+          <type>ILogical</type>
+          <declname>root</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="113" column="33" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="113" bodyend="114"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a5cd04eef7cb3d08fd0e0e0254e086c7c" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Click</definition>
+        <argsstring>(Button button)</argsstring>
+        <name>Click</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Click</qualifiedname>
+        <param>
+          <type>Button</type>
+          <declname>button</declname>
+        </param>
+        <briefdescription>
+<para>Raises a button click. The headless platform has no IPopupImpl, so showing a flyout popup throws (wrapped in a TargetInvocationException from the XAML handler invocation) while its logical state (IsOpen) still transitions; swallow only that environment limitation so the shell&apos;s open/close logic stays testable. On a real desktop ShowAt/Hide do not throw. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="123" column="25" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="123" bodyend="133"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a2467a81ec24dccfee3697e2b1fde477d" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.IsHeadlessPopupLimitation</definition>
+        <argsstring>(Exception ex)</argsstring>
+        <name>IsHeadlessPopupLimitation</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.IsHeadlessPopupLimitation</qualifiedname>
+        <param>
+          <type>Exception</type>
+          <declname>ex</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="135" column="25" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="135" bodyend="146"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1ac431e2bfd370f1842943cbe4a249b96b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Collapsed_Rail_Section_Headers_Carry_Submenu_Flyouts</definition>
+        <argsstring>()</argsstring>
+        <name>Collapsed_Rail_Section_Headers_Carry_Submenu_Flyouts</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Collapsed_Rail_Section_Headers_Carry_Submenu_Flyouts</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="149" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="149" bodyend="174"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1ad1bfe403c70c3831b68690b506980477" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Hardware_Flyout_And_Rail_Carry_Saved_Configurations_List</definition>
+        <argsstring>()</argsstring>
+        <name>Hardware_Flyout_And_Rail_Carry_Saved_Configurations_List</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Hardware_Flyout_And_Rail_Carry_Saved_Configurations_List</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="177" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="177" bodyend="198"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a8fe0604172f813c0534311617cbd4ba5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Educational_Flyout_No_Longer_Lists_History_Or_LiveModel</definition>
+        <argsstring>()</argsstring>
+        <name>Educational_Flyout_No_Longer_Lists_History_Or_LiveModel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Educational_Flyout_No_Longer_Lists_History_Or_LiveModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="201" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="201" bodyend="220"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a0177617234bb0517e3a0b138c431491f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Collapsed_Rail_Click_On_Section_Header_Opens_Flyout</definition>
+        <argsstring>()</argsstring>
+        <name>Collapsed_Rail_Click_On_Section_Header_Opens_Flyout</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Collapsed_Rail_Click_On_Section_Header_Opens_Flyout</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="223" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="223" bodyend="243"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a29c74e254cab41bf23988794af49b128" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Expanded_Rail_Click_Still_Toggles_Inline_Subnav_No_Flyout</definition>
+        <argsstring>()</argsstring>
+        <name>Expanded_Rail_Click_Still_Toggles_Inline_Subnav_No_Flyout</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Expanded_Rail_Click_Still_Toggles_Inline_Subnav_No_Flyout</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="246" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="246" bodyend="267"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a6dfd31799d6f9400a271e4bc40dad594" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Flyout_Subitem_Click_Navigates_And_Closes_Flyout</definition>
+        <argsstring>()</argsstring>
+        <name>Flyout_Subitem_Click_Navigates_And_Closes_Flyout</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Flyout_Subitem_Click_Navigates_And_Closes_Flyout</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="270" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="270" bodyend="309"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1aa813e0722bbe89f245c43c1025c4bad8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Saved_Configuration_Opens_Hardware_Configuration_With_That_Config_Selected</definition>
+        <argsstring>()</argsstring>
+        <name>Saved_Configuration_Opens_Hardware_Configuration_With_That_Config_Selected</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Saved_Configuration_Opens_Hardware_Configuration_With_That_Config_Selected</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="312" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="312" bodyend="327"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a63fa26638d37c7ea6622927ca6c1fc46" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Descriptive_Saved_Configuration_Is_Listed_But_Not_Openable</definition>
+        <argsstring>()</argsstring>
+        <name>Descriptive_Saved_Configuration_Is_Listed_But_Not_Openable</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Descriptive_Saved_Configuration_Is_Listed_But_Not_Openable</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="330" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="330" bodyend="343"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a1206047eee57c5f4b59fee5113effbfd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.NoHardware_Mode_Hardware_Section_Still_Reachable_For_History_And_LiveModel</definition>
+        <argsstring>()</argsstring>
+        <name>NoHardware_Mode_Hardware_Section_Still_Reachable_For_History_And_LiveModel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.NoHardware_Mode_Hardware_Section_Still_Reachable_For_History_And_LiveModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="346" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="346" bodyend="370"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1aed712c6f765f39a963c411a3da61a9d4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Navigate_Expands_Wireframe_Section_For_Each_Slice</definition>
+        <argsstring>()</argsstring>
+        <name>Navigate_Expands_Wireframe_Section_For_Each_Slice</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Navigate_Expands_Wireframe_Section_For_Each_Slice</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="373" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="373" bodyend="394"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a2d3f5cfa5206aa2de061f8665d90b3a3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.History_And_LiveModel_Headers_Track_Active_Machine_With_Fallback</definition>
+        <argsstring>()</argsstring>
+        <name>History_And_LiveModel_Headers_Track_Active_Machine_With_Fallback</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.History_And_LiveModel_Headers_Track_Active_Machine_With_Fallback</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="397" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="397" bodyend="426"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a9f1b39604a9b730d10cf2ebbd4125aa1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Topics_Is_Wired_Under_Educational_And_Routes_Deep_Links</definition>
+        <argsstring>()</argsstring>
+        <name>Topics_Is_Wired_Under_Educational_And_Routes_Deep_Links</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.RailFlyoutTests.Topics_Is_Wired_Under_Educational_And_Routes_Deep_Links</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="429" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="429" bodyend="471"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Collapsed-rail sub-menu flyouts: when the rail is collapsed, the Hardware and Educational section headers carry flyouts listing their sub-items; clicking a sub-item navigates and closes the flyout. Expanded-rail behaviour is unchanged (the section headers toggle the inline sub-nav and no flyout opens). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" line="67" column="7" bodyfile="Tests/EnigmaNG.UI.Tests/RailFlyoutTests.cs" bodystart="68" bodyend="472"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a5cd04eef7cb3d08fd0e0e0254e086c7c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>Click</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a0177617234bb0517e3a0b138c431491f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>Collapsed_Rail_Click_On_Section_Header_Opens_Flyout</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1ac431e2bfd370f1842943cbe4a249b96b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>Collapsed_Rail_Section_Headers_Carry_Submenu_Flyouts</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1aa6bcea1db2ece1c07de87d1d60d39269" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>CountFlyoutItems</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a86c89fcfeaec733912b170e89d8d2bde" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>CreateShell</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a63fa26638d37c7ea6622927ca6c1fc46" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>Descriptive_Saved_Configuration_Is_Listed_But_Not_Openable</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a8fe0604172f813c0534311617cbd4ba5" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>Educational_Flyout_No_Longer_Lists_History_Or_LiveModel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a29c74e254cab41bf23988794af49b128" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>Expanded_Rail_Click_Still_Toggles_Inline_Subnav_No_Flyout</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1ab9791dd5f45fd3c280cca86bdf2f3db6" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>FindButton</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1aedacfd3bc49cac5be842abbbcb5a411c" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>FindFlyoutItem</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a2935fb8ba72bbfd0a945c16d27cb02cf" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>FindNamedItemsControl</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a6dfd31799d6f9400a271e4bc40dad594" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>Flyout_Subitem_Click_Navigates_And_Closes_Flyout</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1ae34d96051664106db3a6e03cb355f55a" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>FlyoutContent</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a40903238cabaae8fafc9421ddc54a258" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>GetRailFlyout</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1ad1bfe403c70c3831b68690b506980477" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>Hardware_Flyout_And_Rail_Carry_Saved_Configurations_List</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a2d3f5cfa5206aa2de061f8665d90b3a3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>History_And_LiveModel_Headers_Track_Active_Machine_With_Fallback</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a2467a81ec24dccfee3697e2b1fde477d" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>IsHeadlessPopupLimitation</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1aed712c6f765f39a963c411a3da61a9d4" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>Navigate_Expands_Wireframe_Section_For_Each_Slice</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a1206047eee57c5f4b59fee5113effbfd" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>NoHardware_Mode_Hardware_Section_Still_Reachable_For_History_And_LiveModel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1aa813e0722bbe89f245c43c1025c4bad8" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>Saved_Configuration_Opens_Hardware_Configuration_With_That_Config_Selected</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a14e95b7ac00300466cf1f3c190abe6ff" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>ShowShell</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests_1a9f1b39604a9b730d10cf2ebbd4125aa1" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::RailFlyoutTests</scope><name>Topics_Is_Wired_Under_Educational_And_Routes_Deep_Links</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

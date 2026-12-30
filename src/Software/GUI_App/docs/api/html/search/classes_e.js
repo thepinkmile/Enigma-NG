@@ -1,17 +1,9 @@
 var searchData=
 [
-  ['settingsview_0',['SettingsView',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view.html',1,'ThePinkMile::Enigmatic::Slices::Settings']]],
-  ['settingsviewmodel_1',['SettingsViewModel',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model.html',1,'ThePinkMile::Enigmatic::Slices::Settings']]],
-  ['shellviewmodel_2',['ShellViewModel',['../class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model.html',1,'ThePinkMile::Enigmatic::Shell']]],
-  ['signalpathvisual_3',['SignalPathVisual',['../class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual.html',1,'ThePinkMile::Enigmatic::Controls']]],
-  ['simulatedhardwareservice_4',['SimulatedHardwareService',['../class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service.html',1,'ThePinkMile::Enigmatic::HardwareApi::Services']]],
-  ['slicetoforegroundconverter_5',['SliceToForegroundConverter',['../class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter.html',1,'ThePinkMile::Enigmatic::Shell']]],
-  ['socketpaletteconverter_6',['SocketPaletteConverter',['../class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter.html',1,'ThePinkMile::Enigmatic::Controls']]],
-  ['stagechain_7',['StageChain',['../class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain.html',1,'ThePinkMile::Enigmatic::Controls']]],
-  ['steppingengine_8',['SteppingEngine',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_engine.html',1,'ThePinkMile::Enigmatic::Models']]],
-  ['steppingruleset_9',['SteppingRuleSet',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set.html',1,'ThePinkMile::Enigmatic::Models']]],
-  ['steppingrulesetdefinition_10',['SteppingRuleSetDefinition',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_definition.html',1,'ThePinkMile::Enigmatic::Models']]],
-  ['steprule_11',['StepRule',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule.html',1,'ThePinkMile::Enigmatic::Models']]],
-  ['stepruledefinition_12',['StepRuleDefinition',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_definition.html',1,'ThePinkMile::Enigmatic::Models']]],
-  ['stringtoboolconverter_13',['StringToBoolConverter',['../class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_string_to_bool_converter.html',1,'ThePinkMile::Enigmatic::Controls']]]
+  ['railflyouttests_0',['RailFlyoutTests',['../class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_rail_flyout_tests.html',1,'ThePinkMile::Enigmatic::UI::Tests']]],
+  ['reflector_1',['Reflector',['../class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector.html',1,'ThePinkMile::Enigmatic::Visualization']]],
+  ['ringgauge_2',['RingGauge',['../class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_ring_gauge.html',1,'ThePinkMile::Enigmatic::Controls']]],
+  ['rotorslotviewmodel_3',['RotorSlotViewModel',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_rotor_slot_view_model.html',1,'ThePinkMile::Enigmatic::Slices::Configuration']]],
+  ['rotorstage_4',['RotorStage',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage.html',1,'ThePinkMile::Enigmatic::Models']]],
+  ['rotorstagetests_5',['RotorStageTests',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_rotor_stage_tests.html',1,'ThePinkMile::Enigmatic::Models::Tests']]]
 ];

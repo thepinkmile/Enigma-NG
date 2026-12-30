@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="class_program" kind="class" language="C#" prot="public">
     <compoundname>Program</compoundname>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="EnigmaNG.HardwareApi/Program.cs" line="115" column="15" bodyfile="EnigmaNG.HardwareApi/Program.cs" bodystart="115" bodyend="115"/>
+    <location file="EnigmaNG.HardwareApi/Program.cs" line="117" column="15" bodyfile="EnigmaNG.HardwareApi/Program.cs" bodystart="117" bodyend="117"/>
     <listofallmembers>
     </listofallmembers>
   </compounddef>

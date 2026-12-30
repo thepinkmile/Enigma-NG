@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="_enigma_n_g_8_hardware_api_2_program_8cs" kind="file" language="C#">
     <compoundname>Program.cs</compoundname>
     <innerclass refid="class_program" prot="public">Program</innerclass>
@@ -30,7 +30,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareApi/Program.cs" line="20" column="5" bodyfile="EnigmaNG.HardwareApi/Program.cs" bodystart="20" bodyend="-1"/>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="22" column="5" bodyfile="EnigmaNG.HardwareApi/Program.cs" bodystart="22" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
@@ -51,6 +51,27 @@
         </inbodydescription>
         <location file="EnigmaNG.HardwareApi/Program.cs" line="16" column="15" declfile="EnigmaNG.HardwareApi/Program.cs" declline="16" declcolumn="15"/>
       </memberdef>
+      <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1afcc955b6337ef17425d07cb68d357a58" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>builder.WebHost.</type>
+        <definition>builder.WebHost. ConfigureKestrel</definition>
+        <argsstring>(o=&gt; o.Limits.MaxRequestBodySize=1 *1024 *1024)</argsstring>
+        <name>ConfigureKestrel</name>
+        <param>
+          <type>o</type>
+        </param>
+        <param>
+          <type>o.Limits.</type>
+          <declname>MaxRequestBodySize</declname>
+          <defval>1 *1024 *1024</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="18" column="15" declfile="EnigmaNG.HardwareApi/Program.cs" declline="18" declcolumn="15"/>
+      </memberdef>
       <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1a5571953d0312fd4d4b0312ab4ac87a8e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>builder.Services.</type>
         <definition>builder.Services. AddSingleton&lt; IHardwareService &gt;</definition>
@@ -70,7 +91,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareApi/Program.cs" line="17" column="8" declfile="EnigmaNG.HardwareApi/Program.cs" declline="17" declcolumn="8"/>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="19" column="8" declfile="EnigmaNG.HardwareApi/Program.cs" declline="19" declcolumn="8"/>
       </memberdef>
       <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1a6aefcca0a0a88ff816b87fe81de17f10" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>app.</type>
@@ -94,7 +115,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareApi/Program.cs" line="22" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="22" declcolumn="4"/>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="24" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="24" declcolumn="4"/>
       </memberdef>
       <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1afd6445fd38199272625300c95ad63daa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>app.</type>
@@ -118,7 +139,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareApi/Program.cs" line="29" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="29" declcolumn="4"/>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="31" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="31" declcolumn="4"/>
       </memberdef>
       <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1ae5fde1c402f245f332d6ae63133a26f2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>app.</type>
@@ -142,7 +163,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareApi/Program.cs" line="31" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="31" declcolumn="4"/>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="33" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="33" declcolumn="4"/>
       </memberdef>
       <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1a1bb8101bb1f97a98d30552e6619afeff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>app.</type>
@@ -166,7 +187,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareApi/Program.cs" line="33" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="33" declcolumn="4"/>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="35" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="35" declcolumn="4"/>
       </memberdef>
       <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1a2b99743c273f0f14aee0175e3db81002" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>app.</type>
@@ -190,7 +211,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareApi/Program.cs" line="35" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="35" declcolumn="4"/>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="37" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="37" declcolumn="4"/>
       </memberdef>
       <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1a9f70c3ec7ec83d0a1c1a6a9420ad9a4c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>app.</type>
@@ -214,7 +235,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareApi/Program.cs" line="37" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="37" declcolumn="4"/>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="39" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="39" declcolumn="4"/>
       </memberdef>
       <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1ac43ce2f89396683343acd3978816dbb8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>app.</type>
@@ -236,21 +257,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareApi/Program.cs" line="39" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="39" declcolumn="4"/>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="41" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="41" declcolumn="4"/>
       </memberdef>
-      <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1a82fec54138cdc19083ebefacbdd8f51f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1a95143f90216ff653558e928577242549" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>app.</type>
         <definition>app. MapPut</definition>
-        <argsstring>(&quot;/api/configuration&quot;,(IHardwareService hw, HttpRequest request)=&gt; { return Task.Run(async()=&gt; { using var reader=new StreamReader(request.Body);var body=await reader.ReadToEndAsync(CancellationToken.None);try { hw.SetConfiguration(body);return Results.NoContent();} catch(JsonException e) { return Results.BadRequest(new { error=&quot;Invalid machine configuration.&quot;, detail=e.Message });} });})</argsstring>
+        <argsstring>(&quot;/api/configuration&quot;, async(IHardwareService hw, HttpRequest request, ILogger&lt; Program &gt; logger)=&gt; { using var reader=new StreamReader(request.Body);var body=await reader.ReadToEndAsync(request.HttpContext.RequestAborted);try { hw.SetConfiguration(body);return Results.NoContent();} catch(JsonException e) { logger.LogWarning(e, &quot;Rejected PUT /api/configuration: invalid JSON document.&quot;);return Results.BadRequest(new { error=&quot;Invalid machine configuration.&quot; });} })</argsstring>
         <name>MapPut</name>
         <param>
           <type>&quot;/api/configuration&quot;</type>
         </param>
         <param>
-          <type>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref> hw, HttpRequest request)</type>
+          <type>async(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref> hw, HttpRequest request, ILogger&lt; <ref refid="class_program" kindref="compound">Program</ref> &gt; logger)</type>
         </param>
         <param>
-          <type>{ return Task.Run(async()=&gt; { using var reader=new StreamReader(request.Body);var body=await reader.ReadToEndAsync(CancellationToken.None);try { hw.SetConfiguration(body);return Results.NoContent();} catch(JsonException e) { return Results.BadRequest(new { error=&quot;Invalid machine configuration.&quot;, detail=e.Message });} });}</type>
+          <type>{ using var reader=new StreamReader(request.Body);var body=await reader.ReadToEndAsync(request.HttpContext.RequestAborted);try { hw.SetConfiguration(body);return Results.NoContent();} catch(JsonException e) { logger.LogWarning(e, &quot;Rejected PUT /api/configuration: invalid JSON document.&quot;);return Results.BadRequest(new { error=&quot;Invalid machine configuration.&quot; });} }</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -258,7 +279,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareApi/Program.cs" line="45" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="45" declcolumn="4"/>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="47" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="47" declcolumn="4"/>
       </memberdef>
       <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1ab1bda4b9cfe5b48a149fd9d6401ff6a5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>app.</type>
@@ -282,7 +303,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareApi/Program.cs" line="66" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="66" declcolumn="4"/>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="67" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="67" declcolumn="4"/>
       </memberdef>
       <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1a265e61c79965e117772aa85ee6839295" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>app.</type>
@@ -306,21 +327,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareApi/Program.cs" line="68" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="68" declcolumn="4"/>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="69" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="69" declcolumn="4"/>
       </memberdef>
-      <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1aa6be644cf7ffe288d36d9defedc3222c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1a320c595a68f88232d2a975637ee06a7a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>app.</type>
         <definition>app. MapPost</definition>
-        <argsstring>(&quot;/api/configuration/apply&quot;,(IHardwareService hw, HttpRequest request, string? profile)=&gt; { return Task.Run(async()=&gt; { using var reader=new StreamReader(request.Body);var body=await reader.ReadToEndAsync(CancellationToken.None);try { var stored=hw.ApplyConfiguration(body, profile);return Results.Content(stored, &quot;application/json&quot;);} catch(JsonException e) { return Results.BadRequest(new { error=&quot;Invalid machine configuration.&quot;, detail=e.Message });} catch(ArgumentException e) { return Results.BadRequest(new { error=&quot;Unknown simulated hardware profile.&quot;, detail=e.Message });} });})</argsstring>
+        <argsstring>(&quot;/api/configuration/apply&quot;, async(IHardwareService hw, HttpRequest request, string? profile, ILogger&lt; Program &gt; logger)=&gt; { using var reader=new StreamReader(request.Body);var body=await reader.ReadToEndAsync(request.HttpContext.RequestAborted);try { var stored=hw.ApplyConfiguration(body, profile);return Results.Content(stored, &quot;application/json&quot;);} catch(JsonException e) { logger.LogWarning(e, &quot;Rejected POST /api/configuration/apply: invalid JSON document.&quot;);return Results.BadRequest(new { error=&quot;Invalid machine configuration.&quot; });} catch(ArgumentException e) { logger.LogWarning(e, &quot;Rejected POST /api/configuration/apply: unknown profile &apos;{Profile}&apos;.&quot;, profile);return Results.BadRequest(new { error=&quot;Unknown simulated hardware profile.&quot; });} })</argsstring>
         <name>MapPost</name>
         <param>
           <type>&quot;/api/configuration/apply&quot;</type>
         </param>
         <param>
-          <type>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref> hw, HttpRequest request, string? profile)</type>
+          <type>async(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref> hw, HttpRequest request, string? profile, ILogger&lt; <ref refid="class_program" kindref="compound">Program</ref> &gt; logger)</type>
         </param>
         <param>
-          <type>{ return Task.Run(async()=&gt; { using var reader=new StreamReader(request.Body);var body=await reader.ReadToEndAsync(CancellationToken.None);try { var stored=hw.ApplyConfiguration(body, profile);return Results.Content(stored, &quot;application/json&quot;);} catch(JsonException e) { return Results.BadRequest(new { error=&quot;Invalid machine configuration.&quot;, detail=e.Message });} catch(ArgumentException e) { return Results.BadRequest(new { error=&quot;Unknown simulated hardware profile.&quot;, detail=e.Message });} });}</type>
+          <type>{ using var reader=new StreamReader(request.Body);var body=await reader.ReadToEndAsync(request.HttpContext.RequestAborted);try { var stored=hw.ApplyConfiguration(body, profile);return Results.Content(stored, &quot;application/json&quot;);} catch(JsonException e) { logger.LogWarning(e, &quot;Rejected POST /api/configuration/apply: invalid JSON document.&quot;);return Results.BadRequest(new { error=&quot;Invalid machine configuration.&quot; });} catch(ArgumentException e) { logger.LogWarning(e, &quot;Rejected POST /api/configuration/apply: unknown profile &apos;{Profile}&apos;.&quot;, profile);return Results.BadRequest(new { error=&quot;Unknown simulated hardware profile.&quot; });} }</type>
         </param>
         <briefdescription>
         </briefdescription>
@@ -328,7 +349,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareApi/Program.cs" line="70" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="70" declcolumn="4"/>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="71" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="71" declcolumn="4"/>
       </memberdef>
       <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1a62be9090ec5d77d66c45f71ca89fd99f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>app.</type>
@@ -352,7 +373,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareApi/Program.cs" line="95" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="95" declcolumn="4"/>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="97" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="97" declcolumn="4"/>
       </memberdef>
       <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1ad0ba0637698fd1c50b2462a31962b527" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>app.</type>
@@ -374,7 +395,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareApi/Program.cs" line="97" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="97" declcolumn="4"/>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="99" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="99" declcolumn="4"/>
       </memberdef>
       <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1aaa3dbf02e269c3ef7e8546d290c6b3dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>app.</type>
@@ -387,7 +408,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareApi/Program.cs" line="108" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="108" declcolumn="4"/>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="110" column="4" declfile="EnigmaNG.HardwareApi/Program.cs" declline="110" declcolumn="4"/>
       </memberdef>
       <memberdef kind="function" id="_enigma_n_g_8_hardware_api_2_program_8cs_1ac8ccb3d78d962401c8ee03dbb927718f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>record</type>
@@ -415,7 +436,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="EnigmaNG.HardwareApi/Program.cs" line="112" column="15" declfile="EnigmaNG.HardwareApi/Program.cs" declline="112" declcolumn="15"/>
+        <location file="EnigmaNG.HardwareApi/Program.cs" line="114" column="15" declfile="EnigmaNG.HardwareApi/Program.cs" declline="114" declcolumn="15"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -439,103 +460,105 @@
 <codeline lineno="14"><highlight class="normal">var<sp/>builder<sp/>=<sp/>WebApplication.CreateBuilder(args);</highlight></codeline>
 <codeline lineno="15"><highlight class="normal"></highlight></codeline>
 <codeline lineno="16"><highlight class="normal">builder.WebHost.UseUrls(builder.Configuration[</highlight><highlight class="stringliteral">&quot;EnigmaNg:Url&quot;</highlight><highlight class="normal">]<sp/>??<sp/></highlight><highlight class="stringliteral">&quot;http://127.0.0.1:5219&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="17"><highlight class="normal">builder.Services.AddSingleton&lt;<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref>&gt;(_<sp/>=&gt;</highlight></codeline>
-<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service_1aa72262348fd01a62f6c8da3beef57255" kindref="member">SimulatedHardwareService</ref>(jitterSeed:<sp/>builder.Configuration.GetValue&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">?&gt;(</highlight><highlight class="stringliteral">&quot;EnigmaNg:JitterSeed&quot;</highlight><highlight class="normal">)<sp/>??<sp/>20261222));</highlight></codeline>
-<codeline lineno="19"><highlight class="normal"></highlight></codeline>
-<codeline lineno="20"><highlight class="normal">var<sp/>app<sp/>=<sp/>builder.Build();</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Security<sp/>F-02:<sp/>cap<sp/>request<sp/>bodies<sp/>—<sp/>MachineDefinition<sp/>documents<sp/>are<sp/>small;<sp/>1<sp/>MiB<sp/>is<sp/>generous.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal">builder.WebHost.ConfigureKestrel(o<sp/>=&gt;<sp/>o.Limits.MaxRequestBodySize<sp/>=<sp/>1<sp/>*<sp/>1024<sp/>*<sp/>1024);</highlight></codeline>
+<codeline lineno="19"><highlight class="normal">builder.Services.AddSingleton&lt;<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref>&gt;(_<sp/>=&gt;</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service" kindref="compound">SimulatedHardwareService</ref>(jitterSeed:<sp/>builder.Configuration.GetValue&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">?&gt;(</highlight><highlight class="stringliteral">&quot;EnigmaNg:JitterSeed&quot;</highlight><highlight class="normal">)<sp/>??<sp/>20261222));</highlight></codeline>
 <codeline lineno="21"><highlight class="normal"></highlight></codeline>
-<codeline lineno="22"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/health&quot;</highlight><highlight class="normal">,<sp/>()<sp/>=&gt;<sp/>Results.Ok(</highlight><highlight class="keyword">new</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="23"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/>status<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;ok&quot;</highlight><highlight class="normal">,</highlight></codeline>
-<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/>mode<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;stand-in&quot;</highlight><highlight class="normal">,</highlight></codeline>
-<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/>service<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;ThePinkMile.Enigmatic.HardwareApi&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="27"><highlight class="normal">}));</highlight></codeline>
-<codeline lineno="28"><highlight class="normal"></highlight></codeline>
-<codeline lineno="29"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/hardware/status&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1ac9b7269658740e18494f9701e0e4ce8b" kindref="member">GetStatus</ref>()));</highlight></codeline>
+<codeline lineno="22"><highlight class="normal">var<sp/>app<sp/>=<sp/>builder.Build();</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/health&quot;</highlight><highlight class="normal">,<sp/>()<sp/>=&gt;<sp/>Results.Ok(</highlight><highlight class="keyword">new</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/>status<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;ok&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/>mode<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;stand-in&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/>service<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;ThePinkMile.Enigmatic.HardwareApi&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal">}));</highlight></codeline>
 <codeline lineno="30"><highlight class="normal"></highlight></codeline>
-<codeline lineno="31"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/telemetry&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a447487fe368684a9e8eef6bfe789381a" kindref="member">GetTelemetry</ref>()));</highlight></codeline>
+<codeline lineno="31"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/hardware/status&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1ac9b7269658740e18494f9701e0e4ce8b" kindref="member">GetStatus</ref>()));</highlight></codeline>
 <codeline lineno="32"><highlight class="normal"></highlight></codeline>
-<codeline lineno="33"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/system&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a64fae1a6acf46978a9726ecd7366b152" kindref="member">GetSystemStats</ref>()));</highlight></codeline>
+<codeline lineno="33"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/telemetry&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a447487fe368684a9e8eef6bfe789381a" kindref="member">GetTelemetry</ref>()));</highlight></codeline>
 <codeline lineno="34"><highlight class="normal"></highlight></codeline>
-<codeline lineno="35"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/encoder&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a1e3a5fe5ca93de0f5c84458af1c90049" kindref="member">GetEncoderStatus</ref>()));</highlight></codeline>
+<codeline lineno="35"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/system&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a64fae1a6acf46978a9726ecd7366b152" kindref="member">GetSystemStats</ref>()));</highlight></codeline>
 <codeline lineno="36"><highlight class="normal"></highlight></codeline>
-<codeline lineno="37"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/events&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a02db7f5bd128c0c0cd84860400574b25" kindref="member">GetRecentEvents</ref>()));</highlight></codeline>
+<codeline lineno="37"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/encoder&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a1e3a5fe5ca93de0f5c84458af1c90049" kindref="member">GetEncoderStatus</ref>()));</highlight></codeline>
 <codeline lineno="38"><highlight class="normal"></highlight></codeline>
-<codeline lineno="39"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/configuration&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;</highlight></codeline>
-<codeline lineno="40"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/>var<sp/>config<sp/>=<sp/>hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a97bb9acab03243ee1818ad30497391d2" kindref="member">GetConfiguration</ref>();</highlight></codeline>
-<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>config<sp/>is<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal"><sp/>?<sp/>Results.NotFound()<sp/>:<sp/>Results.Content(config,<sp/></highlight><highlight class="stringliteral">&quot;application/json&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="43"><highlight class="normal">});</highlight></codeline>
-<codeline lineno="44"><highlight class="normal"></highlight></codeline>
-<codeline lineno="45"><highlight class="normal">app.MapPut(</highlight><highlight class="stringliteral">&quot;/api/configuration&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw,<sp/>HttpRequest<sp/>request)<sp/>=&gt;</highlight></codeline>
-<codeline lineno="46"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Read<sp/>the<sp/>raw<sp/>body<sp/>so<sp/>the<sp/>exact<sp/>document<sp/>is<sp/>stored<sp/>verbatim<sp/>after<sp/>validation.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Task.Run(async<sp/>()<sp/>=&gt;</highlight></codeline>
-<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">var<sp/>reader<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>StreamReader(request.Body);</highlight></codeline>
-<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>body<sp/>=<sp/>await<sp/>reader.ReadToEndAsync(CancellationToken.None);</highlight></codeline>
-<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1ad877e7ed78adaa82cffc477cfefd7e10" kindref="member">SetConfiguration</ref>(body);</highlight></codeline>
-<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.NoContent();</highlight></codeline>
-<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(JsonException<sp/>e)</highlight></codeline>
-<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.BadRequest(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>{<sp/>error<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;Invalid<sp/>machine<sp/>configuration.&quot;</highlight><highlight class="normal">,<sp/>detail<sp/>=<sp/>e.Message<sp/>});</highlight></codeline>
-<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/>});</highlight></codeline>
-<codeline lineno="62"><highlight class="normal">});</highlight></codeline>
-<codeline lineno="63"><highlight class="normal"></highlight></codeline>
-<codeline lineno="64"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Component<sp/>identification<sp/>+<sp/>health:<sp/>the<sp/>stand-in<sp/>derives<sp/>the<sp/>inventory<sp/>from<sp/>the<sp/>active</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="65"><highlight class="normal"></highlight><highlight class="comment">//<sp/>simulated<sp/>profile<sp/>(?profile=...<sp/>on<sp/>apply);<sp/>the<sp/>real<sp/>backend<sp/>reads<sp/>board<sp/>IDs<sp/>live.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="66"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/hardware/identify&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a2a2b8b53247338a8699b9b28134117a7" kindref="member">IdentifyComponents</ref>()));</highlight></codeline>
-<codeline lineno="67"><highlight class="normal"></highlight></codeline>
-<codeline lineno="68"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/hardware/health&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a22bba2c3a0fa325ce2021f712032e2d4" kindref="member">GetHealth</ref>()));</highlight></codeline>
-<codeline lineno="69"><highlight class="normal"></highlight></codeline>
-<codeline lineno="70"><highlight class="normal">app.MapPost(</highlight><highlight class="stringliteral">&quot;/api/configuration/apply&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw,<sp/>HttpRequest<sp/>request,<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">?<sp/>profile)<sp/>=&gt;</highlight></codeline>
-<codeline lineno="71"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Accepts<sp/>the<sp/>same<sp/>MachineDefinition<sp/>document<sp/>as<sp/>PUT<sp/>/api/configuration;<sp/>the<sp/>optional</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>?profile=<sp/>query<sp/>selects<sp/>the<sp/>stand-in&apos;s<sp/>simulated<sp/>hardware<sp/>profile<sp/>(see</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>HardwareSimulationProfiles)<sp/>so<sp/>tests<sp/>can<sp/>drive<sp/>missing/incompatible<sp/>component<sp/>states.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Task.Run(async<sp/>()<sp/>=&gt;</highlight></codeline>
-<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">var<sp/>reader<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>StreamReader(request.Body);</highlight></codeline>
-<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>body<sp/>=<sp/>await<sp/>reader.ReadToEndAsync(CancellationToken.None);</highlight></codeline>
-<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>stored<sp/>=<sp/>hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1ad242f89f3161f005d78b236eb8e0e759" kindref="member">ApplyConfiguration</ref>(body,<sp/>profile);</highlight></codeline>
-<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.Content(stored,<sp/></highlight><highlight class="stringliteral">&quot;application/json&quot;</highlight><highlight class="normal">);</highlight></codeline>
-<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(JsonException<sp/>e)</highlight></codeline>
-<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.BadRequest(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>{<sp/>error<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;Invalid<sp/>machine<sp/>configuration.&quot;</highlight><highlight class="normal">,<sp/>detail<sp/>=<sp/>e.Message<sp/>});</highlight></codeline>
-<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(ArgumentException<sp/>e)</highlight></codeline>
-<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.BadRequest(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>{<sp/>error<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;Unknown<sp/>simulated<sp/>hardware<sp/>profile.&quot;</highlight><highlight class="normal">,<sp/>detail<sp/>=<sp/>e.Message<sp/>});</highlight></codeline>
-<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/>});</highlight></codeline>
-<codeline lineno="93"><highlight class="normal">});</highlight></codeline>
-<codeline lineno="94"><highlight class="normal"></highlight></codeline>
-<codeline lineno="95"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/programming/status&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a52cec8fcf4a154d738410f1b6e9aea87" kindref="member">GetProgrammingStatus</ref>()));</highlight></codeline>
+<codeline lineno="39"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/events&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a02db7f5bd128c0c0cd84860400574b25" kindref="member">GetRecentEvents</ref>()));</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/configuration&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/>var<sp/>config<sp/>=<sp/>hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a97bb9acab03243ee1818ad30497391d2" kindref="member">GetConfiguration</ref>();</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>config<sp/>is<sp/></highlight><highlight class="keyword">null</highlight><highlight class="normal"><sp/>?<sp/>Results.NotFound()<sp/>:<sp/>Results.Content(config,<sp/></highlight><highlight class="stringliteral">&quot;application/json&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="45"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal">app.MapPut(</highlight><highlight class="stringliteral">&quot;/api/configuration&quot;</highlight><highlight class="normal">,<sp/>async<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw,<sp/>HttpRequest<sp/>request,<sp/>ILogger&lt;Program&gt;<sp/>logger)<sp/>=&gt;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Read<sp/>the<sp/>raw<sp/>body<sp/>so<sp/>the<sp/>exact<sp/>document<sp/>is<sp/>stored<sp/>verbatim<sp/>after<sp/>validation.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">var<sp/>reader<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>StreamReader(request.Body);</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/>var<sp/>body<sp/>=<sp/>await<sp/>reader.ReadToEndAsync(request.HttpContext.RequestAborted);</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1ad877e7ed78adaa82cffc477cfefd7e10" kindref="member">SetConfiguration</ref>(body);</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.NoContent();</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(JsonException<sp/>e)</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Security<sp/>F-04:<sp/>never<sp/>echo<sp/>exception<sp/>details<sp/>to<sp/>clients;<sp/>log<sp/>server-side<sp/>instead.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>logger.LogWarning(e,<sp/></highlight><highlight class="stringliteral">&quot;Rejected<sp/>PUT<sp/>/api/configuration:<sp/>invalid<sp/>JSON<sp/>document.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.BadRequest(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>{<sp/>error<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;Invalid<sp/>machine<sp/>configuration.&quot;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="63"><highlight class="normal">});</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Component<sp/>identification<sp/>+<sp/>health:<sp/>the<sp/>stand-in<sp/>derives<sp/>the<sp/>inventory<sp/>from<sp/>the<sp/>active</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight><highlight class="comment">//<sp/>simulated<sp/>profile<sp/>(?profile=...<sp/>on<sp/>apply);<sp/>the<sp/>real<sp/>backend<sp/>reads<sp/>board<sp/>IDs<sp/>live.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/hardware/identify&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a2a2b8b53247338a8699b9b28134117a7" kindref="member">IdentifyComponents</ref>()));</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/hardware/health&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a22bba2c3a0fa325ce2021f712032e2d4" kindref="member">GetHealth</ref>()));</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal">app.MapPost(</highlight><highlight class="stringliteral">&quot;/api/configuration/apply&quot;</highlight><highlight class="normal">,<sp/>async<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw,<sp/>HttpRequest<sp/>request,<sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal">?<sp/>profile,<sp/>ILogger&lt;Program&gt;<sp/>logger)<sp/>=&gt;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Accepts<sp/>the<sp/>same<sp/>MachineDefinition<sp/>document<sp/>as<sp/>PUT<sp/>/api/configuration;<sp/>the<sp/>optional</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>?profile=<sp/>query<sp/>selects<sp/>the<sp/>stand-in&apos;s<sp/>simulated<sp/>hardware<sp/>profile<sp/>(see</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>HardwareSimulationProfiles)<sp/>so<sp/>tests<sp/>can<sp/>drive<sp/>missing/incompatible<sp/>component<sp/>states.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">var<sp/>reader<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>StreamReader(request.Body);</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/>var<sp/>body<sp/>=<sp/>await<sp/>reader.ReadToEndAsync(request.HttpContext.RequestAborted);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">try</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>var<sp/>stored<sp/>=<sp/>hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1ad242f89f3161f005d78b236eb8e0e759" kindref="member">ApplyConfiguration</ref>(body,<sp/>profile);</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.Content(stored,<sp/></highlight><highlight class="stringliteral">&quot;application/json&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(JsonException<sp/>e)</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Security<sp/>F-04:<sp/>never<sp/>echo<sp/>exception<sp/>details<sp/>to<sp/>clients;<sp/>log<sp/>server-side<sp/>instead.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>logger.LogWarning(e,<sp/></highlight><highlight class="stringliteral">&quot;Rejected<sp/>POST<sp/>/api/configuration/apply:<sp/>invalid<sp/>JSON<sp/>document.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.BadRequest(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>{<sp/>error<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;Invalid<sp/>machine<sp/>configuration.&quot;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">catch</highlight><highlight class="normal"><sp/>(ArgumentException<sp/>e)</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Security<sp/>F-04:<sp/>never<sp/>echo<sp/>exception<sp/>details<sp/>to<sp/>clients;<sp/>log<sp/>server-side<sp/>instead.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>logger.LogWarning(e,<sp/></highlight><highlight class="stringliteral">&quot;Rejected<sp/>POST<sp/>/api/configuration/apply:<sp/>unknown<sp/>profile<sp/>&apos;{Profile}&apos;.&quot;</highlight><highlight class="normal">,<sp/>profile);</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.BadRequest(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>{<sp/>error<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;Unknown<sp/>simulated<sp/>hardware<sp/>profile.&quot;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="95"><highlight class="normal">});</highlight></codeline>
 <codeline lineno="96"><highlight class="normal"></highlight></codeline>
-<codeline lineno="97"><highlight class="normal">app.MapPost(</highlight><highlight class="stringliteral">&quot;/api/programming/start&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw,<sp/>ProgrammingStartRequest<sp/>request)<sp/>=&gt;</highlight></codeline>
-<codeline lineno="98"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">string</highlight><highlight class="normal">.IsNullOrWhiteSpace(request.Target))</highlight></codeline>
-<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.BadRequest(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>{<sp/>error<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;A<sp/>programming<sp/>target<sp/>is<sp/>required.&quot;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
-<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="103"><highlight class="normal"></highlight></codeline>
-<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Stand-in:<sp/>reports<sp/>the<sp/>operation<sp/>as<sp/>unsupported<sp/>(the<sp/>real<sp/>API<sp/>drives<sp/>the<sp/>JTAG<sp/>chain).</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a8447e4c5e97b2813473f1bb184c44481" kindref="member">StartProgramming</ref>(request.Target));</highlight></codeline>
-<codeline lineno="106"><highlight class="normal">});</highlight></codeline>
-<codeline lineno="107"><highlight class="normal"></highlight></codeline>
-<codeline lineno="108"><highlight class="normal">app.Run();</highlight></codeline>
+<codeline lineno="97"><highlight class="normal">app.MapGet(</highlight><highlight class="stringliteral">&quot;/api/programming/status&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw)<sp/>=&gt;<sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a52cec8fcf4a154d738410f1b6e9aea87" kindref="member">GetProgrammingStatus</ref>()));</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal">app.MapPost(</highlight><highlight class="stringliteral">&quot;/api/programming/start&quot;</highlight><highlight class="normal">,<sp/>(<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service" kindref="compound">IHardwareService</ref><sp/>hw,<sp/>ProgrammingStartRequest<sp/>request)<sp/>=&gt;</highlight></codeline>
+<codeline lineno="100"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">string</highlight><highlight class="normal">.IsNullOrWhiteSpace(request.Target))</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.BadRequest(</highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>{<sp/>error<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;A<sp/>programming<sp/>target<sp/>is<sp/>required.&quot;</highlight><highlight class="normal"><sp/>});</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Stand-in:<sp/>reports<sp/>the<sp/>operation<sp/>as<sp/>unsupported<sp/>(the<sp/>real<sp/>API<sp/>drives<sp/>the<sp/>JTAG<sp/>chain).</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Results.Ok(hw.<ref refid="interface_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_i_hardware_service_1a8447e4c5e97b2813473f1bb184c44481" kindref="member">StartProgramming</ref>(request.Target));</highlight></codeline>
+<codeline lineno="108"><highlight class="normal">});</highlight></codeline>
 <codeline lineno="109"><highlight class="normal"></highlight></codeline>
-<codeline lineno="112"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>record<sp/>ProgrammingStartRequest(</highlight><highlight class="keywordtype">string</highlight><highlight class="normal">?<sp/>Target);</highlight></codeline>
-<codeline lineno="113"><highlight class="normal"></highlight></codeline>
-<codeline lineno="114"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Exposed<sp/>for<sp/>integration<sp/>tests<sp/>(WebApplicationFactory).</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="115" refid="class_program" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">partial<sp/>class<sp/></highlight><highlight class="normal"><ref refid="class_program" kindref="compound">Program</ref><sp/>{<sp/>}</highlight></codeline>
+<codeline lineno="110"><highlight class="normal">app.Run();</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">record<sp/></highlight><highlight class="normal">ProgrammingStartRequest(string?<sp/>Target);</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"></highlight></codeline>
+<codeline lineno="116"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Exposed<sp/>for<sp/>integration<sp/>tests<sp/>(WebApplicationFactory).</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="117" refid="class_program" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">partial<sp/>class<sp/></highlight><highlight class="normal"><ref refid="class_program" kindref="compound">Program</ref><sp/>{<sp/>}</highlight></codeline>
     </programlisting>
     <location file="EnigmaNG.HardwareApi/Program.cs"/>
   </compounddef>

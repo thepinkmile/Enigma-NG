@@ -1,0 +1,658 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IDisposable</basecompoundref>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1adc05ed52b43751ac7fc67dfcfcea5216" prot="private" static="no" mutable="no">
+        <type>readonly WebApplicationFactory&lt; <ref refid="class_program" kindref="compound">Program</ref> &gt;</type>
+        <definition>readonly WebApplicationFactory&lt;Program&gt; ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps._factory</definition>
+        <argsstring></argsstring>
+        <name>_factory</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps._factory</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="13" column="44" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1ae6db7c4a5e1c75dbb8aa2ba389dba541" prot="private" static="no" mutable="no">
+        <type>HttpClient?</type>
+        <definition>HttpClient? ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps._client</definition>
+        <argsstring></argsstring>
+        <name>_client</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps._client</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="14" column="24" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a74de3ae748588dbf708c2ee71d8fcc53" prot="private" static="no" mutable="no">
+        <type>HttpResponseMessage?</type>
+        <definition>HttpResponseMessage? ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps._response</definition>
+        <argsstring></argsstring>
+        <name>_response</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps._response</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="15" column="33" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a32d09bde274e730e75cb417ea0ef17f7" prot="private" static="no" mutable="no">
+        <type>JsonDocument?</type>
+        <definition>JsonDocument? ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps._body</definition>
+        <argsstring></argsstring>
+        <name>_body</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps._body</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="16" column="26" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aca872fc84cd72513e6aaf421a1f88a62" prot="private" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>HttpClient</type>
+        <definition>HttpClient ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.Client</definition>
+        <argsstring></argsstring>
+        <name>Client</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.Client</qualifiedname>
+        <briefdescription>
+<para>Lazily created per scenario (Reqnroll does not drive xunit&apos;s IAsyncLifetime on v2). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="19" column="24" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1ad9fb9e1cfc1ed7239907404cf007ac2f" prot="private" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>JsonElement</type>
+        <definition>JsonElement ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.SystemStats</definition>
+        <argsstring></argsstring>
+        <name>SystemStats</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.SystemStats</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="183" column="25" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="183" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a530ea4e1b42f13efdf5e2cc46a2d2fe2" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ValidConfiguration</definition>
+        <argsstring></argsstring>
+        <name>ValidConfiguration</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ValidConfiguration</qualifiedname>
+        <initializer>                                                  = &quot;&quot;&quot;
+{
+  &quot;Id&quot;: &quot;enigma-i-wehrmacht-test&quot;,
+  &quot;Name&quot;: &quot;Enigma I (test)&quot;,
+  &quot;Description&quot;: &quot;Classic 3-rotor pipeline used by the integration tests.&quot;,
+  &quot;SourceVariantId&quot;: &quot;enigma-alpha26-historical&quot;,
+  &quot;Stages&quot;: [
+    { &quot;Kind&quot;: &quot;Keyboard&quot; },
+    { &quot;Kind&quot;: &quot;Plugboard&quot;, &quot;PlugboardPairs&quot;: [] },
+    { &quot;Kind&quot;: &quot;Rotor&quot;, &quot;RotorVariantId&quot;: &quot;enigma-alpha26-historical&quot;, &quot;RotorWiringId&quot;: &quot;III&quot;, &quot;RingSetting&quot;: 0, &quot;Position&quot;: 0 },
+    { &quot;Kind&quot;: &quot;Rotor&quot;, &quot;RotorVariantId&quot;: &quot;enigma-alpha26-historical&quot;, &quot;RotorWiringId&quot;: &quot;II&quot;, &quot;RingSetting&quot;: 0, &quot;Position&quot;: 0 },
+    { &quot;Kind&quot;: &quot;Rotor&quot;, &quot;RotorVariantId&quot;: &quot;enigma-alpha26-historical&quot;, &quot;RotorWiringId&quot;: &quot;I&quot;, &quot;RingSetting&quot;: 0, &quot;Position&quot;: 0 },
+    { &quot;Kind&quot;: &quot;Reflector&quot;, &quot;ReflectorVariantId&quot;: &quot;enigma-alpha26-historical&quot;, &quot;ReflectorWiringId&quot;: &quot;UKW-B&quot; },
+    { &quot;Kind&quot;: &quot;Lampboard&quot; }
+  ]
+}
+&quot;&quot;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="21" column="36" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a2b71cee622dceb692bffa4413b99d033" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.HardwareApiSteps</definition>
+        <argsstring>()</argsstring>
+        <name>HardwareApiSteps</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.HardwareApiSteps</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="39" column="12" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="39" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a1c27f12ac87be570e88ad33c0ec23d6c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.Dispose</definition>
+        <argsstring>()</argsstring>
+        <name>Dispose</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.Dispose</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="46" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="46" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a614bb38a74fd477fa63a98a81fa083d7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async Task</type>
+        <definition>async Task ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.WhenIGet</definition>
+        <argsstring>(string path)</argsstring>
+        <name>WhenIGet</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.WhenIGet</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="55" column="23" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="55" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1acc1f5dc68103b08e44bdaca7ba494ea1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task</type>
+        <definition>Task ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.WhenIPutValidConfiguration</definition>
+        <argsstring>()</argsstring>
+        <name>WhenIPutValidConfiguration</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.WhenIPutValidConfiguration</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="68" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="68" bodyend="68"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1ae1043fb4ced89cb3e062747af5c04726" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task</type>
+        <definition>Task ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.WhenIPutText</definition>
+        <argsstring>(string text)</argsstring>
+        <name>WhenIPutText</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.WhenIPutText</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>text</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="71" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="71" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aa0263eae8e2dd3c4df83c4e3488575e8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async Task</type>
+        <definition>async Task ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.WhenIPostForTarget</definition>
+        <argsstring>(string path, string target)</argsstring>
+        <name>WhenIPostForTarget</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.WhenIPostForTarget</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>path</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>target</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="81" column="23" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="81" bodyend="88"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a8baab175b1d9ac9d376096029f7ca93b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheResponseStatusIs</definition>
+        <argsstring>(int expected)</argsstring>
+        <name>ThenTheResponseStatusIs</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheResponseStatusIs</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>expected</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="91" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="91" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a9e2d3fcde5994802cd2c2b466f4d2f8e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheBodyReportsMode</definition>
+        <argsstring>(string mode)</argsstring>
+        <name>ThenTheBodyReportsMode</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheBodyReportsMode</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>mode</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="98" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="98" bodyend="102"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a0a2f542c46c8e1029b6f45d140b6ee88" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenHardwareIsDetected</definition>
+        <argsstring>()</argsstring>
+        <name>ThenHardwareIsDetected</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenHardwareIsDetected</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="105" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="105" bodyend="109"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aef27b0d4de8af723c70ffd87e35e2a7d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheServiceIsMarkedSimulated</definition>
+        <argsstring>()</argsstring>
+        <name>ThenTheServiceIsMarkedSimulated</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheServiceIsMarkedSimulated</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="112" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="112" bodyend="116"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a1e1ba9e365d929843ba9f4e8a612df86" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenThereAreReadings</definition>
+        <argsstring>(int expected)</argsstring>
+        <name>ThenThereAreReadings</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenThereAreReadings</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>expected</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="119" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="119" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aa33284c3fd199c219e655eb0bd808755" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheSensorReportsAddress</definition>
+        <argsstring>(string sensor, string address)</argsstring>
+        <name>ThenTheSensorReportsAddress</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheSensorReportsAddress</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>sensor</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>address</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="126" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="126" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a107803c114c67d7d34bd95ac366415f8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenEveryRotorStackCurrentIsWithin</definition>
+        <argsstring>(double min, double max)</argsstring>
+        <name>ThenEveryRotorStackCurrentIsWithin</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenEveryRotorStackCurrentIsWithin</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>min</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>max</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="138" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="138" bodyend="147"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1ad2f63f1654405cb0f17a47ad1a179f5f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheStoredConfigurationNamesTheClassicPipeline</definition>
+        <argsstring>()</argsstring>
+        <name>ThenTheStoredConfigurationNamesTheClassicPipeline</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheStoredConfigurationNamesTheClassicPipeline</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="150" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="150" bodyend="158"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aa4dd2f26d2404e3acda950ee4c635f86" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenNoConfigurationIsStored</definition>
+        <argsstring>()</argsstring>
+        <name>ThenNoConfigurationIsStored</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenNoConfigurationIsStored</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="161" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="161" bodyend="166"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aac4119c250ed8cfa1f002869cb9723e6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenProgrammingIsNotActive</definition>
+        <argsstring>()</argsstring>
+        <name>ThenProgrammingIsNotActive</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenProgrammingIsNotActive</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="169" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="169" bodyend="173"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a3a70e9818d77c94c5a725ae6e8559e09" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenProgrammingIsReportedUnsupported</definition>
+        <argsstring>()</argsstring>
+        <name>ThenProgrammingIsReportedUnsupported</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenProgrammingIsReportedUnsupported</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="176" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="176" bodyend="181"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a4b8fa5c3533cb56535b1c85f12142f88" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheFeedHasAtLeastEntries</definition>
+        <argsstring>(int count)</argsstring>
+        <name>ThenTheFeedHasAtLeastEntries</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheFeedHasAtLeastEntries</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="186" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="186" bodyend="190"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a6c664262f3d95482a68b7eb4bd0c269e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenEveryEntryHasATimestampAndAMessage</definition>
+        <argsstring>()</argsstring>
+        <name>ThenEveryEntryHasATimestampAndAMessage</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenEveryEntryHasATimestampAndAMessage</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="193" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="193" bodyend="201"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a7c740e3cde0ae82d99cc02d5c437e5eb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheCpldIsOnline</definition>
+        <argsstring>()</argsstring>
+        <name>ThenTheCpldIsOnline</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheCpldIsOnline</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="204" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="204" bodyend="207"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a6f8acd5bffd188f9fab2aa826a5b6633" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheEncodedMessageCountIsNonNegative</definition>
+        <argsstring>()</argsstring>
+        <name>ThenTheEncodedMessageCountIsNonNegative</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheEncodedMessageCountIsNonNegative</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="210" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="210" bodyend="213"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1ae23810e8ac00c0c43e3f8604c6e3180a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheLastEncodeLatencyIsBetween</definition>
+        <argsstring>(double min, double max)</argsstring>
+        <name>ThenTheLastEncodeLatencyIsBetween</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheLastEncodeLatencyIsBetween</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>min</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>max</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="216" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="216" bodyend="219"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a37af7ab0f5dda6c558bd530bda1f5cb3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheCpuTemperatureIsBetween</definition>
+        <argsstring>(double min, double max)</argsstring>
+        <name>ThenTheCpuTemperatureIsBetween</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheCpuTemperatureIsBetween</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>min</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>max</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="222" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="222" bodyend="225"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a290facfbf0e6a634ed4cbb26742e3272" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheEfuseTemperatureIsBetween</definition>
+        <argsstring>(double min, double max)</argsstring>
+        <name>ThenTheEfuseTemperatureIsBetween</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheEfuseTemperatureIsBetween</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>min</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>max</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="228" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="228" bodyend="231"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a683e8d08c44a7d91e10cc217b4fa755b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheCpuUsageIsBetween</definition>
+        <argsstring>(double min, double max)</argsstring>
+        <name>ThenTheCpuUsageIsBetween</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheCpuUsageIsBetween</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>min</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>max</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="234" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="234" bodyend="237"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1af83da0ce8773cc18402c63522cde892a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheRamUsageIsPositiveAndBelowTheTotal</definition>
+        <argsstring>()</argsstring>
+        <name>ThenTheRamUsageIsPositiveAndBelowTheTotal</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.ThenTheRamUsageIsPositiveAndBelowTheTotal</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="240" column="17" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="240" bodyend="246"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a111c83b8dcbb6d34a03bb5677f40b32a" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async Task</type>
+        <definition>async Task ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.PutAsync</definition>
+        <argsstring>(string body)</argsstring>
+        <name>PutAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps.PutAsync</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>body</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="73" column="24" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="73" bodyend="78"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>IDisposable</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>IDisposable</label>
+      </node>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Integration.Tests.Steps.HardwareApiSteps</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" line="11" column="7" bodyfile="Tests/EnigmaNG.Integration.Tests/Steps/HardwareApiSteps.cs" bodystart="12" bodyend="247"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a32d09bde274e730e75cb417ea0ef17f7" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>_body</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1ae6db7c4a5e1c75dbb8aa2ba389dba541" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>_client</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1adc05ed52b43751ac7fc67dfcfcea5216" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>_factory</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a74de3ae748588dbf708c2ee71d8fcc53" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>_response</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aca872fc84cd72513e6aaf421a1f88a62" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>Client</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a1c27f12ac87be570e88ad33c0ec23d6c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>Dispose</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a2b71cee622dceb692bffa4413b99d033" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>HardwareApiSteps</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a111c83b8dcbb6d34a03bb5677f40b32a" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>PutAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1ad9fb9e1cfc1ed7239907404cf007ac2f" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>SystemStats</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a6c664262f3d95482a68b7eb4bd0c269e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenEveryEntryHasATimestampAndAMessage</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a107803c114c67d7d34bd95ac366415f8" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenEveryRotorStackCurrentIsWithin</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a0a2f542c46c8e1029b6f45d140b6ee88" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenHardwareIsDetected</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aa4dd2f26d2404e3acda950ee4c635f86" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenNoConfigurationIsStored</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aac4119c250ed8cfa1f002869cb9723e6" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenProgrammingIsNotActive</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a3a70e9818d77c94c5a725ae6e8559e09" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenProgrammingIsReportedUnsupported</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a9e2d3fcde5994802cd2c2b466f4d2f8e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenTheBodyReportsMode</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a7c740e3cde0ae82d99cc02d5c437e5eb" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenTheCpldIsOnline</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a37af7ab0f5dda6c558bd530bda1f5cb3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenTheCpuTemperatureIsBetween</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a683e8d08c44a7d91e10cc217b4fa755b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenTheCpuUsageIsBetween</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a290facfbf0e6a634ed4cbb26742e3272" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenTheEfuseTemperatureIsBetween</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a6f8acd5bffd188f9fab2aa826a5b6633" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenTheEncodedMessageCountIsNonNegative</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a4b8fa5c3533cb56535b1c85f12142f88" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenTheFeedHasAtLeastEntries</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1ae23810e8ac00c0c43e3f8604c6e3180a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenTheLastEncodeLatencyIsBetween</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1af83da0ce8773cc18402c63522cde892a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenTheRamUsageIsPositiveAndBelowTheTotal</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a1e1ba9e365d929843ba9f4e8a612df86" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenThereAreReadings</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a8baab175b1d9ac9d376096029f7ca93b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenTheResponseStatusIs</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aa33284c3fd199c219e655eb0bd808755" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenTheSensorReportsAddress</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aef27b0d4de8af723c70ffd87e35e2a7d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenTheServiceIsMarkedSimulated</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1ad2f63f1654405cb0f17a47ad1a179f5f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ThenTheStoredConfigurationNamesTheClassicPipeline</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a530ea4e1b42f13efdf5e2cc46a2d2fe2" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>ValidConfiguration</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1a614bb38a74fd477fa63a98a81fa083d7" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>WhenIGet</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1aa0263eae8e2dd3c4df83c4e3488575e8" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>WhenIPostForTarget</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1ae1043fb4ced89cb3e062747af5c04726" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>WhenIPutText</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_hardware_api_steps_1acc1f5dc68103b08e44bdaca7ba494ea1" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Steps::HardwareApiSteps</scope><name>WhenIPutValidConfiguration</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

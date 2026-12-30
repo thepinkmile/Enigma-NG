@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="dir_c0fd55585c2e4f6695f336a913cbedc0" kind="dir">
     <compoundname>EnigmaNG.HardwareApi/Services</compoundname>
     <innerfile refid="_i_hardware_service_8cs">IHardwareService.cs</innerfile>

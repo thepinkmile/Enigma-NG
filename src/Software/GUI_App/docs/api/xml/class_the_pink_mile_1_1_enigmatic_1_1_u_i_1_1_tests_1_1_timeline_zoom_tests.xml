@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_zoom_tests" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::TimelineZoomTests</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_zoom_tests_1ade716cb3f100d9a2e52a28aba56401a6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.TimelineZoomTests.TrackWidth_Grows_With_Zoom</definition>
+        <argsstring>()</argsstring>
+        <name>TrackWidth_Grows_With_Zoom</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.TimelineZoomTests.TrackWidth_Grows_With_Zoom</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/TimelineZoomTests.cs" line="12" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/TimelineZoomTests.cs" bodystart="12" bodyend="21"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_zoom_tests_1a7bc2c411906e312597919c3d2415a1f9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.TimelineZoomTests.Ruler_Densifies_When_Zoomed_In</definition>
+        <argsstring>()</argsstring>
+        <name>Ruler_Densifies_When_Zoomed_In</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.TimelineZoomTests.Ruler_Densifies_When_Zoomed_In</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/TimelineZoomTests.cs" line="24" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/TimelineZoomTests.cs" bodystart="24" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_zoom_tests_1a4ea262702c956aaa1277211b252f7de4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.TimelineZoomTests.Zoom_Is_Clamped</definition>
+        <argsstring>()</argsstring>
+        <name>Zoom_Is_Clamped</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.TimelineZoomTests.Zoom_Is_Clamped</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/TimelineZoomTests.cs" line="38" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/TimelineZoomTests.cs" bodystart="38" bodyend="46"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Pins the timeline zoom model: track width, ruler density and marker placement all derive from the observable PixelsPerYear scale. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/TimelineZoomTests.cs" line="9" column="7" bodyfile="Tests/EnigmaNG.UI.Tests/TimelineZoomTests.cs" bodystart="10" bodyend="47"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_zoom_tests_1a7bc2c411906e312597919c3d2415a1f9" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::TimelineZoomTests</scope><name>Ruler_Densifies_When_Zoomed_In</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_zoom_tests_1ade716cb3f100d9a2e52a28aba56401a6" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::TimelineZoomTests</scope><name>TrackWidth_Grows_With_Zoom</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_timeline_zoom_tests_1a4ea262702c956aaa1277211b252f7de4" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::TimelineZoomTests</scope><name>Zoom_Is_Clamped</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

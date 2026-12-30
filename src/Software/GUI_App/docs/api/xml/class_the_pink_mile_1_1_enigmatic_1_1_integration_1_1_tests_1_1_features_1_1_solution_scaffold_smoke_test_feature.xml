@@ -1,0 +1,330 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">object</basecompoundref>
+    <basecompoundref prot="public" virt="non-virtual">global.XunitIClassFixture</basecompoundref>
+    <basecompoundref prot="public" virt="non-virtual">global.XunitIAsyncLifetime</basecompoundref>
+    <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_s0702433bb8fa42bb5553c2d8d2880a5f" prot="public">ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature::FixtureData</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1aeaeb3804b0401a5ae9eb4e650303a2cc" prot="private" static="no" mutable="no">
+        <type>global::Reqnroll.ITestRunner</type>
+        <definition>global::Reqnroll.ITestRunner ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.testRunner</definition>
+        <argsstring></argsstring>
+        <name>testRunner</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.testRunner</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" line="23" column="45" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1aa5a2a3eff71e8a6502ec2ba35e121562" prot="private" static="no" mutable="no">
+        <type>global::Xunit.Abstractions.ITestOutputHelper</type>
+        <definition>global::Xunit.Abstractions.ITestOutputHelper ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature._testOutputHelper</definition>
+        <argsstring></argsstring>
+        <name>_testOutputHelper</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature._testOutputHelper</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" line="30" column="60" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" bodystart="30" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1ac1ade461d6777ae97f76d82aa1f46327" prot="private" static="yes" mutable="no">
+        <type>string[]</type>
+        <definition>string [] ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.featureTags</definition>
+        <argsstring></argsstring>
+        <name>featureTags</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.featureTags</qualifiedname>
+        <initializer>= ((string[])(null))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" line="25" column="31" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1adc7d844c739287f7d16d0cce30636e6e" prot="private" static="yes" mutable="no">
+        <type>global::Reqnroll.FeatureInfo</type>
+        <definition>global::Reqnroll.FeatureInfo ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.featureInfo</definition>
+        <argsstring></argsstring>
+        <name>featureInfo</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.featureInfo</qualifiedname>
+        <initializer>                                               = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo(&quot;en-US&quot;), &quot;Features&quot;, &quot;Solution scaffold smoke test&quot;, &quot;\tAs a developer\r\n\tI want proof that the Reqnroll BDD harness runs\r\n\tSo that the i&quot; +
+&quot;ntegration test stack is fit for the M2 endpoint tests&quot;, global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages())</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" line="27" column="52" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1a213c0490566f24f37c3dbe970bde99ad" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.SolutionScaffoldSmokeTestFeature</definition>
+        <argsstring>(SolutionScaffoldSmokeTestFeature.FixtureData fixtureData, global::Xunit.Abstractions.ITestOutputHelper testOutputHelper)</argsstring>
+        <name>SolutionScaffoldSmokeTestFeature</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.SolutionScaffoldSmokeTestFeature</qualifiedname>
+        <param>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_s0702433bb8fa42bb5553c2d8d2880a5f" kindref="compound">SolutionScaffoldSmokeTestFeature.FixtureData</ref></type>
+          <declname>fixtureData</declname>
+        </param>
+        <param>
+          <type>global::Xunit.Abstractions.ITestOutputHelper</type>
+          <declname>testOutputHelper</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" line="35" column="16" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" bodystart="35" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1abb6d740b3c80d914bc2ac4a821cc91b8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async global::System.Threading.Tasks.Task</type>
+        <definition>async global::System.Threading.Tasks.Task ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.TestInitializeAsync</definition>
+        <argsstring>()</argsstring>
+        <name>TestInitializeAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.TestInitializeAsync</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" line="49" column="55" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" bodystart="49" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1abd411916c30f31cc429302e728888fa2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async global::System.Threading.Tasks.Task</type>
+        <definition>async global::System.Threading.Tasks.Task ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.TestTearDownAsync</definition>
+        <argsstring>()</argsstring>
+        <name>TestTearDownAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.TestTearDownAsync</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" line="74" column="55" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" bodystart="74" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1acc29398432aa5b2268e30b2a59f82dd8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.ScenarioInitialize</definition>
+        <argsstring>(global::Reqnroll.ScenarioInfo scenarioInfo, global::Reqnroll.RuleInfo ruleInfo)</argsstring>
+        <name>ScenarioInitialize</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.ScenarioInitialize</qualifiedname>
+        <param>
+          <type>global::Reqnroll.ScenarioInfo</type>
+          <declname>scenarioInfo</declname>
+        </param>
+        <param>
+          <type>global::Reqnroll.RuleInfo</type>
+          <declname>ruleInfo</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" line="91" column="21" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" bodystart="91" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1a3d51629ff4aadee141531839e341cfef" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async global::System.Threading.Tasks.Task</type>
+        <definition>async global::System.Threading.Tasks.Task ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.ScenarioStartAsync</definition>
+        <argsstring>()</argsstring>
+        <name>ScenarioStartAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.ScenarioStartAsync</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" line="97" column="55" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" bodystart="97" bodyend="100"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1a568d5631a012905b0267917cc60ac41f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async global::System.Threading.Tasks.Task</type>
+        <definition>async global::System.Threading.Tasks.Task ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.ScenarioCleanupAsync</definition>
+        <argsstring>()</argsstring>
+        <name>ScenarioCleanupAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.ScenarioCleanupAsync</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" line="102" column="55" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" bodystart="102" bodyend="105"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1af1ba05b8d8f8f2425cc8c1d04abd61d3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async global::System.Threading.Tasks.Task</type>
+        <definition>async global::System.Threading.Tasks.Task ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.TheBDDHarnessExecutesATriviallyTrueAssertion</definition>
+        <argsstring>()</argsstring>
+        <name>TheBDDHarnessExecutesATriviallyTrueAssertion</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.TheBDDHarnessExecutesATriviallyTrueAssertion</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" line="141" column="55" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" bodystart="141" bodyend="165"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1ad67d9a723e75895dfc39787815a4e7bc" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async global::System.Threading.Tasks.Task</type>
+        <definition>static async global::System.Threading.Tasks.Task ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.FeatureSetupAsync</definition>
+        <argsstring>()</argsstring>
+        <name>FeatureSetupAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.FeatureSetupAsync</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" line="40" column="62" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" bodystart="40" bodyend="42"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1af141b84768ceeda8f6a0c8d96b300a7a" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async global::System.Threading.Tasks.Task</type>
+        <definition>static async global::System.Threading.Tasks.Task ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.FeatureTearDownAsync</definition>
+        <argsstring>()</argsstring>
+        <name>FeatureTearDownAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.FeatureTearDownAsync</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" line="44" column="62" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" bodystart="44" bodyend="47"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1ad49d4eefa95f097b54dd6536146f8e40" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages</type>
+        <definition>static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.InitializeCucumberMessages</definition>
+        <argsstring>()</argsstring>
+        <name>InitializeCucumberMessages</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.InitializeCucumberMessages</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" line="107" column="93" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" bodystart="107" bodyend="110"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1a0f7c0879c6b67e43ddeda931646eba9b" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime.</type>
+        <definition>async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime. ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.InitializeAsync</definition>
+        <argsstring>()</argsstring>
+        <name>InitializeAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.InitializeAsync</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" line="112" column="75" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" bodystart="112" bodyend="130"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1a8e9ba280c31b878c6d95c6f2b25e0cdb" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime.</type>
+        <definition>async global::System.Threading.Tasks.Task global::Xunit.IAsyncLifetime. ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.DisposeAsync</definition>
+        <argsstring>()</argsstring>
+        <name>DisposeAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature.DisposeAsync</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" line="132" column="75" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" bodystart="132" bodyend="135"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>global::XunitIAsyncLifetime</label>
+      </node>
+      <node id="3">
+        <label>global::XunitIClassFixture&lt; SolutionScaffoldSmokeTestFeature.FixtureData &gt;</label>
+      </node>
+      <node id="2">
+        <label>object</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.Integration.Tests.Features.SolutionScaffoldSmokeTestFeature</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>global::XunitIAsyncLifetime</label>
+      </node>
+      <node id="3">
+        <label>global::XunitIClassFixture&lt; SolutionScaffoldSmokeTestFeature.FixtureData &gt;</label>
+      </node>
+      <node id="2">
+        <label>object</label>
+      </node>
+    </collaborationgraph>
+    <location file="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" line="20" column="19" bodyfile="Tests/EnigmaNG.Integration.Tests/Features/Smoke.feature.cs" bodystart="21" bodyend="182"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1aa5a2a3eff71e8a6502ec2ba35e121562" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</scope><name>_testOutputHelper</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1a8e9ba280c31b878c6d95c6f2b25e0cdb" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</scope><name>DisposeAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1adc7d844c739287f7d16d0cce30636e6e" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</scope><name>featureInfo</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1ad67d9a723e75895dfc39787815a4e7bc" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</scope><name>FeatureSetupAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1ac1ade461d6777ae97f76d82aa1f46327" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</scope><name>featureTags</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1af141b84768ceeda8f6a0c8d96b300a7a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</scope><name>FeatureTearDownAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1a0f7c0879c6b67e43ddeda931646eba9b" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</scope><name>InitializeAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1ad49d4eefa95f097b54dd6536146f8e40" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</scope><name>InitializeCucumberMessages</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1a568d5631a012905b0267917cc60ac41f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</scope><name>ScenarioCleanupAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1acc29398432aa5b2268e30b2a59f82dd8" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</scope><name>ScenarioInitialize</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1a3d51629ff4aadee141531839e341cfef" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</scope><name>ScenarioStartAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1a213c0490566f24f37c3dbe970bde99ad" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</scope><name>SolutionScaffoldSmokeTestFeature</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1abb6d740b3c80d914bc2ac4a821cc91b8" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</scope><name>TestInitializeAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1aeaeb3804b0401a5ae9eb4e650303a2cc" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</scope><name>testRunner</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1abd411916c30f31cc429302e728888fa2" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</scope><name>TestTearDownAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature_1af1ba05b8d8f8f2425cc8c1d04abd61d3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Integration::Tests::Features::SolutionScaffoldSmokeTestFeature</scope><name>TheBDDHarnessExecutesATriviallyTrueAssertion</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -78,6 +78,7 @@
       <xsd:enumeration value="SUBGROUPING"/>
       <xsd:enumeration value="INLINE_GROUPED_CLASSES"/>
       <xsd:enumeration value="INLINE_SIMPLE_STRUCTS"/>
+      <xsd:enumeration value="TAGLESS_NAMESTYLE"/>
       <xsd:enumeration value="TYPEDEF_HIDES_STRUCT"/>
       <xsd:enumeration value="LOOKUP_CACHE_SIZE"/>
       <xsd:enumeration value="NUM_PROC_THREADS"/>
@@ -173,6 +174,8 @@
       <xsd:enumeration value="CLANG_DATABASE_PATH"/>
       <xsd:enumeration value="ALPHABETICAL_INDEX"/>
       <xsd:enumeration value="IGNORE_PREFIX"/>
+      <xsd:enumeration value="COMPILER_EXPLORER"/>
+      <xsd:enumeration value="COMPILER_EXPLORER_PATH"/>
       <xsd:enumeration value="GENERATE_HTML"/>
       <xsd:enumeration value="HTML_OUTPUT"/>
       <xsd:enumeration value="HTML_FILE_EXTENSION"/>
@@ -329,6 +332,8 @@
       <xsd:enumeration value="DIA_PATH"/>
       <xsd:enumeration value="DIAFILE_DIRS"/>
       <xsd:enumeration value="PLANTUML_JAR_PATH"/>
+      <xsd:enumeration value="PLANTUML_JAVA_PATH"/>
+      <xsd:enumeration value="PLANTUML_TOOL"/>
       <xsd:enumeration value="PLANTUML_CFG_FILE"/>
       <xsd:enumeration value="PLANTUML_INCLUDE_PATH"/>
       <xsd:enumeration value="PLANTUMLFILE_DIRS"/>

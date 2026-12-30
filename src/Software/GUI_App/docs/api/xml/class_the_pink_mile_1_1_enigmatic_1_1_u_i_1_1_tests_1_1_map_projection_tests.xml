@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::MapProjectionTests</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a2b257664f210de3e2c3e2ed2c69e88a1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapProjectionTests.Projection_Known_Anchors_Match_Equirectangular_Formula</definition>
+        <argsstring>()</argsstring>
+        <name>Projection_Known_Anchors_Match_Equirectangular_Formula</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapProjectionTests.Projection_Known_Anchors_Match_Equirectangular_Formula</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" line="15" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" bodystart="15" bodyend="26"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a4ef989a691596cc5d0433890eb6c5ddc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapProjectionTests.Projection_RoundTrips_Through_Inverse</definition>
+        <argsstring>(double latitude, double longitude)</argsstring>
+        <name>Projection_RoundTrips_Through_Inverse</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapProjectionTests.Projection_RoundTrips_Through_Inverse</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>latitude</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>longitude</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" line="33" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" bodystart="33" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a74e5177271b31ae34a1784fcb5fb1643" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapProjectionTests.Coastline_Data_Parses_To_Fully_Within_Canvas</definition>
+        <argsstring>()</argsstring>
+        <name>Coastline_Data_Parses_To_Fully_Within_Canvas</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapProjectionTests.Coastline_Data_Parses_To_Fully_Within_Canvas</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" line="42" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" bodystart="42" bodyend="57"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a84aba060a7bc751ad1db5b31c9361781" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapProjectionTests.ViewModel_Projection_Matches_Coastline_Layer_Projection</definition>
+        <argsstring>()</argsstring>
+        <name>ViewModel_Projection_Matches_Coastline_Layer_Projection</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapProjectionTests.ViewModel_Projection_Matches_Coastline_Layer_Projection</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" line="60" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" bodystart="60" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a83920e017337e86cc0afcb99ac10a376" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapProjectionTests.All_Locations_Carry_Real_Coordinates_Within_Valid_Ranges</definition>
+        <argsstring>()</argsstring>
+        <name>All_Locations_Carry_Real_Coordinates_Within_Valid_Ranges</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapProjectionTests.All_Locations_Carry_Real_Coordinates_Within_Valid_Ranges</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" line="75" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" bodystart="75" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1ad0cb61b0323d0608538f9019fd66536f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapProjectionTests.Theatre_Filter_Chips_Narrow_Pins_And_Keep_Selection_Valid</definition>
+        <argsstring>(string chip, Theatre expected)</argsstring>
+        <name>Theatre_Filter_Chips_Narrow_Pins_And_Keep_Selection_Valid</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapProjectionTests.Theatre_Filter_Chips_Narrow_Pins_And_Keep_Selection_Valid</qualifiedname>
+        <param>
+          <type>string</type>
+          <declname>chip</declname>
+        </param>
+        <param>
+          <type><ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1a50f6d677e6f63611a65082c287fafd76" kindref="member">Theatre</ref></type>
+          <declname>expected</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" line="94" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" bodystart="94" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1aebd66713685a922889f7a9ef505af371" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapProjectionTests.Every_Location_Covers_A_Wireframe_Theatre_And_Projection_Still_Holds</definition>
+        <argsstring>()</argsstring>
+        <name>Every_Location_Covers_A_Wireframe_Theatre_And_Projection_Still_Holds</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapProjectionTests.Every_Location_Covers_A_Wireframe_Theatre_And_Projection_Still_Holds</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" line="109" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" bodystart="109" bodyend="125"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a35f62e9cc2a2fc71e0da55f5eee07f12" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.MapProjectionTests.MapView_Constructs_With_Vector_Base_Layer</definition>
+        <argsstring>()</argsstring>
+        <name>MapView_Constructs_With_Vector_Base_Layer</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.MapProjectionTests.MapView_Constructs_With_Vector_Base_Layer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" line="128" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" bodystart="128" bodyend="146"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Map slice regression tests: the vector coastline layer and the location pins must share one equirectangular projection so pins land on the real geography they represent. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" line="12" column="7" bodyfile="Tests/EnigmaNG.UI.Tests/MapProjectionTests.cs" bodystart="13" bodyend="147"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a83920e017337e86cc0afcb99ac10a376" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapProjectionTests</scope><name>All_Locations_Carry_Real_Coordinates_Within_Valid_Ranges</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a74e5177271b31ae34a1784fcb5fb1643" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapProjectionTests</scope><name>Coastline_Data_Parses_To_Fully_Within_Canvas</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1aebd66713685a922889f7a9ef505af371" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapProjectionTests</scope><name>Every_Location_Covers_A_Wireframe_Theatre_And_Projection_Still_Holds</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a35f62e9cc2a2fc71e0da55f5eee07f12" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapProjectionTests</scope><name>MapView_Constructs_With_Vector_Base_Layer</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a2b257664f210de3e2c3e2ed2c69e88a1" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapProjectionTests</scope><name>Projection_Known_Anchors_Match_Equirectangular_Formula</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a4ef989a691596cc5d0433890eb6c5ddc" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapProjectionTests</scope><name>Projection_RoundTrips_Through_Inverse</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1ad0cb61b0323d0608538f9019fd66536f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapProjectionTests</scope><name>Theatre_Filter_Chips_Narrow_Pins_And_Keep_Selection_Valid</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_map_projection_tests_1a84aba060a7bc751ad1db5b31c9361781" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::MapProjectionTests</scope><name>ViewModel_Projection_Matches_Coastline_Layer_Projection</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

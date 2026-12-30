@@ -3,7 +3,7 @@
 
  The MIT License (MIT)
 
- Copyright (C) 1997-2020 by Dimitri van Heesch
+ Copyright (C) 1997-2026 by Dimitri van Heesch
 
  Permission is hereby granted, free of charge, to any person obtaining a copy of this software
  and associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -51,9 +51,10 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_zaehlwerk_variant.html#a2ec2929883d44de5bbc8b562256a6f10",
-"class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configurations_1_1_configurations_view.html",
-"functions_z.html"
+"class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_historical_machines_1_1_alpha26_tirpitz_variant.html#a262fbd6dc208767ba7815a07882a9fd1",
+"class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_configuration_1_1_configuration_view_model.html#a1ed4b6bb050f97cce72df233054e2ae7",
+"class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_flyout_stub_hardware_client.html#a9b8c43ce23c7cef1044d13265123d09e",
+"namespaces.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

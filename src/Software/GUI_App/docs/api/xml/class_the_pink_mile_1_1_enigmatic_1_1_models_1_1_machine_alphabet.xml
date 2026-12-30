@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kind="class" language="C#" prot="public" sealed="yes">
     <compoundname>ThePinkMile::Enigmatic::Models::MachineAlphabet</compoundname>
     <sectiondef kind="property">
@@ -64,7 +64,7 @@
         <location file="EnigmaNG.Models/Alphabets.cs" line="20" column="16" bodyfile="EnigmaNG.Models/Alphabets.cs" bodystart="20" bodyend="-1"/>
       </memberdef>
       <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a3f7735a5cf0a2009b62d624893f76f1c" prot="public" static="yes" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
-        <type>MachineAlphabet</type>
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref></type>
         <definition>MachineAlphabet ThePinkMile.Enigmatic.Models.MachineAlphabet.Numeric10</definition>
         <argsstring></argsstring>
         <name>Numeric10</name>
@@ -80,7 +80,7 @@
         <location file="EnigmaNG.Models/Alphabets.cs" line="49" column="35" bodyfile="EnigmaNG.Models/Alphabets.cs" bodystart="49" bodyend="49"/>
       </memberdef>
       <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1ad193dd2be8a9ec72458b0a79765a50e2" prot="public" static="yes" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
-        <type>MachineAlphabet</type>
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref></type>
         <definition>MachineAlphabet ThePinkMile.Enigmatic.Models.MachineAlphabet.Alpha26</definition>
         <argsstring></argsstring>
         <name>Alpha26</name>
@@ -96,7 +96,7 @@
         <location file="EnigmaNG.Models/Alphabets.cs" line="52" column="35" bodyfile="EnigmaNG.Models/Alphabets.cs" bodystart="52" bodyend="52"/>
       </memberdef>
       <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet_1a3d18535a7a012c345504181242b52904" prot="public" static="yes" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
-        <type>MachineAlphabet</type>
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_machine_alphabet" kindref="compound">MachineAlphabet</ref></type>
         <definition>MachineAlphabet ThePinkMile.Enigmatic.Models.MachineAlphabet.Base64_64</definition>
         <argsstring></argsstring>
         <name>Base64_64</name>

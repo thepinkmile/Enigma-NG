@@ -1,0 +1,193 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Models::Tests::SteppingEngineTests</compoundname>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1afa569d97a149f6841880db0cb462ef57" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>(<ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_engine" kindref="compound">SteppingEngine</ref> engine, <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set" kindref="compound">SteppingRuleSet</ref> rules, <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage" kindref="compound">RotorStage</ref>[] rotors)</type>
+        <definition>static (SteppingEngine engine, SteppingRuleSet rules, RotorStage[] rotors) ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.Classic3</definition>
+        <argsstring>(int fastPos=0, int midPos=0, int slowPos=0, int fastTurn=21, int midTurn=4)</argsstring>
+        <name>Classic3</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.Classic3</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>fastPos</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>midPos</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>slowPos</declname>
+          <defval>0</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>fastTurn</declname>
+          <defval>21</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>midTurn</declname>
+          <defval>4</defval>
+        </param>
+        <briefdescription>
+<para>Builds the classic 3-rotor slot arrangement: [fast=III, middle=II, slow=I]. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" line="6" column="21" bodyfile="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" bodystart="6" bodyend="18"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1af3a5f621659f238149bd1d4a5937cf8e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.Fast_Rotor_Steps_On_Every_Press</definition>
+        <argsstring>()</argsstring>
+        <name>Fast_Rotor_Steps_On_Every_Press</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.Fast_Rotor_Steps_On_Every_Press</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" line="21" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" bodystart="21" bodyend="28"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1a472d0f642f41e6d0204a35343d51cc5a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.Middle_Steps_When_Fast_Is_At_Turnover</definition>
+        <argsstring>()</argsstring>
+        <name>Middle_Steps_When_Fast_Is_At_Turnover</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.Middle_Steps_When_Fast_Is_At_Turnover</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" line="31" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" bodystart="31" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1a3e9f2613aa41820465afb5c81f80eef1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.Middle_Rotor_Anomaly_Matches_Oracle_Trace</definition>
+        <argsstring>()</argsstring>
+        <name>Middle_Rotor_Anomaly_Matches_Oracle_Trace</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.Middle_Rotor_Anomaly_Matches_Oracle_Trace</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" line="44" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" bodystart="44" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1acd39d89fad4d9537b8acc8d78c2c7db3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.Custom_Rule_Can_Step_Backward_With_Magnitude</definition>
+        <argsstring>()</argsstring>
+        <name>Custom_Rule_Can_Step_Backward_With_Magnitude</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.Custom_Rule_Can_Step_Backward_With_Magnitude</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" line="68" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" bodystart="68" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1adffec19108eb435e240a4a0613a9713f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.PerPosition_Step_Profile_Overrides_Uniform_Direction_And_Magnitude</definition>
+        <argsstring>()</argsstring>
+        <name>PerPosition_Step_Profile_Overrides_Uniform_Direction_And_Magnitude</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.PerPosition_Step_Profile_Overrides_Uniform_Direction_And_Magnitude</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" line="77" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" bodystart="77" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1a5140a318d550d95579cbd53a6f3e38be" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.PerPosition_Step_Falls_Back_To_Uniform_Outside_Profile_Range</definition>
+        <argsstring>()</argsstring>
+        <name>PerPosition_Step_Falls_Back_To_Uniform_Outside_Profile_Range</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.PerPosition_Step_Falls_Back_To_Uniform_Outside_Profile_Range</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" line="98" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" bodystart="98" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1a28290348a43c57238e35e0497236860e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.Zero_Magnitude_Is_A_No_Op_Move</definition>
+        <argsstring>()</argsstring>
+        <name>Zero_Magnitude_Is_A_No_Op_Move</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.Zero_Magnitude_Is_A_No_Op_Move</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" line="111" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" bodystart="111" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1aa41899fa3f73ff2b4a95c5ca982415b1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.Rule_Set_Count_Must_Match_Rotor_Count</definition>
+        <argsstring>()</argsstring>
+        <name>Rule_Set_Count_Must_Match_Rotor_Count</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.Rule_Set_Count_Must_Match_Rotor_Count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" line="120" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" bodystart="120" bodyend="125"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1a009cadc58464891ab4906f7fcfd50bb3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.Empty_Trigger_List_Is_Rejected</definition>
+        <argsstring>()</argsstring>
+        <name>Empty_Trigger_List_Is_Rejected</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.SteppingEngineTests.Empty_Trigger_List_Is_Rejected</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" line="128" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" bodystart="128" bodyend="131"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" line="3" column="7" bodyfile="Tests/EnigmaNG.Models.Tests/SteppingEngineTests.cs" bodystart="4" bodyend="132"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1afa569d97a149f6841880db0cb462ef57" prot="private" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SteppingEngineTests</scope><name>Classic3</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1acd39d89fad4d9537b8acc8d78c2c7db3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SteppingEngineTests</scope><name>Custom_Rule_Can_Step_Backward_With_Magnitude</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1a009cadc58464891ab4906f7fcfd50bb3" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SteppingEngineTests</scope><name>Empty_Trigger_List_Is_Rejected</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1af3a5f621659f238149bd1d4a5937cf8e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SteppingEngineTests</scope><name>Fast_Rotor_Steps_On_Every_Press</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1a3e9f2613aa41820465afb5c81f80eef1" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SteppingEngineTests</scope><name>Middle_Rotor_Anomaly_Matches_Oracle_Trace</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1a472d0f642f41e6d0204a35343d51cc5a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SteppingEngineTests</scope><name>Middle_Steps_When_Fast_Is_At_Turnover</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1a5140a318d550d95579cbd53a6f3e38be" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SteppingEngineTests</scope><name>PerPosition_Step_Falls_Back_To_Uniform_Outside_Profile_Range</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1adffec19108eb435e240a4a0613a9713f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SteppingEngineTests</scope><name>PerPosition_Step_Profile_Overrides_Uniform_Direction_And_Magnitude</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1aa41899fa3f73ff2b4a95c5ca982415b1" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SteppingEngineTests</scope><name>Rule_Set_Count_Must_Match_Rotor_Count</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests_1a28290348a43c57238e35e0497236860e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::SteppingEngineTests</scope><name>Zero_Magnitude_Is_A_No_Op_Move</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

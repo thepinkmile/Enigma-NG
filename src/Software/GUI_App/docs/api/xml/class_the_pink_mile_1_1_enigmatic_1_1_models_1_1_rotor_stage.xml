@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage" kind="class" language="C#" prot="public" sealed="yes">
     <compoundname>ThePinkMile::Enigmatic::Models::RotorStage</compoundname>
     <sectiondef kind="property">
       <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a7f9b45eaca7191dc7b998275cba9b4a1" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
-        <type>Wiring</type>
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
         <definition>Wiring ThePinkMile.Enigmatic.Models.RotorStage.Wiring</definition>
         <argsstring></argsstring>
         <name>Wiring</name>
@@ -110,7 +110,7 @@
         <location file="EnigmaNG.Models/RotorStage.cs" line="29" column="26" bodyfile="EnigmaNG.Models/RotorStage.cs" bodystart="29" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1ad88aa0446cc81a46ed83132333228963" prot="private" static="no" mutable="no">
-        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a7f9b45eaca7191dc7b998275cba9b4a1" kindref="member">Wiring</ref></type>
+        <type>readonly <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
         <definition>readonly Wiring ThePinkMile.Enigmatic.Models.RotorStage._inverse</definition>
         <argsstring></argsstring>
         <name>_inverse</name>
@@ -160,7 +160,7 @@
         <name>RotorStage</name>
         <qualifiedname>ThePinkMile.Enigmatic.Models.RotorStage.RotorStage</qualifiedname>
         <param>
-          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_rotor_stage_1a7f9b45eaca7191dc7b998275cba9b4a1" kindref="member">Wiring</ref></type>
+          <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_wiring" kindref="compound">Wiring</ref></type>
           <declname>wiring</declname>
         </param>
         <param>

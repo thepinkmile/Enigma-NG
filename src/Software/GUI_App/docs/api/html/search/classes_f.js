@@ -1,12 +1,24 @@
 var searchData=
 [
-  ['theatretobrushconverter_0',['TheatreToBrushConverter',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_map_1_1_theatre_to_brush_converter.html',1,'ThePinkMile::Enigmatic::Slices::Map']]],
-  ['thermalgraph_1',['ThermalGraph',['../class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_thermal_graph.html',1,'ThePinkMile::Enigmatic::Controls']]],
-  ['thermalwarmbrushconverter_2',['ThermalWarmBrushConverter',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_dashboard_1_1_thermal_warm_brush_converter.html',1,'ThePinkMile::Enigmatic::Slices::Dashboard']]],
-  ['timelineview_3',['TimelineView',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view.html',1,'ThePinkMile::Enigmatic::Slices::Timeline']]],
-  ['timelineviewmodel_4',['TimelineViewModel',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_timeline_1_1_timeline_view_model.html',1,'ThePinkMile::Enigmatic::Slices::Timeline']]],
-  ['topicdoc_5',['TopicDoc',['../class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_doc.html',1,'ThePinkMile::Enigmatic::Content']]],
-  ['topiclibrary_6',['TopicLibrary',['../class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_topic_library.html',1,'ThePinkMile::Enigmatic::Content']]],
-  ['topicsview_7',['TopicsView',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view.html',1,'ThePinkMile::Enigmatic::Slices::Topics']]],
-  ['topicsviewmodel_8',['TopicsViewModel',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_topics_1_1_topics_view_model.html',1,'ThePinkMile::Enigmatic::Slices::Topics']]]
+  ['settingsview_0',['SettingsView',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view.html',1,'ThePinkMile::Enigmatic::Slices::Settings']]],
+  ['settingsviewmodel_1',['SettingsViewModel',['../class_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_settings_1_1_settings_view_model.html',1,'ThePinkMile::Enigmatic::Slices::Settings']]],
+  ['shellviewmodel_2',['ShellViewModel',['../class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_shell_view_model.html',1,'ThePinkMile::Enigmatic::Shell']]],
+  ['signalpathvisual_3',['SignalPathVisual',['../class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_signal_path_visual.html',1,'ThePinkMile::Enigmatic::Controls']]],
+  ['simulatedhardwareservice_4',['SimulatedHardwareService',['../class_the_pink_mile_1_1_enigmatic_1_1_hardware_api_1_1_services_1_1_simulated_hardware_service.html',1,'ThePinkMile::Enigmatic::HardwareApi::Services']]],
+  ['simulatortests_5',['SimulatorTests',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_simulator_tests.html',1,'ThePinkMile::Enigmatic::Models::Tests']]],
+  ['slicetoforegroundconverter_6',['SliceToForegroundConverter',['../class_the_pink_mile_1_1_enigmatic_1_1_shell_1_1_slice_to_foreground_converter.html',1,'ThePinkMile::Enigmatic::Shell']]],
+  ['smokesteps_7',['SmokeSteps',['../class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_steps_1_1_smoke_steps.html',1,'ThePinkMile::Enigmatic::Integration::Tests::Steps']]],
+  ['smokeuitests_8',['SmokeUiTests',['../class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_smoke_ui_tests.html',1,'ThePinkMile::Enigmatic::UI::Tests']]],
+  ['socketpaletteconverter_9',['SocketPaletteConverter',['../class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_socket_palette_converter.html',1,'ThePinkMile::Enigmatic::Controls']]],
+  ['solutionscaffoldsmoketestfeature_10',['SolutionScaffoldSmokeTestFeature',['../class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_solution_scaffold_smoke_test_feature.html',1,'ThePinkMile::Enigmatic::Integration::Tests::Features']]],
+  ['stagechain_11',['StageChain',['../class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_stage_chain.html',1,'ThePinkMile::Enigmatic::Controls']]],
+  ['stand_5finhardwarerestapifeature_12',['Stand_InHardwareRESTAPIFeature',['../class_the_pink_mile_1_1_enigmatic_1_1_integration_1_1_tests_1_1_features_1_1_stand___in_hardware_r_e_s_t_a_p_i_feature.html',1,'ThePinkMile::Enigmatic::Integration::Tests::Features']]],
+  ['steppingengine_13',['SteppingEngine',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_engine.html',1,'ThePinkMile::Enigmatic::Models']]],
+  ['steppingenginetests_14',['SteppingEngineTests',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_stepping_engine_tests.html',1,'ThePinkMile::Enigmatic::Models::Tests']]],
+  ['steppingruleset_15',['SteppingRuleSet',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set.html',1,'ThePinkMile::Enigmatic::Models']]],
+  ['steppingrulesetdefinition_16',['SteppingRuleSetDefinition',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_stepping_rule_set_definition.html',1,'ThePinkMile::Enigmatic::Models']]],
+  ['steprule_17',['StepRule',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule.html',1,'ThePinkMile::Enigmatic::Models']]],
+  ['stepruledefinition_18',['StepRuleDefinition',['../class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_step_rule_definition.html',1,'ThePinkMile::Enigmatic::Models']]],
+  ['stringtoboolconverter_19',['StringToBoolConverter',['../class_the_pink_mile_1_1_enigmatic_1_1_controls_1_1_string_to_bool_converter.html',1,'ThePinkMile::Enigmatic::Controls']]],
+  ['stubhardwareclient_20',['StubHardwareClient',['../class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client.html',1,'ThePinkMile::Enigmatic::UI::Tests']]]
 ];

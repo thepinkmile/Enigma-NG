@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile" kind="class" language="C#" prot="public" sealed="yes">
     <compoundname>ThePinkMile::Enigmatic::Content::LibraryProfile</compoundname>
     <sectiondef kind="property">
-      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1a8c9787bc1481622a03192ae19e5c6019" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1a8c9787bc1481622a03192ae19e5c6019" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no" initonly="yes">
         <type>string</type>
         <definition>string ThePinkMile.Enigmatic.Content.LibraryProfile.Id</definition>
         <argsstring></argsstring>
@@ -18,7 +18,7 @@
         </inbodydescription>
         <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="38" column="19" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="38" bodyend="38"/>
       </memberdef>
-      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1ad6daf1ca6a415bc7fa762a4f0a681a5b" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1ad6daf1ca6a415bc7fa762a4f0a681a5b" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no" initonly="yes">
         <type>string</type>
         <definition>string ThePinkMile.Enigmatic.Content.LibraryProfile.Name</definition>
         <argsstring></argsstring>
@@ -33,7 +33,7 @@
         </inbodydescription>
         <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="41" column="19" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="41" bodyend="41"/>
       </memberdef>
-      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1ac0a02fdf313bdb270b0b0474653a1ccc" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1ac0a02fdf313bdb270b0b0474653a1ccc" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no" initonly="yes">
         <type>string</type>
         <definition>string ThePinkMile.Enigmatic.Content.LibraryProfile.Role</definition>
         <argsstring></argsstring>
@@ -48,7 +48,7 @@
         </inbodydescription>
         <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="44" column="19" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="44" bodyend="44"/>
       </memberdef>
-      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1a83bb936451d5c8bc5c79c7d8c43777fa" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1a83bb936451d5c8bc5c79c7d8c43777fa" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no" initonly="yes">
         <type>string</type>
         <definition>string ThePinkMile.Enigmatic.Content.LibraryProfile.When</definition>
         <argsstring></argsstring>
@@ -63,7 +63,7 @@
         </inbodydescription>
         <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="47" column="19" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="47" bodyend="47"/>
       </memberdef>
-      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1ae7f4cbfb46380ce70fb276976cb9f1f6" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1ae7f4cbfb46380ce70fb276976cb9f1f6" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no" initonly="yes">
         <type>string</type>
         <definition>string ThePinkMile.Enigmatic.Content.LibraryProfile.Where</definition>
         <argsstring></argsstring>
@@ -78,7 +78,7 @@
         </inbodydescription>
         <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="50" column="19" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="50" bodyend="50"/>
       </memberdef>
-      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1ae8d8d11ec9aba2ccb79192f86fe43813" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1ae8d8d11ec9aba2ccb79192f86fe43813" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no" initonly="yes">
         <type>string?</type>
         <definition>string? ThePinkMile.Enigmatic.Content.LibraryProfile.Image</definition>
         <argsstring></argsstring>
@@ -92,7 +92,7 @@
         </inbodydescription>
         <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="53" column="19" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="53" bodyend="53"/>
       </memberdef>
-      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1a56848c129819aaf882049fe06f5b8a08" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1a56848c129819aaf882049fe06f5b8a08" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no" initonly="yes">
         <type>string?</type>
         <definition>string? ThePinkMile.Enigmatic.Content.LibraryProfile.Attribution</definition>
         <argsstring></argsstring>
@@ -106,7 +106,7 @@
         </inbodydescription>
         <location file="EnigmaNG.App/Content/ProfileLibrary.cs" line="56" column="19" bodyfile="EnigmaNG.App/Content/ProfileLibrary.cs" bodystart="56" bodyend="56"/>
       </memberdef>
-      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1a9b974848970fd48aa785b3f2264eb860" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_library_profile_1a9b974848970fd48aa785b3f2264eb860" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no" initonly="yes">
         <type>IReadOnlyList&lt; <ref refid="class_the_pink_mile_1_1_enigmatic_1_1_content_1_1_bio_item" kindref="compound">BioItem</ref> &gt;</type>
         <definition>IReadOnlyList&lt;BioItem&gt; ThePinkMile.Enigmatic.Content.LibraryProfile.Bio</definition>
         <argsstring></argsstring>

@@ -1,0 +1,285 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::StubHardwareClient</compoundname>
+    <basecompoundref refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client" prot="public" virt="non-virtual">ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient</basecompoundref>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a150ef38ea02df33c715ae3cb5e198cd7" prot="public" static="no" readable="no" writable="no" gettable="yes" privategettable="no" protectedgettable="no" settable="yes" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.Detected</definition>
+        <argsstring></argsstring>
+        <name>Detected</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.Detected</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="29" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="29" bodyend="29"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1ae2a64f60d137be13191901f103fbbbd6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; bool &gt;</type>
+        <definition>Task&lt; bool &gt; ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.ProbeAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>ProbeAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.ProbeAsync</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a0f6063b8eaf8f79d1e7c45f4fff48c15">ProbeAsync</reimplements>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+<para>True when the API answers /health within the client timeout. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="31" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="31" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a18d33dd92128aa59500d206019b7dee0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a68893b6328289bac76553b4516888213" kindref="member">HardwareStatus</ref>?&gt;</type>
+        <definition>Task&lt; HardwareStatus?&gt; ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.GetStatusAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetStatusAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.GetStatusAsync</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a0b5473c41e46875e58698fd197f98f8f">GetStatusAsync</reimplements>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="34" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="34" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1adcec1a6b42c91f40b581172465c3898f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1ae79c91370bbf0c3fc2d3b79cec06b709" kindref="member">TelemetryReading</ref> &gt; &gt;</type>
+        <definition>Task&lt; IReadOnlyList&lt; TelemetryReading &gt; &gt; ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.GetTelemetryAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetTelemetryAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.GetTelemetryAsync</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1aeabfaedc242617fdafe6b5816fd8042f">GetTelemetryAsync</reimplements>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="37" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="37" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a62da82d205f130c7971638a4447321bc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a5a22fa8d34df29d55f6e2226f7671df2" kindref="member">SystemStats</ref>?&gt;</type>
+        <definition>Task&lt; SystemStats?&gt; ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.GetSystemStatsAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetSystemStatsAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.GetSystemStatsAsync</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a9a226fc931f52417861740cda2979dd3">GetSystemStatsAsync</reimplements>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+<para>System health (thermal, CPU, RAM) for the dashboard gauges. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="40" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="40" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1ae1dadf3fbf7368ecc9fa9bf7c620af20" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a7b42902c0a4a0b1bdac88582aa649164" kindref="member">EncoderStatus</ref>?&gt;</type>
+        <definition>Task&lt; EncoderStatus?&gt; ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.GetEncoderStatusAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetEncoderStatusAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.GetEncoderStatusAsync</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1aaa2bf28941456eef442e8ae5ec3a4135">GetEncoderStatusAsync</reimplements>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+<para>Signal-encoder (CPLD) status for the dashboard Signal Encoder panel. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="43" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="43" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1ad61111c236bf61101beed6b1999bb0f2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; IReadOnlyList&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a41c0dc1491f7b79d211d911719b3b325" kindref="member">DeviceEvent</ref> &gt; &gt;</type>
+        <definition>Task&lt; IReadOnlyList&lt; DeviceEvent &gt; &gt; ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.GetRecentEventsAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetRecentEventsAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.GetRecentEventsAsync</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1aec2346c1e70675d088057dea6a7ca19a">GetRecentEventsAsync</reimplements>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+<para>Recent device events (newest first) for the dashboard activity feed. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="46" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="46" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a1cd713d37648ef4da19e0bc8d1bf9af0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; string?&gt;</type>
+        <definition>Task&lt; string?&gt; ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.GetConfigurationAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetConfigurationAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.GetConfigurationAsync</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1af803ab90214f7a3174d90c46c83d1475">GetConfigurationAsync</reimplements>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+<para>Raw canonical machine-definition JSON, or null when none is stored. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="49" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="49" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a96cccdf4ede0b3f2e4867b535c393f8a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; bool &gt;</type>
+        <definition>Task&lt; bool &gt; ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.SetConfigurationAsync</definition>
+        <argsstring>(string definitionJson, CancellationToken cancellationToken=default)</argsstring>
+        <name>SetConfigurationAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.SetConfigurationAsync</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a91950d1bb65fd337f3525d95e345ca46">SetConfigurationAsync</reimplements>
+        <param>
+          <type>string</type>
+          <declname>definitionJson</declname>
+        </param>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+<para>True when the device accepted and stored the definition. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="52" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="52" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a2d37d8c9b0cff4fe02e22a322f49bc9c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a9b1729e0f60c479586b43615aec72bcb" kindref="member">ProgrammingStatus</ref> &gt;</type>
+        <definition>Task&lt; ProgrammingStatus &gt; ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.GetProgrammingStatusAsync</definition>
+        <argsstring>(CancellationToken cancellationToken=default)</argsstring>
+        <name>GetProgrammingStatusAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.GetProgrammingStatusAsync</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1add805582665a53d3d4689cac8c766b29">GetProgrammingStatusAsync</reimplements>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="55" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="55" bodyend="56"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a8dc6514a1bb510feba874bf5332442a2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Task&lt; <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts_1a9b1729e0f60c479586b43615aec72bcb" kindref="member">ProgrammingStatus</ref> &gt;</type>
+        <definition>Task&lt; ProgrammingStatus &gt; ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.StartProgrammingAsync</definition>
+        <argsstring>(string target, CancellationToken cancellationToken=default)</argsstring>
+        <name>StartProgrammingAsync</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient.StartProgrammingAsync</qualifiedname>
+        <reimplements refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a84b4bc92d395e0ff35a314750687e1cb">StartProgrammingAsync</reimplements>
+        <param>
+          <type>string</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type>CancellationToken</type>
+          <declname>cancellationToken</declname>
+          <defval>default</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="58" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="58" bodyend="59"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>In-memory hardware client so shell tests never touch a real port. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient</label>
+        <link refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>ThePinkMile.Enigmatic.UI.Tests.StubHardwareClient</label>
+        <link refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>ThePinkMile.Enigmatic.Slices.Hardware.IHardwareClient</label>
+        <link refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client"/>
+      </node>
+    </collaborationgraph>
+    <location file="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" line="27" column="5" bodyfile="Tests/EnigmaNG.UI.Tests/SmokeUiTests.cs" bodystart="28" bodyend="60"/>
+    <listofallmembers>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1af0c8cdfbed89795666672c92fb765c62" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::StubHardwareClient</scope><name>ApplyConfigurationAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a150ef38ea02df33c715ae3cb5e198cd7" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::StubHardwareClient</scope><name>Detected</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a1cd713d37648ef4da19e0bc8d1bf9af0" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::StubHardwareClient</scope><name>GetConfigurationAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1ae1dadf3fbf7368ecc9fa9bf7c620af20" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::StubHardwareClient</scope><name>GetEncoderStatusAsync</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1a18d910a61ce9f5e520d18d3374f98674" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::StubHardwareClient</scope><name>GetHealthAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a2d37d8c9b0cff4fe02e22a322f49bc9c" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::StubHardwareClient</scope><name>GetProgrammingStatusAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1ad61111c236bf61101beed6b1999bb0f2" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::StubHardwareClient</scope><name>GetRecentEventsAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a18d33dd92128aa59500d206019b7dee0" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::StubHardwareClient</scope><name>GetStatusAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a62da82d205f130c7971638a4447321bc" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::StubHardwareClient</scope><name>GetSystemStatsAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1adcec1a6b42c91f40b581172465c3898f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::StubHardwareClient</scope><name>GetTelemetryAsync</name></member>
+      <member refid="interface_the_pink_mile_1_1_enigmatic_1_1_slices_1_1_hardware_1_1_i_hardware_client_1afc8a5171275773a84197a9d7279e6191" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::StubHardwareClient</scope><name>IdentifyComponentsAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1ae2a64f60d137be13191901f103fbbbd6" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::StubHardwareClient</scope><name>ProbeAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a96cccdf4ede0b3f2e4867b535c393f8a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::StubHardwareClient</scope><name>SetConfigurationAsync</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_stub_hardware_client_1a8dc6514a1bb510feba874bf5332442a2" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::StubHardwareClient</scope><name>StartProgrammingAsync</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

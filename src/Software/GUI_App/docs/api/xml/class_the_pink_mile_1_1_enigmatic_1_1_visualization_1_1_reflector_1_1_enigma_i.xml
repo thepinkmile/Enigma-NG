@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector_1_1_enigma_i" kind="class" language="C#" prot="public">
     <compoundname>ThePinkMile::Enigmatic::Visualization::Reflector::EnigmaI</compoundname>
     <sectiondef kind="public-static-func">
       <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector_1_1_enigma_i_1a7c212bbbb5dd69c6211cc2cdc11e9e15" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <type>Reflector</type>
+        <type><ref refid="class_the_pink_mile_1_1_enigmatic_1_1_visualization_1_1_reflector" kindref="compound">Reflector</ref></type>
         <definition>static Reflector ThePinkMile.Enigmatic.Visualization.Reflector.EnigmaI.UKW_B</definition>
         <argsstring>()</argsstring>
         <name>UKW_B</name>

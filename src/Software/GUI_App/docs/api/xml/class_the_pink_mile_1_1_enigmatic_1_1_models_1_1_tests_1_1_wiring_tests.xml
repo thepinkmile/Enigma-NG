@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Models::Tests::WiringTests</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a41eb23aeddf086c8e2d2f1bdc56a5608" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.WiringTests.Identity_Maps_Every_Position_To_Itself</definition>
+        <argsstring>()</argsstring>
+        <name>Identity_Maps_Every_Position_To_Itself</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.WiringTests.Identity_Maps_Every_Position_To_Itself</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/WiringTests.cs" line="6" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/WiringTests.cs" bodystart="6" bodyend="11"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a39196e276152b12d915f39cfae344a69" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.WiringTests.Constructor_Rejects_Non_Permutations</definition>
+        <argsstring>()</argsstring>
+        <name>Constructor_Rejects_Non_Permutations</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.WiringTests.Constructor_Rejects_Non_Permutations</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/WiringTests.cs" line="14" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/WiringTests.cs" bodystart="14" bodyend="19"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a2d83ec37545a4b3f1d2e722ec3208389" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.WiringTests.FromCharacterMap_Builds_Rotor_I_Wiring</definition>
+        <argsstring>()</argsstring>
+        <name>FromCharacterMap_Builds_Rotor_I_Wiring</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.WiringTests.FromCharacterMap_Builds_Rotor_I_Wiring</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/WiringTests.cs" line="22" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/WiringTests.cs" bodystart="22" bodyend="28"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a942cb39fd21ffa7037affa905927f5d0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.WiringTests.FromCharacterMap_Rejects_Unknown_Characters_And_Wrong_Length</definition>
+        <argsstring>()</argsstring>
+        <name>FromCharacterMap_Rejects_Unknown_Characters_And_Wrong_Length</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.WiringTests.FromCharacterMap_Rejects_Unknown_Characters_And_Wrong_Length</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/WiringTests.cs" line="31" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/WiringTests.cs" bodystart="31" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a94bfc20f55d124569d0e89506aa62fa4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.WiringTests.Inverse_Undoes_The_Mapping</definition>
+        <argsstring>()</argsstring>
+        <name>Inverse_Undoes_The_Mapping</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.WiringTests.Inverse_Undoes_The_Mapping</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/WiringTests.cs" line="38" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/WiringTests.cs" bodystart="38" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a397815ca644b1af90cba5232f0ba61d8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.WiringTests.FromPairs_Builds_Involution_And_Rejects_Bad_Pairs</definition>
+        <argsstring>()</argsstring>
+        <name>FromPairs_Builds_Involution_And_Rejects_Bad_Pairs</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.WiringTests.FromPairs_Builds_Involution_And_Rejects_Bad_Pairs</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/WiringTests.cs" line="46" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/WiringTests.cs" bodystart="46" bodyend="57"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.Models.Tests/WiringTests.cs" line="3" column="7" bodyfile="Tests/EnigmaNG.Models.Tests/WiringTests.cs" bodystart="4" bodyend="58"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a39196e276152b12d915f39cfae344a69" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::WiringTests</scope><name>Constructor_Rejects_Non_Permutations</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a2d83ec37545a4b3f1d2e722ec3208389" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::WiringTests</scope><name>FromCharacterMap_Builds_Rotor_I_Wiring</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a942cb39fd21ffa7037affa905927f5d0" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::WiringTests</scope><name>FromCharacterMap_Rejects_Unknown_Characters_And_Wrong_Length</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a397815ca644b1af90cba5232f0ba61d8" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::WiringTests</scope><name>FromPairs_Builds_Involution_And_Rejects_Bad_Pairs</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a41eb23aeddf086c8e2d2f1bdc56a5608" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::WiringTests</scope><name>Identity_Maps_Every_Position_To_Itself</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_wiring_tests_1a94bfc20f55d124569d0e89506aa62fa4" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::WiringTests</scope><name>Inverse_Undoes_The_Mapping</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

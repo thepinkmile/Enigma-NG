@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
   <compounddef id="namespace_the_pink_mile_1_1_enigmatic" kind="namespace" language="C#">
     <compoundname>ThePinkMile::Enigmatic</compoundname>
     <innerclass refid="class_the_pink_mile_1_1_enigmatic_1_1_app" prot="public">ThePinkMile::Enigmatic::App</innerclass>
@@ -9,9 +9,11 @@
     <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_controls">ThePinkMile::Enigmatic::Controls</innernamespace>
     <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_api">ThePinkMile::Enigmatic::HardwareApi</innernamespace>
     <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_hardware_contracts">ThePinkMile::Enigmatic::HardwareContracts</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_integration">ThePinkMile::Enigmatic::Integration</innernamespace>
     <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_models">ThePinkMile::Enigmatic::Models</innernamespace>
     <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_shell">ThePinkMile::Enigmatic::Shell</innernamespace>
     <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_slices">ThePinkMile::Enigmatic::Slices</innernamespace>
+    <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_u_i">ThePinkMile::Enigmatic::UI</innernamespace>
     <innernamespace refid="namespace_the_pink_mile_1_1_enigmatic_1_1_visualization">ThePinkMile::Enigmatic::Visualization</innernamespace>
     <briefdescription>
     </briefdescription>

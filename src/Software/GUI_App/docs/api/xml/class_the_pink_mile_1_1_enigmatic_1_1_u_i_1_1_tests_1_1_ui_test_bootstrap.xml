@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_ui_test_bootstrap" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::UiTestBootstrap</compoundname>
+    <sectiondef kind="package-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_ui_test_bootstrap_1a1a8a331d3419944e926b082eeac1d4ee" prot="package" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void ThePinkMile.Enigmatic.UI.Tests.UiTestBootstrap.SetLenientGlyphRasterization</definition>
+        <argsstring>()</argsstring>
+        <name>SetLenientGlyphRasterization</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.UiTestBootstrap.SetLenientGlyphRasterization</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/UiTestBootstrap.cs" line="16" column="26" bodyfile="Tests/EnigmaNG.UI.Tests/UiTestBootstrap.cs" bodystart="16" bodyend="22"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_ui_test_bootstrap_1aa2aa1d9c90e040dac5e7c9cf4711a28a" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>AppBuilder</type>
+        <definition>static AppBuilder ThePinkMile.Enigmatic.UI.Tests.UiTestBootstrap.BuildAvaloniaApp</definition>
+        <argsstring>()</argsstring>
+        <name>BuildAvaloniaApp</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.UiTestBootstrap.BuildAvaloniaApp</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/UiTestBootstrap.cs" line="24" column="30" bodyfile="Tests/EnigmaNG.UI.Tests/UiTestBootstrap.cs" bodystart="24" bodyend="26"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Headless test bootstrap: builds the real <ref refid="namespace_the_pink_mile_1_1_enigmatic" kindref="compound">ThePinkMile.Enigmatic</ref> application without a window. Mirrors the Avalonia official headless testing pattern (the Avalonia equivalent of the WinUI-style <ref refid="namespace_the_pink_mile_1_1_enigmatic_1_1_u_i" kindref="compound">UI</ref> tests used in the Material Design In XAML library). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/UiTestBootstrap.cs" line="13" column="7" bodyfile="Tests/EnigmaNG.UI.Tests/UiTestBootstrap.cs" bodystart="14" bodyend="27"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_ui_test_bootstrap_1aa2aa1d9c90e040dac5e7c9cf4711a28a" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::UiTestBootstrap</scope><name>BuildAvaloniaApp</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_ui_test_bootstrap_1a1a8a331d3419944e926b082eeac1d4ee" prot="package" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::UiTestBootstrap</scope><name>SetLenientGlyphRasterization</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

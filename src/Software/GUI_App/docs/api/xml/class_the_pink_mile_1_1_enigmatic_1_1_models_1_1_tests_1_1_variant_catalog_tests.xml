@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests" kind="class" language="C#" prot="public">
+    <compoundname>ThePinkMile::Enigmatic::Models::Tests::VariantCatalogTests</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1a8bba01ede3937938d536f50947dbdf03" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.VariantCatalogTests.Base6464Variant_Loads_Curated_Slice</definition>
+        <argsstring>()</argsstring>
+        <name>Base6464Variant_Loads_Curated_Slice</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.VariantCatalogTests.Base6464Variant_Loads_Curated_Slice</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/VariantCatalogTests.cs" line="10" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/VariantCatalogTests.cs" bodystart="10" bodyend="19"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1a803dae97d9a08386b41d7883044df420" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.VariantCatalogTests.Base6464Variant_Reflectors_Are_FixedPointFree_Involutions</definition>
+        <argsstring>()</argsstring>
+        <name>Base6464Variant_Reflectors_Are_FixedPointFree_Involutions</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.VariantCatalogTests.Base6464Variant_Reflectors_Are_FixedPointFree_Involutions</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/VariantCatalogTests.cs" line="22" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/VariantCatalogTests.cs" bodystart="22" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1a654ce3395c1ab57a8043bc583b50f54d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.VariantCatalogTests.ConfigurationCatalog_Builds_Historical_And_Custom_Definitions</definition>
+        <argsstring>()</argsstring>
+        <name>ConfigurationCatalog_Builds_Historical_And_Custom_Definitions</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.VariantCatalogTests.ConfigurationCatalog_Builds_Historical_And_Custom_Definitions</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/VariantCatalogTests.cs" line="38" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/VariantCatalogTests.cs" bodystart="38" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1a96527d23ca2947f5cf3c4900ab4cc08e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.VariantCatalogTests.EnigmaI_Definition_Loads_To_The_Golden_Vector</definition>
+        <argsstring>()</argsstring>
+        <name>EnigmaI_Definition_Loads_To_The_Golden_Vector</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.VariantCatalogTests.EnigmaI_Definition_Loads_To_The_Golden_Vector</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/VariantCatalogTests.cs" line="56" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/VariantCatalogTests.cs" bodystart="56" bodyend="63"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1ae5b3dd5ca6875227f83268cf3a6fa789" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.VariantCatalogTests.Every_Catalog_Configuration_Builds_A_Pipeline_With_The_Declared_Rotor_Count</definition>
+        <argsstring>()</argsstring>
+        <name>Every_Catalog_Configuration_Builds_A_Pipeline_With_The_Declared_Rotor_Count</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.VariantCatalogTests.Every_Catalog_Configuration_Builds_A_Pipeline_With_The_Declared_Rotor_Count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/VariantCatalogTests.cs" line="66" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/VariantCatalogTests.cs" bodystart="66" bodyend="75"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1adb5d346245edbbde97bd917bfdbbeee8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.VariantCatalogTests.Custom_Configurations_Encode_Deterministically</definition>
+        <argsstring>()</argsstring>
+        <name>Custom_Configurations_Encode_Deterministically</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.VariantCatalogTests.Custom_Configurations_Encode_Deterministically</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/VariantCatalogTests.cs" line="78" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/VariantCatalogTests.cs" bodystart="78" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1a594204b8e74d3a6a2ccc90620a693474" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.Models.Tests.VariantCatalogTests.Custom_Configuration_Wiring_References_Resolve_In_Variant</definition>
+        <argsstring>()</argsstring>
+        <name>Custom_Configuration_Wiring_References_Resolve_In_Variant</name>
+        <qualifiedname>ThePinkMile.Enigmatic.Models.Tests.VariantCatalogTests.Custom_Configuration_Wiring_References_Resolve_In_Variant</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.Models.Tests/VariantCatalogTests.cs" line="90" column="17" bodyfile="Tests/EnigmaNG.Models.Tests/VariantCatalogTests.cs" bodystart="90" bodyend="106"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Covers the M6 variant-owned rotor data: the curated Base64-64 slice loaded into Base6464Variant and the pre-canned ConfigurationCatalog. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.Models.Tests/VariantCatalogTests.cs" line="7" column="7" bodyfile="Tests/EnigmaNG.Models.Tests/VariantCatalogTests.cs" bodystart="8" bodyend="107"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1a8bba01ede3937938d536f50947dbdf03" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::VariantCatalogTests</scope><name>Base6464Variant_Loads_Curated_Slice</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1a803dae97d9a08386b41d7883044df420" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::VariantCatalogTests</scope><name>Base6464Variant_Reflectors_Are_FixedPointFree_Involutions</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1a654ce3395c1ab57a8043bc583b50f54d" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::VariantCatalogTests</scope><name>ConfigurationCatalog_Builds_Historical_And_Custom_Definitions</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1a594204b8e74d3a6a2ccc90620a693474" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::VariantCatalogTests</scope><name>Custom_Configuration_Wiring_References_Resolve_In_Variant</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1adb5d346245edbbde97bd917bfdbbeee8" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::VariantCatalogTests</scope><name>Custom_Configurations_Encode_Deterministically</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1a96527d23ca2947f5cf3c4900ab4cc08e" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::VariantCatalogTests</scope><name>EnigmaI_Definition_Loads_To_The_Golden_Vector</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_models_1_1_tests_1_1_variant_catalog_tests_1ae5b3dd5ca6875227f83268cf3a6fa789" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::Models::Tests::VariantCatalogTests</scope><name>Every_Catalog_Configuration_Builds_A_Pipeline_With_The_Declared_Rotor_Count</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

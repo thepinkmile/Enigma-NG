@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.19.0" xml:lang="en-US">
+  <compounddef id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests" kind="class" language="C#" prot="public" sealed="yes">
+    <compoundname>ThePinkMile::Enigmatic::UI::Tests::TopicsLibraryTests</compoundname>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests_1a657f8d598dfb73fe529947fb60a10830" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.TopicsLibraryTests.TopicLibrary_Loads_All_Six_Topic_Studies</definition>
+        <argsstring>()</argsstring>
+        <name>TopicLibrary_Loads_All_Six_Topic_Studies</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.TopicsLibraryTests.TopicLibrary_Loads_All_Six_Topic_Studies</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/TopicsLibraryTests.cs" line="20" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/TopicsLibraryTests.cs" bodystart="20" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests_1a422feb547ecd632cc5ec1e9ac5ed2f42" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.TopicsLibraryTests.Polish_Topic_Related_Links_Resolve_Against_Profiles</definition>
+        <argsstring>()</argsstring>
+        <name>Polish_Topic_Related_Links_Resolve_Against_Profiles</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.TopicsLibraryTests.Polish_Topic_Related_Links_Resolve_Against_Profiles</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/TopicsLibraryTests.cs" line="44" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/TopicsLibraryTests.cs" bodystart="44" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests_1a9549cd93b485c21d3a7e3139b826da9b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.TopicsLibraryTests.Strachey_Profile_Is_Present_In_Library_And_ViewModel</definition>
+        <argsstring>()</argsstring>
+        <name>Strachey_Profile_Is_Present_In_Library_And_ViewModel</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.TopicsLibraryTests.Strachey_Profile_Is_Present_In_Library_And_ViewModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/TopicsLibraryTests.cs" line="61" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/TopicsLibraryTests.cs" bodystart="61" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests_1ab1b310952d62a7f1249730754eab7966" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.TopicsLibraryTests.TopicsView_Renders_Selected_Card_And_Rail</definition>
+        <argsstring>()</argsstring>
+        <name>TopicsView_Renders_Selected_Card_And_Rail</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.TopicsLibraryTests.TopicsView_Renders_Selected_Card_And_Rail</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/TopicsLibraryTests.cs" line="73" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/TopicsLibraryTests.cs" bodystart="73" bodyend="104"/>
+      </memberdef>
+      <memberdef kind="function" id="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests_1a7c8fe4f077e32e66b2ca287b2749f47f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void ThePinkMile.Enigmatic.UI.Tests.TopicsLibraryTests.RelatedLinkActivation_Hook_Forwards_Chip_Clicks</definition>
+        <argsstring>()</argsstring>
+        <name>RelatedLinkActivation_Hook_Forwards_Chip_Clicks</name>
+        <qualifiedname>ThePinkMile.Enigmatic.UI.Tests.TopicsLibraryTests.RelatedLinkActivation_Hook_Forwards_Chip_Clicks</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Tests/EnigmaNG.UI.Tests/TopicsLibraryTests.cs" line="107" column="17" bodyfile="Tests/EnigmaNG.UI.Tests/TopicsLibraryTests.cs" bodystart="107" bodyend="117"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Educational Topics (&quot;Learn&quot;) integration: the six prepared topic studies load from the embedded Content/topics.json, carry title/summary/metadata/sections/sources, resolve their deep-links against the existing Profiles/Configurations content, and render in the slice view. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Tests/EnigmaNG.UI.Tests/TopicsLibraryTests.cs" line="17" column="7" bodyfile="Tests/EnigmaNG.UI.Tests/TopicsLibraryTests.cs" bodystart="18" bodyend="118"/>
+    <listofallmembers>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests_1a422feb547ecd632cc5ec1e9ac5ed2f42" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::TopicsLibraryTests</scope><name>Polish_Topic_Related_Links_Resolve_Against_Profiles</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests_1a7c8fe4f077e32e66b2ca287b2749f47f" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::TopicsLibraryTests</scope><name>RelatedLinkActivation_Hook_Forwards_Chip_Clicks</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests_1a9549cd93b485c21d3a7e3139b826da9b" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::TopicsLibraryTests</scope><name>Strachey_Profile_Is_Present_In_Library_And_ViewModel</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests_1a657f8d598dfb73fe529947fb60a10830" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::TopicsLibraryTests</scope><name>TopicLibrary_Loads_All_Six_Topic_Studies</name></member>
+      <member refid="class_the_pink_mile_1_1_enigmatic_1_1_u_i_1_1_tests_1_1_topics_library_tests_1ab1b310952d62a7f1249730754eab7966" prot="public" virt="non-virtual"><scope>ThePinkMile::Enigmatic::UI::Tests::TopicsLibraryTests</scope><name>TopicsView_Renders_Selected_Card_And_Rail</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
