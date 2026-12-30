@@ -209,7 +209,7 @@ publish/
 # x64/arm64) are committed source — the per-OS build model (docs/PER_OS_BUILD_PLAN.md)
 # selects them via /p:PublishProfile on every target machine (review round 5 BLOCKER,
 # same pattern as the OBJ-mesh negation above).
-!src/Software/GUI_App/GUI_App/Properties/PublishProfiles/*.pubxml
+!src/Software/GUI_App/EnigmaNG.Desktop/Properties/PublishProfiles/*.pubxml
 *.publishproj
 
 # Microsoft Azure Web App publish settings. Comment the next line if you want to

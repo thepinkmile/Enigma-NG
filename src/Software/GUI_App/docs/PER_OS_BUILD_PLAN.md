@@ -21,11 +21,10 @@ Executed as planned with these deviations/additions:
   `RootNamespace ThePinkMile.Enigmatic` — zero source churn). The four hardcoded
   `avares://Enigmatic/...` strings were re-pointed to `avares://EnigmaNG.App/...`
   (MainWindow icon, `EmbeddedImageConverter`, `ProfileLibrary`, `TopicLibrary`).
-- **Head** stays at `GUI_App\GUI_App\EnigmaNG.Desktop.csproj` — the *folder* rename
-  (`GUI_App\GUI_App` → `EnigmaNG.Desktop`) was **not** folded in: the directory rename was
-  denied by an external file handle during the migration (file-level `git mv` used instead).
-  Fast-follow: rename the folder once nothing holds a handle; only `.slnx`, docs and
-  `.gitignore` reference the path.
+- **Head** now lives at `EnigmaNG.Desktop\EnigmaNG.Desktop.csproj` — the deferred
+  *folder* rename (`GUI_App\GUI_App` → `EnigmaNG.Desktop`) was folded in on 2026-12-30
+  (fast-follow; done via file-level `git mv` because the directory rename was denied by
+  external file handles). Only `.slnx`, docs and `.gitignore` reference the path.
 - **UI tests** reference `EnigmaNG.App` and additionally reference
   `Egodystonic.TinyFFR.Avalonia` **without** the native exclusion, because the
   `MachineScene` smoke test constructs a real TinyFFR scene and needs the native library

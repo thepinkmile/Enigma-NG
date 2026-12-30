@@ -35,12 +35,12 @@ From the repository root:
 dotnet build .\src\Software\GUI_App\Enigmatic.slnx
 
 # Run the desktop app
-dotnet run --project .\src\Software\GUI_App\GUI_App\EnigmaNG.Desktop.csproj
+dotnet run --project .\src\Software\GUI_App\EnigmaNG.Desktop\EnigmaNG.Desktop.csproj
 
 # Publish a desktop build (Windows / Linux / macOS profiles under
 # GUI_App\Properties\PublishProfiles: win-x64, win-arm64, linux-x64,
 # linux-arm64, osx-x64, osx-arm64) — e.g. the CM5-targeted Linux build:
-dotnet publish .\src\Software\GUI_App\GUI_App\EnigmaNG.Desktop.csproj /p:PublishProfile=Properties\PublishProfiles\linux-arm64.pubxml
+dotnet publish .\src\Software\GUI_App\EnigmaNG.Desktop\EnigmaNG.Desktop.csproj /p:PublishProfile=Properties\PublishProfiles\linux-arm64.pubxml
 ```
 
 The solution is split per-OS (`docs\PER_OS_BUILD_PLAN.md`): **`EnigmaNG.App`** is the
@@ -282,7 +282,7 @@ PrintWindow harness (no extra tooling needed):
   self-contained and pack with the portable `vpk` CLI (installed to `%TEMP%\vpk`):
 
   ```powershell
-  dotnet publish .\src\Software\GUI_App\GUI_App\EnigmaNG.Desktop.csproj -c Release -r win-x64 `
+  dotnet publish .\src\Software\GUI_App\EnigmaNG.Desktop\EnigmaNG.Desktop.csproj -c Release -r win-x64 `
     --self-contained true -o $env:TEMP\enigmatic-publish
   vpk pack --packId Enigmatic --packVersion 1.0.0 --packDir $env:TEMP\enigmatic-publish `
     --mainExe Enigmatic.exe --packTitle Enigmatic --packAuthors ThePinkMile `

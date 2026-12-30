@@ -8,7 +8,7 @@
   <Project Path="EnigmaNG.HardwareContracts/EnigmaNG.HardwareContracts.csproj" />
   <Project Path="EnigmaNG.Models/EnigmaNG.Models.csproj" />
   <Project Path="EnigmaNG.App/EnigmaNG.App.csproj" />
-  <Project Path="GUI_App/EnigmaNG.Desktop.csproj" />
+  <Project Path="EnigmaNG.Desktop/EnigmaNG.Desktop.csproj" />
   <Project Path="Tests/EnigmaNG.Integration.Tests/EnigmaNG.Integration.Tests.csproj" />
   <Project Path="Tests/EnigmaNG.Models.Tests/EnigmaNG.Models.Tests.csproj" />
   <Project Path="Tests/EnigmaNG.UI.Tests/EnigmaNG.UI.Tests.csproj" />
