@@ -204,7 +204,7 @@ public partial class MapView : UserControl
     private double GlobeRadius()
     {
         var bounds = MapCanvas.Bounds;
-        return 0.46 * Math.Min(bounds.Width, bounds.Height) * (DataContext is MapViewModel vm ? vm.GlobeZoom : 1);
+        return GlobeProjection.DiscRadius(bounds.Width, bounds.Height, DataContext is MapViewModel vm ? vm.GlobeZoom : 1);
     }
 
     /// <summary>Recentres the camera on the selected pin, zooming in just far enough to

@@ -12,6 +12,7 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// machine configuration (as served by GET /api/configuration after an apply) as a
 /// human-readable summary, and keeps a sensible default when nothing is stored.
 /// </summary>
+[Collection(DemoTelemetryCollection.Name)] // toggles DemoTelemetry.Enabled — must not race (round-6 #5)
 public class DashboardConfigurationTests
 {
     /// <summary>Minimal hardware stub: detected hardware with a canned configuration payload.</summary>

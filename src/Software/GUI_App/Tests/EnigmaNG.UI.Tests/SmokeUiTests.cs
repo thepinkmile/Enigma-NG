@@ -59,6 +59,7 @@ file sealed class StubHardwareClient : IHardwareClient
         Task.FromResult(new ProgrammingStatus(false, 0, null));
 }
 
+[Collection(DemoTelemetryCollection.Name)] // toggles DemoTelemetry.Enabled — must not race (round-6 #5)
 public class SmokeUiTests
 {
     private static ShellViewModel CreateShell(bool hardwareDetected)

@@ -104,7 +104,7 @@
                                    Foreground="{Binding IsHardwareDegraded, Converter={x:Static dashboard:ThermalWarmBrushConverter.Instance}}" />
                         <Button Grid.Column="2" Content="⚠ Preview fault profile" Click="OnCycleDemoHealth"
                                 IsVisible="{Binding IsDemoHealthPreviewAvailable}"
-                                ToolTip.Tip="Demo only: cycle the stand-in's simulated failure profiles (POST /api/configuration/apply ?profile=...)"
+                                ToolTip.Tip="Demo only: simulates the stand-in's failure profiles locally (no HTTP call)"
                                 FontSize="10" Padding="10,4" Margin="12,0,0,0" />
                     </Grid>
                     <ItemsControl ItemsSource="{Binding HardwareFaults}"

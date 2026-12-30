@@ -13,6 +13,7 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// readout, JTAG device-count/scan rows, the Thermal Monitor status chip and the
 /// two-column Recent Activity split.
 /// </summary>
+[Collection(DemoTelemetryCollection.Name)] // toggles DemoTelemetry.Enabled — must not race (round-6 #5)
 public sealed class DashboardFidelityTests
 {
     /// <summary>Configurable hardware stub: detected hardware with canned telemetry,

@@ -46,9 +46,14 @@ public sealed partial class DashboardViewModel : ObservableObject
 
     // Hardware health / fault surface (GET /api/hardware/health): status chip + compact
     // fault list (Avery round-1 #7). Hardware mode polls the endpoint with the normal
-    // refresh cycle; demo mode shows a healthy synthetic state with an optional
-    // fault-preview cycle; educational mode shows the unknown placeholder.
+    // refresh cycle (showing an endpoint-unavailable placeholder until the first snapshot);
+    // demo mode shows a healthy synthetic state with an optional fault-preview cycle;
+    // educational mode shows the unknown placeholder.
     [ObservableProperty] private string _hardwareHealthChip = "○ Health unknown — educational mode";
+
+    /// <summary>True once a hardware health snapshot has been applied; gates the
+    /// endpoint-unavailable placeholder so a good reading is never overwritten (round-6 #3).</summary>
+    private bool _healthSnapshotApplied;
 
     [NotifyPropertyChangedFor(nameof(HasHardwareFaults))]
     [ObservableProperty] private IReadOnlyList<HardwareFault> _hardwareFaults = Array.Empty<HardwareFault>();
@@ -125,8 +130,30 @@ public sealed partial class DashboardViewModel : ObservableObject
         }
     }
 
-    /// <summary>Pulls status + telemetry + system stats once; safe to call repeatedly on a timer.</summary>
+    /// <summary>Pulls status + telemetry + system stats once; safe to call repeatedly on a timer.
+    /// A tick is skipped while a previous refresh is still in flight, so a slow endpoint can't
+    /// overlap polls and pile up requests.</summary>
     public async Task RefreshAsync(CancellationToken cancellationToken = default)
+    {
+        if (_refreshInFlight)
+        {
+            return;
+        }
+
+        _refreshInFlight = true;
+        try
+        {
+            await RefreshCoreAsync(cancellationToken);
+        }
+        finally
+        {
+            _refreshInFlight = false;
+        }
+    }
+
+    private bool _refreshInFlight;
+
+    private async Task RefreshCoreAsync(CancellationToken cancellationToken = default)
     {
         HardwareStatus? status;
         try
@@ -162,6 +189,7 @@ public sealed partial class DashboardViewModel : ObservableObject
                 HardwareFaults = Array.Empty<HardwareFault>();
                 IsHardwareDegraded = false;
                 HardwareHealthChip = "○ Health unknown — no hardware";
+                _healthSnapshotApplied = false;
             }
 
             return;
@@ -274,16 +302,23 @@ public sealed partial class DashboardViewModel : ObservableObject
             // Hardware health snapshot (GET /api/hardware/health): identified components
             // plus faults raised against the stored active configuration. Clients without
             // the endpoint throw NotSupportedException (IHardwareClient default) or return
-            // null when unreachable — keep the placeholder/last-known chip in that case.
+            // null when unreachable — show the hardware-mode placeholder until the first
+            // snapshot lands, then keep the last-known chip.
             var health = await _hardware.GetHealthAsync(cancellationToken);
             if (health is not null)
             {
                 ApplyHealth(health);
+                _healthSnapshotApplied = true;
+            }
+            else
+            {
+                MarkHealthUnavailable();
             }
         }
         catch
         {
-            // Health unavailable: keep last-known values.
+            // Health unavailable: placeholder until the first snapshot, then last-known.
+            MarkHealthUnavailable();
         }
 
         try
@@ -313,6 +348,18 @@ public sealed partial class DashboardViewModel : ObservableObject
         catch
         {
             // Event feed unavailable: keep last-known entries.
+        }
+    }
+
+    /// <summary>Hardware mode, health endpoint unreachable (null snapshot or throw): while
+    /// no snapshot has landed, replace the educational-mode placeholder with an honest
+    /// endpoint-unavailable state (round-6 #3); once a snapshot has been applied, keep the
+    /// last-known chip.</summary>
+    private void MarkHealthUnavailable()
+    {
+        if (!_healthSnapshotApplied)
+        {
+            HardwareHealthChip = "○ Health unknown — endpoint unavailable";
         }
     }
 

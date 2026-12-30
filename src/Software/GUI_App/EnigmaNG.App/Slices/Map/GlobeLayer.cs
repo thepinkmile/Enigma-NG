@@ -53,8 +53,10 @@ public sealed class GlobeLayer : Control
     /// the embedded equirectangular pixel rings (the single source of geography data).</summary>
     private static readonly Lazy<IReadOnlyList<double[][]>> LandmassLatLon = new(ConvertRings);
 
-    private double _centreLatitude = 47.5;
-    private double _centreLongitude = 15;
+    // Defaults derive from the theatre-window constants the VM camera also uses, so the
+    // layer frames the same European opening view without hard-coding drift-prone literals.
+    private double _centreLatitude = (MapViewModel.MinLat + MapViewModel.MaxLat) / 2;
+    private double _centreLongitude = (MapViewModel.MinLon + MapViewModel.MaxLon) / 2;
     private double _zoom = 1;
 
     /// <summary>Sub-camera latitude (degrees, positive north).</summary>
@@ -79,8 +81,9 @@ public sealed class GlobeLayer : Control
     }
 
     /// <summary>Test/geometry hook: the sphere disc radius in pixels for the current bounds
-    /// and zoom (0.46 of the shorter side, Google-Earth-style fit with margin).</summary>
-    public double SphereRadius => 0.46 * Math.Min(Bounds.Width, Bounds.Height) * _zoom;
+    /// and zoom — computed by the shared <see cref="GlobeProjection.DiscRadius"/> helper so
+    /// the view's pin projection can never desync from the drawn sphere.</summary>
+    public double SphereRadius => GlobeProjection.DiscRadius(Bounds.Width, Bounds.Height, _zoom);
 
     private static IReadOnlyList<double[][]> ConvertRings()
     {

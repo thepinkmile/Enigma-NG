@@ -13,10 +13,11 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// graceful degradation when the endpoint is unavailable, and the demo-mode fault-preview
 /// cycle over the stand-in's simulated failure profiles.
 /// </summary>
+[Collection(DemoTelemetryCollection.Name)] // toggles DemoTelemetry.Enabled — must not race (round-6 #5)
 public sealed class DashboardHealthTests
 {
     /// <summary>Hardware-present stub with a configurable health snapshot.</summary>
-    private sealed class HealthStubHardwareClient : IHardwareClient
+    private class HealthStubHardwareClient : IHardwareClient
     {
         public HardwareHealth? Health { get; set; }
 
@@ -43,7 +44,7 @@ public sealed class DashboardHealthTests
         public Task<bool> SetConfigurationAsync(string definitionJson, CancellationToken cancellationToken = default) =>
             Task.FromResult(true);
 
-        public Task<HardwareHealth?> GetHealthAsync(CancellationToken cancellationToken = default) =>
+        public virtual Task<HardwareHealth?> GetHealthAsync(CancellationToken cancellationToken = default) =>
             Task.FromResult(Health);
 
         public Task<ProgrammingStatus> GetProgrammingStatusAsync(CancellationToken cancellationToken = default) =>
@@ -51,6 +52,14 @@ public sealed class DashboardHealthTests
 
         public Task<ProgrammingStatus> StartProgrammingAsync(string target, CancellationToken cancellationToken = default) =>
             Task.FromResult(new ProgrammingStatus(false, 0, null));
+    }
+
+    /// <summary>Hardware-present client (probe true) whose health endpoint throws
+    /// NotSupportedException — exercises the refresh swallow path (round-6 #4).</summary>
+    private sealed class ThrowingHealthClient : HealthStubHardwareClient
+    {
+        public override Task<HardwareHealth?> GetHealthAsync(CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException();
     }
 
     /// <summary>No-hardware stub (demo/educational modes).</summary>
@@ -132,14 +141,24 @@ public sealed class DashboardHealthTests
     [AvaloniaFact]
     public void Refresh_Unavailable_Health_Keeps_Placeholder_Chip()
     {
-        // Endpoint answers but with no snapshot (unreachable backend): keep the placeholder.
+        // Endpoint answers but with no snapshot (unreachable backend): hardware mode must
+        // show the endpoint-unavailable placeholder, not the educational-mode label (round-6 #3).
         var nullClient = new HealthStubHardwareClient { Health = null };
         var viewModel = new DashboardViewModel(nullClient);
         viewModel.RefreshAsync().GetAwaiter().GetResult();
-        Assert.Equal("○ Health unknown — educational mode", viewModel.HardwareHealthChip);
+        Assert.Equal("○ Health unknown — endpoint unavailable", viewModel.HardwareHealthChip);
 
-        // Clients without the endpoint throw NotSupportedException (IHardwareClient default):
-        // the refresh must swallow it and keep the placeholder, not fault.
+        // Hardware-present clients without the endpoint throw NotSupportedException
+        // (IHardwareClient default): probe is true, so the refresh reaches the health
+        // try/catch and must swallow the throw, showing the same honest placeholder
+        // rather than faulting (round-6 #4 — this is the path the old probe-false stub
+        // never exercised).
+        var throwingClient = new ThrowingHealthClient();
+        var hardwareNoEndpoint = new DashboardViewModel(throwingClient);
+        hardwareNoEndpoint.RefreshAsync().GetAwaiter().GetResult();
+        Assert.Equal("○ Health unknown — endpoint unavailable", hardwareNoEndpoint.HardwareHealthChip);
+
+        // No hardware at all: the honest no-hardware chip.
         var minimalClient = new NoHardwareHealthStubClient();
         var educational = new DashboardViewModel(minimalClient);
         educational.RefreshAsync().GetAwaiter().GetResult();

@@ -105,11 +105,23 @@ public static class GlobeProjection
 
     /// <summary>Applies a drag rotation to a camera centre: <paramref name="deltaLongitude"/>
     /// and <paramref name="deltaLatitude"/> in degrees; latitude clamps to ±90 and longitude
-    /// wraps to (−180, 180].</summary>
+    /// wraps to [−180, 180). The floor-mod keeps any input delta in range (C#'s signed %
+    /// would return out-of-range results for inputs below −540).</summary>
     public static (double Latitude, double Longitude) RotateCentre(double latitude, double longitude, double deltaLatitude, double deltaLongitude)
     {
         var lat = Math.Clamp(latitude + deltaLatitude, -90, 90);
-        var lon = (longitude + deltaLongitude + 540) % 360 - 180;
+        var lon = ((longitude + deltaLongitude + 180) % 360 + 360) % 360 - 180;
         return (lat, lon);
     }
+
+    /// <summary>Google-Earth-style fit factor: the disc takes this fraction of the shorter
+    /// viewport side (margin included). Single source of truth for the globe disc radius —
+    /// the layer's sphere render and the view's pin projection both go through
+    /// <see cref="DiscRadius"/> so pins can never desynchronise from the sphere.</summary>
+    public const double SphereFitFactor = 0.46;
+
+    /// <summary>Shared globe disc radius in pixels: <see cref="SphereFitFactor"/> of the
+    /// shorter viewport side, scaled by the zoom multiplier.</summary>
+    public static double DiscRadius(double viewportWidth, double viewportHeight, double zoom) =>
+        SphereFitFactor * Math.Min(viewportWidth, viewportHeight) * zoom;
 }

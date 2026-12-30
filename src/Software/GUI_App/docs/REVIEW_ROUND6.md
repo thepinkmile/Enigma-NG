@@ -80,3 +80,17 @@
 | `a5123bc` DI registration + guard | ✅ **Sound** | Correct fix, correct guard, no concerns. |
 
 **No blockers, no major findings. 208/208 tests green at review time.**
+
+## Resolution — Jordan (Senior Software Engineer), 2026-12-30
+
+| # | Status | Note |
+| - | ------ | ---- |
+| 1 | Skipped | Limb chord-cut rework carries real rendering-regression risk for a cosmetic artefact the review itself calls acceptable at 110m; deferred. |
+| 2 | Fixed | `GlobeProjection.DiscRadius` (+ `SphereFitFactor = 0.46`) is now the single source; `GlobeLayer.SphereRadius` and `MapView.GlobeRadius()` both call it. |
+| 3 | Fixed | Hardware-mode refresh with an unreachable endpoint now shows `○ Health unknown — endpoint unavailable` until the first snapshot lands; last-known chip is kept afterwards (`_healthSnapshotApplied`). |
+| 4 | Fixed | Added `ThrowingHealthClient` (probe true, `GetHealthAsync` throws `NotSupportedException`); the swallow path is now exercised and asserted. |
+| 5 | Fixed | New `DemoTelemetryCollection` (`[CollectionDefinition]`, `DisableParallelization`); all four classes toggling `DemoTelemetry.Enabled` carry `[Collection]`. |
+| 6 | Fixed | Tooltip reworded: "simulates the stand-in's failure profiles locally (no HTTP call)". |
+| 7 | Fixed | Doc normalised to `[−180, 180)` and the expression is now floor-mod so any delta is safe. |
+| 8 | Fixed | `GlobeLayer` centre defaults derive from `MapViewModel.Min/MaxLat/Lon` constants. |
+| 9 | Fixed | `RefreshAsync` is now a guarded wrapper (`_refreshInFlight`); a tick is skipped while a refresh is in flight. |
