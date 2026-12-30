@@ -14,6 +14,8 @@ using ThePinkMile.Enigmatic.HardwareApi.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.WebHost.UseUrls(builder.Configuration["EnigmaNg:Url"] ?? "http://127.0.0.1:5219");
+// Security F-02: cap request bodies — MachineDefinition documents are small; 1 MiB is generous.
+builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 1 * 1024 * 1024);
 builder.Services.AddSingleton<IHardwareService>(_ =>
     new SimulatedHardwareService(jitterSeed: builder.Configuration.GetValue<int?>("EnigmaNg:JitterSeed") ?? 20261222));
 
@@ -42,23 +44,22 @@ app.MapGet("/api/configuration", (IHardwareService hw) =>
     return config is null ? Results.NotFound() : Results.Content(config, "application/json");
 });
 
-app.MapPut("/api/configuration", (IHardwareService hw, HttpRequest request) =>
+app.MapPut("/api/configuration", async (IHardwareService hw, HttpRequest request, ILogger<Program> logger) =>
 {
     // Read the raw body so the exact document is stored verbatim after validation.
-    return Task.Run(async () =>
+    using var reader = new StreamReader(request.Body);
+    var body = await reader.ReadToEndAsync(request.HttpContext.RequestAborted);
+    try
     {
-        using var reader = new StreamReader(request.Body);
-        var body = await reader.ReadToEndAsync(CancellationToken.None);
-        try
-        {
-            hw.SetConfiguration(body);
-            return Results.NoContent();
-        }
-        catch (JsonException e)
-        {
-            return Results.BadRequest(new { error = "Invalid machine configuration.", detail = e.Message });
-        }
-    });
+        hw.SetConfiguration(body);
+        return Results.NoContent();
+    }
+    catch (JsonException e)
+    {
+        // Security F-04: never echo exception details to clients; log server-side instead.
+        logger.LogWarning(e, "Rejected PUT /api/configuration: invalid JSON document.");
+        return Results.BadRequest(new { error = "Invalid machine configuration." });
+    }
 });
 
 // Component identification + health: the stand-in derives the inventory from the active
@@ -67,29 +68,30 @@ app.MapGet("/api/hardware/identify", (IHardwareService hw) => Results.Ok(hw.Iden
 
 app.MapGet("/api/hardware/health", (IHardwareService hw) => Results.Ok(hw.GetHealth()));
 
-app.MapPost("/api/configuration/apply", (IHardwareService hw, HttpRequest request, string? profile) =>
+app.MapPost("/api/configuration/apply", async (IHardwareService hw, HttpRequest request, string? profile, ILogger<Program> logger) =>
 {
     // Accepts the same MachineDefinition document as PUT /api/configuration; the optional
     // ?profile= query selects the stand-in's simulated hardware profile (see
     // HardwareSimulationProfiles) so tests can drive missing/incompatible component states.
-    return Task.Run(async () =>
+    using var reader = new StreamReader(request.Body);
+    var body = await reader.ReadToEndAsync(request.HttpContext.RequestAborted);
+    try
     {
-        using var reader = new StreamReader(request.Body);
-        var body = await reader.ReadToEndAsync(CancellationToken.None);
-        try
-        {
-            var stored = hw.ApplyConfiguration(body, profile);
-            return Results.Content(stored, "application/json");
-        }
-        catch (JsonException e)
-        {
-            return Results.BadRequest(new { error = "Invalid machine configuration.", detail = e.Message });
-        }
-        catch (ArgumentException e)
-        {
-            return Results.BadRequest(new { error = "Unknown simulated hardware profile.", detail = e.Message });
-        }
-    });
+        var stored = hw.ApplyConfiguration(body, profile);
+        return Results.Content(stored, "application/json");
+    }
+    catch (JsonException e)
+    {
+        // Security F-04: never echo exception details to clients; log server-side instead.
+        logger.LogWarning(e, "Rejected POST /api/configuration/apply: invalid JSON document.");
+        return Results.BadRequest(new { error = "Invalid machine configuration." });
+    }
+    catch (ArgumentException e)
+    {
+        // Security F-04: never echo exception details to clients; log server-side instead.
+        logger.LogWarning(e, "Rejected POST /api/configuration/apply: unknown profile '{Profile}'.", profile);
+        return Results.BadRequest(new { error = "Unknown simulated hardware profile." });
+    }
 });
 
 app.MapGet("/api/programming/status", (IHardwareService hw) => Results.Ok(hw.GetProgrammingStatus()));
