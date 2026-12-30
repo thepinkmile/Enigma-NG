@@ -101,10 +101,11 @@ public sealed partial class MapViewModel : ObservableObject
     /// for a Google-Earth-like zoom "in on a bit", not an arbitrary magnification.</summary>
     public const double MinGlobeZoom = 0.7, MaxGlobeZoom = 3.0;
 
-    /// <summary>Interaction hint under the map pane; reflects the active view mode.</summary>
+    /// <summary>Interaction hint under the map pane; reflects the active view mode and the
+    /// zoom hand-off thresholds between the two views (owner zoom-transition requirement).</summary>
     public string ProjectionHint => GlobeMode
-        ? "Drag to rotate  ·  Scroll to zoom  —  Globe (far-side pins hidden)"
-        : "Drag to pan  ·  Scroll to zoom  —  European Theater";
+        ? "Drag to rotate  ·  Scroll to zoom  —  Globe (far-side pins hidden)  ·  Zoom in past the limit for the flat map"
+        : "Drag to pan  ·  Scroll to zoom  —  European Theater  ·  Zoom out past the limit for the globe";
 
     partial void OnGlobeModeChanged(bool value)
     {
@@ -227,6 +228,11 @@ public sealed partial class MapViewModel : ObservableObject
     /// covering −180..180 longitude and 90..−90 latitude, so world-pixel projection is exact
     /// for both the coastlines and the pins).</summary>
     public const double WorldWidth = 2048, WorldHeight = 1024;
+
+    /// <summary>Flat-map camera units: world pixels per degree of arc (both axes — the
+    /// equirectangular canvas is exactly 2:1 over 360°×180°). Used by the globe ↔ flat-map
+    /// zoom-transition maths to carry scale across the hand-off without a visual jump.</summary>
+    public const double WorldPxPerDegree = WorldWidth / 360.0;
 
     /// <summary>Licence attribution for the world base map (shown in the info bar).</summary>
     public string MapAttribution { get; } = "Map data: Natural Earth 110m (public domain)";

@@ -15,9 +15,9 @@
         </Style>
     </UserControl.Styles>
 
-    <Grid ColumnDefinitions="*,380" Margin="20,16">
+    <Grid ColumnDefinitions="*,Auto" Margin="20,16">
         <!-- Map surface (centre pane): equirectangular European-theatre map with pins -->
-        <Grid Grid.Column="0" RowDefinitions="Auto,*,Auto" Margin="0,0,12,0">
+        <Grid Grid.Column="0" RowDefinitions="Auto,*,Auto,Auto" Margin="0,0,12,0">
             <!-- Theatre filter chips (wireframe 06: All + German / Asian-Pacific / Allied / Other;
                  "Selected" is the selection state shown on the map, not a filter chip) -->
             <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="6" Margin="0,0,0,8">
@@ -89,26 +89,43 @@
             </StackPanel>
             <TextBlock Grid.Row="2" FontSize="9" Foreground="#6E9C8E" Margin="4,6,0,0"
                        HorizontalAlignment="Right" Text="{Binding MapAttribution}" />
+
+            <!-- Location selection list UNDERNEATH the map panel (owner layout requirement).
+                 Fixed height with a permanently visible scrollbar so its scrollability is
+                 obvious; selecting here (or clicking a pin) recentres both the flat map and
+                 the globe on the location. -->
+            <Border Grid.Row="3" Margin="0,10,0,0" Background="Transparent"
+                    BorderBrush="#004D40" BorderThickness="1" CornerRadius="8" Padding="8,6">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="2,0,2,4">
+                        <TextBlock Text="LOCATIONS" FontSize="9" FontWeight="Bold" Foreground="#80CBC4" />
+                        <TextBlock Text="scroll for more — click to view on the map" FontSize="9" Foreground="#6E9C8E" />
+                    </StackPanel>
+                    <ListBox x:Name="LocationList"
+                             ItemsSource="{Binding VisibleLocations}" SelectedItem="{Binding Selected}"
+                             Height="112" Background="Transparent" BorderBrush="#004D40" BorderThickness="1"
+                             HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Visible">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:MachineLocation}">
+                                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,3">
+                                    <Ellipse Width="10" Height="10" VerticalAlignment="Center"
+                                             Fill="{Binding Theatre, Converter={x:Static vm:TheatreToBrushConverter.Instance}}" />
+                                    <TextBlock Text="{Binding Name}" FontSize="12" Foreground="#80CBC4" />
+                                    <TextBlock Text="{Binding Country}" FontSize="10" Foreground="#6E9C8E" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
         </Grid>
 
-        <!-- Location list + detail -->
-        <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <StackPanel Spacing="12">
-            <ListBox ItemsSource="{Binding VisibleLocations}" SelectedItem="{Binding Selected}"
-                     MaxHeight="200" Background="Transparent" BorderBrush="#004D40">
-                <ListBox.ItemTemplate>
-                    <DataTemplate DataType="{x:Type vm:MachineLocation}">
-                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,3">
-                            <Ellipse Width="10" Height="10" VerticalAlignment="Center"
-                                     Fill="{Binding Theatre, Converter={x:Static vm:TheatreToBrushConverter.Instance}}" />
-                            <TextBlock Text="{Binding Name}" FontSize="12" Foreground="#80CBC4" />
-                            <TextBlock Text="{Binding Country}" FontSize="10" Foreground="#6E9C8E" />
-                        </StackPanel>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
-
-            <Border Classes="panel">
+        <!-- Selected-location detail pane (right): shows ONLY the selected location and
+             collapses entirely when nothing is selected (owner layout requirement). -->
+        <ScrollViewer Grid.Column="1" Width="380" Margin="0,0,0,0"
+                      HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
+                      IsVisible="{Binding Selected, Converter={x:Static vm:NotNullToBoolConverter.Instance}}">
+            <Border Classes="panel" VerticalAlignment="Top">
                 <StackPanel>
                     <TextBlock Text="{Binding Selected.Name}" FontSize="16" FontWeight="Bold" Foreground="White" />
                     <TextBlock Text="{Binding Selected.Country}" FontSize="11" Foreground="#FFB300" Margin="0,2,0,8" />
@@ -137,7 +154,6 @@
                                Text="{Binding Selected.EventCount, StringFormat={}{0} event(s) associated}}" />
                 </StackPanel>
             </Border>
-            </StackPanel>
         </ScrollViewer>
     </Grid>
 </UserControl>

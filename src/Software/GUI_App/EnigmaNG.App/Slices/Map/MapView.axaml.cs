@@ -81,6 +81,27 @@ public partial class MapView : UserControl
     /// pins via back-face culling; flat mode shows all).</summary>
     public int VisiblePinCountForTest => _pins.Count(p => p.Pin.IsVisible);
 
+    /// <summary>Test hook: current flat-map camera scale (world pixels → screen pixels).</summary>
+    public double FlatScaleForTest => _scale.ScaleX;
+
+    /// <summary>Test hook: canvas size the flat camera frames.</summary>
+    public Size CanvasSizeForTest => MapCanvas.Bounds.Size;
+
+    /// <summary>Test hook: screen position (canvas pixels) of a location under the flat
+    /// camera, or null while in globe mode. Used by the golden geography-framing tests
+    /// (owner: viewing Paris must keep the Channel and the English pins in view).</summary>
+    public Point? FlatScreenPositionForTest(MachineLocation location)
+    {
+        if (DataContext is not MapViewModel vm || vm.GlobeMode)
+        {
+            return null;
+        }
+
+        return new Point(
+            vm.WorldX(location.Longitude) * _scale.ScaleX + _translate.X,
+            vm.WorldY(location.Latitude) * _scale.ScaleY + _translate.Y);
+    }
+
     public MapView()
     {
         InitializeComponent();
@@ -135,6 +156,13 @@ public partial class MapView : UserControl
                 {
                     BuildPins();
                     CentreOnSelected();
+                    // Owner requirement: selecting a location brings it into view in BOTH
+                    // views — CentreGlobeOn recentres the sphere in globe mode (no-op in
+                    // flat mode, where CentreOnSelected above already framed the camera).
+                    if (vm.Selected is { } selected)
+                    {
+                        vm.CentreGlobeOn(selected);
+                    }
                 }
                 else if (args.PropertyName == nameof(MapViewModel.TheatreFilter))
                 {
@@ -207,9 +235,16 @@ public partial class MapView : UserControl
         return GlobeProjection.DiscRadius(bounds.Width, bounds.Height, DataContext is MapViewModel vm ? vm.GlobeZoom : 1);
     }
 
+    /// <summary>Owner geography-framing rule for selection: the selected location's three
+    /// nearest neighbours (and the geography between them — e.g. the English Channel when
+    /// viewing Paris) must stay within this fraction of the viewport's shorter side, so a
+    /// selection never crops the region the pin sits in.</summary>
+    private const double SelectionContextFraction = 0.42;
+
     /// <summary>Recentres the camera on the selected pin, zooming in just far enough to
-    /// break it out of any cluster it currently sits in, so list/pin selection always
-    /// brings the individual pin into view.</summary>
+    /// break it out of any cluster it currently sits in — but never so far that the
+    /// location's nearest neighbours fall off-screen (owner feedback: viewing Paris must
+    /// still show the sea between France and England and the English pins).</summary>
     private void CentreOnSelected()
     {
         // Globe mode recentres through the VM camera (CentreGlobeOn on pin click); the flat
@@ -231,11 +266,60 @@ public partial class MapView : UserControl
             return;
         }
 
-        var scale = Math.Min(SeparationScaleFor(viewModel.Selected), _maxScale);
+        var separation = Math.Min(SeparationScaleFor(viewModel.Selected), _maxScale);
+        var contextCap = ContextCapFor(viewModel.Selected, viewportWidth, viewportHeight);
+
+        // Zoom in to separate the pin from its cluster, but cap the zoom so the neighbourhood
+        // stays framed: when the camera was already deeper than the cap (e.g. after a cluster
+        // zoom), selecting pulls back out to the context scale instead of cropping England.
+        var scale = Math.Clamp(
+            Math.Min(separation, Math.Max(contextCap, _minScale)), _minScale, _maxScale);
+
         var screenX = viewModel.WorldX(viewModel.Selected.Longitude) * scale;
         var screenY = viewModel.WorldY(viewModel.Selected.Latitude) * scale;
 
         ApplyCamera(scale, viewportWidth / 2 - screenX, viewportHeight / 2 - screenY);
+    }
+
+    /// <summary>Largest camera scale at which the selected location's three nearest visible
+    /// neighbours all stay within <see cref="SelectionContextFraction"/> of the viewport's
+    /// shorter side — the anti-cropping ceiling for selection zoom. Returns positive
+    /// infinity when there are fewer than three neighbours to frame against.</summary>
+    private double ContextCapFor(MachineLocation location, double viewportWidth, double viewportHeight)
+    {
+        if (DataContext is not MapViewModel vm)
+        {
+            return double.PositiveInfinity;
+        }
+
+        var x = vm.WorldX(location.Longitude);
+        var y = vm.WorldY(location.Latitude);
+        var distances = new List<double>();
+        foreach (var other in vm.VisibleLocations)
+        {
+            if (ReferenceEquals(other, location))
+            {
+                continue;
+            }
+
+            var dx = vm.WorldX(other.Longitude) - x;
+            var dy = vm.WorldY(other.Latitude) - y;
+            distances.Add(Math.Sqrt(dx * dx + dy * dy));
+        }
+
+        if (distances.Count == 0)
+        {
+            return double.PositiveInfinity;
+        }
+
+        distances.Sort();
+        var nearestThree = distances[Math.Min(2, distances.Count - 1)];
+        if (nearestThree < 1e-9)
+        {
+            return double.PositiveInfinity;
+        }
+
+        return SelectionContextFraction * Math.Min(viewportWidth, viewportHeight) / nearestThree;
     }
 
     /// <summary>Smallest camera scale at which <paramref name="location"/> is more than
@@ -365,12 +449,41 @@ public partial class MapView : UserControl
 
     private void OnWheel(object? sender, PointerWheelEventArgs e)
     {
-        // Globe mode: zoom the sphere disc (VM clamps to the Google-Earth-style range).
-        if (DataContext is MapViewModel { GlobeMode: true } globeVm)
+        ZoomAt(e.Delta.Y, e.GetPosition(MapCanvas));
+        e.Handled = true;
+    }
+
+    /// <summary>Test hook: wheel-zoom as if the cursor were at the canvas centre.</summary>
+    public void WheelZoomForTest(double deltaY) =>
+        ZoomAt(deltaY, new Point(MapCanvas.Bounds.Width / 2, MapCanvas.Bounds.Height / 2));
+
+    /// <summary>
+    /// Wheel-zoom for the active view. The two views hand off to each other at their zoom
+    /// limits so zooming feels continuous instead of hitting a dead clamp (owner zoom-
+    /// transition requirement): zooming IN past the globe's maximum switches to the flat
+    /// map centred on the globe's sub-camera point at the equivalent scale, and zooming OUT
+    /// past the flat map's minimum switches back to the globe at the equivalent zoom — both
+    /// carrying centre and scale across so the geography never jumps.
+    /// </summary>
+    private void ZoomAt(double deltaY, Point anchor)
+    {
+        if (DataContext is not MapViewModel vm)
         {
-            var globeFactor = e.Delta.Y > 0 ? ZoomStep : 1 / ZoomStep;
-            globeVm.GlobeZoom = globeVm.GlobeZoom * globeFactor;
-            e.Handled = true;
+            return;
+        }
+
+        var factor = deltaY > 0 ? ZoomStep : 1 / ZoomStep;
+
+        if (vm.GlobeMode)
+        {
+            // Past the globe's max zoom-in threshold → hand off to the flat map.
+            if (deltaY > 0 && vm.GlobeZoom >= MapViewModel.MaxGlobeZoom - 1e-6)
+            {
+                SwitchGlobeToFlat();
+                return;
+            }
+
+            vm.GlobeZoom = vm.GlobeZoom * factor; // VM clamps to the zoom range
             return;
         }
 
@@ -380,18 +493,81 @@ public partial class MapView : UserControl
             return;
         }
 
-        var factor = e.Delta.Y > 0 ? ZoomStep : 1 / ZoomStep;
-        var next = Math.Clamp(current * factor, _minScale, _maxScale);
+        var next = current * factor;
+
+        // Past the flat map's min zoom-out threshold → hand off back to the globe.
+        if (deltaY < 0 && next < _minScale)
+        {
+            SwitchFlatToGlobe();
+            return;
+        }
+
+        next = Math.Clamp(next, _minScale, _maxScale);
         if (Math.Abs(next - current) < 1e-6)
         {
             return;
         }
 
         // Zoom around the cursor: keep the world point under the pointer fixed.
-        var pointer = e.GetPosition(MapCanvas);
         var k = next / current;
-        ApplyCamera(next, pointer.X - k * (pointer.X - _translate.X), pointer.Y - k * (pointer.Y - _translate.Y));
-        e.Handled = true;
+        ApplyCamera(next, anchor.X - k * (anchor.X - _translate.X), anchor.Y - k * (anchor.Y - _translate.Y));
+    }
+
+    /// <summary>Globe → flat-map hand-off: switches to the flat view centred on the globe's
+    /// sub-camera point at the scale whose px/degree matches the globe's centre-scale, so
+    /// the geography neither jumps bigger nor smaller across the transition.</summary>
+    private void SwitchGlobeToFlat()
+    {
+        if (DataContext is not MapViewModel vm)
+        {
+            return;
+        }
+
+        var width = MapCanvas.Bounds.Width;
+        var height = MapCanvas.Bounds.Height;
+        if (width <= 1 || height <= 1)
+        {
+            vm.GlobeMode = false;
+            return;
+        }
+
+        var scale = Math.Clamp(
+            GlobeProjection.EquivalentFlatScale(width, height, vm.GlobeZoom, MapViewModel.WorldPxPerDegree),
+            _minScale, _maxScale);
+        var centreX = vm.WorldX(vm.GlobeCentreLongitude);
+        var centreY = vm.WorldY(vm.GlobeCentreLatitude);
+
+        vm.GlobeMode = false;
+        ApplyCamera(scale, width / 2 - centreX * scale, height / 2 - centreY * scale);
+    }
+
+    /// <summary>Flat-map → globe hand-off: switches to the globe centred on the flat
+    /// camera's centre point at the disc zoom whose centre-scale matches the flat camera's
+    /// px/degree, so the geography neither jumps bigger nor smaller across the transition.</summary>
+    private void SwitchFlatToGlobe()
+    {
+        if (DataContext is not MapViewModel vm)
+        {
+            return;
+        }
+
+        var width = MapCanvas.Bounds.Width;
+        var height = MapCanvas.Bounds.Height;
+        if (width <= 1 || height <= 1)
+        {
+            return;
+        }
+
+        var scale = _scale.ScaleX;
+        var longitude = ((WorldMapData.UnprojectX((width / 2 - _translate.X) / scale) + 180) % 360 + 360) % 360 - 180;
+        var latitude = Math.Clamp(WorldMapData.UnprojectY((height / 2 - _translate.Y) / scale), -89, 89);
+
+        vm.GlobeCentreLatitude = latitude;
+        vm.GlobeCentreLongitude = longitude;
+        vm.GlobeZoom = Math.Clamp(
+            GlobeProjection.EquivalentGlobeZoom(width, height, scale, MapViewModel.WorldPxPerDegree),
+            MapViewModel.MinGlobeZoom, MapViewModel.MaxGlobeZoom);
+        vm.GlobeMode = true;
     }
 
     private void OnPressed(object? sender, PointerPressedEventArgs e)

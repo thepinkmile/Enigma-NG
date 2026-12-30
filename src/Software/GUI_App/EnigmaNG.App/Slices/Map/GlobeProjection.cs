@@ -124,4 +124,28 @@ public static class GlobeProjection
     /// shorter viewport side, scaled by the zoom multiplier.</summary>
     public static double DiscRadius(double viewportWidth, double viewportHeight, double zoom) =>
         SphereFitFactor * Math.Min(viewportWidth, viewportHeight) * zoom;
+
+    /// <summary>Screen pixels per degree of arc at the centre of the orthographic globe —
+    /// the local scale the flat-map hand-off must match so the geography neither jumps
+    /// bigger nor smaller when the view mode switches (owner zoom-transition requirement).
+    /// Near the sub-camera point the orthographic projection is locally linear at
+    /// radius × radians, hence radius × π/180 per degree.</summary>
+    public static double PxPerDegreeAtCentre(double viewportWidth, double viewportHeight, double zoom) =>
+        DiscRadius(viewportWidth, viewportHeight, zoom) * Math.PI / 180.0;
+
+    /// <summary>Flat equirectangular camera scale whose local px/degree matches the globe's
+    /// centre-scale at <paramref name="globeZoom"/> — the zoom value carried across a
+    /// globe → flat-map hand-off. <paramref name="flatPxPerDegreePerScale"/> is the flat
+    /// camera's world-pixels-per-degree constant (e.g. 2048/360).</summary>
+    public static double EquivalentFlatScale(
+        double viewportWidth, double viewportHeight, double globeZoom, double flatPxPerDegreePerScale) =>
+        PxPerDegreeAtCentre(viewportWidth, viewportHeight, globeZoom) / flatPxPerDegreePerScale;
+
+    /// <summary>Globe disc zoom whose centre-scale matches a flat camera scale — the zoom
+    /// value carried across a flat → globe hand-off (mirror of
+    /// <see cref="EquivalentFlatScale"/>).</summary>
+    public static double EquivalentGlobeZoom(
+        double viewportWidth, double viewportHeight, double flatScale, double flatPxPerDegreePerScale) =>
+        flatScale * flatPxPerDegreePerScale /
+        (SphereFitFactor * Math.Min(viewportWidth, viewportHeight) * Math.PI / 180.0);
 }
