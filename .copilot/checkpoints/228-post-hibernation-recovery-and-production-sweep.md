@@ -32,8 +32,11 @@
 - **Commits this arc:** `90b0268` (docs gate-prep), `eb4e7bd` (globe), `fdf4e40` (fault surface), `a5123bc` (DI crash fix + guard).
 - **Cadence:** nightly 22:00 UTC check-in schedule active; extension to ~2027-01-05; owner comparing against 3 other models.
 
+## Addendum (later same day, pre-check-in workstreams)
+- **`b6270cb`** (Jamie) — `PER_OS_BUILD_PLAN.md` lint cleanup: 44/44 errors fixed, zero content change; all other docs lint clean.
+- **`d28d23c`** (Jordan) — folder rename fast-follow DONE: `GUI_App\GUI_App\` → `EnigmaNG.Desktop\` (file-level `git mv`, 10 tracked files; slnx, .gitignore negation, copilot-instructions, USAGE.md paths updated). Build 0 warnings, 208 tests green, win-x64 publish + launch verified.
+- **Review round 6** (Avery, `REVIEW_ROUND6.md`): all three commits sound — 0 critical/major, 5 minor, 4 nits (globe limb-chord cosmetics, duplicated sphere-radius formula, health-endpoint mode mislabel, one stub test not exercising its catch path, pre-existing static-state parallelization guard). Round-1 #7 closure judged good. Projection maths independently verified.
+
 ## Open items for owner feedback
-- Globe interaction polish (deferred by Taylor, optional).
-- `GUI_App\GUI_App` folder rename fast-follow (blocked by file handles; cosmetic).
-- `PER_OS_BUILD_PLAN.md` pre-existing markdownlint errors (44) — worth a cleanup pass if owner wants.
+- Round-6 minor/nit findings (globe polish bundle, health-poll re-entrancy, stub test hardening) — awaiting owner go.
 - Any end-user feedback from the screenshots before further feature work.
