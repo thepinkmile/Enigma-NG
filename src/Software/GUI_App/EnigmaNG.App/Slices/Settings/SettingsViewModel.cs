@@ -77,18 +77,42 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
     }
 
+    /// <summary>App-wide UI text scale (accessibility). Backed by <see cref="UiSettingsStore"/>,
+    /// which applies the scale and persists the choice; <see cref="TextScaleOptions"/> feeds
+    /// the Display panel's selector.</summary>
+    public UiTextScale TextScale
+    {
+        get => UiSettingsStore.Current;
+        set
+        {
+            if (UiSettingsStore.Current != value)
+            {
+                UiSettingsStore.Current = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+
+    public IReadOnlyList<UiTextScale> TextScaleOptions => UiSettingsStore.Options;
+
+    /// <summary>NuGet dependencies &amp; licenses table data (embedded generated snapshot —
+    /// see <see cref="DependencyLibrary"/> and Slices/Settings/GenerateLicenses.ps1).</summary>
+    public IReadOnlyList<DependencyLicense> Dependencies { get; } = DependencyLibrary.Load();
+
     /// <summary>Restores the documented defaults: stand-in API URL, 1 s polling, motion and
-    /// demo telemetry off.</summary>
+    /// demo telemetry off, default text scale.</summary>
     public void ResetToDefaults()
     {
         _settings.BaseUrl = "http://127.0.0.1:5219";
         _settings.PollMs = 1000;
         MotionPreference.ReducedMotion = false;
         ThePinkMile.Enigmatic.Slices.Hardware.DemoTelemetry.Enabled = false;
+        UiSettingsStore.Current = UiTextScale.Default;
         OnPropertyChanged(nameof(ApiBaseUrl));
         OnPropertyChanged(nameof(TelemetryPollMs));
         OnPropertyChanged(nameof(ReduceMotion));
         OnPropertyChanged(nameof(DemoTelemetryEnabled));
+        OnPropertyChanged(nameof(TextScale));
     }
 
     public string AppVersion { get; } = FormatVersion();

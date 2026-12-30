@@ -50,6 +50,12 @@ public partial class App : Application
             }
 
             desktop.MainWindow = Services.GetRequiredService<MainWindow>();
+
+            // Accessibility text scale (Settings → Display): restore the persisted choice and
+            // apply it app-wide via a window-level layout transform. Minimal global plumbing —
+            // everything else lives in Slices/Settings/TextScalePreference.cs.
+            UiSettingsStore.Load();
+            TextScaleApplier.Attach(desktop.MainWindow);
         }
 
         base.OnFrameworkInitializationCompleted();

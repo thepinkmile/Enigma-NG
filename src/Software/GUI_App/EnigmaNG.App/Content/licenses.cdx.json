@@ -1,0 +1,1475 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T22:18:03Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "authors": [
+            {
+              "name": "CycloneDX"
+            }
+          ],
+          "name": "CycloneDX module for .NET",
+          "version": "6.3.2.0",
+          "externalReferences": [
+            {
+              "url": "https://github.com/CycloneDX/cyclonedx-dotnet",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "Enigmatic@0.0.0",
+      "name": "Enigmatic",
+      "version": "0.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Avalonia@12.2.0",
+      "authors": [
+        {
+          "name": "Avalonia Team"
+        }
+      ],
+      "name": "Avalonia",
+      "version": "12.2.0",
+      "description": "Avalonia is a cross-platform UI framework for .NET providing a flexible styling system and supporting a wide range of Operating Systems such as Windows, Linux, macOS and with experimental support for Android, iOS and WebAssembly.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "F39F2FAC5CF17ABAE6BC03C9596D6C44B4AD92ECB9209DDFC863C1963F6323AA92DF4F4A3D260C4F4F722CF3E32C013904D5D100630937FA8FD598A552A72026"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "purl": "pkg:nuget/Avalonia@12.2.0",
+      "externalReferences": [
+        {
+          "url": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Avalonia.Angle.Windows.Natives@2.1.27548.20260419",
+      "authors": [
+        {
+          "name": "Avalonia Team"
+        }
+      ],
+      "name": "Avalonia.Angle.Windows.Natives",
+      "version": "2.1.27548.20260419",
+      "description": "Avalonia is a cross-platform UI framework for .NET providing a flexible styling system and supporting a wide range of Operating Systems such as Windows, Linux, macOS and with experimental support for Android, iOS and WebAssembly.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8F74325403C40E4238FE3A77AC4A5BBE2E50E02C014492D5D233BF42546E0D4F2DEF8D7985EAD670DC5C8E1ED567AC53A53C78819BF3FAE9E705EE21F3A3DDC8"
+        }
+      ],
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "purl": "pkg:nuget/Avalonia.Angle.Windows.Natives@2.1.27548.20260419",
+      "externalReferences": [
+        {
+          "url": "https://avaloniaui.net/",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/angle/",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Avalonia.BuildServices@12.0.0",
+      "authors": [
+        {
+          "name": "Avalonia Team"
+        }
+      ],
+      "name": "Avalonia.BuildServices",
+      "version": "12.0.0",
+      "description": "Avalonia is a cross-platform UI framework for .NET providing a flexible styling system and supporting a wide range of Operating Systems such as Windows, Linux, macOS and with experimental support for Android, iOS and WebAssembly.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4E509CF39B24557E226E181F5823BDECC9A48B927C16C4AE96E670A2F84A79D08A32DBC4E216AA2A2ECD0124E85466B8B5F540A81371356CA6C06DC56D403A50"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright 2023-2026 \u00A9 The AvaloniaUI Project",
+      "purl": "pkg:nuget/Avalonia.BuildServices@12.0.0",
+      "externalReferences": [
+        {
+          "url": "https://avaloniaui.net/",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia.BuildServices",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Avalonia.Desktop@12.2.0",
+      "authors": [
+        {
+          "name": "Avalonia Team"
+        }
+      ],
+      "name": "Avalonia.Desktop",
+      "version": "12.2.0",
+      "description": "Avalonia is a cross-platform UI framework for .NET providing a flexible styling system and supporting a wide range of Operating Systems such as Windows, Linux, macOS and with experimental support for Android, iOS and WebAssembly.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "A0C0BC041F8DED0D79E49BCD385E54C4474ABEDE66784351A046879A3F9D25858A1F1A38257FC1F81B0E82B1B3C9D96869DB70911B7C60B45F8847801D14000C"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "purl": "pkg:nuget/Avalonia.Desktop@12.2.0",
+      "externalReferences": [
+        {
+          "url": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Avalonia.Fonts.Inter@12.2.0",
+      "authors": [
+        {
+          "name": "Avalonia Team"
+        }
+      ],
+      "name": "Avalonia.Fonts.Inter",
+      "version": "12.2.0",
+      "description": "Avalonia is a cross-platform UI framework for .NET providing a flexible styling system and supporting a wide range of Operating Systems such as Windows, Linux, macOS and with experimental support for Android, iOS and WebAssembly.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "E01765AFF38E9DCB5ED6D9A30510577424747EFEF34ACAF8039C266FCFBB723D74D5E02DA607EB386E0CF307FD0475A2C1BEF87243151F9A12B2A7813F7DC924"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "purl": "pkg:nuget/Avalonia.Fonts.Inter@12.2.0",
+      "externalReferences": [
+        {
+          "url": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Avalonia.FreeDesktop@12.2.0",
+      "authors": [
+        {
+          "name": "Avalonia Team"
+        }
+      ],
+      "name": "Avalonia.FreeDesktop",
+      "version": "12.2.0",
+      "description": "Avalonia is a cross-platform UI framework for .NET providing a flexible styling system and supporting a wide range of Operating Systems such as Windows, Linux, macOS and with experimental support for Android, iOS and WebAssembly.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "B7C41EB40C55AB9EC9B880B2BCBF99E960A9FCEF638461AF6C9D00711371A67201A840F392D4D7800E161836342A0B986EA9E8C50CDE6C73836025BBD7EAA9C4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "purl": "pkg:nuget/Avalonia.FreeDesktop@12.2.0",
+      "externalReferences": [
+        {
+          "url": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Avalonia.FreeDesktop.AtSpi@12.2.0",
+      "authors": [
+        {
+          "name": "Avalonia Team"
+        }
+      ],
+      "name": "Avalonia.FreeDesktop.AtSpi",
+      "version": "12.2.0",
+      "description": "Avalonia is a cross-platform UI framework for .NET providing a flexible styling system and supporting a wide range of Operating Systems such as Windows, Linux, macOS and with experimental support for Android, iOS and WebAssembly.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "67C780C613818E9A1E6C0F3BCAEFDC9DC008147DB8E8BB3344DA7F08937EE6A31FA309519212AFFAFA3461E1551CF3A0BCEE98852B53DF0892E5211CEFD51B91"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "purl": "pkg:nuget/Avalonia.FreeDesktop.AtSpi@12.2.0",
+      "externalReferences": [
+        {
+          "url": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Avalonia.HarfBuzz@12.2.0",
+      "authors": [
+        {
+          "name": "Avalonia Team"
+        }
+      ],
+      "name": "Avalonia.HarfBuzz",
+      "version": "12.2.0",
+      "description": "Avalonia is a cross-platform UI framework for .NET providing a flexible styling system and supporting a wide range of Operating Systems such as Windows, Linux, macOS and with experimental support for Android, iOS and WebAssembly.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "B4D1AD72F52B2483948111877FFEE80D454116FB7937E443ED844D831BA3C0854E9A543DDB0C469F91738813BA51D2BE0297EA47D95D5F78450B33B04DF5A2D9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "purl": "pkg:nuget/Avalonia.HarfBuzz@12.2.0",
+      "externalReferences": [
+        {
+          "url": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Avalonia.Native@12.2.0",
+      "authors": [
+        {
+          "name": "Avalonia Team"
+        }
+      ],
+      "name": "Avalonia.Native",
+      "version": "12.2.0",
+      "description": "Avalonia is a cross-platform UI framework for .NET providing a flexible styling system and supporting a wide range of Operating Systems such as Windows, Linux, macOS and with experimental support for Android, iOS and WebAssembly.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "3C7091691C396EF8DAE364E6BB9B552942265066C58AE5CA056FD40C5CB3B84187036DDCC908384DCE03E8991E0F717C8C26FC5F99CFEA120C88F4BC000AAD43"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "purl": "pkg:nuget/Avalonia.Native@12.2.0",
+      "externalReferences": [
+        {
+          "url": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Avalonia.Remote.Protocol@12.2.0",
+      "authors": [
+        {
+          "name": "Avalonia Team"
+        }
+      ],
+      "name": "Avalonia.Remote.Protocol",
+      "version": "12.2.0",
+      "description": "Avalonia is a cross-platform UI framework for .NET providing a flexible styling system and supporting a wide range of Operating Systems such as Windows, Linux, macOS and with experimental support for Android, iOS and WebAssembly.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "88A0493C1CD1BB5B12E77FD6BC6BAFC92DED5C85838B6A709E3F7D16F5AB470804096F6808F5E73D9B43DBDB191D14C7CCE23E2E9A1E803FCDC2236A0DAEC0CB"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "purl": "pkg:nuget/Avalonia.Remote.Protocol@12.2.0",
+      "externalReferences": [
+        {
+          "url": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Avalonia.Skia@12.2.0",
+      "authors": [
+        {
+          "name": "Avalonia Team"
+        }
+      ],
+      "name": "Avalonia.Skia",
+      "version": "12.2.0",
+      "description": "Avalonia is a cross-platform UI framework for .NET providing a flexible styling system and supporting a wide range of Operating Systems such as Windows, Linux, macOS and with experimental support for Android, iOS and WebAssembly.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "08B5F1BE45EC4EC197823CEC9B44334D476B494559DDA44B189DBFD37E67FA40805B09C45E3D20C310733DD99BD2DF331C157A1DE92ED4AB0A9C005EFD588806"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "purl": "pkg:nuget/Avalonia.Skia@12.2.0",
+      "externalReferences": [
+        {
+          "url": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Avalonia.Themes.Fluent@12.2.0",
+      "authors": [
+        {
+          "name": "Avalonia Team"
+        }
+      ],
+      "name": "Avalonia.Themes.Fluent",
+      "version": "12.2.0",
+      "description": "Avalonia is a cross-platform UI framework for .NET providing a flexible styling system and supporting a wide range of Operating Systems such as Windows, Linux, macOS and with experimental support for Android, iOS and WebAssembly.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "B707C4C5B77D2483BBE0892C09D7A910064A14DB0BAD3D5AC3231A9756C2CF97FC88BE1D9CDB69846282A35E5A65C9AE2FA725BA9CB16D67A51489D5BCE294B9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "purl": "pkg:nuget/Avalonia.Themes.Fluent@12.2.0",
+      "externalReferences": [
+        {
+          "url": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Avalonia.Win32@12.2.0",
+      "authors": [
+        {
+          "name": "Avalonia Team"
+        }
+      ],
+      "name": "Avalonia.Win32",
+      "version": "12.2.0",
+      "description": "Avalonia is a cross-platform UI framework for .NET providing a flexible styling system and supporting a wide range of Operating Systems such as Windows, Linux, macOS and with experimental support for Android, iOS and WebAssembly.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "CB60375A6561E237CF2F04BE1BF4860EC2D47D3D29152C57E5AFE16B8C250E5DE520C0F3A851459ED17D914C9D5C19C0DA6B6562C5658ECF9EF3B0DD00F1A044"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "purl": "pkg:nuget/Avalonia.Win32@12.2.0",
+      "externalReferences": [
+        {
+          "url": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Avalonia.X11@12.2.0",
+      "authors": [
+        {
+          "name": "Avalonia Team"
+        }
+      ],
+      "name": "Avalonia.X11",
+      "version": "12.2.0",
+      "description": "Avalonia is a cross-platform UI framework for .NET providing a flexible styling system and supporting a wide range of Operating Systems such as Windows, Linux, macOS and with experimental support for Android, iOS and WebAssembly.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "A8551F4E22CC387AE97E5D9024BB127A037C145E54FF90140546129C3DCBBF999321FE6C6F93F2200A4D64318D4074782A78A7DB060D01C2386133C8D1743FDE"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright 2013-2026 \u00A9 The AvaloniaUI Project",
+      "purl": "pkg:nuget/Avalonia.X11@12.2.0",
+      "externalReferences": [
+        {
+          "url": "https://avaloniaui.net/?utm_source=nuget\u0026utm_medium=referral\u0026utm_content=project_homepage_link",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/CommunityToolkit.Mvvm@8.4.0",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "name": "CommunityToolkit.Mvvm",
+      "version": "8.4.0",
+      "description": "This package includes a .NET MVVM library with helpers such as:\n      - ObservableObject: a base class for objects implementing the INotifyPropertyChanged interface.\n      - ObservableRecipient: a base class for observable objects with support for the IMessenger service.\n      - ObservableValidator: a base class for objects implementing the INotifyDataErrorInfo interface.\n      - RelayCommand: a simple delegate command implementing the ICommand interface.\n      - AsyncRelayCommand: a delegate command supporting asynchronous operations and cancellation.\n      - WeakReferenceMessenger: a messaging system to exchange messages through different loosely-coupled objects.\n      - StrongReferenceMessenger: a high-performance messaging system that trades weak references for speed.\n      - Ioc: a helper class to configure dependency injection service containers.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5E9705A1AD58B19F0B3CE956AC40226337402A7B17D067FBB5FD987E9ECEE2A100C2D76F15537932B18618599599023542257FE67DF32B193DC2B30542B2C30B"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "(c) .NET Foundation and Contributors. All rights reserved.",
+      "purl": "pkg:nuget/CommunityToolkit.Mvvm@8.4.0",
+      "externalReferences": [
+        {
+          "url": "https://github.com/CommunityToolkit/dotnet",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/CommunityToolkit/dotnet",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Egodystonic.TinyFFR@1.0.0",
+      "authors": [
+        {
+          "name": "Ben Bowen"
+        }
+      ],
+      "name": "Egodystonic.TinyFFR",
+      "version": "1.0.0",
+      "description": "A Tiny Fixed Function Rendering library for C#.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "0BBAFBAB7220C7866C0A944F03D7BD929CBB0D2932960C4C8EEC2FBEE4AB2D01DB5737F67BEB1EBFBFBB91F54D89AAD4D1307D8867E3DE3A6CA467FE37380C05"
+        }
+      ],
+      "purl": "pkg:nuget/Egodystonic.TinyFFR@1.0.0",
+      "externalReferences": [
+        {
+          "url": "https://github.com/Egodystonic/TinyFFR",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Egodystonic.TinyFFR.Avalonia@1.0.0",
+      "authors": [
+        {
+          "name": "Ben Bowen"
+        }
+      ],
+      "name": "Egodystonic.TinyFFR.Avalonia",
+      "version": "1.0.0",
+      "description": "A Tiny Fixed Function Rendering library for C#. Avalonia integration package.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "BA6A2FA1D69787A8705834F1C9A2EF6E0FD8B57BBEBF9CFC8001859A8F2970649407B036D716F493F553A052B344430FEA8A23C9253146A4E33CF7BD57AC9229"
+        }
+      ],
+      "purl": "pkg:nuget/Egodystonic.TinyFFR.Avalonia@1.0.0",
+      "externalReferences": [
+        {
+          "url": "https://github.com/Egodystonic/TinyFFR",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/HarfBuzzSharp@8.3.1.3",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "name": "HarfBuzzSharp",
+      "version": "8.3.1.3",
+      "description": "HarfBuzzSharp is a cross-platform OpenType text shaping engine for .NET platforms.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8493B36E88BEEDFC80E12F13E3B986FB1E5560C4C8DF86E672C1CAD24A623FA36ADC9A1A82F566FDA3784F7A2D58975D10273EA65B7BCB119AFC126B11A452C8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "purl": "pkg:nuget/HarfBuzzSharp@8.3.1.3",
+      "externalReferences": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "website"
+        },
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/HarfBuzzSharp.NativeAssets.Linux@8.3.1.3",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "name": "HarfBuzzSharp.NativeAssets.Linux",
+      "version": "8.3.1.3",
+      "description": "HarfBuzzSharp is a cross-platform OpenType text shaping engine for .NET platforms.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "C413A4244F1FCF0CADDD8E039F7E96324CEE45EC0970AAE23FC324BF40A8808C5FCF9E2B386BE5A920F95E37CC2EE03A68D3DD7092FB9091C155E52A729AC8D7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "purl": "pkg:nuget/HarfBuzzSharp.NativeAssets.Linux@8.3.1.3",
+      "externalReferences": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "website"
+        },
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/HarfBuzzSharp.NativeAssets.macOS@8.3.1.3",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "name": "HarfBuzzSharp.NativeAssets.macOS",
+      "version": "8.3.1.3",
+      "description": "HarfBuzzSharp is a cross-platform OpenType text shaping engine for .NET platforms.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "64222E104F945CC284C08FD98FEAA4DBB355B92990EB77858D4179AB6EA112D1E6A127198075E9274745044FD41E99F691C4C68A138DDFD438C5EBDBB0571602"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "purl": "pkg:nuget/HarfBuzzSharp.NativeAssets.macOS@8.3.1.3",
+      "externalReferences": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "website"
+        },
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/HarfBuzzSharp.NativeAssets.WebAssembly@8.3.1.3",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "name": "HarfBuzzSharp.NativeAssets.WebAssembly",
+      "version": "8.3.1.3",
+      "description": "HarfBuzzSharp is a cross-platform OpenType text shaping engine for .NET platforms.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "A7991DC993E42EF2E10785D41193CDD731C03C135E8DB4C09CB493A3D364A634A07F47AB035CB63ADA41E643FF089CD461F1AB5844402F4CD30EECD3AD68B200"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "purl": "pkg:nuget/HarfBuzzSharp.NativeAssets.WebAssembly@8.3.1.3",
+      "externalReferences": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "website"
+        },
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/HarfBuzzSharp.NativeAssets.Win32@8.3.1.3",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "name": "HarfBuzzSharp.NativeAssets.Win32",
+      "version": "8.3.1.3",
+      "description": "HarfBuzzSharp is a cross-platform OpenType text shaping engine for .NET platforms.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "156AB246A79AEB509672B10C109A1FA29E59B3AD1EB9713AC331E2F11B6BAC4B7A96BCB765A8E2DA4D3F59BB54D5B648E870AEAE4D22543BACA28B17CB046FCF"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "purl": "pkg:nuget/HarfBuzzSharp.NativeAssets.Win32@8.3.1.3",
+      "externalReferences": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "website"
+        },
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Material.Avalonia@3.22.1",
+      "authors": [
+        {
+          "name": "Larymar,SKProCH,Appleneko2001"
+        }
+      ],
+      "name": "Material.Avalonia",
+      "version": "3.22.1",
+      "description": "This repository is a set of styles that will help you customize your application in an appropriate material design.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "0D40AD4B775CEB839AF82763C00826E9139772B74E35ADE559A4D40FA43C5DC82566CB8A365682688E88BBC19ED00BE029A82F9F93D006DC26408F0AE43D6D8D"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/Material.Avalonia@3.22.1",
+      "externalReferences": [
+        {
+          "url": "https://github.com/AvaloniaCommunity/Material.Avalonia",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/AvaloniaCommunity/Material.Avalonia",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Material.Icons@3.0.2",
+      "authors": [
+        {
+          "name": "SKProCH"
+        }
+      ],
+      "name": "Material.Icons",
+      "version": "3.0.2",
+      "description": "Parsed icons set from materialdesignicons.com",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "46385DE57E6FCBB16ED05BF5C1F22050A4A979D082356633AC5918C44379988245531A0298BAA7E04FA688555080775C3604AA9442B06535F30BEBDCA62A052D"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/Material.Icons@3.0.2",
+      "externalReferences": [
+        {
+          "url": "https://github.com/SKProCH/Material.Icons/",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/SKProCH/Material.Icons.git",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Material.Icons.Avalonia@3.0.2",
+      "authors": [
+        {
+          "name": "SKProCH"
+        }
+      ],
+      "name": "Material.Icons.Avalonia",
+      "version": "3.0.2",
+      "description": "Avalonia control for display material icons from Material.Icons",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "91D0EF8D0A30B4BBCB8142A83FA4D0FE8311E008F4E9AAA2F9C97770BDB565539397E84D45DA7A78CB21E58713E0FECCA63AA723A531B9E4084367F9A965ED2F"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:nuget/Material.Icons.Avalonia@3.0.2",
+      "externalReferences": [
+        {
+          "url": "https://github.com/AvaloniaUtils/Material.Icons.Avalonia/",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/AvaloniaUtils/Material.Icons.Avalonia.git",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/MicroCom.Runtime@0.11.7",
+      "authors": [
+        {
+          "name": "MicroCom.Runtime"
+        }
+      ],
+      "name": "MicroCom.Runtime",
+      "version": "0.11.7",
+      "description": "IDL-based COM interop codegen. Consumes MIDL-like IDL file, generates efficient cross-platform C# interop and C\u002B\u002B header files.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9F257D7C1BA02074D9CBBEE163F5BDAF8E400EA69C71067BE9EA2B128CC6CD1E76655D298038B6219C3A0C9831B4F6FE14E3C704440F42F1B9C7B60ACD5318D5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright 2021 \u00A9 Nikita Tsukanov",
+      "purl": "pkg:nuget/MicroCom.Runtime@0.11.7",
+      "externalReferences": [
+        {
+          "url": "https://github.com/kekekeks/MicroCom",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection@10.0.14",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "name": "Microsoft.Extensions.DependencyInjection",
+      "version": "10.0.14",
+      "description": "Default implementation of dependency injection for Microsoft.Extensions.DependencyInjection.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "D7EFCD3DFBBD74C81884D96776328CC660B27274F6F712D4C1BD0B46A6AE5D74AD562E14D05A92065AAA47ABD7B632F46A5CCB0D23120A9BEBA376A49EABFF44"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "purl": "pkg:nuget/Microsoft.Extensions.DependencyInjection@10.0.14",
+      "externalReferences": [
+        {
+          "url": "https://dot.net/",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/dotnet/dotnet",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/SkiaSharp@3.119.4",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "name": "SkiaSharp",
+      "version": "3.119.4",
+      "description": "SkiaSharp is a cross-platform 2D graphics API for .NET platforms based on Google\u0027s Skia Graphics Library.\nIt provides a comprehensive 2D API that can be used across mobile, server and desktop models to render images.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "712925FBACDFBD34C5D7C06BCE5B2AE19C5062DCF4000AA57EC2C446B4B6CD6827C58153027E1C6090EC264F0997B347F4459995C88C21DB094C4D9240CA95A5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "purl": "pkg:nuget/SkiaSharp@3.119.4",
+      "externalReferences": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "website"
+        },
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/SkiaSharp.NativeAssets.Linux@3.119.4",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "name": "SkiaSharp.NativeAssets.Linux",
+      "version": "3.119.4",
+      "description": "SkiaSharp is a cross-platform 2D graphics API for .NET platforms based on Google\u0027s Skia Graphics Library.\nIt provides a comprehensive 2D API that can be used across mobile, server and desktop models to render images.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "F839CC35826B865AD45180427A16E2D7797BE838192335AAFCF3DCFDA8B110CA04D7CF1AEBF5F300C4ADBF875454638D476FE8C44E9B32B388562BDE0D558F72"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "purl": "pkg:nuget/SkiaSharp.NativeAssets.Linux@3.119.4",
+      "externalReferences": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "website"
+        },
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/SkiaSharp.NativeAssets.macOS@3.119.4",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "name": "SkiaSharp.NativeAssets.macOS",
+      "version": "3.119.4",
+      "description": "SkiaSharp is a cross-platform 2D graphics API for .NET platforms based on Google\u0027s Skia Graphics Library.\nIt provides a comprehensive 2D API that can be used across mobile, server and desktop models to render images.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "518871337537A3FA204530D70265B8FDCC81BE29DE8C8871B6A20526982372CC4F56E218E552E0C6CF3778FB8E05F341BBBB7F59E85317EC3810BE6C7620640E"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "purl": "pkg:nuget/SkiaSharp.NativeAssets.macOS@3.119.4",
+      "externalReferences": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "website"
+        },
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/SkiaSharp.NativeAssets.WebAssembly@3.119.4",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "name": "SkiaSharp.NativeAssets.WebAssembly",
+      "version": "3.119.4",
+      "description": "SkiaSharp is a cross-platform 2D graphics API for .NET platforms based on Google\u0027s Skia Graphics Library.\nIt provides a comprehensive 2D API that can be used across mobile, server and desktop models to render images.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7290A28EDD9634635AD098CF839498D1AD5D437EF3AB66B22B6F4CB2616403D2E3D057BF0DC3D9653BCE4133B49A3396F493DB4DA350FF8B8C1C115DD56E2851"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "purl": "pkg:nuget/SkiaSharp.NativeAssets.WebAssembly@3.119.4",
+      "externalReferences": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "website"
+        },
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/SkiaSharp.NativeAssets.Win32@3.119.4",
+      "authors": [
+        {
+          "name": "Microsoft"
+        }
+      ],
+      "name": "SkiaSharp.NativeAssets.Win32",
+      "version": "3.119.4",
+      "description": "SkiaSharp is a cross-platform 2D graphics API for .NET platforms based on Google\u0027s Skia Graphics Library.\nIt provides a comprehensive 2D API that can be used across mobile, server and desktop models to render images.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "445BFD7C9305522E385110A672A43F15ACBFB36B5C985C5AF540DB534F99CEB3A7DDF933A20587EE0527B14EDF1B19CB9B167E781BEA275CA2B3B77D9A0259CF"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "\u00A9 Microsoft Corporation. All rights reserved.",
+      "purl": "pkg:nuget/SkiaSharp.NativeAssets.Win32@3.119.4",
+      "externalReferences": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "website"
+        },
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Tmds.DBus.Protocol@0.94.1",
+      "authors": [
+        {
+          "name": "Tom Deseyn"
+        }
+      ],
+      "name": "Tmds.DBus.Protocol",
+      "version": "0.94.1",
+      "description": "Modern, low-level, high-performance D-Bus library for .NET that is NativeAOT compatible.",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "97A1D09BF372E13CA01FB7715294E3F46F56A22206090B9C788DF337681706B2A14B3D92A5BE499716FDA40449AD23DBC72496EB9848CBD92AEAED576465398C"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Tom Deseyn",
+      "purl": "pkg:nuget/Tmds.DBus.Protocol@0.94.1",
+      "externalReferences": [
+        {
+          "url": "https://github.com/tmds/Tmds.DBus.git",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/Velopack@1.2.161",
+      "authors": [
+        {
+          "name": "Velopack Ltd,Caelan Sayler,Kevin Bost"
+        }
+      ],
+      "name": "Velopack",
+      "version": "1.2.161",
+      "description": "Installer and automatic update framework for cross-platform desktop applications",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "F0D030E3A34A045935AD4F3040AE332F587A222ED73BA5D81245B228EDA19867C15234379D488B716562E7F22A314A8072AC232A8D4525FD92650FEB96E95655"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "copyright": "Copyright \u00A9 Velopack Ltd. All rights reserved.",
+      "purl": "pkg:nuget/Velopack@1.2.161",
+      "externalReferences": [
+        {
+          "url": "https://github.com/velopack/velopack",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/velopack/velopack",
+          "type": "vcs"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "Enigmatic@0.0.0",
+      "dependsOn": [
+        "pkg:nuget/Avalonia@12.2.0",
+        "pkg:nuget/Avalonia.Fonts.Inter@12.2.0",
+        "pkg:nuget/Avalonia.Themes.Fluent@12.2.0",
+        "pkg:nuget/CommunityToolkit.Mvvm@8.4.0",
+        "pkg:nuget/Egodystonic.TinyFFR.Avalonia@1.0.0",
+        "pkg:nuget/Material.Avalonia@3.22.1",
+        "pkg:nuget/Material.Icons.Avalonia@3.0.2",
+        "pkg:nuget/Microsoft.Extensions.DependencyInjection@10.0.14",
+        "pkg:nuget/Avalonia.Desktop@12.2.0",
+        "pkg:nuget/Velopack@1.2.161"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Avalonia.Angle.Windows.Natives@2.1.27548.20260419"
+    },
+    {
+      "ref": "pkg:nuget/Avalonia.BuildServices@12.0.0"
+    },
+    {
+      "ref": "pkg:nuget/Avalonia.Desktop@12.2.0",
+      "dependsOn": [
+        "pkg:nuget/Avalonia@12.2.0",
+        "pkg:nuget/Avalonia.HarfBuzz@12.2.0",
+        "pkg:nuget/Avalonia.Native@12.2.0",
+        "pkg:nuget/Avalonia.Skia@12.2.0",
+        "pkg:nuget/Avalonia.Win32@12.2.0",
+        "pkg:nuget/Avalonia.X11@12.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Avalonia.Fonts.Inter@12.2.0",
+      "dependsOn": [
+        "pkg:nuget/Avalonia@12.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Avalonia.FreeDesktop.AtSpi@12.2.0",
+      "dependsOn": [
+        "pkg:nuget/Avalonia@12.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Avalonia.FreeDesktop@12.2.0",
+      "dependsOn": [
+        "pkg:nuget/Avalonia@12.2.0",
+        "pkg:nuget/Tmds.DBus.Protocol@0.94.1"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Avalonia.HarfBuzz@12.2.0",
+      "dependsOn": [
+        "pkg:nuget/Avalonia@12.2.0",
+        "pkg:nuget/HarfBuzzSharp@8.3.1.3",
+        "pkg:nuget/HarfBuzzSharp.NativeAssets.Linux@8.3.1.3",
+        "pkg:nuget/HarfBuzzSharp.NativeAssets.WebAssembly@8.3.1.3"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Avalonia.Native@12.2.0",
+      "dependsOn": [
+        "pkg:nuget/Avalonia@12.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Avalonia.Remote.Protocol@12.2.0"
+    },
+    {
+      "ref": "pkg:nuget/Avalonia.Skia@12.2.0",
+      "dependsOn": [
+        "pkg:nuget/Avalonia@12.2.0",
+        "pkg:nuget/SkiaSharp@3.119.4",
+        "pkg:nuget/SkiaSharp.NativeAssets.Linux@3.119.4",
+        "pkg:nuget/SkiaSharp.NativeAssets.WebAssembly@3.119.4"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Avalonia.Themes.Fluent@12.2.0",
+      "dependsOn": [
+        "pkg:nuget/Avalonia@12.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Avalonia.Win32@12.2.0",
+      "dependsOn": [
+        "pkg:nuget/Avalonia@12.2.0",
+        "pkg:nuget/Avalonia.Angle.Windows.Natives@2.1.27548.20260419"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Avalonia.X11@12.2.0",
+      "dependsOn": [
+        "pkg:nuget/Avalonia@12.2.0",
+        "pkg:nuget/Avalonia.FreeDesktop@12.2.0",
+        "pkg:nuget/Avalonia.FreeDesktop.AtSpi@12.2.0",
+        "pkg:nuget/Avalonia.Skia@12.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Avalonia@12.2.0",
+      "dependsOn": [
+        "pkg:nuget/Avalonia.BuildServices@12.0.0",
+        "pkg:nuget/Avalonia.Remote.Protocol@12.2.0",
+        "pkg:nuget/MicroCom.Runtime@0.11.7"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/CommunityToolkit.Mvvm@8.4.0"
+    },
+    {
+      "ref": "pkg:nuget/Egodystonic.TinyFFR.Avalonia@1.0.0",
+      "dependsOn": [
+        "pkg:nuget/Avalonia@12.2.0",
+        "pkg:nuget/Egodystonic.TinyFFR@1.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Egodystonic.TinyFFR@1.0.0"
+    },
+    {
+      "ref": "pkg:nuget/HarfBuzzSharp.NativeAssets.Linux@8.3.1.3"
+    },
+    {
+      "ref": "pkg:nuget/HarfBuzzSharp.NativeAssets.macOS@8.3.1.3"
+    },
+    {
+      "ref": "pkg:nuget/HarfBuzzSharp.NativeAssets.WebAssembly@8.3.1.3"
+    },
+    {
+      "ref": "pkg:nuget/HarfBuzzSharp.NativeAssets.Win32@8.3.1.3"
+    },
+    {
+      "ref": "pkg:nuget/HarfBuzzSharp@8.3.1.3",
+      "dependsOn": [
+        "pkg:nuget/HarfBuzzSharp.NativeAssets.Win32@8.3.1.3",
+        "pkg:nuget/HarfBuzzSharp.NativeAssets.macOS@8.3.1.3"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Material.Avalonia@3.22.1",
+      "dependsOn": [
+        "pkg:nuget/Avalonia@12.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Material.Icons.Avalonia@3.0.2",
+      "dependsOn": [
+        "pkg:nuget/Avalonia@12.2.0",
+        "pkg:nuget/Material.Icons@3.0.2"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Material.Icons@3.0.2"
+    },
+    {
+      "ref": "pkg:nuget/MicroCom.Runtime@0.11.7"
+    },
+    {
+      "ref": "pkg:nuget/Microsoft.Extensions.DependencyInjection@10.0.14"
+    },
+    {
+      "ref": "pkg:nuget/SkiaSharp.NativeAssets.Linux@3.119.4"
+    },
+    {
+      "ref": "pkg:nuget/SkiaSharp.NativeAssets.macOS@3.119.4"
+    },
+    {
+      "ref": "pkg:nuget/SkiaSharp.NativeAssets.WebAssembly@3.119.4"
+    },
+    {
+      "ref": "pkg:nuget/SkiaSharp.NativeAssets.Win32@3.119.4"
+    },
+    {
+      "ref": "pkg:nuget/SkiaSharp@3.119.4",
+      "dependsOn": [
+        "pkg:nuget/SkiaSharp.NativeAssets.Win32@3.119.4",
+        "pkg:nuget/SkiaSharp.NativeAssets.macOS@3.119.4"
+      ]
+    },
+    {
+      "ref": "pkg:nuget/Tmds.DBus.Protocol@0.94.1"
+    },
+    {
+      "ref": "pkg:nuget/Velopack@1.2.161"
+    }
+  ]
+}

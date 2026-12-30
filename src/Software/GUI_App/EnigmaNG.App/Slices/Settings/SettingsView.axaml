@@ -46,6 +46,13 @@
                         <TextBlock Grid.Column="0" Text="Theme" FontSize="11" Foreground="#80CBC4" VerticalAlignment="Center" />
                         <TextBlock Grid.Column="1" Text="{Binding ThemeMode}" FontSize="11" Foreground="#E0E0E0" VerticalAlignment="Center" />
                     </Grid>
+                    <Grid ColumnDefinitions="180,*">
+                        <TextBlock Grid.Column="0" Text="Text size" FontSize="11" Foreground="{StaticResource NavText}" VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding TextScaleOptions}"
+                                  SelectedItem="{Binding TextScale}"
+                                  HorizontalAlignment="Left" MinWidth="140"
+                                  ToolTip.Tip="Accessibility option: enlarges all app text for readability. The choice is remembered between runs. Default keeps the standard size." />
+                    </Grid>
                     <CheckBox Content="Reduce motion — disables decorative animation"
                               IsChecked="{Binding ReduceMotion}" HorizontalAlignment="Left"
                               ToolTip.Tip="Accessibility option: keeps the Live Model fully functional but removes the signal-path pulse and key-press flash animations." />
@@ -55,6 +62,43 @@
                     <Button Content="Reset to defaults" Click="OnResetDefaults" HorizontalAlignment="Left"
                             Margin="0,4,0,0" Padding="12,4" FontSize="11"
                             ToolTip.Tip="Restore the stand-in API URL, 1 s polling, and turn off Reduce motion and Demo telemetry." />
+                </StackPanel>
+            </Border>
+
+            <!-- Dependencies & licenses -->
+            <Border Classes="panel">
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sectionTitle" Text="DEPENDENCIES &amp; LICENSES" />
+                    <TextBlock Text="NuGet packages shipped with the app (application projects, including transitive dependencies). Generated from the build with the CycloneDX SBOM tool — regenerate via the command documented in Slices/Settings/DependencyLibrary.cs."
+                               FontSize="10" Foreground="{StaticResource MutedText}" TextWrapping="Wrap" />
+                    <Grid ColumnDefinitions="2*,70,110,*" Margin="0,4,0,0">
+                        <TextBlock Grid.Column="0" Text="Package" FontSize="10" FontWeight="Bold" Foreground="{StaticResource NavText}" />
+                        <TextBlock Grid.Column="1" Text="Version" FontSize="10" FontWeight="Bold" Foreground="{StaticResource NavText}" />
+                        <TextBlock Grid.Column="2" Text="License" FontSize="10" FontWeight="Bold" Foreground="{StaticResource NavText}" />
+                        <TextBlock Grid.Column="3" Text="Link" FontSize="10" FontWeight="Bold" Foreground="{StaticResource NavText}" />
+                    </Grid>
+                    <ScrollViewer MaxHeight="320" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Dependencies}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:DependencyLicense}">
+                                <Grid ColumnDefinitions="2*,70,110,*" MinHeight="22" Padding="0,1">
+                                    <TextBlock Grid.Column="0" Text="{Binding Name}" FontSize="11"
+                                               Foreground="#E0F2F1" VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Version}" FontSize="11"
+                                               VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="2" Text="{Binding License}" FontSize="11"
+                                               VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <HyperlinkButton Grid.Column="3" Content="{Binding LicenseUrl}"
+                                                     NavigateUri="{Binding LicenseUrl}"
+                                                     FontSize="11" Padding="0" HorizontalAlignment="Left"
+                                                     Foreground="{StaticResource NavText}" VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    </ScrollViewer>
                 </StackPanel>
             </Border>
 

@@ -177,7 +177,7 @@ public class MapGeographyTests
         Assert.NotNull(parisPos);
         Assert.NotNull(channel);
 
-        foreach (var p in new[] { bletchley!, cambridge, london, parisPos, channel })
+        foreach (var p in new[] { bletchley!.Value, cambridge!.Value, london!.Value, parisPos!.Value, channel!.Value })
         {
             Assert.InRange(p.X, 0, canvas.Width);
             Assert.InRange(p.Y, 0, canvas.Height);
