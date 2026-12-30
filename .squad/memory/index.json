@@ -333,5 +333,15 @@
     "createdAt": "2026-12-20T09:56:06.911Z",
     "updatedAt": "2026-12-20T11:22:43.376Z",
     "deletedAt": "2026-12-20T11:22:43.376Z"
+  },
+  {
+    "id": "e19eb2a6-26ac-43b7-921c-4b5720d62bf1",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Policy: all articles cite research sources",
+    "path": ".squad\\memory\\policy-inbox\\izzy-owner-via-copilot-cli-policy-all-articles-cite-research-sources-e19eb2a6.md",
+    "status": "active",
+    "createdAt": "2026-12-30T20:43:48.671Z",
+    "updatedAt": "2026-12-30T20:43:48.671Z"
   }
 ]
