@@ -439,9 +439,15 @@ public sealed partial class DashboardViewModel : ObservableObject
 
                     switch (kind.GetString())
                     {
-                        case "Rotor" when stage.TryGetProperty("rotorWiringId", out var wiring) &&
-                                          wiring.ValueKind == System.Text.Json.JsonValueKind.String:
-                            rotors.Add(wiring.GetString() ?? "");
+                        case "Rotor":
+                            // Round-7 L-1: a Rotor stage with a missing/non-string rotorWiringId still
+                            // counts toward the rotor total but renders a "?" placeholder token, so the
+                            // summary can't understate physical rotors or append an empty token.
+                            var wiringId = stage.TryGetProperty("rotorWiringId", out var wiring) &&
+                                           wiring.ValueKind == System.Text.Json.JsonValueKind.String
+                                ? wiring.GetString()
+                                : null;
+                            rotors.Add(string.IsNullOrWhiteSpace(wiringId) ? "?" : wiringId!);
                             break;
                         case "Reflector" when stage.TryGetProperty("reflectorWiringId", out var refl) &&
                                               refl.ValueKind == System.Text.Json.JsonValueKind.String:

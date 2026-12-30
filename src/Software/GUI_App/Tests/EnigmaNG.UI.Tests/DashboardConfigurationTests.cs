@@ -113,6 +113,29 @@ public class DashboardConfigurationTests
     }
 
     [AvaloniaFact]
+    public void Refresh_Rotor_Without_String_WiringId_Counts_With_Placeholder_Token()
+    {
+        // Round-7 L-1: a Rotor stage with a missing/non-string rotorWiringId must not be
+        // silently skipped — the rotor total stays honest and the token renders as "?".
+        const string degraded = """
+        {
+          "name": "Degraded (dashboard test)",
+          "stages": [
+            { "kind": "Rotor", "rotorWiringId": "III", "ringSetting": 0, "position": 0 },
+            { "kind": "Rotor" },
+            { "kind": "Rotor", "rotorWiringId": 42 }
+          ]
+        }
+        """;
+        var client = new ConfigurationStubHardwareClient { ConfigurationJson = degraded };
+        var viewModel = new DashboardViewModel(client);
+
+        viewModel.RefreshAsync().GetAwaiter().GetResult();
+
+        Assert.Equal("Degraded (dashboard test) — 3 rotor(s) (III ? ?)", viewModel.ActiveConfiguration);
+    }
+
+    [AvaloniaFact]
     public void Refresh_Unreachable_Configuration_Shows_Unknown_Until_First_Snapshot()
     {
         // Hardware mode, endpoint unreachable on first refresh: honest unknown placeholder
@@ -145,6 +168,9 @@ public class DashboardConfigurationTests
         // honest no-hardware unknown, mirroring the health chip.
         var viewModel = new DashboardViewModel(new NoHardwareStubClient());
 
+        // Round-7 L-2: save/restore the flag so the test stays order-independent
+        // within the DemoTelemetryCollection regardless of prior test state.
+        var originalDemoEnabled = DemoTelemetry.Enabled;
         DemoTelemetry.Enabled = false;
         try
         {
@@ -153,7 +179,7 @@ public class DashboardConfigurationTests
         }
         finally
         {
-            DemoTelemetry.Enabled = false;
+            DemoTelemetry.Enabled = originalDemoEnabled;
         }
     }
 
