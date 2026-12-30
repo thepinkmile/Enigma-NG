@@ -125,21 +125,35 @@ public sealed class TimelineFidelityTests
     }
 
     [AvaloniaFact]
-    public void Detail_Pane_Sits_Right_And_Shows_The_Selected_Event()
+    public void Detail_Pane_Collapses_When_Nothing_Selected_And_Shows_The_Selection()
     {
         var (view, vm, window) = ShowView();
         try
         {
-            // The selected event's title is rendered by the detail pane binding.
-            Assert.Contains(view.GetLogicalDescendants().OfType<TextBlock>(),
-                t => t.Text == vm.Selected!.Title);
+            var pane = view.GetLogicalDescendants()
+                .OfType<Border>()
+                .Single(b => b.Classes.Contains("panel"));
 
-            // Selecting another event updates the pane.
+            // Owner feedback 2026-12-30: the timeline starts with nothing selected and the
+            // pane is collapsed — no empty detail pane on the right.
+            Assert.Null(vm.Selected);
+            Assert.False(vm.HasSelection);
+            Assert.False(pane.IsVisible);
+
+            // Selecting an event opens the pane and renders the title.
             var next = vm.Allied[0];
             vm.Selected = next;
             Dispatcher.UIThread.RunJobs();
+            Assert.True(vm.HasSelection);
+            Assert.True(pane.IsVisible);
             Assert.Contains(view.GetLogicalDescendants().OfType<TextBlock>(),
                 t => t.Text == next.Title);
+
+            // Deselecting (e.g. a background press) collapses the pane again.
+            vm.Selected = null;
+            Dispatcher.UIThread.RunJobs();
+            Assert.False(vm.HasSelection);
+            Assert.False(pane.IsVisible);
         }
         finally
         {

@@ -99,15 +99,43 @@ public sealed partial class TimelineViewModel : ObservableObject
     [ObservableProperty] private bool _showAsiaPacific = true;
     [ObservableProperty] private bool _showAllied = true;
 
+    /// <summary>True when an event is selected. The detail pane collapses entirely while
+    /// this is false (owner feedback 2026-12-30: no empty pane on the right).</summary>
+    public bool HasSelection => Selected is not null;
+
+    partial void OnSelectedChanged(TimelineEvent? value) => OnPropertyChanged(nameof(HasSelection));
+
     public IReadOnlyList<TimelineEvent> German { get; } = TimelineEventsData.German;
 
     public IReadOnlyList<TimelineEvent> AsiaPacific { get; } = TimelineEventsData.AsiaPacific;
 
     public IReadOnlyList<TimelineEvent> Allied { get; } = TimelineEventsData.Allied;
 
-    public TimelineViewModel()
+    /// <summary>Result of an anchored zoom step: the clamped scale plus the horizontal
+    /// scroll offset that keeps the anchor year under the pointer.</summary>
+    public readonly record struct ZoomOutcome(double PixelsPerYear, double OffsetX);
+
+    /// <summary>
+    /// Computes a zoom step anchored at <paramref name="anchorViewportX"/> (viewport-relative).
+    /// The scale is clamped to [<see cref="MinPixelsPerYear"/>, <see cref="MaxPixelsPerYear"/>]
+    /// and the resulting scroll offset is clamped to the track bounds, so zooming out at
+    /// either edge can never fling the content off-screen or collapse the events past the
+    /// end of the axis (owner feedback 2026-12-30: edge zoom-out used to smear the markers).
+    /// </summary>
+    public ZoomOutcome ZoomAnchored(double factor, double anchorViewportX, double viewportWidth, double currentOffsetX)
     {
-        Selected = German[0];
+        var old = PixelsPerYear;
+        var next = Math.Clamp(old * factor, MinPixelsPerYear, MaxPixelsPerYear);
+        if (Math.Abs(next - old) < 1e-6)
+        {
+            return new ZoomOutcome(old, currentOffsetX);
+        }
+
+        var yearAtCursor = StartYear + (currentOffsetX + anchorViewportX) / old;
+        var trackWidth = (EndYear - StartYear) * next + 60;
+        var maxOffset = Math.Max(0, trackWidth - viewportWidth);
+        var offset = Math.Clamp((yearAtCursor - StartYear) * next - anchorViewportX, 0, maxOffset);
+        return new ZoomOutcome(next, offset);
     }
 
     /// <summary>"All" chip action (wireframe 05 filter row): switch every theatre back on.</summary>

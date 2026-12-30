@@ -52,8 +52,9 @@
 
   <!-- Wireframe 05: rulers left, event detail pane right (bottom pane moved per audit
        GAP #2). Ruler order stays owner-mandated: top GERMAN, middle ASIAN/PACIFIC,
-       bottom ALLIED. -->
-  <Grid ColumnDefinitions="*,340">
+       bottom ALLIED. The detail column is Auto so the pane collapses to zero width when
+       nothing is selected (owner feedback 2026-12-30: no empty pane). -->
+  <Grid ColumnDefinitions="*,Auto">
 
     <Grid Grid.Column="0" RowDefinitions="Auto,Auto,*">
 
@@ -90,13 +91,16 @@
         <Button Content="Full range" Click="OnZoomReset" Padding="10,2" FontSize="11" Margin="6,0,0,0"
                 ToolTip.Tip="Reset the axis to the full 1918–2025 range" />
         <TextBlock Text="{Binding RangeLabel}" Opacity="0.6" VerticalAlignment="Center" Margin="16,0,0,0" />
-        <TextBlock Text="Wheel to zoom · drag scrollbars to pan" Opacity="0.45" FontSize="10"
-                   VerticalAlignment="Center" Margin="8,0,0,0" />
+        <TextBlock Text="Scroll to pan · Ctrl+wheel or pinch to zoom · click empty space to deselect"
+                   Opacity="0.45" FontSize="10" VerticalAlignment="Center" Margin="8,0,0,0" />
       </StackPanel>
 
-      <!-- Scrollable ruler + tracks -->
-      <ScrollViewer x:Name="TimelineScroll" Grid.Row="2" HorizontalScrollBarVisibility="Auto"
-                    VerticalScrollBarVisibility="Disabled" PointerWheelChanged="OnTimelineWheel">
+      <!-- Scrollable ruler + tracks. The horizontal scrollbar is always visible and
+           draggable (owner feedback 2026-12-30); a plain wheel / two-finger swipe pans
+           along the timeline while Ctrl+wheel or pinch zooms (see code-behind). -->
+      <ScrollViewer x:Name="TimelineScroll" Grid.Row="2" HorizontalScrollBarVisibility="Visible"
+                    VerticalScrollBarVisibility="Disabled" PointerWheelChanged="OnTimelineWheel"
+                    PointerPressed="OnTimelinePointerPressed">
         <Grid Width="{Binding TrackWidth}" RowDefinitions="26,*,*,*">
 
           <!-- Year ruler -->
@@ -131,8 +135,10 @@
       </ScrollViewer>
     </Grid>
 
-    <!-- ============ Right-side event detail pane (wireframe 05) ============ -->
-    <Border Grid.Column="1" Classes="panel" Margin="12,0,0,0">
+    <!-- ============ Right-side event detail pane (wireframe 05) ============
+         Collapsed entirely while nothing is selected (owner feedback 2026-12-30). -->
+    <Border Grid.Column="1" Classes="panel" Width="340" Margin="12,0,0,0"
+            IsVisible="{Binding HasSelection}">
       <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
         <StackPanel Spacing="4">
           <TextBlock Classes="sectionTitle" Text="SELECTED EVENT" />
@@ -161,7 +167,7 @@
             </Grid>
           </Border>
 
-          <TextBlock Text="Select a marker on the rulers — zoom with − / + or the mouse wheel; the ●●●●○○○ dots show the current zoom level."
+          <TextBlock Text="Select a marker on the rulers; scroll or drag the scrollbar to pan, Ctrl+wheel or pinch to zoom (or use − / +); click empty timeline space to deselect. The ●●●●○○○ dots show the current zoom level."
                      FontSize="10" Opacity="0.45" TextWrapping="Wrap" Margin="0,12,0,0" />
         </StackPanel>
       </ScrollViewer>

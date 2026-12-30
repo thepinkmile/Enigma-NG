@@ -1,9 +1,11 @@
 using System;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.LogicalTree;
 using Avalonia.Media;
 
 namespace ThePinkMile.Enigmatic.Slices.Timeline;
@@ -12,8 +14,10 @@ namespace ThePinkMile.Enigmatic.Slices.Timeline;
 /// Educational Timeline slice view (wireframe 05). The year ruler and the three theatre tracks
 /// are laid out year-proportionally on <see cref="Canvas"/> surfaces; markers are built in code
 /// so each can be positioned precisely via <see cref="Canvas.SetLeft"/> and made clickable.
-/// The axis is zoomable (mouse wheel anchored at the cursor, or the +/− buttons) and the
-/// tracks scroll horizontally; markers and ruler rebuild on every zoom step.
+/// Scroll conventions (owner feedback 2026-12-30): plain wheel / two-finger swipe pans along
+/// the timeline, Ctrl+wheel or trackpad pinch zooms anchored at the cursor (the +/− buttons
+/// also zoom), a visible horizontal scrollbar can be dragged, and a press on the timeline
+/// background clears the selection. Markers and ruler rebuild on every zoom step.
 /// </summary>
 public partial class TimelineView : UserControl
 {
@@ -171,7 +175,9 @@ public partial class TimelineView : UserControl
     }
 
     /// <summary>Zooms the year axis by <paramref name="factor"/>, keeping the world year under
-    /// <paramref name="pointerX"/> (viewport-relative) fixed.</summary>
+    /// <paramref name="pointerX"/> (viewport-relative) fixed. The VM computes the clamped
+    /// scale + offset (<see cref="TimelineViewModel.ZoomAnchored"/>) so zooming out at the
+    /// edges can never collapse the events or fling the content off-screen.</summary>
     private void ZoomAt(double factor, double pointerX)
     {
         if (DataContext is not TimelineViewModel vm)
@@ -179,27 +185,84 @@ public partial class TimelineView : UserControl
             return;
         }
 
-        var old = vm.PixelsPerYear;
-        var next = Math.Clamp(old * factor, TimelineViewModel.MinPixelsPerYear, TimelineViewModel.MaxPixelsPerYear);
-        if (Math.Abs(next - old) < 1e-6)
+        var outcome = vm.ZoomAnchored(factor, pointerX, TimelineScroll.Bounds.Width, TimelineScroll.Offset.X);
+        if (Math.Abs(outcome.PixelsPerYear - vm.PixelsPerYear) < 1e-9)
         {
             return;
         }
 
-        var contentX = TimelineScroll.Offset.X + pointerX;
-        var yearAtCursor = TimelineViewModel.StartYear + contentX / old;
-
-        vm.PixelsPerYear = next; // raises PropertyChanged → Rebuild
-
-        var newContentX = (yearAtCursor - TimelineViewModel.StartYear) * next;
-        var maxOffset = Math.Max(0, vm.TrackWidth - TimelineScroll.Bounds.Width);
-        TimelineScroll.Offset = new Vector(Math.Clamp(newContentX - pointerX, 0, maxOffset), TimelineScroll.Offset.Y);
+        vm.PixelsPerYear = outcome.PixelsPerYear; // raises PropertyChanged → Rebuild
+        TimelineScroll.Offset = new Vector(outcome.OffsetX, TimelineScroll.Offset.Y);
     }
+
+    /// <summary>Pixels of timeline pan per unit of wheel / trackpad delta.</summary>
+    private const double PanPixelsPerDelta = 0.5;
 
     private void OnTimelineWheel(object? sender, PointerWheelEventArgs e)
     {
-        ZoomAt(e.Delta.Y > 0 ? 1.2 : 1 / 1.2, e.GetPosition(TimelineScroll).X);
+        if (DataContext is not TimelineViewModel vm)
+        {
+            return;
+        }
+
+        if (e.KeyModifiers.HasFlag(KeyModifiers.Control))
+        {
+            // Ctrl+wheel — and trackpad pinch, which arrives as Ctrl+wheel — is the only
+            // wheel gesture that zooms, anchored at the cursor.
+            var outcome = vm.ZoomAnchored(
+                e.Delta.Y > 0 ? 1.2 : 1 / 1.2,
+                e.GetPosition(TimelineScroll).X,
+                TimelineScroll.Bounds.Width,
+                TimelineScroll.Offset.X);
+            if (Math.Abs(outcome.PixelsPerYear - vm.PixelsPerYear) >= 1e-9)
+            {
+                vm.PixelsPerYear = outcome.PixelsPerYear;
+                TimelineScroll.Offset = new Vector(outcome.OffsetX, TimelineScroll.Offset.Y);
+            }
+
+            e.Handled = true;
+            return;
+        }
+
+        // Plain wheel / two-finger swipe pans along the timeline instead of zooming
+        // (owner feedback 2026-12-30: a vertical swipe used to zoom, and a horizontal
+        // swipe at the edges zoomed out and collapsed the events). Both delta axes feed
+        // the horizontal pan; the offset stays clamped to the track bounds.
+        var maxOffset = Math.Max(0, vm.TrackWidth - TimelineScroll.Bounds.Width);
+        var pan = -(e.Delta.X + e.Delta.Y) * PanPixelsPerDelta;
+        if (Math.Abs(pan) > 1e-9)
+        {
+            TimelineScroll.Offset = new Vector(Math.Clamp(TimelineScroll.Offset.X + pan, 0, maxOffset), 0);
+        }
+
         e.Handled = true;
+    }
+
+    private void OnTimelinePointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        // Owner feedback 2026-12-30: pressing anywhere on the timeline that is not a marker
+        // (or scrollbar chrome) clears the current selection.
+        if (!ShouldPreserveSelectionOnPress(e.Source) && DataContext is TimelineViewModel vm)
+        {
+            vm.Selected = null;
+        }
+    }
+
+    /// <summary>True when a pointer press landed on an event marker button or on scrollbar
+    /// chrome — neither may clear the selection; everything else on the timeline is
+    /// background. Walks the logical tree so hits on a marker's innards (dot, year label,
+    /// title) count as marker hits.</summary>
+    public static bool ShouldPreserveSelectionOnPress(object? source)
+    {
+        for (var node = source as ILogical; node is not null; node = node.GetLogicalParent())
+        {
+            if (node is Button or ScrollBar)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private void OnZoomIn(object? sender, RoutedEventArgs e) => ZoomAt(1.25, TimelineScroll.Bounds.Width / 2);
