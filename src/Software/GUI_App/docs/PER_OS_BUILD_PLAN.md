@@ -1,7 +1,7 @@
 # Per-OS Build Restructure Plan — Enigmatic Core Library + EnigmaNG.Desktop Head
 
 | | |
-|---|---|
+| --- | --- |
 | **Status** | **Implemented** (migration executed 2026-12-24, commit `750c908`) |
 | **Project** | Enigma-NG desktop app (`src\Software\GUI_App`) |
 | **Author** | Taylor (Firmware Engineer), Enigma-NG Squad |
@@ -13,7 +13,7 @@ Goal: specific Linux and macOS desktop builds (x64 + arm64, plus Windows x64/arm
 produced from a thin per-platform head project, mirroring how APP-CodeBreakers separates
 a platform-agnostic core class library from thin platform head projects.
 
-### Implementation outcome (2026-12-24)
+## Implementation outcome (2026-12-24)
 
 Executed as planned with these deviations/additions:
 
@@ -48,7 +48,7 @@ Executed as planned with these deviations/additions:
 Studied from `src\Software\APP-CodeBreakers\src`:
 
 | Piece | File | Role |
-|---|---|---|
+| --- | --- | --- |
 | Core library | `CodeBreakers\CodeBreakers.csproj` | Plain SDK class library (no `OutputType`): App, views, view-models, assets. References `Avalonia`, `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter`, `CommunityToolkit.Mvvm`, DI, `System.Reactive`. References TinyFFR **with `ExcludeAssets="native"`** so the core never carries platform binaries. Copies `Assets\Models\*.obj` with `CopyToOutputDirectory` + `CopyToPublishDirectory` (flows transitively to the head's output). |
 | Desktop head | `CodeBreakers.Desktop\CodeBreakers.Desktop.csproj` | `OutputType=WinExe`, `ApplicationManifest=app.manifest`; references `Avalonia.Desktop`, **`Egodystonic.TinyFFR.Avalonia` without `ExcludeAssets`** (this is what pulls the native runtimes in), `Velopack`; project-references the core. `Program.cs` only: `VelopackApp.Build().Run()`, auto-update check, `BuildAvaloniaApp().StartWithClassicDesktopLifetime(args)`. |
 | Other heads | `CodeBreakers.Android`, `CodeBreakers.iOS` | Same pattern per mobile platform (out of scope here, but the pattern scales). |
@@ -67,7 +67,7 @@ Assumption: Jordan's rename lands first, leaving a `GUI_App\` (or `EnigmaNG.Desk
 folder containing the renamed app csproj. This plan assumes the final names below; adjust
 paths mechanically if Jordan chose different folder names.
 
-```
+```text
 src\Software\GUI_App\
   EnigmaNG.App\                       ← NEW core class library ("Enigmatic core")
     EnigmaNG.App.csproj                (no OutputType; RootNamespace ThePinkMile.Enigmatic)
@@ -161,7 +161,7 @@ dotnet publish .\src\Software\GUI_App\EnigmaNG.Desktop\EnigmaNG.Desktop.csproj `
 ### 2.2 RID matrix and who carries natives
 
 | RID | TinyFFR native in 1.0.0? | Build from Windows? | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `win-x64` | ✅ `TinyFFR.Native.dll` + assimp + SDL2 | ✅ | Primary dev/CI target |
 | `win-arm64` | ❌ **missing** | ✅ publish; ⚠️ runtime | See Risks |
 | `linux-x64` | ✅ `libTinyFFR.Native.so` + libassimp/libSDL2/libc++/libunwind | ✅ | CM5 is arm64 — this is desktop Linux |
@@ -214,7 +214,7 @@ vpk pack -p .\artifacts\linux-x64\publish -r linux-x64 -u <VELOPACK_FEED_URL> -g
 ## 3. Test project impacts
 
 | Project | Reference today | After split |
-|---|---|---|
+| --- | --- | --- |
 | `Tests\EnigmaNG.UI.Tests` | `..\..\GUI_App\EnigmaNG.Desktop.csproj` | `..\..\EnigmaNG.App\EnigmaNG.App.csproj` (the ONLY test change). `UiTestBootstrap` uses `App`, `ShellViewModel`, and slice view-models — all core. Headless tests never needed `Avalonia.Desktop`, `Velopack`, or TinyFFR natives; dropping the head reference also *removes* TinyFFR native assets from the test output (faster, cleaner). `Avalonia.Headless.XUnit` package reference is unchanged. |
 | `Tests\EnigmaNG.Integration.Tests` | `EnigmaNG.HardwareApi`, `EnigmaNG.Models` | **Unchanged** — `WebApplicationFactory<Program>` binds the HardwareApi `Program`, not the GUI one. |
 | `Tests\EnigmaNG.Models.Tests` | `EnigmaNG.Models` | **Unchanged.** |
@@ -233,6 +233,7 @@ with the verification commands to run before proceeding. (Rebase this sequence o
 Jordan's rename actually produces — step 0 absorbs his outcome.)
 
 **Step 0 — Confirm rename landed.**
+
 ```powershell
 git pull; git log --oneline -5   # Jordan's EnigmaNG.Desktop rename commit present?
 dotnet build .\src\Software\GUI_App\Enigmatic.slnx
@@ -241,6 +242,7 @@ dotnet build .\src\Software\GUI_App\Enigmatic.slnx
 **Step 1 — Scaffold `EnigmaNG.App` core project (no moves yet).**
 Create `EnigmaNG.App\EnigmaNG.App.csproj` (section 1.1 metadata/packages) as an empty
 library wired into `Enigmatic.slnx`.
+
 ```powershell
 dotnet build .\src\Software\GUI_App\EnigmaNG.App\EnigmaNG.App.csproj
 ```
@@ -251,6 +253,7 @@ Move `App.axaml*`, `MotionPreference.cs`, `Shell\`, `Slices\`, `Controls\`, `Vis
 `git mv` per file/folder to preserve history; coordinate with other agents so no one else is
 mid-edit in those folders (this is the one step that touches owned files).
 Verify:
+
 ```powershell
 dotnet build .\src\Software\GUI_App\Enigmatic.slnx
 dotnet test .\src\Software\GUI_App\Tests\EnigmaNG.Models.Tests
@@ -265,17 +268,20 @@ Material.*, Mvvm, DI, Models/HardwareContracts refs, AvaloniaResource/None items
 TinyFFR **without** exclusion, `RuntimeIdentifiers`, icon, new `app.manifest`. Update
 `EnigmaNG.UI.Tests` ProjectReference to `EnigmaNG.App`. Verify: same four commands as
 Step 2, plus confirm native flow:
+
 ```powershell
 dotnet publish .\src\Software\GUI_App\EnigmaNG.Desktop\EnigmaNG.Desktop.csproj -r win-x64 -c Release -o .\artifacts\smoke\win-x64
 Get-ChildItem .\artifacts\smoke\win-x64 -Filter "*TinyFFR*"   # expect TinyFFR.Native.dll + SDL2.dll + assimp-vc143-mt.dll
 ```
 
 **Step 4 — Publish smoke per RID (cross-publish from Windows).**
+
 ```powershell
 foreach ($rid in 'win-x64','win-arm64','linux-x64','linux-arm64','osx-x64','osx-arm64') {
   dotnet publish .\src\Software\GUI_App\EnigmaNG.Desktop\EnigmaNG.Desktop.csproj -r $rid -c Release -o ".\artifacts\smoke\$rid"
 }
 ```
+
 Expected: all six succeed; TinyFFR natives present for win-x64/linux-x64/osx-arm64 only
 (the other three publish cleanly but without natives — tracked under Risks). Spot-check
 `artifacts\smoke\linux-arm64` contains `Enigmatic` (ELF aarch64) and `artifacts\smoke\osx-x64`
@@ -289,6 +295,7 @@ Add `.config\dotnet-tools.json` (vpk 1.2.161, dotnet-stryker 4.8.1); `dotnet too
 **Step 6 — Docs + cleanup.**
 Update `docs\USAGE.md` (build/publish commands), Doxyfile paths if needed, this plan's
 status header → Implemented. Final full verification:
+
 ```powershell
 dotnet build .\src\Software\GUI_App\Enigmatic.slnx
 dotnet test .\src\Software\GUI_App\Tests\EnigmaNG.Models.Tests
@@ -351,7 +358,7 @@ deleted afterwards — all commands below are reproducible).
 ### 6.1 Findings — per-version native RID matrix
 
 | Package version | Package size | `runtimes/` RIDs | Missing gaps | Managed TFM |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | `Egodystonic.TinyFFR` 1.0.0 | ~209 MB (local cache) | win-x64, linux-x64, osx-arm64 | win-arm64, linux-arm64, osx-x64 | net9.0 |
 | `Egodystonic.TinyFFR` 1.1.0 | 219,214,759 B (~209 MB) | win-x64, linux-x64, osx-arm64 | **identical gaps** | (core lib) |
 | `Egodystonic.TinyFFR` 1.2.0 | 220,161,989 B (~210 MB) | win-x64, linux-x64, osx-arm64 | **identical gaps** | net10.0 |
