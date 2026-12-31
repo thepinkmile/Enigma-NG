@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using ThePinkMile.Enigmatic.Content;
 using ThePinkMile.Enigmatic.Shell;
 using ThePinkMile.Enigmatic.Slices.Configuration;
 using ThePinkMile.Enigmatic.Slices.Configurations;
@@ -80,6 +81,20 @@ public partial class App : Application
                 Timeout = TimeSpan.FromSeconds(2),
             },
             HardwareConnectionSettings.Instance));
+
+        // Content client slice: all educational content reads go through the Content
+        // REST API (ADR_CONTENT_API.md §7) with the embedded corpus as the offline
+        // floor. Base URL overridable for deployment targets (ENIGMANG_CONTENT_API_URL).
+        var contentApiBase = Environment.GetEnvironmentVariable("ENIGMANG_CONTENT_API_URL")
+                             ?? "http://127.0.0.1:5218";
+        ContentApiConnectionSettings.Instance.BaseUrl = contentApiBase;
+        services.AddSingleton(ContentApiConnectionSettings.Instance);
+        services.AddSingleton<IContentClient>(_ => new RestContentClient(
+            new HttpClient
+            {
+                Timeout = TimeSpan.FromSeconds(2),
+            },
+            ContentApiConnectionSettings.Instance));
 
         // Vertical slices: one view-model per screen (each screen is a stand-alone
         // vertical slice under Slices/<Name>/). Registered as singletons so the

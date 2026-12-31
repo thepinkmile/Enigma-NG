@@ -25,8 +25,8 @@ public static class ContentEndpoints
                 return Results.NotFound(new { error = $"Unknown content entity '{entity}'.", known = KnownEntities });
             }
 
-            var (ids, items) = await LoadCollectionAsync(entity, db);
-            var etag = ComputeCollectionEtag(ids);
+            var (keys, items) = await LoadCollectionAsync(entity, db);
+            var etag = ComputeCollectionEtag(keys);
             if (MatchesIfNoneMatch(request, etag))
             {
                 return Results.StatusCode(StatusCodes.Status304NotModified);
@@ -61,47 +61,74 @@ public static class ContentEndpoints
         });
     }
 
-    private static readonly string[] KnownEntities = ["profiles", "locations", "timeline", "configurations", "topics"];
+    private static readonly string[] KnownEntities =
+        ["profiles", "locations", "timeline", "configurations", "topics", "references", "links"];
 
     private static bool IsKnownEntity(string entity) =>
         KnownEntities.Contains(entity, StringComparer.OrdinalIgnoreCase);
 
-    private static async Task<(IReadOnlyList<string> Ids, object Items)> LoadCollectionAsync(string entity, ContentApiDbContext db)
+    /// <summary>Loads one collection plus the (id, ContentVersion) keys its ETag is
+    /// derived from. ContentVersions are part of the key (ADR §6): a seed import
+    /// that replaces content WITHOUT changing ids must still produce a new ETag,
+    /// or revalidating clients stay stale forever — which would break the
+    /// drop-in-a-new-.db content-update path.</summary>
+    private static async Task<(IReadOnlyList<(string Id, int ContentVersion)> Keys, object Items)> LoadCollectionAsync(string entity, ContentApiDbContext db)
     {
         switch (entity.ToLowerInvariant())
         {
             case "profiles":
             {
                 var rows = await db.Profiles.AsNoTracking().OrderBy(p => p.Name).ToListAsync();
-                return (rows.Select(p => p.Id).ToArray(), rows);
+                return (rows.Select(p => (p.Id, p.ContentVersion)).ToArray(), rows);
             }
 
             case "locations":
             {
                 var rows = await db.Locations.AsNoTracking().OrderBy(l => l.Name).ToListAsync();
-                return (rows.Select(l => l.Id).ToArray(), rows);
+                return (rows.Select(l => (l.Id, l.ContentVersion)).ToArray(), rows);
             }
 
             case "timeline":
             {
                 var rows = await db.TimelineEvents.AsNoTracking()
                     .OrderBy(t => t.SortKey ?? "9999").ThenBy(t => t.Title).ToListAsync();
-                return (rows.Select(t => t.Id).ToArray(), rows);
+                return (rows.Select(t => (t.Id, t.ContentVersion)).ToArray(), rows);
             }
 
             case "configurations":
             {
                 var rows = await db.Configurations.AsNoTracking().OrderBy(c => c.Name).ToListAsync();
-                return (rows.Select(c => c.Id).ToArray(), rows);
+                return (rows.Select(c => (c.Id, c.ContentVersion)).ToArray(), rows);
             }
 
             case "topics":
             {
                 var rows = await db.Topics.AsNoTracking()
-                    .Include(t => t.References)
                     .OrderBy(t => t.Title)
                     .ToListAsync();
-                return (rows.Select(t => t.Id).ToArray(), rows);
+                return (rows.Select(t => (t.Id, t.ContentVersion)).ToArray(), rows);
+            }
+
+            case "references":
+            {
+                // Citations are their own catalog table (DEC-111); consumers filter
+                // by entityType/entityId client-side.
+                var rows = await db.ContentReferences.AsNoTracking()
+                    .OrderBy(r => r.EntityType)
+                    .ThenBy(r => r.EntityId)
+                    .ThenBy(r => r.Ordinal)
+                    .ToListAsync();
+                return (rows.Select(r => (r.Id, r.ContentVersion)).ToArray(), rows);
+            }
+
+            case "links":
+            {
+                var rows = await db.ContentLinks.AsNoTracking()
+                    .OrderBy(l => l.SourceType)
+                    .ThenBy(l => l.SourceId)
+                    .ThenBy(l => l.Kind)
+                    .ToListAsync();
+                return (rows.Select(l => (l.Id, l.ContentVersion)).ToArray(), rows);
             }
 
             default:
@@ -123,16 +150,26 @@ public static class ContentEndpoints
                 return await db.Configurations.AsNoTracking().FirstOrDefaultAsync(c => c.Id == id);
             case "topics":
                 return await db.Topics.AsNoTracking()
-                    .Include(t => t.References)
                     .FirstOrDefaultAsync(t => t.Id == id);
+            case "references":
+                return await db.ContentReferences.AsNoTracking()
+                    .FirstOrDefaultAsync(r => r.Id == id);
+            case "links":
+                return await db.ContentLinks.AsNoTracking()
+                    .FirstOrDefaultAsync(l => l.Id == id);
             default:
                 return null; // guarded by IsKnownEntity
         }
     }
 
-    private static string ComputeCollectionEtag(IReadOnlyList<string> ids)
+    /// <summary>Collection ETag = hash of the ordered "id:ContentVersion" keys
+    /// (ADR §6). Ids alone are NOT sufficient: content can change under stable ids
+    /// (seed import, dropped-in .db), and the ETag must move with it.</summary>
+    private static string ComputeCollectionEtag(IReadOnlyList<(string Id, int ContentVersion)> keys)
     {
-        var payload = string.Join(';', ids.Order(StringComparer.Ordinal));
+        var payload = string.Join(';', keys
+            .Select(k => $"{k.Id}:{k.ContentVersion}")
+            .Order(StringComparer.Ordinal));
         return Quote(Hash(payload));
     }
 

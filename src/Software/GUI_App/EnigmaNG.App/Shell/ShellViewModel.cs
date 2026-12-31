@@ -88,6 +88,15 @@ public sealed partial class ShellViewModel : ObservableObject
     [ObservableProperty] private bool _hardwareSectionOpen;
     [ObservableProperty] private bool _educationalSectionOpen;
 
+    /// <summary>True while the Content API is serving content (optimistic until the
+    /// first read probes it). Flips to false when the API becomes unreachable.</summary>
+    [ObservableProperty] private bool _isContentAvailable = true;
+
+    /// <summary>The Educational section carries the Content API's content; with the API
+    /// unavailable there is nothing to view there, so the section is disabled
+    /// (owner decision 2026-12-31 — no fallback chain; ADR_CONTENT_API.md §7).</summary>
+    public bool IsEducationalNavEnabled => IsContentAvailable;
+
     /// <summary>Rail width: 72 px collapsed, 240 px expanded (wireframe 00-app-shell).</summary>
     public double RailWidth => IsRailExpanded ? 240 : 72;
 
@@ -161,7 +170,8 @@ public sealed partial class ShellViewModel : ObservableObject
         ProfilesViewModel profiles,
         ConfigurationsViewModel configurations,
         TopicsViewModel topics,
-        SettingsViewModel settings)
+        SettingsViewModel settings,
+        global::ThePinkMile.Enigmatic.Content.IContentClient? content = null)
     {
         _hardware = hardware;
         _configuration = configuration;
@@ -260,6 +270,43 @@ public sealed partial class ShellViewModel : ObservableObject
         };
         StatusClock = DateTime.Now.ToString("dd MMM yyyy  HH:mm:ss");
         _clockTimer.Start();
+
+        // Content-API availability (owner decision 2026-12-31): when the service is
+        // unreachable the Educational section is disabled and, if the user is inside
+        // it, they are returned to the Dashboard — there is no content to view.
+        if (content is not null)
+        {
+            content.AvailabilityChanged += OnContentAvailabilityChanged;
+        }
+    }
+
+    private void OnContentAvailabilityChanged(bool available)
+    {
+        // The event can be raised off the UI thread (background content refresh);
+        // nav state only ever changes on the UI thread.
+        void Apply()
+        {
+            IsContentAvailable = available;
+            OnPropertyChanged(nameof(IsEducationalNavEnabled));
+            if (!available)
+            {
+                EducationalSectionOpen = false;
+                if (ActiveSlice is SliceId.History or SliceId.Timeline or SliceId.Map
+                    or SliceId.Profiles or SliceId.Configurations or SliceId.Topics)
+                {
+                    Navigate(SliceId.Dashboard);
+                }
+            }
+        }
+
+        if (Avalonia.Threading.Dispatcher.UIThread.CheckAccess())
+        {
+            Apply();
+        }
+        else
+        {
+            Avalonia.Threading.Dispatcher.UIThread.Post(Apply);
+        }
     }
 
     /// <summary>Polls /api/programming/status and /api/configuration for the status bar;

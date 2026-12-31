@@ -21,6 +21,8 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
         int TimelineEvents,
         int Configurations,
         int Topics,
+        int ContentReferences,
+        int ContentLinks,
         IReadOnlyList<string> Skipped);
 
     /// <summary>Imports (upserts) every recognized document under dataDirectory.</summary>
@@ -38,15 +40,283 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
         var timeline = await ImportTimelineAsync(db, Path.Combine(dataDirectory, "timeline"), now, skipped, ct);
         var configurations = await ImportConfigurationsAsync(db, Path.Combine(dataDirectory, "configurations"), now, skipped, ct);
         var topics = await ImportTopicsAsync(db, Path.Combine(dataDirectory, "topics"), now, skipped, ct);
+        var configurationReferences = await ImportConfigurationReferencesAsync(db, dataDirectory, now, ct);
         var locations = await UpsertLocationsFromCorpusAsync(db, dataDirectory, now, ct);
 
+        // Persist the entity rows before building links: the link builder resolves
+        // target entity kinds against the stored catalog.
         await db.SaveChangesAsync(ct);
-        var report = new ImportReport(profiles, locations, timeline, configurations, topics, skipped);
+        var contentLinks = await BuildRelatedLinksAsync(db, now, ct);
+
+        await db.SaveChangesAsync(ct);
+        var report = new ImportReport(
+            profiles, locations, timeline, configurations, topics,
+            await db.ContentReferences.CountAsync(ct), contentLinks, skipped);
         logger.LogInformation(
-            "Seed import complete: {Profiles} profiles, {Locations} locations, {Timeline} timeline events, {Configs} configurations, {Topics} topics, {Skipped} skipped.",
-            report.Profiles, report.Locations, report.TimelineEvents, report.Configurations, report.Topics, report.Skipped.Count);
+            "Seed import complete: {Profiles} profiles, {Locations} locations, {Timeline} timeline events, {Configs} configurations, {Topics} topics, {References} references, {Links} links, {Skipped} skipped.",
+            report.Profiles, report.Locations, report.TimelineEvents, report.Configurations, report.Topics, report.ContentReferences, report.ContentLinks, report.Skipped.Count);
         return report;
     }
+
+    /// <summary>
+    /// Imports the History slice's machine-dossier citations from
+    /// src\Data\history\references.json (owner citation policy — citations-for-all-
+    /// content, DEC-111) into the unified ContentReference table with
+    /// EntityType="configuration". Keys are ConfigurationCatalog definition ids;
+    /// stale rows (removed machines or shrunk lists) are deleted so the store
+    /// mirrors the file.
+    /// </summary>
+    private async Task<int> ImportConfigurationReferencesAsync(ContentApiDbContext db, string dataDirectory, DateTime now, CancellationToken ct)
+    {
+        var file = Path.Combine(dataDirectory, "history", "references.json");
+        if (!File.Exists(file))
+        {
+            return 0;
+        }
+
+        ReferenceFile? parsed;
+        try
+        {
+            parsed = JsonSerializer.Deserialize<ReferenceFile>(await File.ReadAllTextAsync(file, ct), JsonOptions);
+        }
+        catch (IOException e)
+        {
+            logger.LogWarning(e, "Seed skip (unreadable): {File}", file);
+            return 0;
+        }
+        catch (JsonException e)
+        {
+            logger.LogWarning(e, "Seed skip (malformed references file): {File}", file);
+            return 0;
+        }
+
+        var machines = parsed?.Machines
+            ?? new Dictionary<string, List<ReferenceEntry>>(StringComparer.OrdinalIgnoreCase);
+        var count = 0;
+        foreach (var (definitionId, entries) in machines)
+        {
+            var references = entries
+                .Select(e => new SourceEntry(e.Citation, e.Url, e.License, e.Note))
+                .ToList();
+            count += await UpsertReferencesAsync(
+                db, "configuration", definitionId, references, "history/references.json", now, ct);
+        }
+
+        // Remove citation rows for machines that left the file entirely.
+        var keepers = machines.Keys.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var stale = await db.ContentReferences
+            .Where(r => r.EntityType == "configuration")
+            .ToListAsync(ct);
+        foreach (var row in stale.Where(r => !keepers.Contains(r.EntityId)))
+        {
+            db.ContentReferences.Remove(row);
+        }
+
+        return count;
+    }
+
+    /// <summary>
+    /// Replaces the citation rows for one content entity: upserts by
+    /// <c>{entityType}:{entityId}#{ordinal}</c>, bumps ContentVersion on real
+    /// changes, and deletes rows whose ordinal the new list no longer reaches.
+    /// </summary>
+    private async Task<int> UpsertReferencesAsync(
+        ContentApiDbContext db,
+        string entityType,
+        string entityId,
+        IReadOnlyList<SourceEntry> entries,
+        string sourceFile,
+        DateTime now,
+        CancellationToken ct)
+    {
+        var prefix = $"{entityType}:{entityId}#";
+        var existing = (await db.ContentReferences.Where(r => r.Id.StartsWith(prefix)).ToListAsync(ct))
+            .ToDictionary(r => r.Id, StringComparer.Ordinal);
+        var touched = new HashSet<string>(StringComparer.Ordinal);
+        var count = 0;
+
+        var ordinal = 0;
+        foreach (var entry in entries)
+        {
+            if (string.IsNullOrWhiteSpace(entry.Citation))
+            {
+                continue; // a citation without text carries no information
+            }
+
+            ordinal++;
+            var id = $"{prefix}{ordinal}";
+            touched.Add(id);
+            if (!existing.TryGetValue(id, out var row))
+            {
+                row = new ContentReference { Id = id };
+                db.ContentReferences.Add(row);
+                existing[id] = row;
+            }
+
+            ApplyChanged(row, r =>
+            {
+                r.EntityType = entityType;
+                r.EntityId = entityId;
+                r.Ordinal = ordinal;
+                r.Citation = entry.Citation.Trim();
+                r.Url = NullIfEmpty(entry.Url);
+                r.License = NullIfEmpty(entry.License);
+                r.Note = NullIfEmpty(entry.Note);
+                r.SourceFile = sourceFile;
+            }, now);
+            count++;
+        }
+
+        foreach (var row in existing.Values.Where(r => !touched.Contains(r.Id)))
+        {
+            db.ContentReferences.Remove(row);
+        }
+
+        return count;
+    }
+
+    /// <summary>
+    /// Builds the cross-entity link graph (owner decision 2026-12-31: links between
+    /// all entity types are required — DEC-111). First wave: the Related metadata
+    /// CSV of profiles/timeline/topics, with target entity kinds resolved against
+    /// the imported catalog so consumers never guess. Stale "related" links (targets
+    /// or sources that left the corpus) are removed; links of other kinds are left
+    /// untouched until their parsers land.
+    /// </summary>
+    private async Task<int> BuildRelatedLinksAsync(ContentApiDbContext db, DateTime now, CancellationToken ct)
+    {
+        var idsByType = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal)
+        {
+            ["profile"] = (await db.Profiles.Select(p => p.Id).ToListAsync(ct)).ToHashSet(StringComparer.Ordinal),
+            ["topic"] = (await db.Topics.Select(t => t.Id).ToListAsync(ct)).ToHashSet(StringComparer.Ordinal),
+            ["configuration"] = (await db.Configurations.Select(c => c.Id).ToListAsync(ct)).ToHashSet(StringComparer.Ordinal),
+            ["timeline"] = (await db.TimelineEvents.Select(t => t.Id).ToListAsync(ct)).ToHashSet(StringComparer.Ordinal),
+        };
+
+        var desired = new Dictionary<string, ContentLink>(StringComparer.Ordinal);
+
+        void AddRelatedLinks(string sourceType, string sourceId, string relatedCsv, string sourceFile)
+        {
+            foreach (var rawTarget in relatedCsv.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                foreach (var (targetType, ids) in idsByType)
+                {
+                    if (!ids.Contains(rawTarget))
+                    {
+                        continue;
+                    }
+
+                    var id = $"{sourceType}:{sourceId}-related-{targetType}:{rawTarget}";
+                    desired.TryAdd(id, new ContentLink
+                    {
+                        Id = id,
+                        SourceType = sourceType,
+                        SourceId = sourceId,
+                        Kind = "related",
+                        TargetType = targetType,
+                        TargetId = rawTarget,
+                        SourceFile = sourceFile,
+                    });
+                    break;
+                }
+            }
+        }
+
+        foreach (var p in await db.Profiles.Where(p => p.RelatedIds != "").ToListAsync(ct))
+        {
+            AddRelatedLinks("profile", p.Id, p.RelatedIds, p.SourceFile);
+        }
+
+        foreach (var t in await db.Topics.Where(t => t.RelatedIds != "").ToListAsync(ct))
+        {
+            AddRelatedLinks("topic", t.Id, t.RelatedIds, t.SourceFile);
+        }
+
+        foreach (var e in await db.TimelineEvents.Where(t => t.RelatedIds != "").ToListAsync(ct))
+        {
+            AddRelatedLinks("timeline", e.Id, e.RelatedIds, e.SourceFile);
+        }
+
+        var existing = await db.ContentLinks.Where(l => l.Kind == "related").ToListAsync(ct);
+        foreach (var link in existing.Where(l => !desired.ContainsKey(l.Id)))
+        {
+            db.ContentLinks.Remove(link);
+        }
+
+        foreach (var (id, link) in desired)
+        {
+            if (existing.Any(l => l.Id == id))
+            {
+                continue;
+            }
+
+            db.ContentLinks.Add(link);
+        }
+
+        return desired.Count;
+    }
+
+    private static string? NullIfEmpty(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    private static string? FirstMeta(Dictionary<string, string> meta, params string[] keys)
+    {
+        foreach (var key in keys)
+        {
+            if (meta.TryGetValue(key, out var value) && !string.IsNullOrWhiteSpace(value))
+            {
+                return value.Trim();
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Splits a When date span ("3 November 1874 – 14 May 1960") into birth/death
+    /// text. Conservative on purpose: the separator must be space-padded, and both
+    /// halves must carry a digit — single dates, era labels ("1930s") and fuzzy
+    /// spans ("c. 9th century") yield nulls rather than guesses.
+    /// </summary>
+    private static (string? Birth, string? Death) SplitWhenSpan(string when)
+    {
+        foreach (var separator in new[] { " – ", " — ", " - ", " to " })
+        {
+            var index = when.IndexOf(separator, StringComparison.Ordinal);
+            if (index <= 0)
+            {
+                continue;
+            }
+
+            var birth = when[..index].Trim();
+            var death = when[(index + separator.Length)..].Trim();
+            if (birth.Length is >= 4 and <= 60 && death.Length is >= 2 and <= 60 &&
+                birth.Any(char.IsDigit) && death.Any(char.IsDigit))
+            {
+                return (birth, death);
+            }
+        }
+
+        return (null, null);
+    }
+
+    /// <summary>One harvested citation (markdown Sources list or references.json entry).</summary>
+    private sealed record SourceEntry(string Citation, string? Url, string? License, string? Note);
+
+    private sealed class ReferenceFile
+    {
+        public Dictionary<string, List<ReferenceEntry>>? Machines { get; init; }
+    }
+
+    private sealed class ReferenceEntry
+    {
+        public string Citation { get; init; } = "";
+        public string? Url { get; init; }
+        public string? License { get; init; }
+        public string? Note { get; init; }
+    }
+
+    private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
 
     private async Task<int> ImportProfilesAsync(ContentApiDbContext db, string dir, DateTime now, List<string> skipped, CancellationToken ct)
     {
@@ -71,6 +341,14 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
                 p.WhereText = meta.GetValueOrDefault("Where", "");
                 p.Latitude = lat;
                 p.Longitude = lon;
+                // Lifecycle fields (owner decision 2026-12-31): typed columns fed by
+                // the Born/Died/Achievements metadata rows where the corpus carries
+                // them, falling back to the When date span ("3 November 1874 -
+                // 14 May 1960"); birth/death PLACE links are ContentLink rows.
+                var (whenBirth, whenDeath) = SplitWhenSpan(meta.GetValueOrDefault("When", ""));
+                p.BirthDate = FirstMeta(meta, "Born", "Birth") ?? whenBirth;
+                p.DeathDate = FirstMeta(meta, "Died", "Death") ?? whenDeath;
+                p.Achievements = FirstMeta(meta, "Achievements", "Achieved");
                 p.ImagePath = ExtractFirstImage(doc);
                 p.BodyMarkdown = StripMetadataTable(doc);
                 p.RelatedIds = RelatedToCsv(meta.GetValueOrDefault("Related", ""));
@@ -144,9 +422,7 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
 
     private async Task<int> ImportTopicsAsync(ContentApiDbContext db, string dir, DateTime now, List<string> skipped, CancellationToken ct)
     {
-        var existing = await db.Topics
-            .Include(t => t.References)
-            .ToDictionaryAsync(t => t.Id, StringComparer.Ordinal);
+        var existing = await db.Topics.ToDictionaryAsync(t => t.Id, StringComparer.Ordinal);
         var count = 0;
         foreach (var (id, doc) in EnumerateDocuments(dir, skipped))
         {
@@ -166,40 +442,15 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
                 t.WhereText = meta.GetValueOrDefault("Where", "");
                 t.ImagePath = ExtractFirstImage(doc);
                 t.BodyMarkdown = StripMetadataTable(doc);
+                t.RelatedIds = RelatedToCsv(meta.GetValueOrDefault("Related", ""));
+                t.SourceFile = $"topics/{id}.md";
             }, now);
 
-            // Harvest structured references from the "Sources"/"References" section
-            // so the owner's citation policy survives the generator's inline-link stripping.
-            var references = HarvestReferences(doc);
-            var current = topic.References
-                .OrderBy(r => r.Ordinal)
-                .Select(r => (r.Citation, r.Url))
-                .ToArray();
-            if (!current.Select(c => c.Item1).SequenceEqual(references.Select(r => r.Citation)) ||
-                !current.Select(c => c.Item2).SequenceEqual(references.Select(r => r.Url)))
-            {
-                foreach (var old in topic.References)
-                {
-                    db.TopicReferences.Remove(old);
-                }
-
-                topic.References.Clear();
-                for (var i = 0; i < references.Length; i++)
-                {
-                    var reference = new TopicReference
-                    {
-                        TopicId = topic.Id,
-                        Ordinal = i + 1,
-                        Citation = references[i].Citation,
-                        Url = references[i].Url,
-                    };
-                    topic.References.Add(reference);
-                    db.TopicReferences.Add(reference);
-                }
-
-                topic.ContentVersion++;
-                topic.UpdatedUtc = now;
-            }
+            // Harvest structured citations from the "Sources"/"References" section into
+            // the unified ContentReference table so the owner's citation policy survives
+            // the generator's inline-link stripping (DEC-111).
+            await UpsertReferencesAsync(
+                db, "topic", id, HarvestReferences(doc), $"topics/{id}.md", now, ct);
 
             count++;
         }
@@ -209,13 +460,16 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
 
     /// <summary>
     /// Upserts MachineLocation rows from GPS coordinates found in profile and
-    /// timeline Where metadata. Stub heuristic: one row per source document that
-    /// carries coordinates; later waves dedupe named places properly.
+    /// timeline Where metadata, deduplicated by normalized place name
+    /// (owner decision 2026-12-31: dedup + cross-entity links — DEC-111): many
+    /// documents at Bletchley Park collapse into one location row, which the
+    /// profile/timeline/birth-death ContentLink rows then point at. Locations
+    /// are fully derived from the corpus, so rows the corpus no longer produces
+    /// are removed.
     /// </summary>
     private async Task<int> UpsertLocationsFromCorpusAsync(ContentApiDbContext db, string dataDirectory, DateTime now, CancellationToken ct)
     {
-        var existing = await db.Locations.ToDictionaryAsync(l => l.Id, StringComparer.Ordinal);
-        var count = 0;
+        var desired = new Dictionary<string, (string Name, double Lat, double Lon, string Where, string SourceFile)>(StringComparer.Ordinal);
         foreach (var folder in new[] { "profiles", "timeline" })
         {
             var dir = Path.Combine(dataDirectory, folder);
@@ -245,27 +499,77 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
                     continue;
                 }
 
-                var locId = $"{folder}-{id}";
-                if (!existing.TryGetValue(locId, out var loc))
+                var place = ExtractPlaceName(where);
+                var locId = place is null ? null : Slugify(place);
+                if (locId is null)
                 {
-                    loc = new MachineLocation { Id = locId };
-                    db.Locations.Add(loc);
-                    existing[locId] = loc;
+                    continue; // bare coordinates without a named place are not a location row
                 }
 
-                ApplyChanged(loc, m =>
+                // First document naming the place wins (deterministic: files are ordered).
+                if (desired.ContainsKey(locId))
                 {
-                    m.Name = id;
-                    m.Latitude = lat.Value;
-                    m.Longitude = lon.Value;
-                    m.Description = Truncate(where, 300);
-                    m.SourceFile = $"{folder}/{id}.md";
-                }, now);
-                count++;
+                    continue;
+                }
+
+                desired[locId] = (place!, lat.Value, lon.Value, where, $"{folder}/{id}.md");
             }
         }
 
-        return count;
+        var existing = await db.Locations.ToDictionaryAsync(l => l.Id, StringComparer.Ordinal);
+        foreach (var (locId, entry) in desired)
+        {
+            if (!existing.TryGetValue(locId, out var loc))
+            {
+                loc = new MachineLocation { Id = locId };
+                db.Locations.Add(loc);
+                existing[locId] = loc;
+            }
+
+            ApplyChanged(loc, m =>
+            {
+                m.Name = entry.Name;
+                m.Latitude = entry.Lat;
+                m.Longitude = entry.Lon;
+                m.Description = Truncate(entry.Where, 300);
+                m.SourceFile = entry.SourceFile;
+            }, now);
+        }
+
+        foreach (var row in existing.Values.Where(r => !desired.ContainsKey(r.Id)))
+        {
+            db.Locations.Remove(row);
+        }
+
+        return desired.Count;
+    }
+
+    /// <summary>
+    /// Strips the GPS pair, parentheticals and punctuation from a Where string to
+    /// leave the named place ("Bletchley Park (51.9981°N, 0.7411°W)" → "Bletchley Park").
+    /// Returns null when no place name remains.
+    /// </summary>
+    private static string? ExtractPlaceName(string where)
+    {
+        var cleaned = GpsPattern().Replace(where, " ");
+        cleaned = System.Text.RegularExpressions.Regex.Replace(cleaned, @"\([^)]*\)", " ");
+        cleaned = System.Text.RegularExpressions.Regex.Replace(cleaned, @"[,;:.\s]+", " ").Trim(' ', ',', ';', ':', '.', '-', '(', ')');
+        cleaned = Truncate(cleaned, 80).Trim();
+        return cleaned.Length == 0 ? null : cleaned;
+    }
+
+    private static string? Slugify(string value)
+    {
+        var slug = new string(value.ToLowerInvariant()
+            .Select(c => char.IsLetterOrDigit(c) ? c : '-')
+            .ToArray());
+        while (slug.Contains("--"))
+        {
+            slug = slug.Replace("--", "-");
+        }
+
+        slug = slug.Trim('-');
+        return slug.Length == 0 ? null : slug;
     }
 
     /// <summary>Applies mutations, bumping ContentVersion/UpdatedUtc only on real changes.</summary>
@@ -480,12 +784,13 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
     private static partial Regex LinkPattern();
 
     /// <summary>
-    /// Harvests (citation, url) entries from a "Sources"/"References" heading
-    /// section, one per list item.
+    /// Harvests citation entries from a "Sources"/"References" heading section,
+    /// one per list item (markdown lists carry no licence/note metadata — those
+    /// stay null until the authoring format gains them).
     /// </summary>
-    private static (string Citation, string? Url)[] HarvestReferences(string doc)
+    private static IReadOnlyList<SourceEntry> HarvestReferences(string doc)
     {
-        var results = new List<(string Citation, string? Url)>();
+        var results = new List<SourceEntry>();
         var inSources = false;
         foreach (var raw in doc.Split('\n'))
         {
@@ -524,10 +829,10 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
             }
 
             var urlMatch = UrlPattern().Match(entry);
-            results.Add((Truncate(entry, 500), urlMatch.Success ? urlMatch.Value : null));
+            results.Add(new SourceEntry(Truncate(entry, 500), urlMatch.Success ? urlMatch.Value : null, null, null));
         }
 
-        return results.ToArray();
+        return results;
     }
 
     [GeneratedRegex(@"https?://[^\s)\]>]+")]

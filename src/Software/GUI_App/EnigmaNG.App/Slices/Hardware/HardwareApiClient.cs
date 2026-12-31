@@ -120,9 +120,26 @@ public sealed class HardwareApiClient : IHardwareClient
         await _http.GetFromJsonAsync<IReadOnlyList<HardwareComponentInfo>>(U("/api/hardware/identify"), Json, cancellationToken)
         ?? Array.Empty<HardwareComponentInfo>();
 
-    public Task<ProgrammingStatus> GetProgrammingStatusAsync(CancellationToken cancellationToken = default) =>
-        _http.GetFromJsonAsync<ProgrammingStatus>(U("/api/programming/status"), Json, cancellationToken)
-            .ContinueWith(t => t.Result ?? new ProgrammingStatus(false, 0, null), cancellationToken);
+    public async Task<ProgrammingStatus> GetProgrammingStatusAsync(CancellationToken cancellationToken = default)
+    {
+        // Contract: a default status when the endpoint is unreachable or unsupported.
+        // The previous ContinueWith(t => t.Result ?? …) form rethrew on faulted tasks
+        // (the ?? fallback was dead code) and mis-passed cancellation — try/catch
+        // honours the contract (review finding, 2026-12-31).
+        try
+        {
+            return await _http.GetFromJsonAsync<ProgrammingStatus>(U("/api/programming/status"), Json, cancellationToken)
+                   ?? new ProgrammingStatus(false, 0, null);
+        }
+        catch (HttpRequestException)
+        {
+            return new ProgrammingStatus(false, 0, null);
+        }
+        catch (TaskCanceledException)
+        {
+            return new ProgrammingStatus(false, 0, null);
+        }
+    }
 
     public async Task<ProgrammingStatus> StartProgrammingAsync(string target, CancellationToken cancellationToken = default)
     {

@@ -15,12 +15,110 @@ partial class ContentApiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261231020434_InitialContentSchema";
+    public override string LastMigrationId => "20261231142221_ContentGraphRework";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder.HasAnnotation("ProductVersion", "11.0.1");
+
+        modelBuilder.Entity("ThePinkMile.Enigmatic.ContentApi.Entities.ContentLink", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("ContentVersion")
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("Kind")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("SourceFile")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("SourceId")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("SourceType")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("TargetId")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("TargetType")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("UpdatedUtc")
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ContentVersion");
+
+                b.HasIndex("SourceType", "SourceId");
+
+                b.HasIndex("TargetType", "TargetId");
+
+                b.HasIndex("SourceType", "SourceId", "TargetType", "TargetId", "Kind")
+                    .IsUnique();
+
+                b.ToTable("ContentLinks");
+            });
+
+        modelBuilder.Entity("ThePinkMile.Enigmatic.ContentApi.Entities.ContentReference", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Citation")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("ContentVersion")
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("EntityId")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("EntityType")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("License")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Note")
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("Ordinal")
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("SourceFile")
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("UpdatedUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Url")
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ContentVersion");
+
+                b.HasIndex("EntityType", "EntityId");
+
+                b.HasIndex("EntityType", "EntityId", "Ordinal")
+                    .IsUnique();
+
+                b.ToTable("ContentReferences");
+            });
 
         modelBuilder.Entity("ThePinkMile.Enigmatic.ContentApi.Entities.MachineConfiguration", b =>
             {
@@ -100,12 +198,21 @@ partial class ContentApiDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Id")
                     .HasColumnType("TEXT");
 
+                b.Property<string>("Achievements")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("BirthDate")
+                    .HasColumnType("TEXT");
+
                 b.Property<string>("BodyMarkdown")
                     .IsRequired()
                     .HasColumnType("TEXT");
 
                 b.Property<int>("ContentVersion")
                     .HasColumnType("INTEGER");
+
+                b.Property<string>("DeathDate")
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("ImageCaption")
                     .HasColumnType("TEXT");
@@ -224,7 +331,15 @@ partial class ContentApiDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("ImagePath")
                     .HasColumnType("TEXT");
 
+                b.Property<string>("RelatedIds")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
                 b.Property<string>("SectionsJson")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("SourceFile")
                     .IsRequired()
                     .HasColumnType("TEXT");
 
@@ -252,51 +367,6 @@ partial class ContentApiDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("ContentVersion");
 
                 b.ToTable("Topics");
-            });
-
-        modelBuilder.Entity("ThePinkMile.Enigmatic.ContentApi.Entities.TopicReference", b =>
-            {
-                b.Property<int>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
-
-                b.Property<string>("Citation")
-                    .IsRequired()
-                    .HasColumnType("TEXT");
-
-                b.Property<int>("Ordinal")
-                    .HasColumnType("INTEGER");
-
-                b.Property<string>("SourceFile")
-                    .HasColumnType("TEXT");
-
-                b.Property<string>("TopicId")
-                    .IsRequired()
-                    .HasColumnType("TEXT");
-
-                b.Property<string>("Url")
-                    .HasColumnType("TEXT");
-
-                b.HasKey("Id");
-
-                b.HasIndex("TopicId", "Ordinal")
-                    .IsUnique();
-
-                b.ToTable("TopicReferences");
-            });
-
-        modelBuilder.Entity("ThePinkMile.Enigmatic.ContentApi.Entities.TopicReference", b =>
-            {
-                b.HasOne("ThePinkMile.Enigmatic.ContentApi.Entities.Topic", null)
-                    .WithMany("References")
-                    .HasForeignKey("TopicId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-            });
-
-        modelBuilder.Entity("ThePinkMile.Enigmatic.ContentApi.Entities.Topic", b =>
-            {
-                b.Navigation("References");
             });
 #pragma warning restore 612, 618
     }

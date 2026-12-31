@@ -25,6 +25,10 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\EnigmaNG.HardwareApi\EnigmaNG.HardwareApi.csproj" />
+    <!-- Aliased: ContentApi and HardwareApi both define a global `Program` (top-level
+         statements); the alias keeps HardwareApiSimulationTests' WebApplicationFactory<Program>
+         unambiguous. ContentApi tests import it via `extern alias contentapi`. -->
+    <ProjectReference Include="..\..\EnigmaNG.ContentApi\EnigmaNG.ContentApi.csproj" Aliases="contentapi" />
     <ProjectReference Include="..\..\EnigmaNG.Models\EnigmaNG.Models.csproj" />
   </ItemGroup>
 

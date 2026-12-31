@@ -10,21 +10,29 @@ using ThePinkMile.Enigmatic.ContentApi.Seeding;
 // independently of app releases. See TASK_LOG\ADR_CONTENT_API.md.
 //
 // Device/runtime data stays in EnigmaNG.HardwareApi; this service never owns
-// hardware concerns. The app consumes it via IContentClient with an
-// embedded-seed fallback (later wave) — the museum kiosk works fully offline.
+// hardware concerns. The app consumes it via IContentClient with NO fallback
+// (owner decision 2026-12-31): when this service is unavailable the app shows a
+// degraded system state and disables the Educational section.
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.WebHost.UseUrls(builder.Configuration["EnigmaNg:Url"] ?? "http://127.0.0.1:5218");
 
+// Content database location (owner decision 2026-12-31): the DB file lives in the
+// ContentApi APPLICATION directory, deployed alongside the service — multi-user
+// machines make per-user profile storage wrong. The CI/CD content pipeline builds
+// the .db from the markdown corpus and ships it to this location ("drop in a new
+// .db" deployment, ADR §4); EnigmaNg:ContentDb / --content-db overrides keep
+// tests and side-by-side installs hermetic.
 var configuredDb = builder.Configuration["EnigmaNg:ContentDb"];
 var dbPath = !string.IsNullOrWhiteSpace(configuredDb)
     ? configuredDb
-    : Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "EnigmaNG",
-        "content.db");
-Directory.CreateDirectory(Path.GetDirectoryName(dbPath)!);
+    : Path.Combine(AppContext.BaseDirectory, "content.db");
+var dbDirectory = Path.GetDirectoryName(Path.GetFullPath(dbPath));
+if (!string.IsNullOrEmpty(dbDirectory))
+{
+    Directory.CreateDirectory(dbDirectory);
+}
 
 builder.Services.AddSqlite<ContentApiDbContext>($"Data Source={dbPath}");
 builder.Services.AddSingleton<DataDirectorySeedLoader>();
@@ -77,10 +85,14 @@ app.MapGet("/health", async (ContentApiDbContext db) => Results.Ok(new
     timelineEvents = await db.TimelineEvents.CountAsync(),
     configurations = await db.Configurations.CountAsync(),
     topics = await db.Topics.CountAsync(),
-    topicReferences = await db.TopicReferences.CountAsync(),
+    contentReferences = await db.ContentReferences.CountAsync(),
+    contentLinks = await db.ContentLinks.CountAsync(),
 }));
 
 app.MapContentEndpoints();
 
 app.Run();
 return 0;
+
+// Exposed for integration tests (WebApplicationFactory), mirroring EnigmaNG.HardwareApi.
+public partial class Program { }

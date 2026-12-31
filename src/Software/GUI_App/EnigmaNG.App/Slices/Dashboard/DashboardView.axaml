@@ -46,6 +46,21 @@
                 </Grid>
             </Border>
 
+            <!-- Content service status (owner decision 2026-12-31: no fallback chain).
+                 Shown only in the degraded state — the Content REST API is unreachable,
+                 Educational content is offline and the Educational nav section is
+                 disabled (ADR_CONTENT_API.md §7). Amber when degraded. -->
+            <Border Classes="panel" Padding="16,10" IsVisible="{Binding IsContentApiDegraded}">
+                <Grid ColumnDefinitions="Auto,*">
+                    <TextBlock Grid.Column="0" Text="CONTENT SERVICE" FontSize="11"
+                               FontWeight="Bold" Foreground="{StaticResource NavText}" VerticalAlignment="Center"
+                               Margin="0,0,16,0" />
+                    <TextBlock Grid.Column="1" Text="{Binding ContentApiStatusText}" FontSize="12"
+                               FontWeight="Bold" VerticalAlignment="Center"
+                               Foreground="{Binding IsContentApiDegraded, Converter={x:Static dashboard:ThermalWarmBrushConverter.Instance}}" />
+                </Grid>
+            </Border>
+
             <!-- Hardware health / faults (GET /api/hardware/health): status chip
                  (● HEALTHY / ⚠ DEGRADED — N fault(s)) + compact fault list
                  (component · severity · message). Hardware mode polls with the normal

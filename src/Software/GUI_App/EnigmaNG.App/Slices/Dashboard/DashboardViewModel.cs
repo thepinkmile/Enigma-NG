@@ -110,12 +110,49 @@ public sealed partial class DashboardViewModel : ObservableObject
     public ObservableCollection<string> ActivityLeft { get; } = new();
     public ObservableCollection<string> ActivityRight { get; } = new();
 
-    public DashboardViewModel(IHardwareClient hardware, HardwareConnectionSettings? connection = null)
+    public DashboardViewModel(
+        IHardwareClient hardware,
+        HardwareConnectionSettings? connection = null,
+        global::ThePinkMile.Enigmatic.Content.IContentClient? content = null)
     {
         _hardware = hardware;
         _connection = connection;
         ActivityEntries.CollectionChanged += (_, _) => RebuildActivityColumns();
         RebuildActivityColumns();
+
+        // Content-API degraded state (owner decision 2026-12-31 — no fallback chain):
+        // when the Content REST API is unavailable the dashboard reports it and the
+        // shell disables the Educational section.
+        if (content is not null)
+        {
+            content.AvailabilityChanged += available =>
+            {
+                void Apply() => SetContentApiState(available);
+                if (Avalonia.Threading.Dispatcher.UIThread.CheckAccess())
+                {
+                    Apply();
+                }
+                else
+                {
+                    Avalonia.Threading.Dispatcher.UIThread.Post(Apply);
+                }
+            };
+        }
+    }
+
+    /// <summary>True while the Content API is unreachable — the dashboard's degraded
+    /// system state for the content service (the Educational section is disabled
+    /// with it; ADR_CONTENT_API.md §7).</summary>
+    [ObservableProperty] private bool _isContentApiDegraded;
+
+    [ObservableProperty] private string _contentApiStatusText = "Content API: connected";
+
+    private void SetContentApiState(bool available)
+    {
+        IsContentApiDegraded = !available;
+        ContentApiStatusText = available
+            ? "Content API: connected"
+            : "Content API unavailable — Educational content is offline";
     }
 
     private void RebuildActivityColumns()
