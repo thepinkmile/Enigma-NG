@@ -20,8 +20,11 @@
          constructor is intentional.
          AVA2002: the analyzer flags Bitmap("avares://...") initialisation, but the runtime
          resolves avares through AssetLoader (proven by EmbeddedImageTests); the warning is
-         a false positive for embedded resources. -->
-    <NoWarn>$(NoWarn);AVLN3001;AVA2002</NoWarn>
+         a false positive for embedded resources.
+         AVLN5001: LiveModelView.axaml uses TextBox.Watermark (obsolete in Avalonia 12 in
+         favour of PlaceholderText); the fix belongs to the Slices/LiveModel owner, so the
+         warning is suppressed solution-wide until then rather than touching owned files. -->
+    <NoWarn>$(NoWarn);AVLN3001;AVA2002;AVLN5001</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| **Status** | **Implemented** (migration executed 2026-12-24, commit `750c908`) |
+| **Status** | **Implemented** (core/head migration 2026-12-24, commit `750c908`; per-platform heads 2026-12-31) |
 | **Project** | Enigma-NG desktop app (`src\Software\GUI_App`) |
 | **Author** | Taylor (Firmware Engineer), Enigma-NG Squad |
-| **Version** | 1.1 |
-| **Last Updated** | 2026-12-24 |
+| **Version** | 1.2 |
+| **Last Updated** | 2026-12-31 |
 | **Modelled on** | `src\Software\APP-CodeBreakers` (core/head split with TinyFFR + Velopack) |
 
 Goal: specific Linux and macOS desktop builds (x64 + arm64, plus Windows x64/arm64)
@@ -39,6 +39,44 @@ Executed as planned with these deviations/additions:
   all 13 OBJ meshes flow into every RID's publish output via the core's `None` items.
 - Velopack `vpk` repack flags were already documented in `docs\USAGE.md` §9 (portable
   `vpk` CLI); the `.config\dotnet-tools.json` proposal remains optional.
+
+## Per-platform heads (2026-12-31, owner follow-up — IMPLEMENTED)
+
+The owner asked for **separate head projects per platform**, mirroring the APP-CodeBreakers
+example (which itself splits per-platform heads: `CodeBreakers.Desktop`, `.Android`, `.iOS`).
+The single six-RID head was replaced by three thin heads, one per OS:
+
+| Head project | Platform | RIDs (profiles) | Platform extras |
+| --- | --- | --- | --- |
+| `EnigmaNG.Desktop` | **Windows** | `win-x64`, `win-arm64` | `app.manifest`, `enigmatic.ico`, `WinExe`, **Velopack auto-update** |
+| `EnigmaNG.Linux` | Linux (X11 via `Avalonia.Desktop`) | `linux-x64`, `linux-arm64` (CM5) | no Velopack yet |
+| `EnigmaNG.Mac` | macOS (`Avalonia.Native` via `Avalonia.Desktop`) | `osx-x64`, `osx-arm64` | no Velopack yet; unsigned until a macOS host signs/notarizes (§2.3) |
+
+Mechanics (all CodeBreakers patterns preserved):
+
+- Every head: `OutputType=Exe` (`WinExe` for the Windows head), `AssemblyName=Enigmatic`,
+  `RootNamespace ThePinkMile.Enigmatic`, `Avalonia.Desktop` + `Egodystonic.TinyFFR.Avalonia`
+  **without** `ExcludeAssets` (the native rider), and a single ProjectReference to
+  `EnigmaNG.App`. Each carries only its own platform's publish profiles
+  (`Properties\PublishProfiles\*.pubxml`, self-contained, moved with `git mv`).
+- `EnigmaNG.Desktop` narrowed `RuntimeIdentifiers` to `win-x64;win-arm64` so a profile-less
+  publish can never emit a non-Windows build from the Windows head.
+- `HardwareApiLauncher.cs` moved from the Windows head into `EnigmaNG.App` — it is
+  platform-agnostic shared head plumbing used identically by all three heads; each head keeps
+  its own thin `Program.cs` (help text + launcher + `BuildAvaloniaApp`), with Velopack only in
+  the Windows head.
+- Native coverage is unchanged (§2.2): natives ship for win-x64 / linux-x64 / osx-arm64 only;
+  win-arm64, linux-arm64 and osx-x64 publish cleanly and the LiveModel slice falls back to
+  the 2D view at runtime (§6).
+- `Enigmatic.slnx` lists all three heads; `.gitignore` negations extended to the new
+  `Properties\PublishProfiles` directories.
+
+**Verification (2026-12-31, Windows host):** solution build 0 warnings / 0 errors; Models 70,
+Integration 22, UI 187 tests green; self-contained publish smokes via the new per-head profiles
+— `linux-x64` (ELF apphost + `libTinyFFR.Native.so`), `osx-arm64` (Mach-O apphost +
+`libTinyFFR.Native.dylib` + `libAvaloniaNative.dylib`) and `win-x64` (`TinyFFR.Native.dll`)
+all verified; Linux/macOS binaries cannot be executed on Windows, so only output structure was
+checked.
 
 ---
 
