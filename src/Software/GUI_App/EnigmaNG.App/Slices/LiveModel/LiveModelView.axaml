@@ -31,7 +31,14 @@
         </Style>
     </UserControl.Styles>
 
-    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto,Auto" Margin="20,16">
+    <!-- Scrollable fallback (UX audit N-2): at the 960x600 window minimum the slice's
+         chrome is taller than the viewport, so the whole layout scrolls instead of
+         clipping the on-screen keyboard. The code-behind tracks the host height into
+         LayoutRoot.MinHeight, so at normal window sizes the 3D canvas row still absorbs
+         all spare space and no scrollbar appears. -->
+    <ScrollViewer x:Name="PageScroller" HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
+      <Grid x:Name="LayoutRoot" RowDefinitions="Auto,Auto,*,Auto,Auto,Auto" Margin="20,16">
 
         <!-- ============ Toolbar ============ -->
         <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
@@ -64,7 +71,7 @@
                 <Grid RowDefinitions="Auto,*,Auto">
                     <TextBlock Grid.Row="0" Text="ENIGMA — 3D" FontSize="12" FontWeight="Bold"
                                Foreground="#80CBC4" Margin="0,0,0,6" />
-                    <Panel Grid.Row="1" MinHeight="240">
+                    <Panel x:Name="SceneHost" Grid.Row="1" MinHeight="240">
                         <tiny:TinyFfrSceneView x:Name="SceneView" Focusable="True" />
                         <!-- Graceful fallback for platforms without TinyFFR native libraries
                              (natives ship for win-x64 / linux-x64 / osx-arm64 only). -->
@@ -124,7 +131,7 @@
         <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto" Margin="0,12,0,0">
             <TextBlock Text="INPUT" FontSize="10" FontWeight="Bold" Foreground="#80CBC4"
                        VerticalAlignment="Center" Margin="0,0,10,0" />
-            <TextBox x:Name="InputBox" Grid.Column="1" Watermark="Type A–Z letters, then press Enter or SEND"
+            <TextBox x:Name="InputBox" Grid.Column="1" PlaceholderText="Type A–Z letters, then press Enter or SEND"
                      FontSize="13" KeyDown="OnInputKeyDown" />
             <Button Grid.Column="2" Content="SEND ➤" Click="OnSend" Margin="8,0,0,0" Padding="16,8"
                     ToolTip.Tip="Encode the input and run the signal trace once" />
@@ -133,12 +140,18 @@
         <!-- ============ Plaintext / ciphertext logs ============ -->
         <StackPanel Grid.Row="4" Margin="0,12,0,0" Spacing="4">
             <TextBlock Text="⌨  PLAINTEXT — Key presses" FontSize="10" FontWeight="Bold" Foreground="#80CBC4" />
+            <!-- Logs are height-capped scroll regions (UX audit N-2): a long message
+                 scrolls inside its own box instead of pushing the keyboard off-screen. -->
             <Border Background="#001A12" BorderBrush="#004D40" BorderThickness="1" CornerRadius="4" Padding="10,6" MinHeight="30">
-                <TextBlock Text="{Binding PlaintextLog}" FontSize="14" Foreground="#FFB300" FontFamily="Consolas, monospace" />
+                <ScrollViewer MaxHeight="40" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <TextBlock Text="{Binding PlaintextLog}" FontSize="14" Foreground="#FFB300" FontFamily="Consolas, monospace" />
+                </ScrollViewer>
             </Border>
             <TextBlock Text="💡  CIPHERTEXT — Lampboard output" FontSize="10" FontWeight="Bold" Foreground="#80CBC4" Margin="0,6,0,0" />
             <Border Background="#001A12" BorderBrush="#004D40" BorderThickness="1" CornerRadius="4" Padding="10,6" MinHeight="30">
-                <TextBlock Text="{Binding CiphertextLog}" FontSize="14" Foreground="#90CAF9" FontFamily="Consolas, monospace" />
+                <ScrollViewer MaxHeight="40" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <TextBlock Text="{Binding CiphertextLog}" FontSize="14" Foreground="#90CAF9" FontFamily="Consolas, monospace" />
+                </ScrollViewer>
             </Border>
         </StackPanel>
 
@@ -160,5 +173,6 @@
             <Button Grid.Column="1" Content="CLEAR" Click="OnClear" VerticalAlignment="Top"
                     Margin="10,0,0,0" Padding="16,10" />
         </Grid>
-    </Grid>
+      </Grid>
+    </ScrollViewer>
 </UserControl>
