@@ -207,7 +207,7 @@ publish/
 *.pubxml
 # Exception: the Enigmatic per-platform head publish profiles (Windows in
 # EnigmaNG.Desktop, Linux in EnigmaNG.Linux, macOS in EnigmaNG.Mac; x64/arm64 each)
-# are committed source — the per-OS build model (docs/PER_OS_BUILD_PLAN.md) selects
+# are committed source — the per-OS build model (TASK_LOG/PER_OS_BUILD_PLAN.md) selects
 # them via /p:PublishProfile on every target machine (review round 5 BLOCKER, same
 # pattern as the OBJ-mesh negation above).
 !src/Software/GUI_App/EnigmaNG.Desktop/Properties/PublishProfiles/*.pubxml

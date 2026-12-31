@@ -257,7 +257,7 @@
 - **Why:** owner directive — portable tools in TEMP, no installs; heavy binaries must not
   bloat the repo. Owner decides later whether to install/promote them.
 - **Status:** implemented — regeneration commands documented in `docs\USAGE.md` §9 and
-  `docs\MUTATION_TESTING.md`.
+  `TASK_LOG\MUTATION_TESTING.md`.
 
 ## A-016 — History slice is educational (ungated from hardware)
 

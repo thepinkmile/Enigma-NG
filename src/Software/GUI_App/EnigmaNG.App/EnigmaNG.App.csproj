@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- Platform-agnostic Enigmatic core (docs\PER_OS_BUILD_PLAN.md): App shell, views,
+    <!-- Platform-agnostic Enigmatic core (TASK_LOG\PER_OS_BUILD_PLAN.md): App shell, views,
          view-models, controls and the TinyFFR visualization — everything except the desktop
          entry point. The thin head project (GUI_App\EnigmaNG.Desktop.csproj) supplies
          Avalonia.Desktop + Velopack and re-references TinyFFR WITHOUT ExcludeAssets so the

@@ -10,7 +10,7 @@ namespace ThePinkMile.Enigmatic.ContentApi.Seeding;
 /// Stub-quality seed importer: parses the src\Data\ per-entity Markdown corpus
 /// (profiles/, timeline/, configurations/, topics/) into content entities.
 /// Tolerant of unknown fields; reports skipped files rather than failing the
-/// import (docs\ADR_CONTENT_API.md §5). Later waves raise fidelity.
+/// import (TASK_LOG\ADR_CONTENT_API.md §5). Later waves raise fidelity.
 /// </summary>
 public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoader> logger)
 {

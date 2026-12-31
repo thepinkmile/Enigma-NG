@@ -37,7 +37,7 @@ dotnet build .\src\Software\GUI_App\Enigmatic.slnx
 # Run the Windows desktop app
 dotnet run --project .\src\Software\GUI_App\EnigmaNG.Desktop\EnigmaNG.Desktop.csproj
 
-# Publish per platform — one head project per OS (docs\PER_OS_BUILD_PLAN.md §7):
+# Publish per platform — one head project per OS (TASK_LOG\PER_OS_BUILD_PLAN.md §7):
 #   Windows : EnigmaNG.Desktop  (profiles win-x64, win-arm64)
 #   Linux   : EnigmaNG.Linux    (profiles linux-x64, linux-arm64)
 #   macOS   : EnigmaNG.Mac      (profiles osx-x64, osx-arm64)
@@ -47,7 +47,7 @@ dotnet publish .\src\Software\GUI_App\EnigmaNG.Linux\EnigmaNG.Linux.csproj /p:Pu
 dotnet publish .\src\Software\GUI_App\EnigmaNG.Mac\EnigmaNG.Mac.csproj /p:PublishProfile=Properties\PublishProfiles\osx-arm64.pubxml
 ```
 
-The solution is split per-OS (`docs\PER_OS_BUILD_PLAN.md`): **`EnigmaNG.App`** is the
+The solution is split per-OS (`TASK_LOG\PER_OS_BUILD_PLAN.md`): **`EnigmaNG.App`** is the
 platform-agnostic core (App shell, slices, controls, visualization, embedded content, shared
 head plumbing like `HardwareApiLauncher`), and each platform has a thin head that carries the
 TinyFFR native libraries into its RIDs' publish output: **`EnigmaNG.Desktop`** (Windows —
@@ -299,6 +299,6 @@ PrintWindow harness (no extra tooling needed):
   This produces `Enigmatic-win-Setup.exe` (installer), `Enigmatic-win-Portable.zip` and
   `Enigmatic-<version>-full.nupkg` (unsigned — add a signing cert for distribution).
   The current 1.0.0 win-x64 release is in `%TEMP%\enigmatic-releases`.
-- **Stryker mutation testing** — baseline recorded in `docs\MUTATION_TESTING.md`:
+- **Stryker mutation testing** — baseline recorded in `TASK_LOG\MUTATION_TESTING.md`:
   config + VSTest-compatible Models runner are in place, but the 5.2.0 run reports an
   implausible 0% (all mutants "survive") pending a net11.0/xunit.v3 harness fix.

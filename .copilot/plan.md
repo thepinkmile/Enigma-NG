@@ -1197,7 +1197,7 @@ owner-sourced module status LED. Leave the following broader workstreams queued:
 Follow `.copilot\SESSION_START.md` as usual — the standard startup process (directives + squad
 initialisation + global todo seed) is unchanged. For the Enigmatic app work thread, session state
 is app-local: **`src\Software\GUI_App\TASK_LOG\TODO.md`** (work queue) +
-**`src\Software\GUI_App\docs\OWNER_FEEDBACK_2026-12-31.md`** (full feedback detail). Additionally
+**`src\Software\GUI_App\TASK_LOG\OWNER_FEEDBACK_2026-12-31.md`** (full feedback detail). Additionally
 (additive, not a replacement): recreate the nightly 06:00 UTC check-in schedule — cron `0 6 * * *`;
 exact prompt text is in `.copilot\handoff.md` (schedules are session-scoped and do not survive
 reboots).

@@ -16,7 +16,7 @@ Please load session state from the repo-local `.copilot` directory by reading
 
 - From the repo root, lint Markdown with `.\node_modules\.bin\markdownlint.cmd "design/**/*.md"`. To lint a single file, run `.\node_modules\.bin\markdownlint.cmd .\README.md`.
 - Build the solution with `dotnet build .\src\Software\GUI_App\Enigmatic.slnx`.
-  The app is split per-OS (see `src\Software\GUI_App\docs\PER_OS_BUILD_PLAN.md`):
+  The app is split per-OS (see `src\Software\GUI_App\TASK_LOG\PER_OS_BUILD_PLAN.md`):
   `EnigmaNG.App` is the platform-agnostic core class library and
   `EnigmaNG.Desktop\EnigmaNG.Desktop.csproj` is the thin desktop head (the only executable).
 - Run the desktop app with `dotnet run --project .\src\Software\GUI_App\EnigmaNG.Desktop\EnigmaNG.Desktop.csproj`.

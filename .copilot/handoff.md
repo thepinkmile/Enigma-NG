@@ -11,7 +11,7 @@ keep near the design docs but is **not** itself a source of design truth.
 the standard startup process (directives + squad initialisation + global todo seed) is unchanged
 and must not be skipped or replaced. For THIS work thread, session state is app-local:
 **`src\Software\GUI_App\TASK_LOG\TODO.md`** (work queue) with full detail in
-**`src\Software\GUI_App\docs\OWNER_FEEDBACK_2026-12-31.md`** (feedback round 2, organised A–E
+**`src\Software\GUI_App\TASK_LOG\OWNER_FEEDBACK_2026-12-31.md`** (feedback round 2, organised A–E
 with dispatch grouping). Headlines: **A8 critical** (owner sees Bletchley Park in the sea near
 Australia — re-verify map geography end-to-end), **B3 major UX** (visible scrollbars in every
 scrollable region — asked five times), **A1** (Signal Trace regression), **D4/D5 approved**

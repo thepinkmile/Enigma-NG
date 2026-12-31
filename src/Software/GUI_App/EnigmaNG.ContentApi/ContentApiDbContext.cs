@@ -6,7 +6,7 @@ namespace ThePinkMile.Enigmatic.ContentApi;
 /// <summary>
 /// EF CoreDbContext for the content store (SQLite). Schema-only migrations;
 /// content changes travel through the seed importer, never migrations
-/// (see docs\ADR_CONTENT_API.md §4).
+/// (see TASK_LOG\ADR_CONTENT_API.md §4).
 /// </summary>
 public sealed class ContentApiDbContext(DbContextOptions<ContentApiDbContext> options)
     : DbContext(options)

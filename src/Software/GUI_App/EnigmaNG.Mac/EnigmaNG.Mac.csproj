@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- Thin macOS head (docs\PER_OS_BUILD_PLAN.md): entry point + the Avalonia desktop
+    <!-- Thin macOS head (TASK_LOG\PER_OS_BUILD_PLAN.md): entry point + the Avalonia desktop
          backend (Avalonia.Native on osx RIDs) + the TinyFFR native rider for the macOS
          RIDs. All platform-agnostic UI lives in EnigmaNG.App. The Windows head
          (EnigmaNG.Desktop) keeps app.manifest, the icon and Velopack auto-update; the

@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- Thin WINDOWS head (docs\PER_OS_BUILD_PLAN.md): the entry point, the platform backend
+    <!-- Thin WINDOWS head (TASK_LOG\PER_OS_BUILD_PLAN.md): the entry point, the platform backend
          (Avalonia.Desktop), Velopack auto-update, the Windows app manifest/icon and the
          Windows per-RID publish profiles. All platform-agnostic UI lives in EnigmaNG.App;
          Linux/macOS ships are built from the sibling EnigmaNG.Linux / EnigmaNG.Mac heads. -->

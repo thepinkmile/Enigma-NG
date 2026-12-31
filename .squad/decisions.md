@@ -285,7 +285,7 @@ Decisions:
 
 #### Context
 
-Wireframe-fidelity audit gap #1 verification (`docs/WIREFRAME_FIDELITY_AUDIT.md` → Correction section, commit `7a6f0a1`).
+Wireframe-fidelity audit gap #1 verification (`TASK_LOG/WIREFRAME_FIDELITY_AUDIT.md` → Correction section, commit `7a6f0a1`).
 
 #### Decision
 
@@ -341,7 +341,7 @@ Concretely, the following are aligned on III-fast and must stay aligned:
 
 #### Context
 
-`src\Software\GUI_App\docs\WIREFRAME_FIDELITY_AUDIT.md` gap #4 flagged a structural
+`src\Software\GUI_App\TASK_LOG\WIREFRAME_FIDELITY_AUDIT.md` gap #4 flagged a structural
 nav deviation: the app nested History and Live Model under **Educational**, while the
 wireframes group them under **HARDWARE**.
 

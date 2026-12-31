@@ -3,7 +3,7 @@ using Avalonia;
 namespace ThePinkMile.Enigmatic;
 
 /// <summary>
-/// Thin Linux head entry point (docs\PER_OS_BUILD_PLAN.md). Mirrors the Windows head
+/// Thin Linux head entry point (TASK_LOG\PER_OS_BUILD_PLAN.md). Mirrors the Windows head
 /// (EnigmaNG.Desktop\Program.cs) minus Velopack auto-update, which stays Windows-only
 /// for now. Shared head plumbing (help text, hardware-API launcher, App builder) lives
 /// in the EnigmaNG.App core so the three heads stay thin.

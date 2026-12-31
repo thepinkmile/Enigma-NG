@@ -2,7 +2,7 @@
 
 App-local tracking for the Enigmatic desktop app work thread (kept here per owner directive —
 this is NOT the global hardware backlog in `.copilot/todos/`). Full feedback detail with context
-and dispatch grouping: `src\Software\GUI_App\docs\OWNER_FEEDBACK_2026-12-31.md`.
+and dispatch grouping: `src\Software\GUI_App\TASK_LOG\OWNER_FEEDBACK_2026-12-31.md`.
 
 Last updated: 2026-12-31 07:40 UTC (handoff at `d2749dd`; app state green at `bf520c8`, 293/293).
 

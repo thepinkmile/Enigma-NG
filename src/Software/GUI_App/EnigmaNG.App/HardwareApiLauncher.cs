@@ -4,7 +4,7 @@ using System.Net.Sockets;
 namespace ThePinkMile.Enigmatic;
 
 /// <summary>
-/// Shared head plumbing (docs\PER_OS_BUILD_PLAN.md): lives in the EnigmaNG.App core so
+/// Shared head plumbing (TASK_LOG\PER_OS_BUILD_PLAN.md): lives in the EnigmaNG.App core so
 /// every platform head (EnigmaNG.Desktop / .Linux / .Mac) launches the stand-in API the
 /// same way. Platform-agnostic — pure <see cref="Process"/> plumbing, no platform APIs.
 /// Starts the stand-in hardware REST API (EnigmaNG.HardwareApi) as a headless background

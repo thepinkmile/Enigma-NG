@@ -7,7 +7,7 @@ using ThePinkMile.Enigmatic.ContentApi.Seeding;
 // Hosts the app's CONTENT entities (profiles, locations, timeline events,
 // machine configurations, topics) behind a versioned read-only REST surface on
 // a SQLite + EF Core store, so educational content can be versioned
-// independently of app releases. See docs\ADR_CONTENT_API.md.
+// independently of app releases. See TASK_LOG\ADR_CONTENT_API.md.
 //
 // Device/runtime data stays in EnigmaNG.HardwareApi; this service never owns
 // hardware concerns. The app consumes it via IContentClient with an

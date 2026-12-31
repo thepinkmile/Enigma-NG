@@ -24,7 +24,7 @@ and the **"Digital Museum" theme** (Enigma Green #004D40, Slate Grey, Amber #FFB
 > configuration strip, timeline right-side detail pane, map theatre chips, collapsed-rail
 > flyouts, hardware fault/health surfaces, and the rotor fast/slow convention annotation for
 > wireframe 03). They are catalogued — each with its implementing commit — in the
-> **Wireframe Amendments** section of `src\Software\GUI_App\docs\WIREFRAME_FIDELITY_AUDIT.md`,
+> **Wireframe Amendments** section of `src\Software\GUI_App\TASK_LOG\WIREFRAME_FIDELITY_AUDIT.md`,
 > which is authoritative for those elements; the PNG renders are superseded there.
 
 ## Component Conventions
