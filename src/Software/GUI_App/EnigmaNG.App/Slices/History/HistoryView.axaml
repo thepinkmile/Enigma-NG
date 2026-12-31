@@ -50,12 +50,22 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <!-- References -->
+            <!-- References — data-driven (src\Data\history\references.json), tappable URLs,
+                 no repo-internal paths (owner citation policy, audit N-4/W-1) -->
             <TextBlock Classes="sectionTitle" Text="REFERENCES &amp; FURTHER READING" />
             <ItemsControl ItemsSource="{Binding References}">
                 <ItemsControl.ItemTemplate>
-                    <DataTemplate DataType="{x:Type x:String}">
-                        <TextBlock Text="{Binding .}" FontSize="11" Foreground="{StaticResource LinkText}" Margin="0,2" TextWrapping="Wrap" />
+                    <DataTemplate DataType="{x:Type vm:HistoryReference}">
+                        <StackPanel Margin="0,0,0,4">
+                            <TextBlock Text="{Binding Citation}" FontSize="11" Foreground="{StaticResource LinkText}" TextWrapping="Wrap" />
+                            <HyperlinkButton Content="{Binding Url}" NavigateUri="{Binding Url}"
+                                             IsVisible="{Binding HasUrl}" FontSize="11" Padding="0"
+                                             Margin="12,1,0,0" HorizontalAlignment="Left"
+                                             Foreground="{StaticResource LinkText}" />
+                            <TextBlock Text="{Binding LicenseNote}" IsVisible="{Binding HasLicenseNote}"
+                                       FontSize="10" FontStyle="Italic" Foreground="{StaticResource MutedText}"
+                                       Margin="12,1,0,0" TextWrapping="Wrap" />
+                        </StackPanel>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>

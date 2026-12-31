@@ -114,13 +114,23 @@
             </ItemsControl.ItemTemplate>
           </ItemsControl>
 
-          <!-- Sources & licence -->
+          <!-- Sources & licence — structured references (owner citation policy, audit N-4/W-1):
+               numbered citation, tappable URL (default browser), licence/note line. -->
           <TextBlock Classes="sectionTitle" Text="SOURCES &amp; LICENCE" />
-          <ItemsControl ItemsSource="{Binding Selected.Sources}">
+          <ItemsControl ItemsSource="{Binding Selected.References}">
             <ItemsControl.ItemTemplate>
-              <DataTemplate DataType="{x:Type x:String}">
-                <TextBlock Text="{Binding .}" FontSize="11" Foreground="{StaticResource NavText}"
-                           Margin="0,2" TextWrapping="Wrap" />
+              <DataTemplate DataType="{x:Type content:TopicReference}">
+                <StackPanel Margin="0,0,0,6">
+                  <TextBlock Text="{Binding NumberedLabel}" FontSize="11"
+                             Foreground="{StaticResource LinkText}" TextWrapping="Wrap" />
+                  <HyperlinkButton Content="{Binding Url}" NavigateUri="{Binding Url}"
+                                   IsVisible="{Binding HasUrl}" FontSize="11" Padding="0"
+                                   Margin="14,1,0,0" HorizontalAlignment="Left"
+                                   Foreground="{StaticResource LinkText}" />
+                  <TextBlock Text="{Binding LicenseNote}" IsVisible="{Binding HasLicenseNote}"
+                             FontSize="10" FontStyle="Italic" Foreground="{StaticResource MutedText}"
+                             Margin="14,1,0,0" TextWrapping="Wrap" />
+                </StackPanel>
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
