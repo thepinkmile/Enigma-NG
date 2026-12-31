@@ -1194,14 +1194,19 @@ owner-sourced module status LED. Leave the following broader workstreams queued:
 
 ## Next Session Start Point
 
-Follow `.copilot\SESSION_START.md`, then resume from checkpoint **229** and the current handoff.
+Follow `.copilot\SESSION_START.md`, then resume from checkpoint **230** and the current handoff.
+**NEXT SESSION'S WORK QUEUE: `src\Software\GUI_App\docs\OWNER_FEEDBACK_2026-12-31.md`** — owner
+feedback round 2 (regressions A1–A12, styling B1–B3, UX C1–C5, features D1–D5, answers E1–E4).
+Headlines: map geography bug (Bletchley seen in sea near Australia — A8, critical), visible
+scrollbars everywhere (B3, asked five times), Signal Trace regression (A1), ContentApi app-side
+wiring approved (D4) + DEC creation (D5), stray host-process investigation (E4), configuration
+workbench vision ADR-first (D3).
 Active workstream: **Enigmatic app** on `feature/ai-app-gen` (local commits only, never push),
 dispatched via named Squad-roster members. Cadence: **daily 06:00 UTC check-ins** — working app,
 all suites green, everything committed by check-in, then PAUSE for owner feedback until the
 extension window ends (~2027-01-05). Owner-mandated working model: **per-agent worktrees +
 `squad/{agent}-{task}` branches**, agent-owned rebase/conflict resolution, coordinator merges
-`--no-ff`. Open candidates pending owner feedback: citations pipeline rendering (N-4/W-1),
-N-8/N-9 consistency, ContentApi app-side wiring, DEC-111 file.
+`--no-ff`.
 
 ### Earlier archive and PoC notes (historical)
 

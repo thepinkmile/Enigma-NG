@@ -7,6 +7,22 @@ keep near the design docs but is **not** itself a source of design truth.
 
 ## ⏭️ Next Session — Start Here
 
+**2026-12-31 - checkpoint 230 (reboot handoff).** Follow `.copilot\SESSION_START.md`, then read
+**`src\Software\GUI_App\docs\OWNER_FEEDBACK_2026-12-31.md` FIRST** — the owner's feedback round 2
+is the complete work queue (organised A–E with suggested dispatch grouping). Headlines: **A8
+critical** (owner sees Bletchley Park in the sea near Australia — re-verify map geography
+end-to-end), **B3 major UX** (visible scrollbars in every scrollable region — asked five times),
+**A1** (Signal Trace regression), **D4/D5 approved** (ContentApi app-side wiring for everything +
+create the DEC including the citations-for-all-content decision), **E4** (stray `.NET Host`
+processes locking HardwareApi DLLs — investigate root cause), **D3** (configuration workbench
+vision — ADR first, owner reviews before build). State at handoff: green at `bf520c8` (293/293
+tests, 0 warnings, launch smoke OK), everything committed, no agents running. Cadence: daily
+**06:00 UTC** check-ins; extension to ~2027-01-05. Working model: per-agent worktrees on
+`squad/{agent}-{task}` branches, agent-owned rebases, coordinator merges `--no-ff`. **Git rules:**
+explicit pathspecs (`git commit -- <paths>`), never `-A`; local commits only, never push.
+
+### Prior handoff (2026-12-31 - checkpoint 229)
+
 **2026-12-31 - checkpoint 229.** Follow `.copilot\SESSION_START.md`, then read the current section
 of `.copilot\plan.md` and `.copilot\checkpoints\229-owner-feedback-round-and-worktree-waves.md`.
 The owner's 2026-12-30 feedback round is COMPLETE and merged (timeline UX, shell nav + background

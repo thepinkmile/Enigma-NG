@@ -234,3 +234,4 @@ Checkpoints are listed in chronological order. Checkpoint 1 is the oldest, highe
 | 227 | Squad-routed rebuild arc: TinyFFR port, map/theatre, fidelity rounds, Topics in-app, per-OS build split | 227-squad-routed-rebuild-arc.md |
 | 228 | Post-hibernation recovery: globe + fault-surface completion, production sweep, DI crash fix | 228-post-hibernation-recovery-and-production-sweep.md |
 | 229 | Owner feedback round + first worktree-mode overnight waves | 229-owner-feedback-round-and-worktree-waves.md |
+| 230 | Owner feedback round 2 logged; reboot handoff | 230-owner-feedback-round2-reboot-handoff.md |
