@@ -43,7 +43,12 @@ public sealed partial class ProfilesViewModel : ObservableObject
     /// <summary>Case-insensitive search over name and role; empty shows every profile.</summary>
     [ObservableProperty] private string _searchText = string.Empty;
 
-    public IReadOnlyList<CipherProfile> Profiles { get; } = Build();
+    public IReadOnlyList<CipherProfile> Profiles { get; }
+
+    /// <summary>Deep-link index (N-5, UX audit 2026-12-30): content-library id → profile,
+    /// so the shell can select the profile a Topics chip promises instead of leaving the
+    /// list rail on its default first entry.</summary>
+    private readonly Dictionary<string, CipherProfile> _profilesById;
 
     /// <summary>Profiles matching <see cref="SearchText"/> — drives the list rail.</summary>
     public IReadOnlyList<CipherProfile> FilteredProfiles
@@ -105,15 +110,47 @@ public sealed partial class ProfilesViewModel : ObservableObject
     /// <summary>Portrait height, kept proportional to the user-resized width (default 160 → 200).</summary>
     public double PhotoHeight => Math.Round(_photoTrackWidth * 1.25);
 
-    public ProfilesViewModel() => Selected = Profiles[0];
+    public ProfilesViewModel()
+    {
+        var built = Build(out var byId);
+        Profiles = built;
+        _profilesById = byId;
+        Selected = Profiles[0];
+    }
 
-    private static IReadOnlyList<CipherProfile> Build() =>
-    [
-        ..ProfileLibrary.Load().Select(p => new CipherProfile(
-            p.Name,
-            p.Role,
-            p.Bio,
-            p.Image,
-            p.Attribution)),
-    ];
+    /// <summary>
+    /// Deep-link selection (N-5, UX audit 2026-12-30): selects the profile whose
+    /// content-library id matches (case-insensitive), clearing a search that would hide
+    /// it so the selection is visible in the list rail. Returns false when the id is not
+    /// in the library (the shell only fires resolved chips, so this is a guard, not a path).
+    /// </summary>
+    public bool SelectById(string id)
+    {
+        if (string.IsNullOrEmpty(id) || !_profilesById.TryGetValue(id, out var target))
+        {
+            return false;
+        }
+
+        if (!string.IsNullOrWhiteSpace(SearchText) && !FilteredProfiles.Contains(target))
+        {
+            SearchText = string.Empty;
+        }
+
+        Selected = target;
+        return true;
+    }
+
+    private static IReadOnlyList<CipherProfile> Build(out Dictionary<string, CipherProfile> byId)
+    {
+        byId = new Dictionary<string, CipherProfile>(StringComparer.OrdinalIgnoreCase);
+        var list = new List<CipherProfile>();
+        foreach (var p in ProfileLibrary.Load())
+        {
+            var profile = new CipherProfile(p.Name, p.Role, p.Bio, p.Image, p.Attribution);
+            list.Add(profile);
+            byId[p.Id] = profile;
+        }
+
+        return list;
+    }
 }

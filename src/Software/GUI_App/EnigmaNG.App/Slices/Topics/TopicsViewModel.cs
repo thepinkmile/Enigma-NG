@@ -90,10 +90,22 @@ public sealed partial class TopicsViewModel : ObservableObject
         return new ResolvedTopicLink(link, resolved);
     }
 
+    /// <summary>
+    /// Resolves a timeline deep-link to the single timeline event it targets, so the shell
+    /// can select it after navigating (N-5, UX audit 2026-12-30 — the chip's label promises
+    /// a specific event). Returns null for non-timeline links, links without a year, or
+    /// ambiguous matches.
+    /// </summary>
+    public TimelineEvent? ResolveTimelineEventTarget(TopicLink link) =>
+        link.Kind == "timeline" ? FindTimelineEvent(link) : null;
+
     /// <summary>Timeline events carry no slugs, so a timeline deep-link resolves by the
     /// year embedded in the link slug plus label-token overlap with event titles; only
     /// an unambiguous single match resolves (honest over speculative).</summary>
-    private static string? ResolveTimelineEvent(TopicLink link)
+    private static string? ResolveTimelineEvent(TopicLink link) =>
+        FindTimelineEvent(link) is { } evt ? $"Timeline: {evt.Title}" : null;
+
+    private static TimelineEvent? FindTimelineEvent(TopicLink link)
     {
         var yearMatch = Regex.Match(link.Target, "(\\d{4})");
         if (!yearMatch.Success)
@@ -112,11 +124,11 @@ public sealed partial class TopicsViewModel : ObservableObject
             .Concat(TimelineEventsData.AsiaPacific)
             .Concat(TimelineEventsData.Allied)
             .Where(e => e.Year == year && tokens.Any(t => e.Title.Contains(t, StringComparison.OrdinalIgnoreCase)))
-            .Select(e => e.Title)
-            .Distinct()
+            .GroupBy(e => e.Title)
+            .Select(g => g.First())
             .ToList();
 
-        return matches.Count == 1 ? $"Timeline: {matches[0]}" : null;
+        return matches.Count == 1 ? matches[0] : null;
     }
 
     private static bool IdEquals(string left, string right) =>

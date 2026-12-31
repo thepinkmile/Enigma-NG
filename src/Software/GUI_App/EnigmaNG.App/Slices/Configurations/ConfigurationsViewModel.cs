@@ -50,7 +50,12 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(SelectedStages), nameof(HasStages), nameof(CanSetCurrent), nameof(SelectedRotorSpecs), nameof(HasPhoto))]
     [ObservableProperty] private MachineConfiguration? _selected;
 
-    public IReadOnlyList<MachineConfiguration> Configurations { get; } = Build();
+    public IReadOnlyList<MachineConfiguration> Configurations { get; }
+
+    /// <summary>Deep-link index (N-5, UX audit 2026-12-30): configuration-catalog id →
+    /// configuration, so the shell can select the machine a Topics chip promises instead
+    /// of leaving the list rail on its default first entry.</summary>
+    private readonly Dictionary<string, MachineConfiguration> _configurationsById;
 
     /// <summary>Stage pipeline of the selected configuration (empty for descriptive-only entries).</summary>
     public IReadOnlyList<MachineStageDefinition> SelectedStages => Selected?.Definition?.Stages ?? [];
@@ -170,10 +175,34 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
         }
     }
 
-    public ConfigurationsViewModel() => Selected = Configurations[0];
-
-    private static IReadOnlyList<MachineConfiguration> Build()
+    public ConfigurationsViewModel()
     {
+        var built = Build(out var byId);
+        Configurations = built;
+        _configurationsById = byId;
+        Selected = Configurations[0];
+    }
+
+    /// <summary>
+    /// Deep-link selection (N-5, UX audit 2026-12-30): selects the configuration whose
+    /// catalog id matches (case-insensitive) — the target a Topics "Machine:" chip
+    /// carries. Returns false for ids outside the catalog (the shell only fires resolved
+    /// chips, so this is a guard, not a path).
+    /// </summary>
+    public bool SelectById(string id)
+    {
+        if (string.IsNullOrEmpty(id) || !_configurationsById.TryGetValue(id, out var target))
+        {
+            return false;
+        }
+
+        Selected = target;
+        return true;
+    }
+
+    private static IReadOnlyList<MachineConfiguration> Build(out Dictionary<string, MachineConfiguration> byId)
+    {
+        byId = new Dictionary<string, MachineConfiguration>(StringComparer.OrdinalIgnoreCase);
         var list = new List<MachineConfiguration>();
 
         // Historical machines with full library-sourced pipelines (ConfigurationCatalog).
@@ -197,8 +226,10 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
         {
             var def = ConfigurationCatalog.All.Single(d => d.Id == id);
             var rotorCount = def.Stages.Count(s => s.Kind == MachineStageKind.Rotor);
-            list.Add(new MachineConfiguration(
-                def.Name, era, def.Description, rotorCount, "Enigma (Latin 26)", def, photo));
+            var machine = new MachineConfiguration(
+                def.Name, era, def.Description, rotorCount, "Enigma (Latin 26)", def, photo);
+            list.Add(machine);
+            byId[id] = machine;
         }
 
         // Further historical machines documented in the content library; their wirings are
