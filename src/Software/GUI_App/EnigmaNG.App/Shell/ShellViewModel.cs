@@ -194,21 +194,33 @@ public sealed partial class ShellViewModel : ObservableObject
             }
         };
 
-        // Topics deep-link chips: route to the slice the reference resolves to; topic→topic
-        // links stay on the Topics slice and select the referenced study. Unresolvable
-        // links never fire (the view disables unresolvable chips).
+        // Topics deep-link chips: route to the slice the reference resolves to AND select
+        // the promised entity there (N-5, UX audit 2026-12-30 — navigating without the
+        // selection left the reading flow dead-ended on the target slice's default entry);
+        // topic→topic links stay on the Topics slice and select the referenced study.
+        // Unresolvable links never fire (the view disables unresolvable chips).
         topics.RelatedLinkActivation = link =>
         {
             switch (link.Kind)
             {
                 case "profile":
                     Navigate(SliceId.Profiles);
+                    profiles.SelectById(link.Target);
                     break;
                 case "configuration":
                     Navigate(SliceId.Configurations);
+                    configurations.SelectById(link.Target);
                     break;
                 case "timeline":
+                    // Resolve before navigating: the chip's label promises one specific
+                    // event; select it in the Timeline slice once we land there.
+                    var targetEvent = topics.ResolveTimelineEventTarget(link);
                     Navigate(SliceId.Timeline);
+                    if (targetEvent is not null)
+                    {
+                        timeline.Selected = targetEvent;
+                    }
+
                     break;
                 case "topic":
                     var target = topics.Topics.FirstOrDefault(t =>

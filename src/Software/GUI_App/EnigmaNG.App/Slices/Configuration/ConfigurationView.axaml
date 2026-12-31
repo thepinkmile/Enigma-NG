@@ -61,7 +61,12 @@
         </Grid>
 
         <!-- ============ Main content ============ -->
-        <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
+        <!-- N-1 (UX audit 2026-12-30): the content column overflowed the 600 px window
+             minimum with no scroll — plugboard sockets, key-space calc and apply feedback
+             were clipped and unreachable. Scroll the whole main region (toolbar and status
+             line stay pinned), matching every other slice's scroll pattern. -->
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <Grid ColumnDefinitions="*,Auto">
             <StackPanel Grid.Column="0" Margin="0,0,12,0" Spacing="12">
 
                 <!-- Rotor & reflector configuration -->
@@ -215,6 +220,7 @@
                 </StackPanel>
             </Border>
         </Grid>
+        </ScrollViewer>
 
         <!-- ============ Status ============ -->
         <TextBlock Grid.Row="2" Text="{Binding StatusMessage}" FontSize="11" Foreground="#FFB300"

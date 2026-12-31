@@ -550,4 +550,47 @@ public class RailFlyoutTests
             window.Close();
         }
     }
+
+    /// <summary>
+    /// N-5 (UX audit 2026-12-30): a resolved deep-link chip must not merely navigate —
+    /// the target slice must show the promised profile / machine / event as selected,
+    /// so the Topics → Profiles/Configurations/Timeline reading flow never dead-ends on
+    /// a slice's default first entry.
+    /// </summary>
+    [AvaloniaFact]
+    public void DeepLink_Chips_Select_The_Promised_Entity_In_The_Target_Slice()
+    {
+        var shell = CreateShell(hardwareDetected: false);
+        shell.InitializeAsync().GetAwaiter().GetResult();
+        shell.Navigate(SliceId.Topics);
+        var topics = Assert.IsType<TopicsViewModel>(shell.CurrentSlice);
+
+        // Profile chip: the promised profile is selected, not the default first entry.
+        topics.ActivateRelatedLink(new TopicLink("Marian Rejewski", "marian-rejewski", "profile"));
+        var profiles = Assert.IsType<ProfilesViewModel>(shell.CurrentSlice);
+        Assert.Equal(SliceId.Profiles, shell.ActiveSlice);
+        Assert.Equal("Marian Rejewski", profiles.Selected?.Name);
+
+        // A search that would hide the target is cleared so the selection is visible.
+        profiles.SearchText = "zzz-no-match";
+        shell.Navigate(SliceId.Topics);
+        topics.ActivateRelatedLink(new TopicLink("Marian Rejewski", "marian-rejewski", "profile"));
+        Assert.Equal(string.Empty, profiles.SearchText);
+        Assert.Equal("Marian Rejewski", profiles.Selected?.Name);
+
+        // Configuration chip: the promised machine is selected by its catalog id.
+        shell.Navigate(SliceId.Topics);
+        topics.ActivateRelatedLink(new TopicLink("Enigma I", "enigma-i-wehrmacht", "configuration"));
+        var configurations = Assert.IsType<ConfigurationsViewModel>(shell.CurrentSlice);
+        Assert.Equal(SliceId.Configurations, shell.ActiveSlice);
+        Assert.Equal("enigma-i-wehrmacht", configurations.Selected?.Definition?.Id);
+
+        // Timeline chip: the single event the link resolves to is selected.
+        shell.Navigate(SliceId.Topics);
+        topics.ActivateRelatedLink(new TopicLink("U-559 capture", "1942-u559-capture", "timeline"));
+        var timeline = Assert.IsType<TimelineViewModel>(shell.CurrentSlice);
+        Assert.Equal(SliceId.Timeline, shell.ActiveSlice);
+        Assert.Equal(1942, timeline.Selected?.Year);
+        Assert.Equal("U-559 capture", timeline.Selected?.Title);
+    }
 }
