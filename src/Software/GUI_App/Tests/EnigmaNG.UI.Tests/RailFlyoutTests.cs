@@ -223,31 +223,124 @@ public class RailFlyoutTests
     }
 
     [AvaloniaFact]
-    public void Section_Headers_With_Subitems_Carry_Hover_Expand_Arrow()
+    public void Section_Headers_With_Subitems_Carry_Persistent_Expand_Chevron()
+    {
+        var (window, shell) = ShowShell(hardwareDetected: true);
+        try
+        {
+            // Owner feedback A4 (2026-12-31): the hover-only ▸ was never noticed, so
+            // the chevron is a persistent affordance while the rail is expanded.
+            // Collapsed, the 72 px rail is icon-only and the chevron stays hidden.
+            static TextBlock[] ArrowsOf(Control root) =>
+                root.GetLogicalDescendants().OfType<TextBlock>()
+                    .Where(t => t.Classes.Contains("expandArrow"))
+                    .ToArray();
+
+            foreach (var name in new[] { "HardwareRailButton", "EducationalRailButton" })
+            {
+                var arrows = ArrowsOf(FindButton(window, name));
+                Assert.Single(arrows);
+                Assert.Equal("▸", arrows[0].Text);
+                Assert.False(arrows[0].IsVisible); // collapsed rail: no chevron
+            }
+
+            shell.IsRailExpanded = true;
+            foreach (var name in new[] { "HardwareRailButton", "EducationalRailButton" })
+            {
+                Assert.All(ArrowsOf(FindButton(window, name)), a => Assert.True(a.IsVisible));
+            }
+
+            // Items without sub-items (Dashboard/Settings) carry no chevron: exactly
+            // the two section headers own an affordance.
+            var totalArrows = window.GetLogicalDescendants().OfType<TextBlock>()
+                .Count(t => t.Classes.Contains("expandArrow"));
+            Assert.Equal(2, totalArrows);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void Rail_Flyouts_Let_Hover_Reach_The_Other_Header_So_It_Can_Switch()
     {
         var (window, _) = ShowShell(hardwareDetected: true);
         try
         {
-            // Owner feedback (2026-12-30): top-level items with sub-items show a small
-            // ▸ on the right edge while hovered (visibility is driven by the
-            // Button.railNav:pointerover style; here we assert the affordance exists
-            // and is hidden at rest on exactly the two section headers).
-            foreach (var name in new[] { "HardwareRailButton", "EducationalRailButton" })
+            // Owner feedback A5 (2026-12-31): the light-dismiss overlay swallowed
+            // pointer moves while a flyout was open, so hovering the other section
+            // header never switched the flyout without a click. Each flyout must keep
+            // the OTHER header in its input pass-through path and pass outside clicks
+            // through to the window (dismissal stays timer/pointer-rest owned).
+            var hardware = FindButton(window, "HardwareRailButton");
+            var educational = FindButton(window, "EducationalRailButton");
+
+            var hardwareFlyout = Assert.IsType<Flyout>(hardware.Flyout);
+            var educationalFlyout = Assert.IsType<Flyout>(educational.Flyout);
+
+            Assert.Same(educational, hardwareFlyout.OverlayInputPassThroughElement);
+            Assert.Same(hardware, educationalFlyout.OverlayInputPassThroughElement);
+            Assert.True(hardwareFlyout.OverlayDismissEventPassThrough);
+            Assert.True(educationalFlyout.OverlayDismissEventPassThrough);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    /// <summary>
+    /// A3 regression guard (owner feedback 2026-12-31): the f790dfa fix bound the icon
+    /// row's HorizontalAlignment to RailContentAlignment, but the Button.railNav style
+    /// kept HorizontalContentAlignment=Left, so the ContentPresenter never stretched the
+    /// row and the collapsed icons stayed left-justified — the VM-only assertion above
+    /// stayed green while the UI was still wrong. This asserts the *arranged* geometry:
+    /// collapsed, the icon must centre in the button; expanded, it must left-align.
+    /// </summary>
+    [AvaloniaFact]
+    public void Collapsed_Rail_Icon_Is_Arranged_Centred_Expanded_Left_Aligned()
+    {
+        var (window, shell) = ShowShell(hardwareDetected: true);
+        try
+        {
+            window.Measure(new Avalonia.Size(1280, 720));
+            window.Arrange(new Avalonia.Rect(0, 0, 1280, 720));
+            Dispatcher.UIThread.RunJobs();
+
+            var hardwareButton = FindButton(window, "HardwareRailButton");
+            var icon = hardwareButton.GetLogicalDescendants().OfType<TextBlock>()
+                .First(t => t.FontSize == 18); // the ⚙ glyph row icon
+
+            // Icon bounds mapped into the button's coordinate space by walking the
+            // parent chain (this Avalonia build has no TransformToVisual; same pattern
+            // as ConfigurationScrollTests.BoundsRelativeTo).
+            Avalonia.Rect IconBoundsInButton()
             {
-                var arrows = FindButton(window, name).GetLogicalDescendants()
-                    .OfType<TextBlock>()
-                    .Where(t => t.Classes.Contains("expandArrow"))
-                    .ToList();
-                Assert.Single(arrows);
-                Assert.Equal("▸", arrows[0].Text);
-                Assert.False(arrows[0].IsVisible);
+                var rect = icon.Bounds;
+                var current = icon.Parent as Avalonia.Controls.Control;
+                while (current is not null && !ReferenceEquals(current, hardwareButton))
+                {
+                    rect = new Avalonia.Rect(rect.Position + current.Bounds.Position, rect.Size);
+                    current = current.Parent as Avalonia.Controls.Control;
+                }
+
+                return rect;
             }
 
-            // Items without sub-items (Dashboard/Settings) carry no arrow: exactly the
-            // two section headers own an affordance.
-            var totalArrows = window.GetLogicalDescendants().OfType<TextBlock>()
-                .Count(t => t.Classes.Contains("expandArrow"));
-            Assert.Equal(2, totalArrows);
+            // Collapsed: 72 px rail, symmetric 16 px padding — icon centre ≈ button centre.
+            Assert.False(shell.IsRailExpanded);
+            var collapsedIcon = IconBoundsInButton();
+            var collapsedCentre = collapsedIcon.Position.X + collapsedIcon.Width / 2;
+            Assert.InRange(collapsedCentre, hardwareButton.Bounds.Width / 2 - 3, hardwareButton.Bounds.Width / 2 + 3);
+
+            // Expanded: 240 px rail — icon left edge sits at the button's left padding.
+            shell.IsRailExpanded = true;
+            window.Measure(new Avalonia.Size(1280, 720));
+            window.Arrange(new Avalonia.Rect(0, 0, 1280, 720));
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.InRange(IconBoundsInButton().Position.X, 14, 18); // 16 px padding ± side-bearing
         }
         finally
         {
