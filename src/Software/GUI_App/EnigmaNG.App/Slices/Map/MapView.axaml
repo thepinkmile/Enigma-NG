@@ -101,10 +101,11 @@
                         <TextBlock Text="LOCATIONS" FontSize="9" FontWeight="Bold" Foreground="#80CBC4" />
                         <TextBlock Text="scroll for more — click to view on the map" FontSize="9" Foreground="#6E9C8E" />
                     </StackPanel>
+                    <!-- Fixed height with the full location set always overflowing, so the
+                         vertical scrollbar is permanently visible (scroll affordance). -->
                     <ListBox x:Name="LocationList"
                              ItemsSource="{Binding VisibleLocations}" SelectedItem="{Binding Selected}"
-                             Height="112" Background="Transparent" BorderBrush="#004D40" BorderThickness="1"
-                             HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Visible">
+                             Height="112" Background="Transparent" BorderBrush="#004D40" BorderThickness="1">
                         <ListBox.ItemTemplate>
                             <DataTemplate DataType="{x:Type vm:MachineLocation}">
                                 <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,3">

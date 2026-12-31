@@ -343,5 +343,35 @@
     "status": "active",
     "createdAt": "2026-12-30T20:43:48.671Z",
     "updatedAt": "2026-12-30T20:43:48.671Z"
+  },
+  {
+    "id": "277ad915-3490-4930-a330-7eaff8708daf",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Policy: prefer NuGet packages + MaterialDesign theme colours",
+    "path": ".squad\\memory\\policy-inbox\\izzy-owner-via-copilot-cli-policy-prefer-nuget-packages-materialdesign-theme-colours-277ad915.md",
+    "status": "active",
+    "createdAt": "2026-12-30T22:11:27.993Z",
+    "updatedAt": "2026-12-30T22:11:27.993Z"
+  },
+  {
+    "id": "4f39df5c-c4b8-4e13-a879-0ba81008623a",
+    "class": "DECISION",
+    "loadGuidance": "ALWAYS",
+    "title": "Decision: per-agent worktrees + local branch merges",
+    "path": ".squad\\decisions\\inbox\\izzy-owner-via-copilot-cli-decision-per-agent-worktrees-local-branch-merges-4f39df5c.md",
+    "status": "active",
+    "createdAt": "2026-12-30T22:28:33.895Z",
+    "updatedAt": "2026-12-30T22:28:33.895Z"
+  },
+  {
+    "id": "4e77ad39-71e0-445a-8782-9daa7f192d26",
+    "class": "DECISION",
+    "loadGuidance": "ALWAYS",
+    "title": "Decision refinement: agent-owned rebase/conflict resolution",
+    "path": ".squad\\decisions\\inbox\\izzy-owner-via-copilot-cli-decision-refinement-agent-owned-rebase-conflict-resolution-4e77ad39.md",
+    "status": "active",
+    "createdAt": "2026-12-30T22:33:46.860Z",
+    "updatedAt": "2026-12-30T22:33:46.860Z"
   }
 ]

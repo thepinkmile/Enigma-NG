@@ -39,8 +39,9 @@ public sealed class StageChainTests
             .Select(Label).ToList();
         var returnRotors = order.Where(n => n.IsReturn && n.Stage.Kind == MachineStageKind.Rotor)
             .Select(Label).ToList();
-        Assert.Equal(forwardRotors.Count, 3);
-        Assert.Equal(forwardRotors.Reverse().ToList(), returnRotors);
+        Assert.Equal(3, forwardRotors.Count);
+        // Enumerable.Reverse: List<T>.Reverse() is void and would shadow the LINQ extension.
+        Assert.Equal(Enumerable.Reverse(forwardRotors).ToList(), returnRotors);
     }
 
     [AvaloniaFact]

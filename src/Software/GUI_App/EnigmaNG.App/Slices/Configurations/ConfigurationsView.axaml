@@ -71,7 +71,7 @@
                                    Stretch="UniformToFill" />
                         </Border>
                         <GridSplitter Grid.Row="1" Height="8" Background="#004D40" Margin="0,3,0,0"
-                                      DragRow="0" ToolTip.Tip="Drag to resize the photo" />
+                                      ToolTip.Tip="Drag to resize the photo" />
                     </Grid>
 
                     <TextBlock Text="{Binding Selected.Description}" FontSize="12" Foreground="#AAAAAA" TextWrapping="Wrap" />

@@ -195,7 +195,7 @@ public partial class LiveModelView : UserControl
 
     private void OnInputKeyDown(object? sender, Avalonia.Input.KeyEventArgs e)
     {
-        if (e.Key is Avalonia.Input.Key.Enter or Avalonia.Input.Key.NumPadEnter)
+        if (e.Key is Avalonia.Input.Key.Enter)
         {
             SendText();
             e.Handled = true;

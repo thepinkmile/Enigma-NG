@@ -68,7 +68,9 @@ public class LiveModelUiTests
     {
         var chain = SignalPathChain.CanonicalNodes;
         Assert.Equal("UKW-B", chain[6]); // the reflector is the turn-around point
-        Assert.Equal(["ROTOR I", "ROTOR II", "ROTOR III", "STATOR", "PLUGBOARD"], chain[7..^1]);
+        // IReadOnlyList<string> has no Range indexer — slice with Skip/Take (indices 7..^1).
+        Assert.Equal(["ROTOR I", "ROTOR II", "ROTOR III", "STATOR", "PLUGBOARD"],
+            chain.Skip(7).Take(chain.Count - 8).ToArray());
         Assert.Equal("LAMPBOARD", chain[^1]);
     }
 
@@ -92,7 +94,8 @@ public class LiveModelUiTests
         Assert.True(SignalTraceTiming.TraceVisible(holdEnd - 0.01f, cycle));
         Assert.False(SignalTraceTiming.TraceVisible(holdEnd + 0.01f, cycle),
             "The trace must rest (hide) after the lamp hold — not stay persistent.");
-        Assert.Equal(1f, SignalTraceTiming.PulseFraction(holdEnd + 5f, cycle),
+        // xUnit v3 has no Equal<T>(expected, actual, message) overload — assert with a message instead.
+        Assert.True(SignalTraceTiming.PulseFraction(holdEnd + 5f, cycle) >= 1f - 1e-6f,
             "The single-pass pulse must never replay from the key.");
     }
 
