@@ -1,5 +1,6 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:ThePinkMile.Enigmatic.Controls"
              x:Class="ThePinkMile.Enigmatic.App"
              RequestedThemeVariant="Dark">
     <Application.Styles>
@@ -46,6 +47,37 @@
         </Style>
         <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
             <Setter Property="Background" Value="{DynamicResource ToggleBg}" />
+        </Style>
+
+        <!-- Owner feedback B3 (2026-12-31, MAJOR): visible scrollbars in EVERY scrollable
+             region. The themes ship ScrollBar templates whose part brushes resolve to null,
+             so thumbs/arrows/tracks painted nothing. These app-wide styles paint every
+             ScrollBar (classic + overlay hosts alike) with wireframe-palette brushes —
+             no hex literals outside the palette block. Scoped /template/ selectors target
+             the standard ScrollBar part names (PART_RootBorder / PART_Thumb). -->
+        <Style Selector="ScrollBar">
+            <Setter Property="Background" Value="{DynamicResource ScrollbarTrack}" />
+        </Style>
+        <Style Selector="ScrollBar /template/ Border#PART_RootBorder">
+            <Setter Property="Background" Value="{DynamicResource ScrollbarTrack}" />
+        </Style>
+        <Style Selector="ScrollBar /template/ Thumb#PART_Thumb">
+            <Setter Property="Background" Value="{DynamicResource ScrollbarThumb}" />
+        </Style>
+        <Style Selector="ScrollBar /template/ Thumb#PART_Thumb:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ScrollbarThumbHover}" />
+        </Style>
+        <!-- Line-button arrows: Shape/Path elements do not participate in Avalonia's
+             app-level style system (verified empirically — a bare `Path` selector never
+             fires), so the arrow glyphs are painted by replacing each line button's
+             ControlTemplate. Templates instantiate per ScrollBar instance, so the shared
+             resource is safe; the RepeatButton's own Command binding (set by the theme's
+             ScrollBar template) keeps click/page behaviour intact. -->
+        <Style Selector="ScrollBar /template/ RepeatButton#PART_LineUpButton">
+            <Setter Property="Template" Value="{DynamicResource ScrollBarLineUpTemplate}" />
+        </Style>
+        <Style Selector="ScrollBar /template/ RepeatButton#PART_LineDownButton">
+            <Setter Property="Template" Value="{DynamicResource ScrollBarLineDownTemplate}" />
         </Style>
 
         <!-- Owner accessibility sweep: app-wide readable-text defaults. Local (element-level)
@@ -112,6 +144,41 @@
         <SolidColorBrush x:Key="SubNavBg" Color="#003D33" />
         <SolidColorBrush x:Key="Scrim" Color="#CC001410" /><!-- 80% overlay behind map captions -->
         <SolidColorBrush x:Key="LegendBg" Color="#CC00251C" /><!-- Map legend panel backdrop -->
+        <!-- Scrollbar palette (owner feedback B3, 2026-12-31): the Material/Fluent themes
+             leave every ScrollBar template part brush unresolved (null), so scrollbars
+             rendered structurally present but fully transparent — the "themed invisible"
+             affordance loss the owner flagged five times. These tokens give every
+             scrollable region a real, visible, classic scrollbar on the wireframe palette. -->
+        <SolidColorBrush x:Key="ScrollbarTrack" Color="#001A12" /><!-- track bed, one step deeper than CanvasBg -->
+        <SolidColorBrush x:Key="ScrollbarThumb" Color="#3E8E7E" /><!-- thumb at rest: clear contrast on CanvasBg/HeaderBg -->
+        <SolidColorBrush x:Key="ScrollbarThumbHover" Color="#5CA998" /><!-- thumb while hovered/dragged -->
+        <SolidColorBrush x:Key="ScrollbarArrow" Color="#80CBC4" /><!-- line-button arrows (NavText tone) -->
+        <!-- Scrollbar line-button arrow glyphs (palette-filled; see style block above).
+             The theme reuses PART_LineUpButton/PART_LineDownButton for both orientations
+             with no rotation, so the glyph rotates with the ScrollBar's Orientation
+             (ScrollbarArrowAngleConverter): vertical = as drawn, horizontal = left/right. -->
+        <ControlTemplate x:Key="ScrollBarLineUpTemplate">
+            <Border Background="Transparent">
+                <Path Fill="{DynamicResource ScrollbarArrow}" Data="M 0,6 L 5,1 L 10,6 Z"
+                      Width="10" Height="7" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Path.RenderTransform>
+                        <RotateTransform CenterX="5" CenterY="3.5"
+                                         Angle="{Binding $parent[ScrollBar].Orientation, Converter={x:Static controls:ScrollbarArrowAngleConverter.Instance}, ConverterParameter=Up}" />
+                    </Path.RenderTransform>
+                </Path>
+            </Border>
+        </ControlTemplate>
+        <ControlTemplate x:Key="ScrollBarLineDownTemplate">
+            <Border Background="Transparent">
+                <Path Fill="{DynamicResource ScrollbarArrow}" Data="M 0,1 L 5,6 L 10,1 Z"
+                      Width="10" Height="7" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Path.RenderTransform>
+                        <RotateTransform CenterX="5" CenterY="3.5"
+                                         Angle="{Binding $parent[ScrollBar].Orientation, Converter={x:Static controls:ScrollbarArrowAngleConverter.Instance}, ConverterParameter=Down}" />
+                    </Path.RenderTransform>
+                </Path>
+            </Border>
+        </ControlTemplate>
         <!-- Controls -->
         <SolidColorBrush x:Key="Accent" Color="#FFB300" />
         <SolidColorBrush x:Key="AccentText" Color="#000000" /><!-- dark text on Accent fills -->
