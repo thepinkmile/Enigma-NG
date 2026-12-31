@@ -47,7 +47,7 @@ public static class HardwareApiLauncher
                 return null;
             }
 
-            if (ResolveApiExecutable(out var startFileName, out var startArguments, out var workingDirectory) is not { } start)
+            if (!ResolveApiExecutable(out var startFileName, out var startArguments, out var workingDirectory))
             {
                 return null;
             }

@@ -452,10 +452,12 @@ public class RailFlyoutTests
         Assert.False(shell.EducationalSectionOpen);
         Assert.False(shell.HardwareSectionOpen);
 
+        // Re-opening Hardware collapses Educational again (last one opened wins).
         shell.HardwareSectionOpen = true;
-        shell.EducationalSectionOpen = true;
         Assert.True(shell.HardwareSectionOpen);
-        Assert.False(shell.EducationalSectionOpen);
+        shell.EducationalSectionOpen = true;
+        Assert.True(shell.EducationalSectionOpen);
+        Assert.False(shell.HardwareSectionOpen);
     }
 
     [AvaloniaFact]
