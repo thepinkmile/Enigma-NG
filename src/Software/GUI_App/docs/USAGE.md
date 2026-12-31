@@ -34,22 +34,29 @@ From the repository root:
 # Build the solution (modern .slnx format)
 dotnet build .\src\Software\GUI_App\Enigmatic.slnx
 
-# Run the desktop app
+# Run the Windows desktop app
 dotnet run --project .\src\Software\GUI_App\EnigmaNG.Desktop\EnigmaNG.Desktop.csproj
 
-# Publish a desktop build (Windows / Linux / macOS profiles under
-# GUI_App\Properties\PublishProfiles: win-x64, win-arm64, linux-x64,
-# linux-arm64, osx-x64, osx-arm64) — e.g. the CM5-targeted Linux build:
-dotnet publish .\src\Software\GUI_App\EnigmaNG.Desktop\EnigmaNG.Desktop.csproj /p:PublishProfile=Properties\PublishProfiles\linux-arm64.pubxml
+# Publish per platform — one head project per OS (docs\PER_OS_BUILD_PLAN.md §7):
+#   Windows : EnigmaNG.Desktop  (profiles win-x64, win-arm64)
+#   Linux   : EnigmaNG.Linux    (profiles linux-x64, linux-arm64)
+#   macOS   : EnigmaNG.Mac      (profiles osx-x64, osx-arm64)
+# e.g. the CM5-targeted Linux build:
+dotnet publish .\src\Software\GUI_App\EnigmaNG.Linux\EnigmaNG.Linux.csproj /p:PublishProfile=Properties\PublishProfiles\linux-arm64.pubxml
+# e.g. an Apple Silicon Mac build:
+dotnet publish .\src\Software\GUI_App\EnigmaNG.Mac\EnigmaNG.Mac.csproj /p:PublishProfile=Properties\PublishProfiles\osx-arm64.pubxml
 ```
 
 The solution is split per-OS (`docs\PER_OS_BUILD_PLAN.md`): **`EnigmaNG.App`** is the
-platform-agnostic core (App shell, slices, controls, visualization, embedded content) and
-**`EnigmaNG.Desktop`** is the thin desktop head (entry point, Avalonia.Desktop, Velopack,
-publish profiles) that carries the TinyFFR native libraries into each RID's publish output.
-TinyFFR 3D natives ship for **win-x64, linux-x64 and osx-arm64 only**; win-arm64, linux-arm64
-and osx-x64 builds publish fine and the Live Model slice falls back to the 2D view with an
-on-screen notice.
+platform-agnostic core (App shell, slices, controls, visualization, embedded content, shared
+head plumbing like `HardwareApiLauncher`), and each platform has a thin head that carries the
+TinyFFR native libraries into its RIDs' publish output: **`EnigmaNG.Desktop`** (Windows —
+entry point, Avalonia.Desktop, app.manifest, icon, Velopack auto-update), **`EnigmaNG.Linux`**
+(Linux, X11 backend; no Velopack yet) and **`EnigmaNG.Mac`** (macOS, Avalonia.Native backend;
+no Velopack yet — macOS signing needs a macOS host). All three publish as `Enigmatic`
+(`AssemblyName` is shared). TinyFFR 3D natives ship for **win-x64, linux-x64 and osx-arm64
+only**; win-arm64, linux-arm64 and osx-x64 builds publish fine and the Live Model slice falls
+back to the 2D view with an on-screen notice.
 
 Tests (three projects, two runner styles):
 

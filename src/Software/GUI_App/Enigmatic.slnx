@@ -9,6 +9,8 @@
   <Project Path="EnigmaNG.Models/EnigmaNG.Models.csproj" />
   <Project Path="EnigmaNG.App/EnigmaNG.App.csproj" />
   <Project Path="EnigmaNG.Desktop/EnigmaNG.Desktop.csproj" />
+  <Project Path="EnigmaNG.Linux/EnigmaNG.Linux.csproj" />
+  <Project Path="EnigmaNG.Mac/EnigmaNG.Mac.csproj" />
   <Project Path="Tests/EnigmaNG.Integration.Tests/EnigmaNG.Integration.Tests.csproj" />
   <Project Path="Tests/EnigmaNG.Models.Tests/EnigmaNG.Models.Tests.csproj" />
   <Project Path="Tests/EnigmaNG.UI.Tests/EnigmaNG.UI.Tests.csproj" />

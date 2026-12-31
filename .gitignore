@@ -205,11 +205,14 @@ publish/
 # Note: Comment the next line if you want to checkin your web deploy settings,
 # but database connection strings (with potential passwords) will be unencrypted
 *.pubxml
-# Exception: the Enigmatic desktop app's six per-RID publish profiles (win/linux/osx ×
-# x64/arm64) are committed source — the per-OS build model (docs/PER_OS_BUILD_PLAN.md)
-# selects them via /p:PublishProfile on every target machine (review round 5 BLOCKER,
-# same pattern as the OBJ-mesh negation above).
+# Exception: the Enigmatic per-platform head publish profiles (Windows in
+# EnigmaNG.Desktop, Linux in EnigmaNG.Linux, macOS in EnigmaNG.Mac; x64/arm64 each)
+# are committed source — the per-OS build model (docs/PER_OS_BUILD_PLAN.md) selects
+# them via /p:PublishProfile on every target machine (review round 5 BLOCKER, same
+# pattern as the OBJ-mesh negation above).
 !src/Software/GUI_App/EnigmaNG.Desktop/Properties/PublishProfiles/*.pubxml
+!src/Software/GUI_App/EnigmaNG.Linux/Properties/PublishProfiles/*.pubxml
+!src/Software/GUI_App/EnigmaNG.Mac/Properties/PublishProfiles/*.pubxml
 *.publishproj
 
 # Microsoft Azure Web App publish settings. Comment the next line if you want to

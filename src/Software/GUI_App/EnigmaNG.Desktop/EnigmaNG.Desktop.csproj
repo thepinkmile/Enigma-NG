@@ -1,13 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- Thin desktop head (docs\PER_OS_BUILD_PLAN.md): the entry point, the platform backend
-         (Avalonia.Desktop), Velopack auto-update, the Windows app manifest/icon and the six
-         per-RID publish profiles. All platform-agnostic UI lives in EnigmaNG.App. -->
+    <!-- Thin WINDOWS head (docs\PER_OS_BUILD_PLAN.md): the entry point, the platform backend
+         (Avalonia.Desktop), Velopack auto-update, the Windows app manifest/icon and the
+         Windows per-RID publish profiles. All platform-agnostic UI lives in EnigmaNG.App;
+         Linux/macOS ships are built from the sibling EnigmaNG.Linux / EnigmaNG.Mac heads. -->
     <OutputType>WinExe</OutputType>
     <TargetFramework>net11.0</TargetFramework>
-    <!-- App branding: the desktop app is "Enigmatic" (Windows / Linux / macOS via the RIDs
-         below; WinExe simply suppresses the console window on all platforms under Avalonia). -->
+    <!-- App branding: the desktop app is "Enigmatic" on every platform head (the
+         Linux/macOS heads share this AssemblyName). WinExe suppresses the console window
+         on Windows. -->
     <AssemblyName>Enigmatic</AssemblyName>
     <RootNamespace>ThePinkMile.Enigmatic</RootNamespace>
     <Product>Enigmatic</Product>
@@ -16,16 +18,21 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <RuntimeIdentifiers>win-x64;win-arm64;linux-x64;linux-arm64;osx-x64;osx-arm64</RuntimeIdentifiers>
+    <!-- Windows-only RID set: per-platform head model — linux-*/osx-* publishes come from
+         the EnigmaNG.Linux / EnigmaNG.Mac heads, so a profile-less publish from this
+         project never targets a non-Windows RID by accident. -->
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
-    <!-- TinyFFR WITHOUT ExcludeAssets: this head project is what pulls the native
+    <!-- TinyFFR WITHOUT ExcludeAssets: head projects are what pull the native
          runtimes/<rid> libraries (TinyFFR.Native.dll/.so/.dylib + SDL2 + assimp) into
          per-OS publishes. TinyFFR 1.0.0 ships natives for win-x64, linux-x64 and
-         osx-arm64 only; for win-arm64/linux-arm64/osx-x64 the LiveModel slice falls back
-         to the 2D view (LiveModelView native-load probe, PER_OS_BUILD_PLAN.md §6). -->
+         osx-arm64 only; for win-arm64 (the only native-less RID this head publishes) the
+         LiveModel slice falls back to the 2D view (LiveModelView native-load probe,
+         PER_OS_BUILD_PLAN.md §6). Linux/macOS natives ride in the EnigmaNG.Linux /
+         EnigmaNG.Mac heads. -->
     <PackageReference Include="Egodystonic.TinyFFR.Avalonia" Version="1.0.0" />
     <PackageReference Include="Velopack" Version="1.2.161" />
   </ItemGroup>

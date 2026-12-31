@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Thin macOS head (docs\PER_OS_BUILD_PLAN.md): entry point + the Avalonia desktop
+         backend (Avalonia.Native on osx RIDs) + the TinyFFR native rider for the macOS
+         RIDs. All platform-agnostic UI lives in EnigmaNG.App. The Windows head
+         (EnigmaNG.Desktop) keeps app.manifest, the icon and Velopack auto-update; the
+         Linux/macOS heads deliberately omit Velopack for now. Velopack packing works
+         from Windows but macOS code signing/notarization needs a macOS host
+         (PER_OS_BUILD_PLAN.md §2.3) — unsigned builds until then. AssemblyName stays
+         "Enigmatic" so the published artifact is named consistently with the Windows
+         head. -->
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>Enigmatic</AssemblyName>
+    <RootNamespace>ThePinkMile.Enigmatic</RootNamespace>
+    <Product>Enigmatic</Product>
+    <Company>ThePinkMile</Company>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RuntimeIdentifiers>osx-x64;osx-arm64</RuntimeIdentifiers>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
+    <!-- TinyFFR WITHOUT ExcludeAssets (CodeBreakers head pattern): this head pulls the
+         runtimes/<rid>/native libs (libTinyFFR.Native.dylib + libassimp/libSDL2) into
+         per-RID publishes. TinyFFR 1.0.0 ships natives for osx-arm64 only; osx-x64
+         (Intel Macs) publishes cleanly WITHOUT natives and the LiveModel slice falls
+         back to the 2D view (PER_OS_BUILD_PLAN.md §2.2/§6). -->
+    <PackageReference Include="Egodystonic.TinyFFR.Avalonia" Version="1.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EnigmaNG.App\EnigmaNG.App.csproj" />
+  </ItemGroup>
+
+</Project>
