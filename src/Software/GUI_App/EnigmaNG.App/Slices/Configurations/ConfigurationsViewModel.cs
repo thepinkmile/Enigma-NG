@@ -47,7 +47,7 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
 
     private static readonly VariantRegistry s_registry = VariantRegistry.CreateWithBuiltIns();
 
-    [NotifyPropertyChangedFor(nameof(SelectedStages), nameof(HasStages), nameof(CanSetCurrent), nameof(SelectedRotorSpecs), nameof(HasPhoto))]
+    [NotifyPropertyChangedFor(nameof(SelectedStages), nameof(HasStages), nameof(CanSetCurrent), nameof(SelectedRotorSpecs), nameof(HasPhoto), nameof(PhotoTrackHeight))]
     [ObservableProperty] private MachineConfiguration? _selected;
 
     public IReadOnlyList<MachineConfiguration> Configurations { get; }
@@ -77,11 +77,13 @@ public sealed partial class ConfigurationsViewModel : ObservableObject
 
     /// <summary>
     /// Period-photograph track height: no artificial cap — the user drags the handle to give
-    /// the photo as much of the pane as they want (clamped to a usable range).
+    /// the photo as much of the pane as they want (clamped to a usable range). Configurations
+    /// without a photograph collapse the track to zero so the pane renders no empty frame
+    /// (mirrors ProfilesViewModel.PhotoTrackWidth).
     /// </summary>
     public GridLength PhotoTrackHeight
     {
-        get => new(_photoHeight, GridUnitType.Pixel);
+        get => HasPhoto ? new(_photoHeight, GridUnitType.Pixel) : default;
         set
         {
             var next = Math.Clamp(value.IsAbsolute ? value.Value : DefaultPhotoHeight,

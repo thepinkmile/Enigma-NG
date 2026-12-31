@@ -41,7 +41,25 @@
         <!-- Configuration detail (left pane) -->
         <Border Grid.Column="0" Classes="panel" Margin="0,0,12,0">
             <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                <StackPanel>
+                <!-- Owner feedback A11 (root cause + fix): the photo/splitter lived in their own
+                     two-row grid with the splitter in the LAST row, so the default
+                     BasedOnAlignment → PreviousAndNext behaviour looked for a next row that does
+                     not exist and silently refused every drag (cursor shows, nothing resizes).
+                     The pane is now a four-row grid — header / photo / splitter / rest — so the
+                     splitter's PreviousAndNext pair is the bound photo row and the real content
+                     row below it. NOTE: the splitter must never share its own track with the
+                     resize pair (PreviousAndCurrent floors the pair at the splitter's own ~8px
+                     row and caps growth at ~3px per drag); its row sits between the two. -->
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="{Binding PhotoTrackHeight, Mode=TwoWay}" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Header block -->
+                    <StackPanel Grid.Row="0">
                     <TextBlock Text="{Binding Selected.Name}" FontSize="20" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" />
                     <TextBlock Text="{Binding Selected.Era}" FontSize="12" Foreground="{StaticResource Accent}" Margin="0,4,0,10" />
 
@@ -58,22 +76,26 @@
                     <Button Content="SET AS CURRENT CONFIGURATION" Click="OnSetCurrent"
                             IsVisible="{Binding CanSetCurrent}" HorizontalAlignment="Left" Margin="0,0,0,12"
                             ToolTip.Tip="Hand this configuration to the Hardware Configuration page, ready to apply" />
+                    </StackPanel>
 
                     <!-- Period photograph (wireframe 08): no fixed cap — drag the handle below
-                         the photo to resize it. Configurations without a photo render no frame. -->
-                    <Grid Margin="0,0,0,12" IsVisible="{Binding HasPhoto}">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="{Binding PhotoTrackHeight, Mode=TwoWay}" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <Border Grid.Row="0" CornerRadius="6" ClipToBounds="True" Background="{StaticResource DeepCanvas}">
-                            <Image Source="{Binding Selected.Photo, Converter={x:Static controls:EmbeddedImageConverter.Instance}}"
-                                   Stretch="UniformToFill" />
-                        </Border>
-                        <GridSplitter Grid.Row="1" Height="8" Background="{StaticResource RailBg}" Margin="0,3,0,0"
-                                      ToolTip.Tip="Drag to resize the photo" />
-                    </Grid>
+                         the photo to resize it (VM clamps 120–900px). Configurations without a
+                         photo collapse the track entirely (PhotoTrackHeight returns 0). -->
+                    <Border Grid.Row="1" CornerRadius="6" ClipToBounds="True" Background="{StaticResource DeepCanvas}"
+                            IsVisible="{Binding HasPhoto}">
+                        <Image Source="{Binding Selected.Photo, Converter={x:Static controls:EmbeddedImageConverter.Instance}}"
+                               Stretch="UniformToFill" />
+                    </Border>
 
+                    <!-- Explicit resize wiring (A11): direction + behaviour pinned; the pair is
+                         row 1 (bound photo track) and row 3 (content below). Look: bevel style (B2). -->
+                    <GridSplitter Grid.Row="2" Height="8" Margin="0,3,0,0"
+                                  IsVisible="{Binding HasPhoto}"
+                                  ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
+                                  ToolTip.Tip="Drag to resize the photo" />
+
+                    <!-- Everything below the photograph: the splitter's resize partner row -->
+                    <StackPanel Grid.Row="3">
                     <TextBlock Text="{Binding Selected.Description}" FontSize="12" Foreground="{StaticResource SecondaryText}" TextWrapping="Wrap" />
 
                     <!-- Visual pipeline representation -->
@@ -124,7 +146,8 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </Border>
-                </StackPanel>
+                    </StackPanel>
+                </Grid>
             </ScrollViewer>
         </Border>
     </Grid>
