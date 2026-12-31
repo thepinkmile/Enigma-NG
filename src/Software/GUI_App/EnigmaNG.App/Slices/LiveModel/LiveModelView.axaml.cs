@@ -43,6 +43,15 @@ public partial class LiveModelView : UserControl
     public LiveModelView()
     {
         InitializeComponent();
+
+        // UX audit N-2: the slice lives inside a vertical ScrollViewer so nothing clips at the
+        // 960x600 window minimum. Track the host height into the content grid's MinHeight (minus
+        // its vertical margin) so at normal window sizes the grid fills the viewport and the 3D
+        // canvas row absorbs all spare space; the scrollbar only appears when the layout's own
+        // minimum height exceeds the viewport.
+        PageScroller.SizeChanged += (_, e) =>
+            LayoutRoot.MinHeight = Math.Max(0, e.NewSize.Height - LayoutRoot.Margin.Top - LayoutRoot.Margin.Bottom);
+
         _animTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(TickMilliseconds) };
         _animTimer.Tick += OnAnimTick;
         Loaded += OnLoaded;
