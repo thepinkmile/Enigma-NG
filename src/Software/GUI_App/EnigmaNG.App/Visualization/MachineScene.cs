@@ -183,7 +183,22 @@ public sealed class MachineScene : IDisposable
                 _orbit.AdjustYawViaMouseCursor(mouse);
                 _orbit.AdjustPitchViaMouseCursor(mouse);
             }
-            _orbit.AdjustDistancePercentageViaMouseWheel(mouse);
+            // Wheel gesture convention (UX audit N-9, shared with the Map and Timeline
+            // slices): plain wheel / two-finger swipe pans the camera, while Ctrl+wheel
+            // (and trackpad pinch, which arrives as Ctrl+wheel) zooms.
+            var ctrl = mouse.KeyIsCurrentlyDown(KeyboardOrMouseKey.LeftControl) ||
+                mouse.KeyIsCurrentlyDown(KeyboardOrMouseKey.RightControl);
+            if (ctrl)
+            {
+                _orbit.AdjustDistancePercentageViaMouseWheel(mouse);
+            }
+            else
+            {
+                // Scroll up (positive delta) moves the viewport up: the camera target
+                // translates along the camera's up direction, same as an upward drag.
+                PanCamera(0f, mouse.MouseScrollWheelDelta * WheelPanPixels);
+            }
+
             if (!shift && mouse.KeyWasPressedThisIteration(KeyboardOrMouseKey.MouseLeft))
             {
                 var hit = PickModel(Renderer.CreateRayFromRenderSurface(mouse.MouseCursorPosition));
@@ -225,6 +240,10 @@ public sealed class MachineScene : IDisposable
     // Fraction of the route the pulse has covered. Single pass: the pulse advances once per
     // stroke and never replays — after the lamp hold the route rests hidden until the next key.
     private float PulseFraction(float elapsed) => SignalTraceTiming.PulseFraction(elapsed, CycleSeconds);
+
+    /// <summary>Screen-pixel equivalent of one wheel tick for the plain-wheel pan gesture
+    /// (UX audit N-9: wheel = pan; Ctrl+wheel zooms).</summary>
+    private const float WheelPanPixels = 40f;
 
     private void PanCamera(float deltaX, float deltaY)
     {

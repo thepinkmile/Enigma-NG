@@ -13,8 +13,10 @@ namespace ThePinkMile.Enigmatic.Slices.Map;
 /// <summary>
 /// Educational Map slice view (wireframe 06), Google-maps style: a vector world base map
 /// (Natural Earth 110m coastlines, public domain — see <see cref="WorldMapLayer"/>) is drawn
-/// on a 2048×1024 equirectangular world layer with a scale+translate camera; scroll-wheel
-/// zooms around the cursor and press-drag pans. Theatre-coloured diamond pins (wireframe 06
+/// on a 2048×1024 equirectangular world layer with a scale+translate camera; plain wheel /
+/// two-finger swipe pans and Ctrl+wheel (or pinch) zooms around the cursor (UX audit N-9:
+/// one scroll convention shared with the Timeline and LiveModel slices), and press-drag
+/// pans too. Theatre-coloured diamond pins (wireframe 06
 /// legend) live in a screen-space overlay so they stay a constant size at any zoom, and are
 /// repositioned from
 /// the camera on every change — using the same projection as the coastline layer, so pins
@@ -167,6 +169,7 @@ public partial class MapView : UserControl
                 else if (args.PropertyName == nameof(MapViewModel.TheatreFilter))
                 {
                     BuildPins();
+                    SyncFilterChips();
                 }
                 else if (args.PropertyName == nameof(MapViewModel.GlobeMode))
                 {
@@ -187,6 +190,37 @@ public partial class MapView : UserControl
 
         BuildPins();
         FitCameraIfNeeded();
+        SyncFilterChips();
+    }
+
+    /// <summary>UX audit N-8: keeps the ToggleButton chips' checked states in sync with the
+    /// single-select <see cref="MapViewModel.TheatreFilter"/> — the same checked visual
+    /// family (ChipCheckedBg + Accent border) the Timeline slice's chips use. Called after
+    /// every filter change AND after each chip click, because clicking a chip Avalonia
+    /// toggles its IsChecked before the Click handler runs (clicking the already-active
+    /// chip would otherwise leave it visually unchecked while the filter stays active).</summary>
+    private void SyncFilterChips()
+    {
+        var filter = DataContext is MapViewModel vm ? vm.TheatreFilter : "All";
+        if (ChipGerman is not null)
+        {
+            ChipGerman.IsChecked = filter == "German";
+        }
+
+        if (ChipAsiaPacific is not null)
+        {
+            ChipAsiaPacific.IsChecked = filter == "Asian / Pacific";
+        }
+
+        if (ChipAllied is not null)
+        {
+            ChipAllied.IsChecked = filter == "Allied";
+        }
+
+        if (ChipOther is not null)
+        {
+            ChipOther.IsChecked = filter == "Other";
+        }
     }
 
     /// <summary>Swaps between the flat equirectangular world layer and the globe layer and
@@ -449,13 +483,67 @@ public partial class MapView : UserControl
 
     private void OnWheel(object? sender, PointerWheelEventArgs e)
     {
-        ZoomAt(e.Delta.Y, e.GetPosition(MapCanvas));
+        if (e.KeyModifiers.HasFlag(KeyModifiers.Control))
+        {
+            // Ctrl+wheel — and trackpad pinch, which arrives as Ctrl+wheel — is the only
+            // wheel gesture that zooms (UX audit N-9, the convention the Timeline slice
+            // established and Map/LiveModel now standardise on).
+            ZoomAt(e.Delta.Y, e.GetPosition(MapCanvas));
+        }
+        else
+        {
+            // Plain wheel / two-finger swipe pans instead of zooming (owner laptop-pad
+            // feedback via UX audit N-9); both delta axes feed the 2D camera pan.
+            PanByWheel(e.Delta);
+        }
+
         e.Handled = true;
     }
 
-    /// <summary>Test hook: wheel-zoom as if the cursor were at the canvas centre.</summary>
+    /// <summary>Test hook: wheel-zoom (the Ctrl+wheel gesture) as if the cursor were at the
+    /// canvas centre.</summary>
     public void WheelZoomForTest(double deltaY) =>
         ZoomAt(deltaY, new Point(MapCanvas.Bounds.Width / 2, MapCanvas.Bounds.Height / 2));
+
+    /// <summary>Test hook: plain-wheel pan (the standard wheel gesture) with the given
+    /// delta, independent of canvas size.</summary>
+    public void WheelPanForTest(double deltaX, double deltaY) => PanByWheel(new Vector(deltaX, deltaY));
+
+    /// <summary>Screen pixels of camera pan per unit of wheel / trackpad delta
+    /// (UX audit N-9: wheel = pan convention).</summary>
+    private const double WheelPanPixels = 40;
+
+    /// <summary>Pans the active view with a plain wheel / two-finger swipe. Flat mode
+    /// shifts the camera (scroll up/right moves the viewport up/right, so the world layer
+    /// moves down/left on screen); globe mode rotates the sphere along the same axis the
+    /// drag-pan uses, so wheel-up reveals more northern content.</summary>
+    private void PanByWheel(Vector delta)
+    {
+        if (delta.X == 0 && delta.Y == 0)
+        {
+            return;
+        }
+
+        if (DataContext is not MapViewModel vm)
+        {
+            return;
+        }
+
+        if (vm.GlobeMode)
+        {
+            var degreesPerPixel = 90 / Math.Max(GlobeRadius(), 1);
+            var (lat, lon) = GlobeProjection.RotateCentre(
+                vm.GlobeCentreLatitude, vm.GlobeCentreLongitude,
+                delta.Y * WheelPanPixels * degreesPerPixel, 0);
+            vm.GlobeCentreLatitude = lat;
+            vm.GlobeCentreLongitude = lon;
+            return;
+        }
+
+        ApplyCamera(_scale.ScaleX,
+            _translate.X - delta.X * WheelPanPixels,
+            _translate.Y + delta.Y * WheelPanPixels);
+    }
 
     /// <summary>
     /// Wheel-zoom for the active view. The two views hand off to each other at their zoom
@@ -627,6 +715,10 @@ public partial class MapView : UserControl
         {
             vm.TheatreFilter = filter;
         }
+
+        // Re-assert the chip states even when the filter value did not change (clicking
+        // the already-active chip toggles its IsChecked off before Click fires).
+        SyncFilterChips();
     }
 
     private void OnReleased(object? sender, PointerReleasedEventArgs e)
