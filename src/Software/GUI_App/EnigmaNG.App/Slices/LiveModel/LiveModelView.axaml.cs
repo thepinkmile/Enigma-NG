@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.ComponentModel;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using ThePinkMile.Enigmatic.Visualization;
@@ -11,10 +12,11 @@ namespace ThePinkMile.Enigmatic.Slices.LiveModel;
 /// <summary>
 /// Live Model slice view. Hosts the TinyFFR 3D machine scene (<see cref="MachineScene"/>) driven
 /// by the <c>ThePinkMile.Enigmatic.Models</c> simulator through the <see cref="LabMachine"/>
-/// adapter: key presses encipher via the view-model and replay mechanically in the scene, while
-/// the signal-trace animations (the 3D route pulse and the right-side <see cref="SignalPathChain"/>
-/// walk) run as a SINGLE PASS only when the user submits the INPUT box with Enter or the SEND
-/// button — never automatically, never looping. The trace speed slider scales both animations.
+/// adapter: every key press enciphers via the view-model and — while the SIGNAL TRACE toggle is
+/// on — runs the stroke's SINGLE PASS trace animation (the 3D route pulse and the right-side
+/// <see cref="SignalPathChain"/> walk); with the toggle off, presses stay mechanical only. The
+/// INPUT box's Enter / SEND runs the same single-pass animation for the submitted text. Traces
+/// never loop and never replay; the trace speed slider scales both animations live.
 /// </summary>
 public partial class LiveModelView : UserControl
 {
@@ -61,9 +63,7 @@ public partial class LiveModelView : UserControl
             if (_viewModel is { } previous) previous.PropertyChanged -= OnViewModelPropertyChanged;
             _viewModel = DataContext as LiveModelViewModel;
             if (_viewModel is { } current) current.PropertyChanged += OnViewModelPropertyChanged;
-            UpdateTraceToggle();
         };
-        UpdateTraceToggle();
     }
 
     private void OnLoaded(object? sender, EventArgs e)
@@ -79,6 +79,7 @@ public partial class LiveModelView : UserControl
         // _capabilityUnavailable (review round 2, finding #4).
         _sceneFailed = false;
         _pendingTraces.Clear();
+        _animTimer.Stop();
         ReleaseScene();
     }
 
@@ -92,7 +93,6 @@ public partial class LiveModelView : UserControl
         else if (e.PropertyName == nameof(LiveModelViewModel.SignalTraceOn))
         {
             if (_scene is not null) _scene.TraceEnabled = vm.SignalTraceOn;
-            UpdateTraceToggle();
             if (!vm.SignalTraceOn)
             {
                 // Toggling the trace off rests any in-flight trace immediately.
@@ -100,14 +100,19 @@ public partial class LiveModelView : UserControl
                 ResetPathVisual();
             }
         }
+        else if (e.PropertyName == nameof(LiveModelViewModel.TraceSpeed) && _scene is { } scene && vm.SignalTraceOn)
+        {
+            // Live re-pace: moving the slider retimes an in-flight 3D pulse immediately
+            // instead of only affecting the next stroke (owner feedback A2: the speed
+            // control "doesn't work").
+            scene.CycleSeconds = TraceCycleSeconds(vm.TraceSpeed);
+        }
     }
 
-    /// <summary>Keeps the SIGNAL TRACE button label in sync with the toggle state.</summary>
-    private void UpdateTraceToggle()
-    {
-        if (TraceToggle is not null && _viewModel is { } vm)
-            TraceToggle.Content = vm.SignalTraceOn ? "◉ SIGNAL TRACE: ON" : "○ SIGNAL TRACE: OFF";
-    }
+    /// <summary>Full stroke cycle (key → lamp → hold) for the 3D pulse at a given speed
+    /// multiplier, paced so the 3D pulse and the right-side path walk finish together.</summary>
+    private static float TraceCycleSeconds(double speed) =>
+        (float)((SignalSequence.Length - 1) * BaseHopMilliseconds / 1000.0 / Math.Max(speed, 0.01));
 
     /// <summary>Builds the TinyFFR scene, seeds it from the current machine state and starts the
     /// render/tick loop. Renderer failures degrade gracefully — the slice keeps working through
@@ -192,14 +197,42 @@ public partial class LiveModelView : UserControl
         }
     }
 
-    /// <summary>A plain key press enciphers (mechanical stroke, rotor step, lamp) but does NOT
-    /// run the path animations — those are gated behind Enter / SEND in the INPUT box.</summary>
+    /// <summary>
+    /// One key press enciphers (mechanical stroke, rotor step, lamp) and — while the SIGNAL TRACE
+    /// toggle is on — runs that stroke's single-pass trace animation (3D route pulse + right-side
+    /// path walk) straight away; with the toggle off the press stays mechanical only. This is the
+    /// A1 regression fix (2026-12-31): the trace rework had routed every trace visual exclusively
+    /// through INPUT/Enter/SEND and left the toggle inert, so key presses showed no trace
+    /// "regardless of toggle state". Single-pass, never-looping timing is unchanged.
+    /// </summary>
     private void Press(char c)
     {
         if (DataContext is not LiveModelViewModel vm) return;
 
         vm.PressKey(c);
-        if (_scene is { } scene && vm.LastStroke is { } stroke) scene.Play(stroke, trace: false);
+        if (vm.LastStroke is not { } stroke) return;
+
+        if (vm.SignalTraceOn && MotionPreference.ReducedMotion)
+        {
+            // Reduced motion: light the final stage directly, no travelling pulse.
+            if (_scene is { } scene) scene.Play(stroke, trace: false);
+            if (SignalPath is not null)
+            {
+                SignalPath.PulsePosition = -1;
+                SignalPath.ActiveNode = SignalSequence[^1];
+            }
+
+            return;
+        }
+
+        if (vm.SignalTraceOn)
+        {
+            _pendingTraces.Enqueue(stroke);
+            AnimateNextTrace();
+            return;
+        }
+
+        if (_scene is { } mechanicalScene) mechanicalScene.Play(stroke, trace: false);
     }
 
     private void OnInputKeyDown(object? sender, Avalonia.Input.KeyEventArgs e)
@@ -234,8 +267,7 @@ public partial class LiveModelView : UserControl
         if (_scene is { } scene)
         {
             if (vm.SignalTraceOn)
-                scene.CycleSeconds = (float)((SignalSequence.Length - 1) * BaseHopMilliseconds /
-                    1000.0 / Math.Max(vm.TraceSpeed, 0.01));
+                scene.CycleSeconds = TraceCycleSeconds(vm.TraceSpeed);
             scene.Play(stroke, trace: vm.SignalTraceOn && !MotionPreference.ReducedMotion);
         }
 
@@ -261,6 +293,14 @@ public partial class LiveModelView : UserControl
 
         _animStep = 0;
         _animT = 0;
+        if (SignalPath is not null)
+        {
+            // Immediate feedback: the walk visibly starts at the keyboard instead of waiting
+            // for the first 16ms tick.
+            SignalPath.PulsePosition = 0;
+            SignalPath.ActiveNode = 0;
+        }
+
         _animTimer.Start();
     }
 
@@ -278,19 +318,14 @@ public partial class LiveModelView : UserControl
         ResetPathVisual();
     }
 
-    private void OnToggleTrace(object? sender, RoutedEventArgs e)
+    /// <summary>X-Ray is view-local (not view-model state): mirror the toggle's check state
+    /// onto the 3D scene (Click fires after Avalonia's ToggleButton has flipped IsChecked).
+    /// EXPLODED VIEW and SIGNAL TRACE toggle their view-model properties through two-way
+    /// IsChecked bindings instead.</summary>
+    private void OnXRayChanged(object? sender, RoutedEventArgs e)
     {
-        if (DataContext is LiveModelViewModel vm) vm.ToggleSignalTrace();
-    }
-
-    private void OnToggleExploded(object? sender, RoutedEventArgs e)
-    {
-        if (DataContext is LiveModelViewModel vm) vm.ToggleExploded();
-    }
-
-    private void OnToggleXRay(object? sender, RoutedEventArgs e)
-    {
-        _xray = !_xray;
+        if (sender is not ToggleButton toggle) return;
+        _xray = toggle.IsChecked.GetValueOrDefault();
         if (_scene is not null) _scene.XRay = _xray;
     }
 

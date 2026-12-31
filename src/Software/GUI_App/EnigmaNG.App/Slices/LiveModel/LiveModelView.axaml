@@ -29,6 +29,35 @@
             <Setter Property="Foreground" Value="{DynamicResource NavText}" />
             <Setter Property="HorizontalAlignment" Value="Center" />
         </Style>
+        <!-- Material Design toggle states (owner directive B1, 2026-12-31): the toolbar's
+            EXPLODED VIEW / SIGNAL TRACE / X-RAY toggles are ToggleButtons whose enabled
+            (unchecked) and active (checked) states carry distinct Material theme colours —
+            same chip family as the Map/Timeline filter chips (N-8) — plus a muted disabled
+            state. No state text in the labels; theme resource keys only. -->
+        <Style Selector="ToggleButton.mdToggle">
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="ToggleButton.mdToggle /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ToggleBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ToggleBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+        </Style>
+        <Style Selector="ToggleButton.mdToggle:checked /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ChipCheckedBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
+        </Style>
+        <Style Selector="ToggleButton.mdToggle:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ChipHoverBg}" />
+        </Style>
+        <Style Selector="ToggleButton.mdToggle:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource CanvasBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Divider}" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedText}" />
+        </Style>
     </UserControl.Styles>
 
     <!-- Scrollable fallback (UX audit N-2): at the 960x600 window minimum the slice's
@@ -40,23 +69,32 @@
                   VerticalScrollBarVisibility="Auto">
       <Grid x:Name="LayoutRoot" RowDefinitions="Auto,Auto,*,Auto,Auto,Auto" Margin="20,16">
 
-        <!-- ============ Toolbar ============ -->
+        <!-- ============ Toolbar ============
+             A1 fix (2026-12-31): the long how-to hint that used to sit at the end of this row
+             pushed TRACE SPEED past the 960px window edge, making the speed control invisible
+             (owner feedback A2). The hint lived on — the INPUT placeholder and SEND tooltip say
+             the same thing — and the row now fits the minimum window with the speed control
+             always visible. Toggles are Material Design check-state buttons (owner directive B1)
+             with no ON/OFF state text in their labels. -->
         <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
-            <Button Content="◈ EXPLODED VIEW" Click="OnToggleExploded"
-                    ToolTip.Tip="Explode / collapse the component view" />
-            <Button x:Name="TraceToggle" Content="◉ SIGNAL TRACE: ON" Click="OnToggleTrace"
-                    ToolTip.Tip="Enable / disable the signal-trace animations (run on Enter or SEND)" />
-            <Button x:Name="XRayButton" Content="◐ X-RAY" Click="OnToggleXRay"
-                    ToolTip.Tip="See through the rotor drums and reflector housing" />
+            <ToggleButton x:Name="ExplodedToggle" Classes="mdToggle"
+                          IsChecked="{Binding IsExploded, Mode=TwoWay}"
+                          Content="◈ EXPLODED VIEW"
+                          ToolTip.Tip="Explode / collapse the component view" />
+            <ToggleButton x:Name="TraceToggle" Classes="mdToggle"
+                          IsChecked="{Binding SignalTraceOn, Mode=TwoWay}"
+                          Content="◉ SIGNAL TRACE"
+                          ToolTip.Tip="Enable / disable the signal-trace animations (keys, Enter and SEND)" />
+            <ToggleButton x:Name="XRayToggle" Classes="mdToggle"
+                          Content="◐ X-RAY" Click="OnXRayChanged"
+                          ToolTip.Tip="See through the rotor drums and reflector housing" />
             <TextBlock Text="TRACE SPEED" FontSize="10" FontWeight="Bold" Foreground="{StaticResource NavText}"
                        VerticalAlignment="Center" Margin="8,0,0,0" />
-            <Slider Minimum="0.25" Maximum="4" Value="{Binding TraceSpeed}" Width="140"
+            <Slider x:Name="TraceSpeedSlider" Minimum="0.25" Maximum="4" Value="{Binding TraceSpeed}" Width="140"
                     VerticalAlignment="Center"
                     ToolTip.Tip="Slow down or speed up the single-pass trace animation" />
             <TextBlock Text="{Binding TraceSpeed, StringFormat={}{0:0.0}×}" FontSize="11"
                        Foreground="{StaticResource NavText}" VerticalAlignment="Center" MinWidth="30" />
-            <TextBlock Text="Type letters into INPUT, then press Enter or SEND — the signal traces once per stroke."
-                       FontSize="11" Foreground="{StaticResource MutedText}" VerticalAlignment="Center" Margin="8,0,0,0" />
         </StackPanel>
 
         <!-- ============ Active trace ============ -->

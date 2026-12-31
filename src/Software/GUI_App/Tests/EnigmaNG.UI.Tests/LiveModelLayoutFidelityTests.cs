@@ -64,8 +64,10 @@ public sealed class LiveModelLayoutFidelityTests
 
             var scroller = PageScrollerOf(view);
 
-            // Toolbar controls are hit-test reachable at scroll position 0.
-            var exploded = view.GetLogicalDescendants().OfType<Button>()
+            // Toolbar controls are hit-test reachable at scroll position 0. The toolbar's
+            // toggles became Material Design ToggleButtons (owner directive B1), so the
+            // lookup targets ToggleButton rather than Button.
+            var exploded = view.GetLogicalDescendants().OfType<Avalonia.Controls.Primitives.ToggleButton>()
                 .Single(b => b.Content as string == "◈ EXPLODED VIEW");
             Assert.InRange(exploded.Bounds.Top, scroller.Bounds.Top, scroller.Bounds.Bottom);
 
