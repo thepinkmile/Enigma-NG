@@ -1,0 +1,45 @@
+# Enigmatic App — Local TODO (app-session work queue)
+
+App-local tracking for the Enigmatic desktop app work thread (kept here per owner directive —
+this is NOT the global hardware backlog in `.copilot/todos/`). Full feedback detail with context
+and dispatch grouping: `src\Software\GUI_App\docs\OWNER_FEEDBACK_2026-12-31.md`.
+
+Last updated: 2026-12-31 07:40 UTC (handoff at `d2749dd`; app state green at `bf520c8`, 293/293).
+
+## Regression / broken (priority)
+
+- [ ] **A8 CRITICAL** — Bletchley Park seen in the sea near Australia: re-verify map geography end-to-end (owner eyes outrank prior pin verification; suspect longitude sign/hemisphere or antimeridian wrap)
+- [ ] **A1/A2** — Signal Trace never shows regardless of toggle state; Trace Speed control not visible/working
+- [ ] **A3/A4/A5** — collapsed nav icons still left-aligned; no right chevron on Configuration/Educational sub-menu items; flyout requires click to switch between items
+- [ ] **A6** — citation hyperlinks render black (use theme `LinkText`)
+- [ ] **A7/A9** — globe doesn't zoom deep enough before map transition; pinch zoom stuck at full zoom (no zoom-out gesture); add timeline-style explicit zoom controls
+- [ ] **A10/A11** — Profiles/Configurations GridSplitters show resize cursor but cannot resize
+- [ ] **A12** — dashboard power "active" icon/text black (should be yellow/orange accent)
+
+## Themed-styling directives
+
+- [ ] **B1** — Material Design toggle states: enabled/disabled theme colours; remove ON/OFF text from Signal Trace
+- [ ] **B2** — Profiles splitter: 3D bevel style, not flat light bar
+- [ ] **B3 MAJOR** — **visible scrollbars in EVERY scrollable region** (owner asked five times; missing or themed invisible)
+
+## UX improvements
+
+- [ ] **C1** — Timeline info pane: resizable draw + full-screen mode with edge tab
+- [ ] **C2/C3** — Profiles search: filter on names only; highlight selected profile in list
+- [ ] **C4** — Configurations setup redesign: keyboard/lampboard adjacency, rotor rectangles with dotted mid-line (input top/return bottom), reflector far right, direction arrows, no hidden scrollability
+- [ ] **C5** — citations for ALL content (Profiles currently have none)
+
+## Features
+
+- [ ] **D1/D2** — add SIGABA (with step-router component) + Typex setup definitions; stop gating configs without hardware (only Apply disabled)
+- [ ] **D4 (APPROVED)** — ContentApi app-side wiring: use the Content REST API for everything
+- [ ] **D5 (APPROVED)** — create the DEC for ContentApi, including the citations-for-all-content decision
+- [ ] **E4** — investigate stray `.NET Host` processes locking HardwareApi DLLs (recurred twice)
+- [ ] **D3** — configuration workbench vision: ADR first, owner reviews before build (3D WYSIWYG toolbox, drag-drop, detail-card dialogs, deferred programmable step-router)
+
+## Standing rules
+
+Branch `feature/ai-app-gen`; local commits only, NEVER push; path-scoped commits, never `-A`;
+worktree protocol (agent-owned rebases); daily 06:00 UTC check-ins; roster-only dispatch;
+MaterialDesign theme colours only (no hex literals); visible scrollbars everywhere; citations on
+all content; NuGet packages over hand-rolled scripts.

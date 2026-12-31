@@ -16,8 +16,11 @@
   ContentApi skeleton, audit fixes, theme sweep, citations pipeline, gesture consistency).
 
 ## ➡️ NEXT SESSION STARTS HERE
-**FIRST ACTION: recreate the nightly check-in schedule** (cron `0 6 * * *`; exact prompt text in
-`.copilot\handoff.md`) — schedules are session-scoped and died with this session.
+Follow `.copilot\SESSION_START.md` as usual (directives + squad init — unchanged, not replaced).
+App-thread session state is **app-local**: `src\Software\GUI_App\TASK_LOG\TODO.md` (work queue)
+and `src\Software\GUI_App\docs\OWNER_FEEDBACK_2026-12-31.md` (full feedback round 2, A–E +
+dispatch grouping). Additionally (additive): recreate the nightly 06:00 UTC check-in schedule
+(cron + prompt text in `.copilot\handoff.md`) — schedules are session-scoped.
 **Read `src\Software\GUI_App\docs\OWNER_FEEDBACK_2026-12-31.md` FIRST** — it is the complete,
 organised work queue for this session (regressions A1–A12, styling B1–B3, UX C1–C5, features D1–D5,
 owner answers E1–E4, suggested dispatch grouping). Headline items:

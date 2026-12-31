@@ -181,24 +181,3 @@ INSERT OR IGNORE INTO todos (id, title, status) VALUES
 ('encoder-module-poc-board',                'Encoder module PoC board - design, manufacture, test',             'pending'),
 ('rotor-block-assembly-discussion',         'Rotor block assembly discussion (encoder module per rotor, I2C config, bidirectional actuation)', 'pending'),
 ('requirements-definition-review',          'Requirements-definition review across all designs (FR/DR correctness, completeness, consistency)', 'pending');
-
--- Owner feedback round 2 (2026-12-31, post-check-in; full detail in
--- src/Software/GUI_App/docs/OWNER_FEEDBACK_2026-12-31.md - read that FIRST)
-INSERT INTO todos (id, title, description, status) VALUES
-('fb2-a-map-geography', 'A8 CRITICAL: Bletchley seen in sea near Australia - re-verify map geography end-to-end', 'Owner eyes outrank prior pin verification; suspect longitude sign/hemisphere or antimeridian wrap bug', 'pending'),
-('fb2-b-scrollbar-mandate', 'B3 MAJOR: visible scrollbars in every scrollable region', 'Owner asked five times; scrollbars missing or themed invisible; real visible scrollbar controls everywhere', 'pending'),
-('fb2-a-trace-regression', 'A1/A2: Signal Trace regression + Trace Speed control broken', 'Trace never shows regardless of toggle state; speed control not visible/working', 'pending'),
-('fb2-a-shell-nav', 'A3/A4/A5: collapsed icons alignment, sub-menu chevron, flyout hover switching', 'Icons still left-aligned; no right chevron on Configuration/Educational; flyout needs click to switch', 'pending'),
-('fb2-b-toggle-styling', 'B1: Material Design toggle button states', 'Enabled/disabled theme colours; remove ON/OFF text from Signal Trace; MD styling rules', 'pending'),
-('fb2-a-splitter-resize', 'A10/A11/B2: GridSplitter resize broken + bevel styling', 'Profiles/Configurations splitters show cursor but cannot resize; bevel splitter not flat bar', 'pending'),
-('fb2-a-citation-links', 'A6: citation hyperlinks render black', 'Use theme LinkText colour', 'pending'),
-('fb2-a-globe-zoom', 'A7/A9: globe zoom depth + pinch stuck + explicit zoom controls', 'Globe needs deeper zoom before map transition; pinch zoom-out gesture stuck at full zoom; add timeline-style zoom controls', 'pending'),
-('fb2-c-timeline-pane', 'C1: Timeline info pane resizable + full-screen mode', 'Resizable draw; full-screen covering timeline with small edge tab to restore', 'pending'),
-('fb2-c-profiles-search', 'C2/C3: profiles search filters on names only + highlight selection', 'Search should filter profile names not full content; highlight selected profile in list', 'pending'),
-('fb2-a-dashboard-power', 'A12: dashboard power active icon/text black', 'Theme with yellow/orange accent', 'pending'),
-('fb2-d-config-redesign', 'C4/D1/D2: configuration setup redesign + SIGABA/Typex setups + ungated editing', 'Keyboard/lampboard adjacency, rotor rectangles with dotted mid-line, direction arrows; add SIGABA (step-router) and Typex setups; only Apply disabled without hardware', 'pending'),
-('fb2-d4-contentapi-wiring', 'D4: ContentApi app-side wiring (APPROVED)', 'Use Content REST API for everything; separation of data from UI', 'pending'),
-('fb2-d5-dec', 'D5: create DEC for ContentApi + citations policy (APPROVED)', 'Must include the citations-for-all-content decision', 'pending'),
-('fb2-e4-host-processes', 'E4: investigate stray .NET Host processes', 'Orphaned hosts lock HardwareApi DLLs (recurred twice); fix root cause in API-child lifecycle', 'pending'),
-('fb2-c5-citations-all', 'C5: citations for ALL content', 'Profiles and other entities lack citations; locate/assign references for every entity type', 'pending'),
-('fb2-d3-workbench', 'D3: configuration workbench vision (ADR first)', '3D WYSIWYG toolbox with drag-drop components, double-click detail cards, step-router component; deferred programmable code view; owner reviews ADR before build', 'pending');
