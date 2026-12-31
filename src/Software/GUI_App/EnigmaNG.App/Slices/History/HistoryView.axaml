@@ -9,7 +9,7 @@
         <Style Selector="TextBlock.sectionTitle">
             <Setter Property="FontSize" Value="11" />
             <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="Foreground" Value="#80CBC4" />
+            <Setter Property="Foreground" Value="{DynamicResource NavText}" />
             <Setter Property="Margin" Value="0,16,0,8" />
         </Style>
     </UserControl.Styles>
@@ -22,19 +22,19 @@
 
             <!-- Title + subtitle -->
             <TextBlock Text="{Binding MachineName}" FontSize="22" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" />
-            <TextBlock Text="{Binding Subtitle}" FontSize="12" Foreground="#80CBC4" Margin="0,6,0,0" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding Subtitle}" FontSize="12" Foreground="{StaticResource NavText}" Margin="0,6,0,0" TextWrapping="Wrap" />
 
             <!-- Period photograph -->
-            <Border Background="#001A12" BorderBrush="#003D33" BorderThickness="1" CornerRadius="6"
+            <Border Background="{StaticResource DeepCanvas}" BorderBrush="{StaticResource HeaderBg}" BorderThickness="1" CornerRadius="6"
                     Height="240" Margin="0,16,0,0" IsVisible="{Binding HasImage}">
                 <Grid>
                     <Image Source="{Binding Image, Converter={x:Static controls:EmbeddedImageConverter.Instance}}"
                            Stretch="Uniform" />
-                    <Border VerticalAlignment="Bottom" Background="#CC001410" Padding="10,6" CornerRadius="0,0,5,5">
+                    <Border VerticalAlignment="Bottom" Background="{StaticResource Scrim}" Padding="10,6" CornerRadius="0,0,5,5">
                         <StackPanel>
                             <TextBlock Text="{Binding ImageCaption}" FontSize="10" FontStyle="Italic"
-                                       Foreground="#80CBC4" />
-                            <TextBlock Text="{Binding ImageAttribution}" FontSize="9" Foreground="#6E9C8E" />
+                                       Foreground="{StaticResource NavText}" />
+                            <TextBlock Text="{Binding ImageAttribution}" FontSize="9" Foreground="{StaticResource MutedText}" />
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -45,7 +45,7 @@
             <ItemsControl ItemsSource="{Binding Description}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate DataType="{x:Type x:String}">
-                        <TextBlock Text="{Binding .}" FontSize="11" Foreground="#AAAAAA" TextWrapping="Wrap" Margin="0,0,0,10" />
+                        <TextBlock Text="{Binding .}" FontSize="11" Foreground="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,10" />
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
@@ -55,28 +55,28 @@
             <ItemsControl ItemsSource="{Binding References}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate DataType="{x:Type x:String}">
-                        <TextBlock Text="{Binding .}" FontSize="11" Foreground="#5599DD" Margin="0,2" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding .}" FontSize="11" Foreground="{StaticResource LinkText}" Margin="0,2" TextWrapping="Wrap" />
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
             <!-- Rotor specifications (generated from the variant model) -->
             <TextBlock Classes="sectionTitle" Text="ROTOR SPECIFICATIONS" />
-            <Border Background="#003D33" BorderBrush="#004D40" BorderThickness="1" CornerRadius="6" Padding="12">
+            <Border Background="{StaticResource HeaderBg}" BorderBrush="{StaticResource ContentBorder}" BorderThickness="1" CornerRadius="6" Padding="12">
                 <StackPanel>
                     <Grid ColumnDefinitions="150,*,90" Margin="0,0,0,6">
-                        <TextBlock Grid.Column="0" Text="ROTOR / REFLECTOR" FontSize="10" FontWeight="Bold" Foreground="#80CBC4" />
-                        <TextBlock Grid.Column="1" Text="WIRING (output mapping A→Z)" FontSize="10" FontWeight="Bold" Foreground="#80CBC4" />
-                        <TextBlock Grid.Column="2" Text="TURNOVER" FontSize="10" FontWeight="Bold" Foreground="#80CBC4" />
+                        <TextBlock Grid.Column="0" Text="ROTOR / REFLECTOR" FontSize="10" FontWeight="Bold" Foreground="{StaticResource NavText}" />
+                        <TextBlock Grid.Column="1" Text="WIRING (output mapping A→Z)" FontSize="10" FontWeight="Bold" Foreground="{StaticResource NavText}" />
+                        <TextBlock Grid.Column="2" Text="TURNOVER" FontSize="10" FontWeight="Bold" Foreground="{StaticResource NavText}" />
                     </Grid>
                     <ItemsControl ItemsSource="{Binding RotorSpecs}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type vm:RotorSpecRow}">
                                 <Grid ColumnDefinitions="150,*,90" Margin="0,3">
-                                    <TextBlock Grid.Column="0" Text="{Binding Name}" FontSize="10" Foreground="#FFB74D" />
+                                    <TextBlock Grid.Column="0" Text="{Binding Name}" FontSize="10" Foreground="{StaticResource AccentWarm}" />
                                     <TextBlock Grid.Column="1" Text="{Binding Wiring}" FontSize="9" FontWeight="Bold"
-                                               Foreground="#80CBC4" FontFamily="Consolas, monospace" />
-                                    <TextBlock Grid.Column="2" Text="{Binding Turnover}" FontSize="10" Foreground="#80CBC4" />
+                                               Foreground="{StaticResource NavText}" FontFamily="Consolas, monospace" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Turnover}" FontSize="10" Foreground="{StaticResource NavText}" />
                                 </Grid>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
@@ -88,13 +88,13 @@
 
         <!-- Machine list rail (wireframe 02) -->
         <ListBox Grid.Column="1" ItemsSource="{Binding Machines}" SelectedItem="{Binding Selected}"
-                 Background="Transparent" BorderBrush="#004D40">
+                 Background="Transparent" BorderBrush="{StaticResource ContentBorder}">
             <ListBox.ItemTemplate>
                 <DataTemplate DataType="{x:Type vm:MachineDossier}">
                     <StackPanel Margin="0,4">
                         <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="Bold"
-                                   Foreground="#80CBC4" TextWrapping="Wrap" />
-                        <TextBlock Text="{Binding Subtitle}" FontSize="9" Foreground="#6E9C8E" TextWrapping="Wrap" />
+                                   Foreground="{StaticResource NavText}" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding Subtitle}" FontSize="9" Foreground="{StaticResource MutedText}" TextWrapping="Wrap" />
                     </StackPanel>
                 </DataTemplate>
             </ListBox.ItemTemplate>

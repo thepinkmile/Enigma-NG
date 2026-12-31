@@ -8,8 +8,8 @@
 
   <UserControl.Styles>
     <Style Selector="Border.panel">
-      <Setter Property="Background" Value="#003D33" />
-      <Setter Property="BorderBrush" Value="#004D40" />
+      <Setter Property="Background" Value="{DynamicResource HeaderBg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource RailBg}" />
       <Setter Property="BorderThickness" Value="1" />
       <Setter Property="CornerRadius" Value="8" />
       <Setter Property="Padding" Value="16" />
@@ -17,13 +17,13 @@
     <Style Selector="TextBlock.sectionTitle">
       <Setter Property="FontSize" Value="11" />
       <Setter Property="FontWeight" Value="Bold" />
-      <Setter Property="Foreground" Value="#80CBC4" />
+      <Setter Property="Foreground" Value="{DynamicResource NavText}" />
       <Setter Property="Margin" Value="0,12,0,6" />
     </Style>
     <Style Selector="TextBlock.fieldLabel">
       <Setter Property="FontSize" Value="10" />
       <Setter Property="FontWeight" Value="Bold" />
-      <Setter Property="Foreground" Value="#80CBC4" />
+      <Setter Property="Foreground" Value="{DynamicResource NavText}" />
       <Setter Property="VerticalAlignment" Value="Top" />
       <Setter Property="Margin" Value="0,0,10,0" />
     </Style>
@@ -35,7 +35,7 @@
     </Style>
     <Style Selector="ListBox.topicCard">
       <Setter Property="Background" Value="Transparent" />
-      <Setter Property="BorderBrush" Value="#004D40" />
+      <Setter Property="BorderBrush" Value="{DynamicResource RailBg}" />
     </Style>
   </UserControl.Styles>
 
@@ -49,19 +49,19 @@
         <StackPanel>
           <TextBlock Text="{Binding Selected.Title}" FontSize="20" FontWeight="Bold"
                        Foreground="White" TextWrapping="Wrap" />
-          <TextBlock Text="{Binding Selected.Summary}" FontSize="12" Foreground="#AAAAAA"
+          <TextBlock Text="{Binding Selected.Summary}" FontSize="12" Foreground="{StaticResource SecondaryText}"
                        Margin="0,6,0,10" TextWrapping="Wrap" />
 
           <!-- Representative photograph (when the study references one) -->
           <Border Height="170" Margin="0,0,0,10" CornerRadius="6" ClipToBounds="True"
-                  Background="#001A12"
+                  Background="{StaticResource DeepCanvas}"
                   IsVisible="{Binding Selected.Image, Converter={x:Static controls:StringToBoolConverter.Instance}}">
             <Grid>
               <Image Source="{Binding Selected.Image, Converter={x:Static controls:EmbeddedImageConverter.Instance}}"
                      Stretch="UniformToFill" />
-              <Border VerticalAlignment="Bottom" Background="#CC001410" Padding="8,4" CornerRadius="0,0,5,5">
+              <Border VerticalAlignment="Bottom" Background="{StaticResource Scrim}" Padding="8,4" CornerRadius="0,0,5,5">
                 <TextBlock Text="{Binding Selected.ImageCaption}" FontSize="9" FontStyle="Italic"
-                           Foreground="#80CBC4" />
+                           Foreground="{StaticResource NavText}" />
               </Border>
             </Grid>
           </Border>
@@ -70,12 +70,12 @@
           <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,4" IsVisible="{Binding Selected.When, Converter={x:Static controls:StringToBoolConverter.Instance}}">
             <TextBlock Classes="fieldLabel" Text="WHEN" />
             <TextBlock Grid.Column="1" Text="{Binding Selected.When}" FontSize="11"
-                       Foreground="#E0E0E0" TextWrapping="Wrap" />
+                       Foreground="{StaticResource PrimaryText}" TextWrapping="Wrap" />
           </Grid>
           <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding Selected.Where, Converter={x:Static controls:StringToBoolConverter.Instance}}">
             <TextBlock Classes="fieldLabel" Text="WHERE" />
             <TextBlock Grid.Column="1" Text="{Binding Selected.Where}" FontSize="11"
-                       Foreground="#E0E0E0" TextWrapping="Wrap" />
+                       Foreground="{StaticResource PrimaryText}" TextWrapping="Wrap" />
           </Grid>
 
           <!-- Deep-links to existing app content (Profiles / Machines / Topics / Timeline) -->
@@ -100,11 +100,11 @@
               <DataTemplate DataType="{x:Type content:TopicSection}">
                 <StackPanel>
                   <TextBlock Text="{Binding Heading}" FontSize="13" FontWeight="Bold"
-                             Foreground="#80CBC4" Margin="0,12,0,4" />
+                             Foreground="{StaticResource NavText}" Margin="0,12,0,4" />
                   <ItemsControl ItemsSource="{Binding Paragraphs}">
                     <ItemsControl.ItemTemplate>
                       <DataTemplate DataType="{x:Type x:String}">
-                        <TextBlock Text="{Binding .}" FontSize="12" Foreground="#B0BEC5"
+                        <TextBlock Text="{Binding .}" FontSize="12" Foreground="{StaticResource SecondaryText}"
                                    Margin="0,0,0,6" TextWrapping="Wrap" />
                       </DataTemplate>
                     </ItemsControl.ItemTemplate>
@@ -135,8 +135,8 @@
         <DataTemplate DataType="{x:Type content:TopicDoc}">
           <StackPanel Margin="0,4">
             <TextBlock Text="{Binding Title}" FontSize="12" FontWeight="Bold"
-                       Foreground="#80CBC4" TextWrapping="Wrap" />
-            <TextBlock Text="{Binding Summary}" FontSize="9" Foreground="#6E9C8E"
+                       Foreground="{StaticResource NavText}" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding Summary}" FontSize="9" Foreground="{StaticResource MutedText}"
                        MaxLines="3" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" Margin="0,2,0,0" />
           </StackPanel>
         </DataTemplate>

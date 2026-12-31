@@ -9,15 +9,15 @@
 
     <UserControl.Styles>
         <Style Selector="Border.panel">
-            <Setter Property="Background" Value="#003D33" />
-            <Setter Property="BorderBrush" Value="#004D40" />
+            <Setter Property="Background" Value="{DynamicResource HeaderBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource RailBg}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="8" />
             <Setter Property="Padding" Value="16" />
         </Style>
         <Style Selector="Border.component">
-            <Setter Property="Background" Value="#002B22" />
-            <Setter Property="BorderBrush" Value="#005D4F" />
+            <Setter Property="Background" Value="{DynamicResource CanvasBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ToggleBg}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="6" />
             <Setter Property="Padding" Value="12,10" />
@@ -26,7 +26,7 @@
         <Style Selector="TextBlock.componentLabel">
             <Setter Property="FontSize" Value="10" />
             <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="Foreground" Value="#80CBC4" />
+            <Setter Property="Foreground" Value="{DynamicResource NavText}" />
             <Setter Property="HorizontalAlignment" Value="Center" />
         </Style>
     </UserControl.Styles>
@@ -48,20 +48,20 @@
                     ToolTip.Tip="Enable / disable the signal-trace animations (run on Enter or SEND)" />
             <Button x:Name="XRayButton" Content="◐ X-RAY" Click="OnToggleXRay"
                     ToolTip.Tip="See through the rotor drums and reflector housing" />
-            <TextBlock Text="TRACE SPEED" FontSize="10" FontWeight="Bold" Foreground="#80CBC4"
+            <TextBlock Text="TRACE SPEED" FontSize="10" FontWeight="Bold" Foreground="{StaticResource NavText}"
                        VerticalAlignment="Center" Margin="8,0,0,0" />
             <Slider Minimum="0.25" Maximum="4" Value="{Binding TraceSpeed}" Width="140"
                     VerticalAlignment="Center"
                     ToolTip.Tip="Slow down or speed up the single-pass trace animation" />
             <TextBlock Text="{Binding TraceSpeed, StringFormat={}{0:0.0}×}" FontSize="11"
-                       Foreground="#80CBC4" VerticalAlignment="Center" MinWidth="30" />
+                       Foreground="{StaticResource NavText}" VerticalAlignment="Center" MinWidth="30" />
             <TextBlock Text="Type letters into INPUT, then press Enter or SEND — the signal traces once per stroke."
-                       FontSize="11" Foreground="#6E9C8E" VerticalAlignment="Center" Margin="8,0,0,0" />
+                       FontSize="11" Foreground="{StaticResource MutedText}" VerticalAlignment="Center" Margin="8,0,0,0" />
         </StackPanel>
 
         <!-- ============ Active trace ============ -->
         <TextBlock Grid.Row="1" Text="{Binding ActiveTrace}" FontSize="11" FontWeight="Bold"
-                   Foreground="#FFB300" TextWrapping="Wrap" Margin="0,0,0,10" MinHeight="18" />
+                   Foreground="{StaticResource Accent}" TextWrapping="Wrap" Margin="0,0,0,10" MinHeight="18" />
 
         <!-- ============ 3D machine + signal path + lamp ============ -->
         <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
@@ -70,58 +70,58 @@
                      keeps the machine centred. -->
                 <Grid RowDefinitions="Auto,*,Auto">
                     <TextBlock Grid.Row="0" Text="ENIGMA — 3D" FontSize="12" FontWeight="Bold"
-                               Foreground="#80CBC4" Margin="0,0,0,6" />
+                               Foreground="{StaticResource NavText}" Margin="0,0,0,6" />
                     <Panel x:Name="SceneHost" Grid.Row="1" MinHeight="240">
                         <tiny:TinyFfrSceneView x:Name="SceneView" Focusable="True" />
                         <!-- Graceful fallback for platforms without TinyFFR native libraries
                              (natives ship for win-x64 / linux-x64 / osx-arm64 only). -->
-                        <Border x:Name="SceneFallback" IsVisible="False" Background="#001A12"
-                                BorderBrush="#004D40" BorderThickness="1" CornerRadius="4">
+                        <Border x:Name="SceneFallback" IsVisible="False" Background="{StaticResource DeepCanvas}"
+                                BorderBrush="{StaticResource ContentBorder}" BorderThickness="1" CornerRadius="4">
                             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="6">
                                 <TextBlock Text="◻  3D VISUALIZATION UNAVAILABLE" FontSize="12" FontWeight="Bold"
-                                           Foreground="#80CBC4" HorizontalAlignment="Center" />
-                                <TextBlock x:Name="SceneFallbackReason" FontSize="11" Foreground="#6E9C8E"
+                                           Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
+                                <TextBlock x:Name="SceneFallbackReason" FontSize="11" Foreground="{StaticResource MutedText}"
                                            TextWrapping="Wrap" TextAlignment="Center" MaxWidth="420" />
                             </StackPanel>
                         </Border>
                     </Panel>
                     <StackPanel Grid.Row="2">
-                        <TextBlock x:Name="SceneStatus" IsVisible="False" FontSize="10" Foreground="#FFB300"
+                        <TextBlock x:Name="SceneStatus" IsVisible="False" FontSize="10" Foreground="{StaticResource Accent}"
                                    TextWrapping="Wrap" Margin="0,6,0,0" />
                         <TextBlock Text="Right-drag to orbit · Shift-drag to pan · wheel to zoom · click a 3D key to type"
-                                   FontSize="10" Foreground="#6E9C8E" Margin="0,6,0,0" />
+                                   FontSize="10" Foreground="{StaticResource MutedText}" Margin="0,6,0,0" />
                     </StackPanel>
                 </Grid>
             </Border>
             <Border Grid.Column="1" Classes="panel" Width="420">
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="SIGNAL PATH" FontSize="12" FontWeight="Bold" Foreground="#80CBC4"
+                    <TextBlock Text="SIGNAL PATH" FontSize="12" FontWeight="Bold" Foreground="{StaticResource NavText}"
                                HorizontalAlignment="Center" Margin="0,0,0,6" />
                     <TextBlock Text="{Binding IsExploded, Converter={x:Static vm:ExplodedHintConverter.Instance}}"
-                               FontSize="10" Foreground="#6E9C8E" HorizontalAlignment="Center" Margin="0,0,0,8" />
+                               FontSize="10" Foreground="{StaticResource MutedText}" HorizontalAlignment="Center" Margin="0,0,0,8" />
                     <vm:SignalPathChain x:Name="SignalPath" Height="64"
                                         IsExploded="{Binding IsExploded}"
                                         HorizontalAlignment="Stretch" />
 
                     <StackPanel Orientation="Horizontal" Spacing="30" HorizontalAlignment="Center" Margin="0,16,0,0">
                         <StackPanel Spacing="4">
-                            <TextBlock Text="LAMP LIT" FontSize="10" Foreground="#80CBC4" HorizontalAlignment="Center" />
-                            <Border Background="#001A12" BorderBrush="#FFB300" BorderThickness="2" CornerRadius="8"
+                            <TextBlock Text="LAMP LIT" FontSize="10" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
+                            <Border Background="{StaticResource DeepCanvas}" BorderBrush="{StaticResource Accent}" BorderThickness="2" CornerRadius="8"
                                     Width="64" Height="64">
                                 <TextBlock Text="{Binding LitLamp}" FontSize="32" FontWeight="Bold"
-                                           Foreground="#FFB300" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                           Foreground="{StaticResource Accent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                         </StackPanel>
                         <StackPanel Spacing="4">
-                            <TextBlock Text="ROTOR POSITIONS" FontSize="10" Foreground="#80CBC4" HorizontalAlignment="Center" />
+                            <TextBlock Text="ROTOR POSITIONS" FontSize="10" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
                             <TextBlock Text="{Binding RotorPositions}" FontSize="28" FontWeight="Bold"
-                                       Foreground="#80CBC4" HorizontalAlignment="Center" Margin="0,16,0,0" />
+                                       Foreground="{StaticResource NavText}" HorizontalAlignment="Center" Margin="0,16,0,0" />
                         </StackPanel>
                     </StackPanel>
                     <StackPanel Spacing="4" Margin="0,12,0,0">
-                        <TextBlock Text="CONFIGURATION" FontSize="10" Foreground="#80CBC4" HorizontalAlignment="Center" />
+                        <TextBlock Text="CONFIGURATION" FontSize="10" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
                         <TextBlock Text="{Binding ConfigurationName}" FontSize="13" FontWeight="Bold"
-                                   Foreground="#E0E0E0" HorizontalAlignment="Center" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                   Foreground="{StaticResource PrimaryText}" HorizontalAlignment="Center" TextWrapping="Wrap" Margin="0,4,0,0" />
                     </StackPanel>
                 </StackPanel>
             </Border>
@@ -129,7 +129,7 @@
 
         <!-- ============ INPUT box — Enter or SEND runs the single-pass signal trace ============ -->
         <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto" Margin="0,12,0,0">
-            <TextBlock Text="INPUT" FontSize="10" FontWeight="Bold" Foreground="#80CBC4"
+            <TextBlock Text="INPUT" FontSize="10" FontWeight="Bold" Foreground="{StaticResource NavText}"
                        VerticalAlignment="Center" Margin="0,0,10,0" />
             <TextBox x:Name="InputBox" Grid.Column="1" PlaceholderText="Type A–Z letters, then press Enter or SEND"
                      FontSize="13" KeyDown="OnInputKeyDown" />
@@ -139,18 +139,18 @@
 
         <!-- ============ Plaintext / ciphertext logs ============ -->
         <StackPanel Grid.Row="4" Margin="0,12,0,0" Spacing="4">
-            <TextBlock Text="⌨  PLAINTEXT — Key presses" FontSize="10" FontWeight="Bold" Foreground="#80CBC4" />
+            <TextBlock Text="⌨  PLAINTEXT — Key presses" FontSize="10" FontWeight="Bold" Foreground="{StaticResource NavText}" />
             <!-- Logs are height-capped scroll regions (UX audit N-2): a long message
                  scrolls inside its own box instead of pushing the keyboard off-screen. -->
-            <Border Background="#001A12" BorderBrush="#004D40" BorderThickness="1" CornerRadius="4" Padding="10,6" MinHeight="30">
+            <Border Background="{StaticResource DeepCanvas}" BorderBrush="{StaticResource ContentBorder}" BorderThickness="1" CornerRadius="4" Padding="10,6" MinHeight="30">
                 <ScrollViewer MaxHeight="40" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                    <TextBlock Text="{Binding PlaintextLog}" FontSize="14" Foreground="#FFB300" FontFamily="Consolas, monospace" />
+                    <TextBlock Text="{Binding PlaintextLog}" FontSize="14" Foreground="{StaticResource Accent}" FontFamily="Consolas, monospace" />
                 </ScrollViewer>
             </Border>
-            <TextBlock Text="💡  CIPHERTEXT — Lampboard output" FontSize="10" FontWeight="Bold" Foreground="#80CBC4" Margin="0,6,0,0" />
-            <Border Background="#001A12" BorderBrush="#004D40" BorderThickness="1" CornerRadius="4" Padding="10,6" MinHeight="30">
+            <TextBlock Text="💡  CIPHERTEXT — Lampboard output" FontSize="10" FontWeight="Bold" Foreground="{StaticResource NavText}" Margin="0,6,0,0" />
+            <Border Background="{StaticResource DeepCanvas}" BorderBrush="{StaticResource ContentBorder}" BorderThickness="1" CornerRadius="4" Padding="10,6" MinHeight="30">
                 <ScrollViewer MaxHeight="40" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                    <TextBlock Text="{Binding CiphertextLog}" FontSize="14" Foreground="#90CAF9" FontFamily="Consolas, monospace" />
+                    <TextBlock Text="{Binding CiphertextLog}" FontSize="14" Foreground="{StaticResource CipherText}" FontFamily="Consolas, monospace" />
                 </ScrollViewer>
             </Border>
         </StackPanel>

@@ -11,8 +11,8 @@
 
   <UserControl.Styles>
     <Style Selector="Border.panel">
-      <Setter Property="Background" Value="#003D33" />
-      <Setter Property="BorderBrush" Value="#004D40" />
+      <Setter Property="Background" Value="{DynamicResource HeaderBg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource RailBg}" />
       <Setter Property="BorderThickness" Value="1" />
       <Setter Property="CornerRadius" Value="8" />
       <Setter Property="Padding" Value="16" />
@@ -20,7 +20,7 @@
     <Style Selector="TextBlock.sectionTitle">
       <Setter Property="FontSize" Value="11" />
       <Setter Property="FontWeight" Value="Bold" />
-      <Setter Property="Foreground" Value="#80CBC4" />
+      <Setter Property="Foreground" Value="{DynamicResource NavText}" />
       <Setter Property="Margin" Value="0,0,0,10" />
     </Style>
     <!-- Theatre filter chips (wireframe 05 ✓ chip row; same visual family as the Map
@@ -37,16 +37,16 @@
       <Setter Property="CornerRadius" Value="10" />
     </Style>
     <Style Selector="ToggleButton.theatreChip /template/ ContentPresenter">
-      <Setter Property="Background" Value="#005D4F" />
-      <Setter Property="BorderBrush" Value="#006655" />
+      <Setter Property="Background" Value="{DynamicResource ToggleBg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ToggleBorder}" />
       <Setter Property="BorderThickness" Value="1" />
     </Style>
     <Style Selector="ToggleButton.theatreChip:checked /template/ ContentPresenter">
-      <Setter Property="Background" Value="#00796B" />
-      <Setter Property="BorderBrush" Value="#FFB300" />
+      <Setter Property="Background" Value="{DynamicResource ChipCheckedBg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
     </Style>
     <Style Selector="ToggleButton.theatreChip:pointerover /template/ ContentPresenter">
-      <Setter Property="Background" Value="#00695C" />
+      <Setter Property="Background" Value="{DynamicResource ChipHoverBg}" />
     </Style>
   </UserControl.Styles>
 
@@ -64,19 +64,19 @@
         <Button Classes="chip" Content="◇ All" Click="OnFilterAll"
                 ToolTip.Tip="Show every theatre track" />
         <ToggleButton Classes="theatreChip" IsChecked="{Binding ShowGerman}">
-          <TextBlock><Run Text="◆ " Foreground="#EF5350" /><Run Text="German" /></TextBlock>
+          <TextBlock><Run Text="◆ " Foreground="{StaticResource TheaterGerman}" /><Run Text="German" /></TextBlock>
         </ToggleButton>
         <ToggleButton Classes="theatreChip" IsChecked="{Binding ShowAsiaPacific}">
-          <TextBlock><Run Text="◆ " Foreground="#FFA726" /><Run Text="Asian / Pacific" /></TextBlock>
+          <TextBlock><Run Text="◆ " Foreground="{StaticResource AccentWarm}" /><Run Text="Asian / Pacific" /></TextBlock>
         </ToggleButton>
         <ToggleButton Classes="theatreChip" IsChecked="{Binding ShowAllied}">
-          <TextBlock><Run Text="◆ " Foreground="#64B5F6" /><Run Text="Allied" /></TextBlock>
+          <TextBlock><Run Text="◆ " Foreground="{StaticResource TheaterAllied}" /><Run Text="Allied" /></TextBlock>
         </ToggleButton>
         <!-- "Other" theatre: no events yet — arrives with the shared map category model
              (wireframe fidelity audit backlog #3); chip shown but disabled. -->
         <ToggleButton Classes="theatreChip" IsEnabled="False"
                       ToolTip.Tip="Other-theatre events land with the shared category model (audit backlog)">
-          <TextBlock><Run Text="◆ " Foreground="#6E9C8E" /><Run Text="Other" /></TextBlock>
+          <TextBlock><Run Text="◆ " Foreground="{StaticResource MutedText}" /><Run Text="Other" /></TextBlock>
         </ToggleButton>
       </StackPanel>
 
@@ -91,8 +91,9 @@
         <Button Content="Full range" Click="OnZoomReset" Padding="10,2" FontSize="11" Margin="6,0,0,0"
                 ToolTip.Tip="Reset the axis to the full 1918–2025 range" />
         <TextBlock Text="{Binding RangeLabel}" Opacity="0.6" VerticalAlignment="Center" Margin="16,0,0,0" />
+        <!-- N-10: was Opacity="0.45" (≈2.5:1 effective); muted theme colour is AA-compliant. -->
         <TextBlock Text="Scroll to pan · Ctrl+wheel or pinch to zoom · click empty space to deselect · ↑/↓ in the EVENTS list"
-                   Opacity="0.45" FontSize="10" VerticalAlignment="Center" Margin="8,0,0,0" />
+                   Foreground="{StaticResource MutedText}" FontSize="10" VerticalAlignment="Center" Margin="8,0,0,0" />
       </StackPanel>
 
       <!-- Scrollable ruler + tracks. The horizontal scrollbar is always visible and
@@ -109,7 +110,7 @@
           </Border>
 
           <!-- German track (top — owner-mandated order) -->
-          <Border Grid.Row="1" IsVisible="{Binding ShowGerman}" Background="#14C62828" Padding="0,4">
+          <Border Grid.Row="1" IsVisible="{Binding ShowGerman}" Background="{StaticResource LaneTintGerman}" Padding="0,4">
             <Grid>
               <TextBlock Text="GERMAN" FontSize="9" Opacity="0.6" Margin="6,0,0,0" VerticalAlignment="Top" />
               <Canvas x:Name="GermanTrack" />
@@ -117,7 +118,7 @@
           </Border>
 
           <!-- Asian / Pacific track (middle) -->
-          <Border Grid.Row="2" IsVisible="{Binding ShowAsiaPacific}" Background="#14E65100" Padding="0,4">
+          <Border Grid.Row="2" IsVisible="{Binding ShowAsiaPacific}" Background="{StaticResource LaneTintAsiaPacific}" Padding="0,4">
             <Grid>
               <TextBlock Text="ASIAN / PACIFIC" FontSize="9" Opacity="0.6" Margin="6,0,0,0" VerticalAlignment="Top" />
               <Canvas x:Name="AsiaTrack" />
@@ -125,7 +126,7 @@
           </Border>
 
           <!-- Allied track (bottom) -->
-          <Border Grid.Row="3" IsVisible="{Binding ShowAllied}" Background="#141565C0" Padding="0,4">
+          <Border Grid.Row="3" IsVisible="{Binding ShowAllied}" Background="{StaticResource LaneTintAllied}" Padding="0,4">
             <Grid>
               <TextBlock Text="ALLIED" FontSize="9" Opacity="0.6" Margin="6,0,0,0" VerticalAlignment="Top" />
               <Canvas x:Name="AlliedTrack" />
@@ -140,21 +141,21 @@
            stay in sync, and selecting an event opens the detail pane. -->
       <StackPanel Grid.Row="3" Margin="0,8,0,0">
         <StackPanel Orientation="Horizontal" Spacing="8" Margin="2,0,2,4">
-          <TextBlock Text="EVENTS" FontSize="9" FontWeight="Bold" Foreground="#80CBC4" />
-          <TextBlock Text="↑/↓ to browse · select to open the detail pane" FontSize="9" Foreground="#6E9C8E" />
+          <TextBlock Text="EVENTS" FontSize="9" FontWeight="Bold" Foreground="{StaticResource NavText}" />
+          <TextBlock Text="↑/↓ to browse · select to open the detail pane" FontSize="9" Foreground="{StaticResource MutedText}" />
         </StackPanel>
         <ListBox x:Name="EventList"
                  ItemsSource="{Binding VisibleEventList}" SelectedItem="{Binding Selected}"
                  Focusable="True"
-                 Height="112" Background="Transparent" BorderBrush="#004D40" BorderThickness="1">
+                 Height="112" Background="Transparent" BorderBrush="{StaticResource ContentBorder}" BorderThickness="1">
           <ListBox.ItemTemplate>
             <DataTemplate DataType="{x:Type vm:TimelineEvent}">
               <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,3">
-                <TextBlock Text="{Binding Year}" FontSize="12" FontWeight="Bold" Foreground="#80CBC4"
+                <TextBlock Text="{Binding Year}" FontSize="12" FontWeight="Bold" Foreground="{StaticResource NavText}"
                            Width="36" />
                 <Ellipse Width="10" Height="10" VerticalAlignment="Center"
                          Fill="{Binding Theater, Converter={x:Static vm:TheaterToBrushConverter.Instance}}" />
-                <TextBlock Text="{Binding Title}" FontSize="12" Foreground="#B0BEC5" />
+                <TextBlock Text="{Binding Title}" FontSize="12" Foreground="{StaticResource SecondaryText}" />
               </StackPanel>
             </DataTemplate>
           </ListBox.ItemTemplate>
@@ -179,23 +180,24 @@
                      Margin="0,4,0,0" />
 
           <!-- Period photograph (when the content library has one for the event) -->
-          <Border Height="150" Background="#001A12" CornerRadius="6" Margin="0,8,0,0"
+          <Border Height="150" Background="{StaticResource DeepCanvas}" CornerRadius="6" Margin="0,8,0,0"
                   IsVisible="{Binding Selected.Image, Converter={x:Static controls:StringToBoolConverter.Instance}}">
             <Grid>
               <Image Source="{Binding Selected.Image, Converter={x:Static controls:EmbeddedImageConverter.Instance}}"
                      Stretch="UniformToFill" />
-              <Border VerticalAlignment="Bottom" Background="#CC001410" Padding="8,4" CornerRadius="0,0,5,5">
+              <Border VerticalAlignment="Bottom" Background="{StaticResource Scrim}" Padding="8,4" CornerRadius="0,0,5,5">
                 <StackPanel>
                   <TextBlock Text="{Binding Selected.ImageCaption}" FontSize="9" FontStyle="Italic"
-                             Foreground="#80CBC4" />
-                  <TextBlock Text="{Binding Selected.ImageAttribution}" FontSize="8" Foreground="#6E9C8E" />
+                             Foreground="{StaticResource NavText}" />
+                  <TextBlock Text="{Binding Selected.ImageAttribution}" FontSize="8" Foreground="{StaticResource MutedText}" />
                 </StackPanel>
               </Border>
             </Grid>
           </Border>
 
+          <!-- N-10: was Opacity="0.45"; muted theme colour is AA-compliant. -->
           <TextBlock Text="Select a marker on the rulers; scroll or drag the scrollbar to pan, Ctrl+wheel or pinch to zoom (or use − / +); click empty timeline space to deselect. The ●●●●○○○ dots show the current zoom level."
-                     FontSize="10" Opacity="0.45" TextWrapping="Wrap" Margin="0,12,0,0" />
+                     FontSize="10" Foreground="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,12,0,0" />
         </StackPanel>
       </ScrollViewer>
     </Border>

@@ -11,107 +11,135 @@
              dark palette. These setters apply the palette app-wide; local values in views
              still win over these styles. -->
         <Style Selector="TextBox">
-            <Setter Property="Background" Value="#002B22" />
-            <Setter Property="Foreground" Value="#E0F2F1" />
-            <Setter Property="PlaceholderForeground" Value="#3D6B60" />
-            <Setter Property="CaretBrush" Value="#FFB300" />
-            <Setter Property="BorderBrush" Value="#005D4F" />
+            <Setter Property="Background" Value="{DynamicResource CanvasBg}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+            <Setter Property="PlaceholderForeground" Value="{DynamicResource PlaceholderText}" />
+            <Setter Property="CaretBrush" Value="{DynamicResource Accent}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Divider}" />
         </Style>
         <Style Selector="NumericUpDown">
-            <Setter Property="Background" Value="#002B22" />
-            <Setter Property="Foreground" Value="#E0F2F1" />
-            <Setter Property="BorderBrush" Value="#005D4F" />
+            <Setter Property="Background" Value="{DynamicResource CanvasBg}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Divider}" />
         </Style>
         <Style Selector="ComboBox">
-            <Setter Property="Background" Value="#002B22" />
-            <Setter Property="Foreground" Value="#E0F2F1" />
-            <Setter Property="BorderBrush" Value="#005D4F" />
+            <Setter Property="Background" Value="{DynamicResource CanvasBg}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Divider}" />
         </Style>
         <Style Selector="ComboBoxItem">
-            <Setter Property="Background" Value="#003D33" />
-            <Setter Property="Foreground" Value="#E0F2F1" />
+            <Setter Property="Background" Value="{DynamicResource HeaderBg}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
         </Style>
         <Style Selector="CheckBox">
-            <Setter Property="Foreground" Value="#E0F2F1" />
-            <Setter Property="Background" Value="#002B22" />
-            <Setter Property="BorderBrush" Value="#005D4F" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+            <Setter Property="Background" Value="{DynamicResource CanvasBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Divider}" />
         </Style>
         <Style Selector="Button">
-            <Setter Property="Background" Value="#005D4F" />
-            <Setter Property="Foreground" Value="#E0F2F1" />
-            <Setter Property="BorderBrush" Value="#006655" />
+            <Setter Property="Background" Value="{DynamicResource ToggleBg}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ToggleBorder}" />
         </Style>
         <Style Selector="ListBoxItem">
-            <Setter Property="Foreground" Value="#E0F2F1" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
         </Style>
         <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#005D4F" />
+            <Setter Property="Background" Value="{DynamicResource ToggleBg}" />
         </Style>
 
         <!-- Owner accessibility sweep: app-wide readable-text defaults. Local (element-level)
              values still win over these setters, so views that intentionally restyle text
              (e.g. the amber Apply button) keep their explicit foregrounds. -->
         <Style Selector="TextBlock">
-            <Setter Property="Foreground" Value="#E0F2F1" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
         </Style>
         <Style Selector="RepeatButton">
-            <Setter Property="Foreground" Value="#E0F2F1" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
         </Style>
         <Style Selector="ToggleButton">
-            <Setter Property="Foreground" Value="#E0F2F1" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
         </Style>
         <Style Selector="RadioButton">
-            <Setter Property="Foreground" Value="#E0F2F1" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
         </Style>
         <Style Selector="Slider">
-            <Setter Property="Foreground" Value="#E0F2F1" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
         </Style>
         <Style Selector="ToggleSwitch">
-            <Setter Property="Foreground" Value="#E0F2F1" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
         </Style>
 
         <!-- Popups / flyouts / tooltips default to theme (light) chrome; force the dark
              palette so popup text is never black-on-black or black-on-white chrome. -->
         <Style Selector="FlyoutPresenter">
-            <Setter Property="Background" Value="#003D33" />
-            <Setter Property="BorderBrush" Value="#004D40" />
-            <Setter Property="Foreground" Value="#E0F2F1" />
+            <Setter Property="Background" Value="{DynamicResource HeaderBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ContentBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
         </Style>
         <Style Selector="ToolTip">
-            <Setter Property="Background" Value="#003D33" />
-            <Setter Property="BorderBrush" Value="#004D40" />
-            <Setter Property="Foreground" Value="#E0F2F1" />
+            <Setter Property="Background" Value="{DynamicResource HeaderBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ContentBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
         </Style>
         <Style Selector="ContextMenu">
-            <Setter Property="Background" Value="#003D33" />
-            <Setter Property="BorderBrush" Value="#004D40" />
-            <Setter Property="Foreground" Value="#E0F2F1" />
+            <Setter Property="Background" Value="{DynamicResource HeaderBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ContentBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
         </Style>
         <Style Selector="MenuItem">
-            <Setter Property="Foreground" Value="#E0F2F1" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
         </Style>
     </Application.Styles>
 
     <!-- Enigma-NG wireframe palette (design/Software/ThePinkMile.Enigmatic/Wireframes/00-app-shell.drawio).
          Application level: {StaticResource} in root-level element attributes and bindings
          resolves here for every control. NOTE: {StaticResource} inside Style setters does
-         NOT walk the resource tree (Avalonia limitation) — style setters elsewhere use the
-         literal hex values instead. See TASK_LOG A-010. -->
+         NOT walk the resource tree (Avalonia limitation) — style setters use
+         {DynamicResource Key} instead, which resolves at runtime against the control's
+         resource tree (Task-log A-010 update, theme sweep 2026-12-31). This palette is the
+         single source of colour truth: no .axaml file outside this block contains hex literals.
+         Text tokens are WCAG AA compliant (>= 4.5:1) on every chrome background they appear
+         on — see UX_AUDIT_2026-12-30.md N-10. -->
     <Application.Resources>
+        <!-- Surfaces -->
         <SolidColorBrush x:Key="CanvasBg" Color="#002B22" />
+        <SolidColorBrush x:Key="DeepCanvas" Color="#001A12" /><!-- inset panels / image fallbacks -->
         <SolidColorBrush x:Key="RailBg" Color="#004D40" />
         <SolidColorBrush x:Key="RailBorder" Color="#003530" />
         <SolidColorBrush x:Key="HeaderBg" Color="#003D33" />
         <SolidColorBrush x:Key="StatusBg" Color="#001F18" />
         <SolidColorBrush x:Key="SubNavBg" Color="#003D33" />
+        <SolidColorBrush x:Key="Scrim" Color="#CC001410" /><!-- 80% overlay behind map captions -->
+        <SolidColorBrush x:Key="LegendBg" Color="#CC00251C" /><!-- Map legend panel backdrop -->
+        <!-- Controls -->
         <SolidColorBrush x:Key="Accent" Color="#FFB300" />
-        <SolidColorBrush x:Key="AccentText" Color="#000000" />
-        <SolidColorBrush x:Key="NavText" Color="#80CBC4" />
+        <SolidColorBrush x:Key="AccentText" Color="#000000" /><!-- dark text on Accent fills -->
+        <SolidColorBrush x:Key="AccentWarm" Color="#FFB74D" /><!-- rotor names, Asia/Pacific theatres -->
         <SolidColorBrush x:Key="ToggleBg" Color="#005D4F" />
         <SolidColorBrush x:Key="ToggleBorder" Color="#006655" />
         <SolidColorBrush x:Key="Divider" Color="#005D4F" />
-        <SolidColorBrush x:Key="MutedText" Color="#6E9C8E" />
-        <SolidColorBrush x:Key="VersionText" Color="#607D8B" />
         <SolidColorBrush x:Key="ContentBorder" Color="#004D40" />
+        <SolidColorBrush x:Key="PlaceholderText" Color="#3D6B60" />
+        <SolidColorBrush x:Key="ChipCheckedBg" Color="#00796B" /><!-- theatre chip checked state -->
+        <SolidColorBrush x:Key="ChipHoverBg" Color="#00695C" /><!-- theatre chip hover state -->
+        <!-- Text tones (all >= 4.5:1 on CanvasBg / HeaderBg / RailBg) -->
+        <SolidColorBrush x:Key="PrimaryText" Color="#E0F2F1" />
+        <SolidColorBrush x:Key="NavText" Color="#80CBC4" /><!-- teal labels / section titles -->
+        <SolidColorBrush x:Key="SecondaryText" Color="#B0BEC5" /><!-- captions, descriptions, roles -->
+        <SolidColorBrush x:Key="MutedText" Color="#96BCB0" /><!-- was #6E9C8E (3.97:1) — N-10 fix -->
+        <SolidColorBrush x:Key="VersionText" Color="#B0BEC5" /><!-- was #607D8B (2.25:1) — N-10 fix -->
+        <!-- Semantic / data colours -->
+        <SolidColorBrush x:Key="LinkText" Color="#7FB3E8" /><!-- references — was #5599DD (4.07:1), N-10 fix -->
+        <SolidColorBrush x:Key="CipherText" Color="#90CAF9" /><!-- ciphertext logs -->
+        <SolidColorBrush x:Key="InfoAccent" Color="#4FC3F7" /><!-- dashboard gauge / encoder accents -->
+        <SolidColorBrush x:Key="StatusOk" Color="#A5D6A7" />
+        <SolidColorBrush x:Key="StatusOkBg" Color="#1B5E20" />
+        <SolidColorBrush x:Key="TheaterGerman" Color="#EF5350" /><!-- merged #CF6679 (Map) + #EF5350 (Timeline) -->
+        <SolidColorBrush x:Key="TheaterAllied" Color="#64B5F6" />
+        <!-- Timeline lane tints (8% alpha washes keyed to the lane's theatre) -->
+        <SolidColorBrush x:Key="LaneTintGerman" Color="#14C62828" />
+        <SolidColorBrush x:Key="LaneTintAsiaPacific" Color="#14E65100" />
+        <SolidColorBrush x:Key="LaneTintAllied" Color="#141565C0" />
     </Application.Resources>
 </Application>
