@@ -135,21 +135,25 @@
   CodeBreakers author is a WPF developer); standard Avalonia bool `IsVisible` is correct.
 - **Commit:** M3 commit `78c22e7`.
 
-## A-010 — Palette lives at application level; Style setters use literal hex
+## A-010 — Palette lives at application level; Style setters use `{DynamicResource}`
 
-- **What:** the 15 palette brushes (CanvasBg, RailBg, Accent, …) live in `App.axaml`
-  `<Application.Resources>`. Root-level element attributes and bindings reference them via
-  `{StaticResource}` everywhere. `{StaticResource}` inside **Style setters** does NOT resolve
-  (it does not walk the resource tree at populate time), so style setters use the literal hex
-  values instead (e.g. `#005D4F`, `#80CBC4`).
-- **Why:** empirically established across two failures: (1) app-level palette + window Style
-  setter → "Static resource 'ToggleBg' not found"; (2) window-level palette + child UserControl
-  Style setter → "Static resource 'NavText' not found". Root-level attributes resolve against
-  the application level in both cases.
-- **Effect if changed:** if the palette changes, the literal-hex Style setters must be updated
-  in lockstep (MainWindow rail-toggle/railNav/railSubNav states, Dashboard panelTitle/panel).
-  A future Avalonia that fixes setter resolution would let these revert to `{StaticResource}`.
-- **Commit:** M3 commit `78c22e7` (window-scoped attempt); final form lands with M4a.
+- **What:** the palette brushes (CanvasBg, RailBg, Accent, … — extended to ~30 tokens by the
+  2026-12-31 theme sweep) live in `App.axaml` `<Application.Resources>`, which is the single
+  source of colour truth: no other `.axaml` file contains hex literals. Element attributes and
+  bindings reference them via `{StaticResource}`. `{StaticResource}` inside **Style setters**
+  does NOT resolve (it does not walk the resource tree at populate time), so style setters use
+  `{DynamicResource Key}` instead, which resolves at runtime against the control's resource
+  tree and therefore reaches the application-level palette.
+- **Why:** `{StaticResource}`-in-setter failure was empirically established across two failures:
+  (1) app-level palette + window Style setter → "Static resource 'ToggleBg' not found";
+  (2) window-level palette + child UserControl Style setter → "Static resource 'NavText' not
+  found". Root-level attributes resolve against the application level in both cases. The theme
+  sweep verified `{DynamicResource}` in setters resolves correctly (build + UI tests + app
+  launch, 2026-12-31).
+- **Effect if changed:** palette changes are made **only** in `App.axaml` `<Application.Resources>`;
+  no view or style-setter lockstep edits are needed any more.
+- **Commit:** M3 commit `78c22e7` (window-scoped attempt); final literal-hex form lands with M4a;
+  superseded by the Rowan theme sweep (`squad/rowan-theme-sweep`).
 
 ## A-011 — REST DTOs move to a shared `EnigmaNG.HardwareContracts` library
 
