@@ -45,9 +45,13 @@ rebased own conflicts, coordinator merged `--no-ff`; worktrees/branches removed 
 - **New projects:** EnigmaNG.Linux, EnigmaNG.Mac, EnigmaNG.ContentApi (skeleton).
 - **Policies recorded** (.squad/memory): article citations; NuGet-over-scripts; MaterialDesign theme colours; worktree protocol (agent-owned rebases).
 
+## Addendum (final overnight polish, merged pre-check-in)
+- **`bbce152`** (Sam, `af0b7c9`) — **citations pipeline** (N-4/W-1): generator harvests `## References`/`## Sources` into structured per-topic `references` (ContentApi-compatible shape); Topics renders numbered citations + tappable URLs; History hardcoded repo-path refs replaced by data-driven `src\Data\history\references.json` (public sources only). UI 197.
+- **`6e3947d`** (Rowan, `a27165a`) — **N-8/N-9 consistency**: Map theatre chips get Timeline-style checked state; wheel=pan / Ctrl+wheel+pinch=zoom standardised across Map/LiveModel/Timeline with updated hint text. UI 201.
+- **Final verification**: build 0 warnings/0 errors (after killing an orphaned HardwareApi host locking DLLs — environmental), **293/293 green** (Models 70 · UI 201 · Integration 22), launch smoke OK at `6e3947d`. Check-in gate: **PASS**.
+
 ## Open items (documented, NOT started — awaiting owner)
-- N-4/W-1 citations pipeline: generator link-stripping + in-app References rendering + History hardcoded refs (ADR covers ContentApi side; generator/render follow-up).
-- N-8/N-9: Map chip active state; cross-slice wheel-gesture consistency.
 - ContentApi app-side wiring (IContentClient + fallback chain) — explicitly a later wave per ADR.
 - DEC-111 file creation (owner review of ADR_CONTENT_API.md first).
 - Rowan's N-6/N-7 (font-scale viewport squeeze at 1.5×; flyout scaling) — deferred polish.
+- Inline-link preservation in topic bodies (generator strips to label text; documented in docstring per ADR §8).
