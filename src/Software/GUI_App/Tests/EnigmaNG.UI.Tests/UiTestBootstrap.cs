@@ -3,6 +3,14 @@ using Avalonia;
 using Avalonia.Headless;
 using ThePinkMile.Enigmatic;
 
+// The AvaloniaTestApplication attribute is what wires UiTestBootstrap into
+// Avalonia.Headless.XUnit: without it, HeadlessUnitTestSession starts an EMPTY
+// Avalonia.Application (no app styles/resources — e.g. ScrollViewer loses its
+// ScrollContentPresenter template and Extent/Viewport stay 0). The bare
+// AvaloniaTestFramework attribute only selects the xunit.v3 test-framework path;
+// it does NOT discover the app builder.
+[assembly: AvaloniaTestApplication(typeof(ThePinkMile.Enigmatic.UI.Tests.UiTestBootstrap))]
+
 namespace ThePinkMile.Enigmatic.UI.Tests;
 
 /// <summary>

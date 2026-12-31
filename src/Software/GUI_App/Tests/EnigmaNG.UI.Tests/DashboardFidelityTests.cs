@@ -69,6 +69,20 @@ public sealed class DashboardFidelityTests
     private static HardwareComponentInfo Component(bool present) =>
         new("c1", "Board", "cipher", "rev", "0x30", present, null);
 
+    /// <summary>
+    /// Forces a full measure/arrange pass on a laid-out control. The headless
+    /// platform does not run the window's automatic layout pass, so a view that
+    /// is only Show()n + RunJobs() measures 0×0 and ScrollViewer.Extent stays 0;
+    /// bounds-sensitive assertions need this explicit pass (same manual-layout
+    /// pattern as MachineLettering's glyph rasterization).
+    /// </summary>
+    private static void ForceLayout(Avalonia.Controls.Control control, double width, double height)
+    {
+        control.Measure(new Avalonia.Size(width, height));
+        control.Arrange(new Avalonia.Rect(0, 0, width, height));
+        Dispatcher.UIThread.RunJobs();
+    }
+
     [AvaloniaFact]
     public void Poe_Readout_Is_Dynamic_From_Telemetry_With_Honest_Fallback()
     {
@@ -208,6 +222,10 @@ public sealed class DashboardFidelityTests
 
         try
         {
+            // Headless never auto-lays-out the window: force the pass or every
+            // bound stays 0×0 and Extent/Viewport never get computed.
+            ForceLayout(view, 900, 500);
+
             var scroller = view.GetLogicalDescendants()
                 .OfType<Avalonia.Controls.ScrollViewer>().Single();
 
@@ -246,27 +264,35 @@ public sealed class DashboardFidelityTests
 
         try
         {
+            // Bounds-sensitive assertions need a real layout pass (headless has none).
+            ForceLayout(view, 1280, 720);
+
             var scroller = view.GetLogicalDescendants()
                 .OfType<Avalonia.Controls.ScrollViewer>().Single();
             var content = Assert.IsType<Avalonia.Controls.StackPanel>(scroller.Content);
             var panels = content.Children.OfType<Avalonia.Controls.Border>().ToList();
             Assert.NotEmpty(panels);
 
-            static Avalonia.Controls.Border? PanelFor(Avalonia.Controls.Border panel, string title) =>
-                panel.GetLogicalDescendants().OfType<Avalonia.Controls.TextBlock>().Any(t => t.Text == title)
-                    ? panel : null;
+            static bool HasTitle(Avalonia.Controls.Control panel, string title) =>
+                panel.GetLogicalDescendants().OfType<Avalonia.Controls.TextBlock>().Any(t => t.Text == title);
 
             // Wireframe 01: Recent Activity is the LAST panel and spans the full
-            // content width (not sharing a row with Thermal Monitor).
+            // content width (not sharing a row with Thermal Monitor). Thermal Monitor
+            // lives inside the wireframe's 2-column middle grid, so it is nested one
+            // level deeper — search the whole logical tree for it (pre-order walk, so
+            // the first Border containing the title is the outermost panel Border).
             var recentPanel = panels.Last();
-            Assert.NotNull(PanelFor(recentPanel, "Recent Activity"));
+            Assert.True(HasTitle(recentPanel, "Recent Activity"));
             Assert.Equal(content.Bounds.Width, recentPanel.Bounds.Width, 1);
+            Assert.True(content.Bounds.Width > 0, "layout pass should have given the content a real width");
 
-            var thermalPanel = panels.Select((p, i) => (p, i))
-                .First(x => PanelFor(x.p, "Thermal Monitor") is not null);
-            Assert.True(panels.IndexOf(recentPanel) > thermalPanel.i,
+            var thermalPanel = view.GetLogicalDescendants().OfType<Avalonia.Controls.Border>()
+                .First(b => HasTitle(b, "Thermal Monitor"));
+            Assert.True(content.Children.IndexOf(recentPanel) == content.Children.Count - 1,
+                "Recent Activity must be the last panel in the stack");
+            Assert.True(recentPanel.Bounds.Top >= thermalPanel.Bounds.Top,
                 "Recent Activity must come after Thermal Monitor in the panel stack");
-            Assert.True(recentPanel.Bounds.Top >= thermalPanel.p.Bounds.Bottom,
+            Assert.True(recentPanel.Bounds.Top >= thermalPanel.Bounds.Bottom,
                 "Recent Activity must sit below Thermal Monitor");
         }
         finally
