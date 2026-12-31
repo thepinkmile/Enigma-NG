@@ -71,6 +71,19 @@
                         ToolTip.Tip="Switch between the flat equirectangular map and the globe view">
                     <TextBlock Foreground="{StaticResource NavText}"><Run x:Name="GlobeToggleIcon" Text="◉ "/><Run x:Name="GlobeToggleLabel" Text="Globe" Foreground="{StaticResource PrimaryText}" /></TextBlock>
                 </Button>
+                <!-- Explicit zoom controls (owner A9): the same − / + button family and
+                     7-dot level indicator the Timeline slice uses, plus a Fit reset.
+                     These guarantee zoom-out is always available even when a pinch
+                     gesture stops being accepted at the zoom limits. -->
+                <TextBlock Text="ZOOM" VerticalAlignment="Center" Opacity="0.7" Margin="12,0,0,0" />
+                <Button Content="−" Click="OnZoomOutClick" Padding="8,2" FontSize="13"
+                        ToolTip.Tip="Zoom out" />
+                <StackPanel x:Name="ZoomDots" Orientation="Horizontal" Spacing="4"
+                            VerticalAlignment="Center" Margin="4,0" />
+                <Button Content="+" Click="OnZoomInClick" Padding="8,2" FontSize="13"
+                        ToolTip.Tip="Zoom in" />
+                <Button Content="Fit" Click="OnZoomFitClick" Padding="10,2" FontSize="11" Margin="6,0,0,0"
+                        ToolTip.Tip="Reset the view to the fitted European-theatre window" />
             </StackPanel>
 
             <Border Grid.Row="1" Background="{StaticResource DeepCanvas}" BorderBrush="{StaticResource ContentBorder}" BorderThickness="1"

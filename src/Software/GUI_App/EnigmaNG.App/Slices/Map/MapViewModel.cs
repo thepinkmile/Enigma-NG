@@ -97,9 +97,12 @@ public sealed partial class MapViewModel : ObservableObject
     /// <see cref="MaxGlobeZoom"/> — "zoom in on a bit", the globe stays a globe.</summary>
     [ObservableProperty] private double _globeZoom = 1;
 
-    /// <summary>Globe zoom limits: slightly smaller than fitted, up to 3× — the owner asked
-    /// for a Google-Earth-like zoom "in on a bit", not an arbitrary magnification.</summary>
-    public const double MinGlobeZoom = 0.7, MaxGlobeZoom = 3.0;
+    /// <summary>Globe zoom limits: slightly smaller than fitted, up to 7× (owner A7 —
+    /// the globe must zoom in DEEP before handing off to the flat map: at 3× the
+    /// equivalent flat scale was still shallower than the initial fitted theatre view,
+    /// so the transition felt like zooming out). The view additionally hands off as soon
+    /// as the equivalent flat scale passes the depth factor times the fitted scale.</summary>
+    public const double MinGlobeZoom = 0.7, MaxGlobeZoom = 7.0;
 
     /// <summary>Interaction hint under the map pane; reflects the active view mode and the
     /// zoom hand-off thresholds between the two views (owner zoom-transition requirement).</summary>

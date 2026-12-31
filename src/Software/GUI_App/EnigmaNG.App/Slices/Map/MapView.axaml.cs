@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
@@ -38,6 +39,19 @@ public partial class MapView : UserControl
 
     private const double ZoomStep = 1.15;
 
+    /// <summary>Owner A7: the globe → flat hand-off fires as soon as the flat scale
+    /// equivalent to the globe's centre-scale reaches this multiple of the fitted
+    /// European-theatre scale, so the flat map always opens DEEPER than the initial
+    /// fitted view instead of feeling like a zoom-out.</summary>
+    private const double GlobeToFlatHandoffDepth = 2.0;
+
+    /// <summary>Zoom-level indicator dot count — the same 7-dot family the Timeline
+    /// slice's zoom controls use (owner A9: explicit zoom controls on the Map).</summary>
+    private const int ZoomDotCount = 7;
+
+    private static readonly IBrush ZoomDotFilled = ThemeBrushOr("Accent", Brushes.Transparent);
+    private static readonly IBrush ZoomDotEmpty = ThemeBrushOr("MutedText", Brushes.Transparent);
+
     /// <summary>Screen-space merge radius: locations whose projected positions fall within
     /// this many pixels of a cluster centroid share one cluster marker at the current zoom.</summary>
     private const double ClusterRadius = 56;
@@ -56,6 +70,22 @@ public partial class MapView : UserControl
     private double _minScale = 0.1;
     private double _maxScale = 20;
     private bool _cameraReady;
+
+    /// <summary>The fitted European-theatre camera scale (owner A7: the globe → flat
+    /// hand-off depth is expressed as a multiple of this).</summary>
+    private double _fittedScale = 1;
+
+    /// <summary>Current zoom-level dot index (−1 until first sync); dots rebuild only
+    /// when the level changes.</summary>
+    private int _zoomDotLevel = -1;
+
+    /// <summary>Resolves a theme brush by resource key (MaterialDesign theme colours
+    /// only — never hex literals in new code), falling back to transparent when the
+    /// resource is unavailable (e.g. bare headless tests).</summary>
+    private static IBrush ThemeBrushOr(string key, IBrush fallback) =>
+        Application.Current is { } app && app.TryGetResource(key, null, out var value) && value is IBrush brush
+            ? brush
+            : fallback;
 
     /// <summary>Scale at which the current markers were clustered; a different scale means
     /// markers must be rebuilt (clustering is a pure function of zoom, never of pan).</summary>
@@ -191,6 +221,7 @@ public partial class MapView : UserControl
         BuildPins();
         FitCameraIfNeeded();
         SyncFilterChips();
+        SyncZoomDots();
     }
 
     /// <summary>UX audit N-8: keeps the ToggleButton chips' checked states in sync with the
@@ -259,6 +290,7 @@ public partial class MapView : UserControl
         _globeLayer.CentreLongitude = vm.GlobeCentreLongitude;
         _globeLayer.Zoom = vm.GlobeZoom;
         UpdatePinPositions();
+        SyncZoomDots();
     }
 
     /// <summary>Sphere disc radius in canvas pixels for the current viewport and zoom —
@@ -399,6 +431,9 @@ public partial class MapView : UserControl
         }
 
         // Scale needed to separate the cluster's closest pair, plus one zoom step of margin.
+        // (The old clamp to _maxScale silently defeated this — the required separation scale
+        // was ~4× the manual-zoom ceiling, so clicking a badge "zoomed" without ever
+        // separating the members.)
         double required = _scale.ScaleX * ZoomStep;
         for (var i = 0; i < cluster.Members.Count; i++)
         {
@@ -414,7 +449,13 @@ public partial class MapView : UserControl
             }
         }
 
-        var scale = Math.Clamp(required, _minScale, _maxScale);
+        var scale = Math.Max(required, _minScale);
+
+        // Never clamp below the separation scale, but keep the manual-zoom ceiling
+        // consistent with the camera we are about to set (stretched, never shrunk —
+        // the Fit button resets everything).
+        _maxScale = Math.Max(_maxScale, scale);
+
         var viewportWidth = MapCanvas.Bounds.Width;
         var viewportHeight = MapCanvas.Bounds.Height;
         if (viewportWidth <= 1 || viewportHeight <= 1)
@@ -422,7 +463,14 @@ public partial class MapView : UserControl
             return;
         }
 
-        ApplyCamera(scale, viewportWidth / 2 - cluster.CenterX, viewportHeight / 2 - cluster.CenterY);
+        // Owner A8 (geography jump): the cluster record's centroid is in the pixel scale
+        // it was computed at; re-centring must combine the centroid in WORLD pixels with
+        // the NEW camera scale. Multiplying the stale scaled centroid by the new scale's
+        // translate flung the camera away from the cluster into empty ocean (the map
+        // "jumped to the sea" when a cluster badge was clicked).
+        var centreWorldX = cluster.Members.Average(m => vm.WorldX(m.Longitude));
+        var centreWorldY = cluster.Members.Average(m => vm.WorldY(m.Latitude));
+        ApplyCamera(scale, viewportWidth / 2 - centreWorldX * scale, viewportHeight / 2 - centreWorldY * scale);
     }
 
     /// <summary>Fits the European-theatre window (VM constants) to the viewport once.</summary>
@@ -446,6 +494,7 @@ public partial class MapView : UserControl
         var y1 = vm.WorldY(MapViewModel.MinLat);
         var scale = Math.Min(viewportWidth / (x1 - x0), viewportHeight / (y1 - y0));
 
+        _fittedScale = scale;
         _minScale = scale * 0.6;
         _maxScale = scale * 10;
         ApplyCamera(
@@ -471,6 +520,8 @@ public partial class MapView : UserControl
         {
             UpdatePinPositions();
         }
+
+        SyncZoomDots();
     }
 
     private void OnToggleGlobe(object? sender, RoutedEventArgs e)
@@ -504,6 +555,73 @@ public partial class MapView : UserControl
     /// canvas centre.</summary>
     public void WheelZoomForTest(double deltaY) =>
         ZoomAt(deltaY, new Point(MapCanvas.Bounds.Width / 2, MapCanvas.Bounds.Height / 2));
+
+    // ---- Explicit zoom controls (owner A9): the same − / + button family the Timeline
+    // slice uses, so zoom-out is always available even when a pinch gesture stops being
+    // accepted at the zoom limits. Zoom happens around the canvas centre.
+
+    private void OnZoomInClick(object? sender, RoutedEventArgs e) =>
+        ZoomAt(+1, new Point(MapCanvas.Bounds.Width / 2, MapCanvas.Bounds.Height / 2));
+
+    private void OnZoomOutClick(object? sender, RoutedEventArgs e) =>
+        ZoomAt(-1, new Point(MapCanvas.Bounds.Width / 2, MapCanvas.Bounds.Height / 2));
+
+    /// <summary>"Fit" resets the camera to the fitted European-theatre window (and leaves
+    /// globe mode if active), the map counterpart of the Timeline's "Full range" button.</summary>
+    private void OnZoomFitClick(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MapViewModel vm)
+        {
+            return;
+        }
+
+        vm.GlobeZoom = 1;
+        if (vm.GlobeMode)
+        {
+            vm.GlobeMode = false;
+        }
+
+        _cameraReady = false;
+        FitCameraIfNeeded();
+    }
+
+    /// <summary>Rebuilds the 7-dot zoom-level indicator (Timeline family) from the current
+    /// camera: log-scale position between the flat zoom limits, or the globe zoom range.
+    /// Dots only rebuild when the level index changes.</summary>
+    private void SyncZoomDots()
+    {
+        if (ZoomDots is null || DataContext is not MapViewModel vm)
+        {
+            return;
+        }
+
+        var t = vm.GlobeMode
+            ? Math.Log(vm.GlobeZoom / MapViewModel.MinGlobeZoom) /
+              Math.Log(MapViewModel.MaxGlobeZoom / MapViewModel.MinGlobeZoom)
+            : _minScale > 0
+                ? Math.Log(_scale.ScaleX / _minScale) / Math.Log(Math.Max(_maxScale / _minScale, 1 + 1e-9))
+                : 0;
+        var level = (int)Math.Round(Math.Clamp(t, 0, 1) * (ZoomDotCount - 1));
+        if (level == _zoomDotLevel)
+        {
+            return;
+        }
+
+        _zoomDotLevel = level;
+        ZoomDots.Children.Clear();
+        for (var i = 0; i < ZoomDotCount; i++)
+        {
+            var filled = i <= level;
+            ZoomDots.Children.Add(new Ellipse
+            {
+                Width = 8,
+                Height = 8,
+                Fill = filled ? ZoomDotFilled : Brushes.Transparent,
+                Stroke = filled ? ZoomDotFilled : ZoomDotEmpty,
+                StrokeThickness = 1,
+            });
+        }
+    }
 
     /// <summary>Test hook: plain-wheel pan (the standard wheel gesture) with the given
     /// delta, independent of canvas size.</summary>
@@ -560,12 +678,26 @@ public partial class MapView : UserControl
             return;
         }
 
+        if (deltaY == 0)
+        {
+            return; // A zero delta is not a zoom gesture in either direction (owner A9).
+        }
+
         var factor = deltaY > 0 ? ZoomStep : 1 / ZoomStep;
 
         if (vm.GlobeMode)
         {
-            // Past the globe's max zoom-in threshold → hand off to the flat map.
-            if (deltaY > 0 && vm.GlobeZoom >= MapViewModel.MaxGlobeZoom - 1e-6)
+            // Past the globe's max zoom-in threshold — or, earlier, once the flat scale
+            // equivalent to the globe's centre-scale is deep enough (owner A7: the globe
+            // must zoom in DEEP before the flat-map transition) → hand off to the flat map.
+            var width = MapCanvas.Bounds.Width;
+            var height = MapCanvas.Bounds.Height;
+            var equivalentFlat = width > 1 && height > 1
+                ? GlobeProjection.EquivalentFlatScale(width, height, vm.GlobeZoom, MapViewModel.WorldPxPerDegree)
+                : double.PositiveInfinity;
+            if (deltaY > 0 &&
+                (vm.GlobeZoom >= MapViewModel.MaxGlobeZoom - 1e-6 ||
+                 equivalentFlat >= GlobeToFlatHandoffDepth * _fittedScale))
             {
                 SwitchGlobeToFlat();
                 return;
@@ -649,13 +781,17 @@ public partial class MapView : UserControl
         var scale = _scale.ScaleX;
         var longitude = ((WorldMapData.UnprojectX((width / 2 - _translate.X) / scale) + 180) % 360 + 360) % 360 - 180;
         var latitude = Math.Clamp(WorldMapData.UnprojectY((height / 2 - _translate.Y) / scale), -89, 89);
-
-        vm.GlobeCentreLatitude = latitude;
-        vm.GlobeCentreLongitude = longitude;
-        vm.GlobeZoom = Math.Clamp(
+        var globeZoom = Math.Clamp(
             GlobeProjection.EquivalentGlobeZoom(width, height, scale, MapViewModel.WorldPxPerDegree),
             MapViewModel.MinGlobeZoom, MapViewModel.MaxGlobeZoom);
+
+        // Order matters (owner A8 geography-jump class): the VM recentres the globe on the
+        // selected pin whenever GlobeMode flips to true, so the hand-off centre must be
+        // applied AFTER the mode switch or the computed flat-camera centre is clobbered.
+        vm.GlobeZoom = globeZoom;
         vm.GlobeMode = true;
+        vm.GlobeCentreLatitude = latitude;
+        vm.GlobeCentreLongitude = longitude;
     }
 
     private void OnPressed(object? sender, PointerPressedEventArgs e)
