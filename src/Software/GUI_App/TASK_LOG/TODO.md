@@ -42,4 +42,6 @@ Last updated: 2026-12-31 07:40 UTC (handoff at `d2749dd`; app state green at `bf
 Branch `feature/ai-app-gen`; local commits only, NEVER push; path-scoped commits, never `-A`;
 worktree protocol (agent-owned rebases); daily 06:00 UTC check-ins; roster-only dispatch;
 MaterialDesign theme colours only (no hex literals); visible scrollbars everywhere; citations on
-all content; NuGet packages over hand-rolled scripts.
+all content; NuGet packages over hand-rolled scripts;
+**`docs/` is software+API documentation ONLY (USAGE.md, api/, images/) — all planning/review/
+design/task-tracking files live in `TASK_LOG/`** (owner directive 2026-12-31).
