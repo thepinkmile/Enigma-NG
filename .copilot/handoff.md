@@ -7,6 +7,24 @@ keep near the design docs but is **not** itself a source of design truth.
 
 ## ⏭️ Next Session — Start Here
 
+**2026-12-31 - checkpoint 229.** Follow `.copilot\SESSION_START.md`, then read the current section
+of `.copilot\plan.md` and `.copilot\checkpoints\229-owner-feedback-round-and-worktree-waves.md`.
+The owner's 2026-12-30 feedback round is COMPLETE and merged (timeline UX, shell nav + background
+API launch, dashboard scroll/wireframe, LiveModel trace rework, map geography/framing fix,
+profiles/config photo + reflector-path fixes, Settings CycloneDX licenses + font size, 5
+crypto-history articles with citations). Overnight worktree waves added: per-platform head
+projects (`EnigmaNG.Linux`, `EnigmaNG.Mac`), ContentApi ADR + EF/SQLite skeleton (DEC-111
+candidate), UX audit fixes (N-1/N-2/N-3/N-5), and a 257-literal MaterialDesign theme sweep with
+WCAG AA fixes. Suite: **288/288 green** (Models 70 / UI 196 / Integration 22), build 0 warnings,
+launch smoke OK at `37d4c81`. Cadence: **daily 06:00 UTC check-ins** — working app, green suites,
+everything committed, then PAUSE for owner feedback until ~2027-01-05. Working model: per-agent
+worktrees on `squad/{agent}-{task}` branches, agent-owned rebases, coordinator merges `--no-ff`.
+Open: citations rendering pipeline (N-4/W-1), N-8/N-9 consistency, ContentApi app-side wiring,
+DEC-111 file. **Git rules:** explicit pathspecs (`git commit -- <paths>`), never `-A`; local
+commits only, never push.
+
+### Prior handoff (2026-12-30 - checkpoint 228)
+
 **2026-12-30 - checkpoint 228.** Follow `.copilot\SESSION_START.md`, then read the current section
 of `.copilot\plan.md` and `.copilot\checkpoints\228-post-hibernation-recovery-and-production-sweep.md`.
 Post-hibernation recovery is COMPLETE: globe view mode (`eb4e7bd`), dashboard hardware health/fault

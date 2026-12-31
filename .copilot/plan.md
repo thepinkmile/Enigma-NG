@@ -1194,12 +1194,14 @@ owner-sourced module status LED. Leave the following broader workstreams queued:
 
 ## Next Session Start Point
 
-Follow `.copilot\SESSION_START.md`, then resume from checkpoint **228** and the current handoff.
+Follow `.copilot\SESSION_START.md`, then resume from checkpoint **229** and the current handoff.
 Active workstream: **Enigmatic app** on `feature/ai-app-gen` (local commits only, never push),
-dispatched via named Squad-roster members. Cadence: **daily 22:00 UTC check-ins** — working app,
-all suites green, everything committed by check-in time, then PAUSE for owner feedback until the
-extension window ends (~2027-01-05). Next candidates pending owner feedback: globe interaction
-polish, `GUI_App\GUI_App` folder rename, `PER_OS_BUILD_PLAN.md` lint cleanup.
+dispatched via named Squad-roster members. Cadence: **daily 06:00 UTC check-ins** — working app,
+all suites green, everything committed by check-in, then PAUSE for owner feedback until the
+extension window ends (~2027-01-05). Owner-mandated working model: **per-agent worktrees +
+`squad/{agent}-{task}` branches**, agent-owned rebase/conflict resolution, coordinator merges
+`--no-ff`. Open candidates pending owner feedback: citations pipeline rendering (N-4/W-1),
+N-8/N-9 consistency, ContentApi app-side wiring, DEC-111 file.
 
 ### Earlier archive and PoC notes (historical)
 
