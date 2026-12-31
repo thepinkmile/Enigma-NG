@@ -4,12 +4,13 @@ App-local tracking for the Enigmatic desktop app work thread (kept here per owne
 this is NOT the global hardware backlog in `.copilot/todos/`). Full feedback detail with context
 and dispatch grouping: `src\Software\GUI_App\TASK_LOG\OWNER_FEEDBACK_2026-12-31.md`.
 
-Last updated: 2026-12-31 07:40 UTC (handoff at `d2749dd`; app state green at `bf520c8`, 293/293).
+Last updated: 2026-12-31 08:45 UTC (Taylor: A1/A2/B1 fixed on `squad/taylor-trace-fix`;
+app state green 298/298 — Models 70, UI 206, Integration 22).
 
 ## Regression / broken (priority)
 
 - [ ] **A8 CRITICAL** — Bletchley Park seen in the sea near Australia: re-verify map geography end-to-end (owner eyes outrank prior pin verification; suspect longitude sign/hemisphere or antimeridian wrap)
-- [ ] **A1/A2** — Signal Trace never shows regardless of toggle state; Trace Speed control not visible/working
+- [x] **A1/A2** — Signal Trace never shows regardless of toggle state; Trace Speed control not visible/working (Taylor: key presses re-armed to run the single-pass trace under the toggle; toolbar hint removed so TRACE SPEED fits the 960px minimum; speed re-paces live)
 - [ ] **A3/A4/A5** — collapsed nav icons still left-aligned; no right chevron on Configuration/Educational sub-menu items; flyout requires click to switch between items
 - [ ] **A6** — citation hyperlinks render black (use theme `LinkText`)
 - [ ] **A7/A9** — globe doesn't zoom deep enough before map transition; pinch zoom stuck at full zoom (no zoom-out gesture); add timeline-style explicit zoom controls
@@ -18,7 +19,7 @@ Last updated: 2026-12-31 07:40 UTC (handoff at `d2749dd`; app state green at `bf
 
 ## Themed-styling directives
 
-- [ ] **B1** — Material Design toggle states: enabled/disabled theme colours; remove ON/OFF text from Signal Trace
+- [x] **B1** — Material Design toggle states: enabled/disabled theme colours; remove ON/OFF text from Signal Trace (Taylor: toolbar toggles are now check-state ToggleButtons — ToggleBg/ChipCheckedBg/Accent/Divider theme family, no state text)
 - [ ] **B2** — Profiles splitter: 3D bevel style, not flat light bar
 - [ ] **B3 MAJOR** — **visible scrollbars in EVERY scrollable region** (owner asked five times; missing or themed invisible)
 
