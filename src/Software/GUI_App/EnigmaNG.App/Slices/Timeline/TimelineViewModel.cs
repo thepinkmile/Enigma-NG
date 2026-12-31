@@ -99,6 +99,34 @@ public sealed partial class TimelineViewModel : ObservableObject
     [ObservableProperty] private bool _showAsiaPacific = true;
     [ObservableProperty] private bool _showAllied = true;
 
+    /// <summary>Events on the visible theatre tracks, year-ordered — drives the keyboard-accessible
+    /// event list rail (Map slice's ListBox pattern, UX audit N-3). The ListBox binds its
+    /// SelectedItem to <see cref="Selected"/>, so arrow-key browsing of the list selects events
+    /// exactly like clicking a canvas marker.</summary>
+    public IReadOnlyList<TimelineEvent> VisibleEventList =>
+        [.. German.Where(e => ShowGerman)
+            .Concat(AsiaPacific.Where(e => ShowAsiaPacific))
+            .Concat(Allied.Where(e => ShowAllied))
+            .OrderBy(e => e.Year)];
+
+    private void RaiseListDependents()
+    {
+        OnPropertyChanged(nameof(VisibleEventList));
+
+        // Keep the selection meaningful (Map slice pattern): when the current event's track is
+        // filtered out, fall back to the first visible event — or clear when none remain.
+        if (Selected is not null && !VisibleEventList.Contains(Selected))
+        {
+            Selected = VisibleEventList.FirstOrDefault();
+        }
+    }
+
+    partial void OnShowGermanChanged(bool value) => RaiseListDependents();
+
+    partial void OnShowAsiaPacificChanged(bool value) => RaiseListDependents();
+
+    partial void OnShowAlliedChanged(bool value) => RaiseListDependents();
+
     /// <summary>True when an event is selected. The detail pane collapses entirely while
     /// this is false (owner feedback 2026-12-30: no empty pane on the right).</summary>
     public bool HasSelection => Selected is not null;

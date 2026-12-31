@@ -56,7 +56,7 @@
        nothing is selected (owner feedback 2026-12-30: no empty pane). -->
   <Grid ColumnDefinitions="*,Auto">
 
-    <Grid Grid.Column="0" RowDefinitions="Auto,Auto,*">
+    <Grid Grid.Column="0" RowDefinitions="Auto,Auto,*,Auto">
 
       <!-- Theatre filter chips + All / Other -->
       <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="6" Margin="0,0,0,8">
@@ -91,7 +91,7 @@
         <Button Content="Full range" Click="OnZoomReset" Padding="10,2" FontSize="11" Margin="6,0,0,0"
                 ToolTip.Tip="Reset the axis to the full 1918–2025 range" />
         <TextBlock Text="{Binding RangeLabel}" Opacity="0.6" VerticalAlignment="Center" Margin="16,0,0,0" />
-        <TextBlock Text="Scroll to pan · Ctrl+wheel or pinch to zoom · click empty space to deselect"
+        <TextBlock Text="Scroll to pan · Ctrl+wheel or pinch to zoom · click empty space to deselect · ↑/↓ in the EVENTS list"
                    Opacity="0.45" FontSize="10" VerticalAlignment="Center" Margin="8,0,0,0" />
       </StackPanel>
 
@@ -133,6 +133,33 @@
           </Border>
         </Grid>
       </ScrollViewer>
+
+      <!-- Keyboard-accessible event list rail (UX audit N-3), following the Map slice's
+           LOCATIONS ListBox pattern: same fixed-height overflowing list under the canvas,
+           SelectedItem two-way bound to vm.Selected so arrow-key browsing and marker clicks
+           stay in sync, and selecting an event opens the detail pane. -->
+      <StackPanel Grid.Row="3" Margin="0,8,0,0">
+        <StackPanel Orientation="Horizontal" Spacing="8" Margin="2,0,2,4">
+          <TextBlock Text="EVENTS" FontSize="9" FontWeight="Bold" Foreground="#80CBC4" />
+          <TextBlock Text="↑/↓ to browse · select to open the detail pane" FontSize="9" Foreground="#6E9C8E" />
+        </StackPanel>
+        <ListBox x:Name="EventList"
+                 ItemsSource="{Binding VisibleEventList}" SelectedItem="{Binding Selected}"
+                 Focusable="True"
+                 Height="112" Background="Transparent" BorderBrush="#004D40" BorderThickness="1">
+          <ListBox.ItemTemplate>
+            <DataTemplate DataType="{x:Type vm:TimelineEvent}">
+              <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,3">
+                <TextBlock Text="{Binding Year}" FontSize="12" FontWeight="Bold" Foreground="#80CBC4"
+                           Width="36" />
+                <Ellipse Width="10" Height="10" VerticalAlignment="Center"
+                         Fill="{Binding Theater, Converter={x:Static vm:TheaterToBrushConverter.Instance}}" />
+                <TextBlock Text="{Binding Title}" FontSize="12" Foreground="#B0BEC5" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </StackPanel>
     </Grid>
 
     <!-- ============ Right-side event detail pane (wireframe 05) ============
