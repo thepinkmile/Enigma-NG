@@ -10,17 +10,17 @@
              Unloaded="OnUnloaded">
 
     <UserControl.Styles>
-        <!-- Style setters use literal hex: {StaticResource} in setters does not walk the
-             resource tree (TASK_LOG A-010). Root-level attributes below use the app palette. -->
+        <!-- Style setters use {DynamicResource} ({StaticResource} does not resolve in
+             setters — TASK_LOG A-010). Root-level attributes below use the app palette. -->
         <Style Selector="TextBlock.panelTitle">
             <Setter Property="FontSize" Value="13" />
             <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="Foreground" Value="#80CBC4" />
+            <Setter Property="Foreground" Value="{DynamicResource NavText}" />
             <Setter Property="Margin" Value="0,0,0,10" />
         </Style>
         <Style Selector="Border.panel">
-            <Setter Property="Background" Value="#003D33" />
-            <Setter Property="BorderBrush" Value="#004D40" />
+            <Setter Property="Background" Value="{DynamicResource HeaderBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource RailBg}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="8" />
             <Setter Property="Padding" Value="16" />
@@ -38,10 +38,10 @@
             <Border Classes="panel" Padding="16,10">
                 <Grid ColumnDefinitions="Auto,*">
                     <TextBlock Grid.Column="0" Text="ACTIVE CONFIGURATION" FontSize="11"
-                               FontWeight="Bold" Foreground="#80CBC4" VerticalAlignment="Center"
+                               FontWeight="Bold" Foreground="{StaticResource NavText}" VerticalAlignment="Center"
                                Margin="0,0,16,0" />
                     <TextBlock Grid.Column="1" Text="{Binding ActiveConfiguration}" FontSize="12"
-                               FontWeight="Bold" Foreground="#FFB300" VerticalAlignment="Center"
+                               FontWeight="Bold" Foreground="{StaticResource Accent}" VerticalAlignment="Center"
                                TextTrimming="CharacterEllipsis" />
                 </Grid>
             </Border>
@@ -55,7 +55,7 @@
                 <StackPanel Spacing="6">
                     <Grid ColumnDefinitions="Auto,*,Auto">
                         <TextBlock Grid.Column="0" Text="HARDWARE HEALTH" FontSize="11"
-                                   FontWeight="Bold" Foreground="#80CBC4" VerticalAlignment="Center"
+                                   FontWeight="Bold" Foreground="{StaticResource NavText}" VerticalAlignment="Center"
                                    Margin="0,0,16,0" />
                         <TextBlock Grid.Column="1" Text="{Binding HardwareHealthChip}" FontSize="12"
                                    FontWeight="Bold" VerticalAlignment="Center"
@@ -74,13 +74,13 @@
                                         Padding="10,6" Margin="0,0,0,4">
                                     <Grid ColumnDefinitions="Auto,Auto,*">
                                         <TextBlock Text="{Binding ComponentId}" FontSize="11" FontWeight="Bold"
-                                                   Foreground="#FFB300" VerticalAlignment="Top" Margin="0,0,12,0" />
+                                                   Foreground="{StaticResource Accent}" VerticalAlignment="Top" Margin="0,0,12,0" />
                                         <TextBlock Grid.Column="1" Text="{Binding Severity, StringFormat='SEVERITY: {0}'}"
                                                    FontSize="10" Foreground="{StaticResource MutedText}"
                                                    VerticalAlignment="Top" Margin="0,1,12,0"
                                                    ToolTip.Tip="{Binding Code}" />
                                         <TextBlock Grid.Column="2" Text="{Binding Message}" FontSize="11"
-                                                   Foreground="#E0E0E0" TextWrapping="Wrap" />
+                                                   Foreground="{StaticResource PrimaryText}" TextWrapping="Wrap" />
                                     </Grid>
                                 </Border>
                             </DataTemplate>
@@ -155,7 +155,7 @@
                                     </StackPanel>
                                 </Grid>
                                 <TextBlock Text="Rotor Stack Power" FontSize="12" FontWeight="Bold"
-                                           Foreground="#E0E0E0" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                                           Foreground="{StaticResource PrimaryText}" HorizontalAlignment="Center" Margin="0,6,0,0" />
                                 <TextBlock Text="INA219 @ 0x45" FontSize="10"
                                            Foreground="{StaticResource MutedText}" HorizontalAlignment="Center" />
                             </StackPanel>
@@ -174,7 +174,7 @@
                                     </StackPanel>
                                 </Grid>
                                 <TextBlock Text="Power Module" FontSize="12" FontWeight="Bold"
-                                           Foreground="#E0E0E0" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                                           Foreground="{StaticResource PrimaryText}" HorizontalAlignment="Center" Margin="0,6,0,0" />
                                 <TextBlock Text="INA219 @ 0x40" FontSize="10"
                                            Foreground="{StaticResource MutedText}" HorizontalAlignment="Center" />
                             </StackPanel>
@@ -185,14 +185,14 @@
                 <!-- ============ Signal Encoder (top-right) ============ -->
                 <Border Grid.Row="0" Grid.Column="1" Classes="panel">
                     <StackPanel Spacing="8">
-                        <TextBlock Classes="panelTitle" Text="Signal Encoder" Foreground="#A5D6A7" />
-                        <Border Background="#1B5E20" CornerRadius="12" Padding="10,6" HorizontalAlignment="Left">
-                            <TextBlock Text="{Binding EncoderBadge}" FontSize="11" FontWeight="Bold" Foreground="#A5D6A7" />
+                        <TextBlock Classes="panelTitle" Text="Signal Encoder" Foreground="{StaticResource StatusOk}" />
+                        <Border Background="{StaticResource StatusOkBg}" CornerRadius="12" Padding="10,6" HorizontalAlignment="Left">
+                            <TextBlock Text="{Binding EncoderBadge}" FontSize="11" FontWeight="Bold" Foreground="{StaticResource StatusOk}" />
                         </Border>
                         <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,2,0,0">
                             <TextBlock Grid.Column="0" Text="CPLD" FontSize="12" Foreground="{StaticResource NavText}" />
                             <TextBlock Grid.Column="2" Text="{Binding CpldState}" FontSize="11" FontWeight="Bold"
-                                       Foreground="#A5D6A7" />
+                                       Foreground="{StaticResource StatusOk}" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto" Margin="0,2,0,0">
                             <TextBlock Grid.Column="0" Text="Messages encoded" FontSize="11" Foreground="{StaticResource MutedText}" />
@@ -206,7 +206,7 @@
                         <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,2,0,0">
                             <TextBlock Grid.Column="0" Text="JTAG Devices" FontSize="12" Foreground="{StaticResource NavText}" />
                             <TextBlock Grid.Column="2" Text="{Binding JtagDeviceText}" FontSize="11" FontWeight="Bold"
-                                       Foreground="#A5D6A7" />
+                                       Foreground="{StaticResource StatusOk}" />
                         </Grid>
                         <TextBlock Text="{Binding JtagScanText}" FontSize="10"
                                    Foreground="{StaticResource MutedText}" Margin="0,2,0,0" TextWrapping="Wrap" />
@@ -216,8 +216,8 @@
                                 <TextBlock Text="KBD" FontSize="10" Foreground="{StaticResource NavText}" />
                             </Border>
                             <TextBlock Text="&#8594;" FontSize="14" Foreground="{StaticResource Divider}" VerticalAlignment="Center" />
-                            <Border Background="#1B5E20" CornerRadius="10" Padding="8,4">
-                                <TextBlock Text="CPLD" FontSize="10" Foreground="#A5D6A7" />
+                            <Border Background="{StaticResource StatusOkBg}" CornerRadius="10" Padding="8,4">
+                                <TextBlock Text="CPLD" FontSize="10" Foreground="{StaticResource StatusOk}" />
                             </Border>
                             <TextBlock Text="&#8594;" FontSize="14" Foreground="{StaticResource Divider}" VerticalAlignment="Center" />
                             <Border Background="{StaticResource CanvasBg}" BorderBrush="{StaticResource Divider}" BorderThickness="1" CornerRadius="10" Padding="8,4">
@@ -253,11 +253,11 @@
                                                        YMin="35" YMax="85" />
                                 <StackPanel Orientation="Horizontal" Spacing="14" HorizontalAlignment="Center">
                                     <StackPanel Orientation="Horizontal" Spacing="5">
-                                        <Border Width="14" Height="3" Background="#FFB300" VerticalAlignment="Center" />
+                                        <Border Width="14" Height="3" Background="{StaticResource Accent}" VerticalAlignment="Center" />
                                         <TextBlock Text="CPU" FontSize="10" Foreground="{StaticResource NavText}" />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Spacing="5">
-                                        <Border Width="14" Height="3" Background="#4FC3F7" VerticalAlignment="Center" />
+                                        <Border Width="14" Height="3" Background="{StaticResource InfoAccent}" VerticalAlignment="Center" />
                                         <TextBlock Text="eFuse" FontSize="10" Foreground="{StaticResource NavText}" />
                                     </StackPanel>
                                     <TextBlock Text="last 5 min" FontSize="10" Foreground="{StaticResource MutedText}" />
@@ -270,9 +270,9 @@
                             <StackPanel Spacing="4" Margin="0,0,8,0">
                                 <Grid Width="92" Height="92" HorizontalAlignment="Center">
                                     <controls:RingGauge Value="{Binding CpuUsagePercent}" Maximum="100"
-                                                        RingBrush="#FFB300" StrokeThickness="9" />
+                                                        RingBrush="{StaticResource Accent}" StrokeThickness="9" />
                                     <TextBlock Text="{Binding CpuUsageText}" FontSize="16" FontWeight="Bold"
-                                               Foreground="#FFB300" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                               Foreground="{StaticResource Accent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Grid>
                                 <TextBlock Text="CPU usage" FontSize="10" Foreground="{StaticResource NavText}"
                                            HorizontalAlignment="Center" />
@@ -280,9 +280,9 @@
                             <StackPanel Spacing="4">
                                 <Grid Width="92" Height="92" HorizontalAlignment="Center">
                                     <controls:RingGauge Value="{Binding RamUsagePercent}" Maximum="100"
-                                                        RingBrush="#4FC3F7" StrokeThickness="9" />
+                                                        RingBrush="{StaticResource InfoAccent}" StrokeThickness="9" />
                                     <TextBlock Text="{Binding RamUsagePercentText}" FontSize="16" FontWeight="Bold"
-                                               Foreground="#4FC3F7" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                               Foreground="{StaticResource InfoAccent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Grid>
                                 <TextBlock Text="RAM usage" FontSize="10" Foreground="{StaticResource NavText}"
                                            HorizontalAlignment="Center" />

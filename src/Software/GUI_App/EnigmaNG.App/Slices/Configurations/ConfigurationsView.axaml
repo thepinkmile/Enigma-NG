@@ -8,8 +8,8 @@
 
     <UserControl.Styles>
         <Style Selector="Border.panel">
-            <Setter Property="Background" Value="#003D33" />
-            <Setter Property="BorderBrush" Value="#004D40" />
+            <Setter Property="Background" Value="{DynamicResource HeaderBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource RailBg}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="8" />
             <Setter Property="Padding" Value="16" />
@@ -20,18 +20,18 @@
     <Grid ColumnDefinitions="*,340" Margin="20,16">
         <!-- Configuration list (right rail) -->
         <ListBox Grid.Column="1" ItemsSource="{Binding Configurations}" SelectedItem="{Binding Selected}"
-                 Margin="12,0,0,0" Background="Transparent" BorderBrush="#004D40">
+                 Margin="12,0,0,0" Background="Transparent" BorderBrush="{StaticResource ContentBorder}">
             <ListBox.ItemTemplate>
                 <DataTemplate DataType="{x:Type vm:MachineConfiguration}">
                     <Grid ColumnDefinitions="*,Auto" Margin="0,4">
                         <StackPanel Grid.Column="0">
-                            <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="Bold" Foreground="#80CBC4" />
-                            <TextBlock Text="{Binding Era}" FontSize="10" Foreground="#6E9C8E" />
+                            <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="Bold" Foreground="{StaticResource NavText}" />
+                            <TextBlock Text="{Binding Era}" FontSize="10" Foreground="{StaticResource MutedText}" />
                         </StackPanel>
-                        <Border Grid.Column="1" Background="#002B22" BorderBrush="#005D4F" BorderThickness="1"
+                        <Border Grid.Column="1" Background="{StaticResource CanvasBg}" BorderBrush="{StaticResource Divider}" BorderThickness="1"
                                 CornerRadius="8" Padding="7,2" VerticalAlignment="Center">
                             <TextBlock Text="{Binding RotorCount, StringFormat={}{0}R}" FontSize="9"
-                                       Foreground="#FFB300" />
+                                       Foreground="{StaticResource Accent}" />
                         </Border>
                     </Grid>
                 </DataTemplate>
@@ -43,15 +43,15 @@
             <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                 <StackPanel>
                     <TextBlock Text="{Binding Selected.Name}" FontSize="20" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" />
-                    <TextBlock Text="{Binding Selected.Era}" FontSize="12" Foreground="#FFB300" Margin="0,4,0,10" />
+                    <TextBlock Text="{Binding Selected.Era}" FontSize="12" Foreground="{StaticResource Accent}" Margin="0,4,0,10" />
 
                     <!-- Metadata row -->
                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
-                        <Border Background="#002B22" BorderBrush="#005D4F" BorderThickness="1" CornerRadius="8" Padding="10,4">
-                            <TextBlock Text="{Binding Selected.RotorCount, StringFormat={}{0} rotors}" FontSize="11" Foreground="#80CBC4" />
+                        <Border Background="{StaticResource CanvasBg}" BorderBrush="{StaticResource Divider}" BorderThickness="1" CornerRadius="8" Padding="10,4">
+                            <TextBlock Text="{Binding Selected.RotorCount, StringFormat={}{0} rotors}" FontSize="11" Foreground="{StaticResource NavText}" />
                         </Border>
-                        <Border Background="#002B22" BorderBrush="#005D4F" BorderThickness="1" CornerRadius="8" Padding="10,4">
-                            <TextBlock Text="{Binding Selected.VariantName}" FontSize="11" Foreground="#80CBC4" />
+                        <Border Background="{StaticResource CanvasBg}" BorderBrush="{StaticResource Divider}" BorderThickness="1" CornerRadius="8" Padding="10,4">
+                            <TextBlock Text="{Binding Selected.VariantName}" FontSize="11" Foreground="{StaticResource NavText}" />
                         </Border>
                     </StackPanel>
 
@@ -66,18 +66,18 @@
                             <RowDefinition Height="{Binding PhotoTrackHeight, Mode=TwoWay}" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
-                        <Border Grid.Row="0" CornerRadius="6" ClipToBounds="True" Background="#001A12">
+                        <Border Grid.Row="0" CornerRadius="6" ClipToBounds="True" Background="{StaticResource DeepCanvas}">
                             <Image Source="{Binding Selected.Photo, Converter={x:Static controls:EmbeddedImageConverter.Instance}}"
                                    Stretch="UniformToFill" />
                         </Border>
-                        <GridSplitter Grid.Row="1" Height="8" Background="#004D40" Margin="0,3,0,0"
+                        <GridSplitter Grid.Row="1" Height="8" Background="{StaticResource RailBg}" Margin="0,3,0,0"
                                       ToolTip.Tip="Drag to resize the photo" />
                     </Grid>
 
-                    <TextBlock Text="{Binding Selected.Description}" FontSize="12" Foreground="#AAAAAA" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Selected.Description}" FontSize="12" Foreground="{StaticResource SecondaryText}" TextWrapping="Wrap" />
 
                     <!-- Visual pipeline representation -->
-                    <TextBlock Text="SETUP" FontSize="11" FontWeight="Bold" Foreground="#80CBC4"
+                    <TextBlock Text="SETUP" FontSize="11" FontWeight="Bold" Foreground="{StaticResource NavText}"
                                Margin="0,16,0,8" IsVisible="{Binding HasStages}" />
                     <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
                                   IsVisible="{Binding HasStages}" Margin="0,0,0,4">
@@ -85,16 +85,16 @@
                     </ScrollViewer>
 
                     <!-- Component pipeline -->
-                    <TextBlock Text="COMPONENT PIPELINE" FontSize="11" FontWeight="Bold" Foreground="#80CBC4"
+                    <TextBlock Text="COMPONENT PIPELINE" FontSize="11" FontWeight="Bold" Foreground="{StaticResource NavText}"
                                Margin="0,12,0,8" IsVisible="{Binding HasStages}" />
                     <ItemsControl ItemsSource="{Binding SelectedStages}" IsVisible="{Binding HasStages}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type models:MachineStageDefinition}">
-                                <Border Background="#002B22" CornerRadius="4" Padding="10,6" Margin="0,2">
+                                <Border Background="{StaticResource CanvasBg}" CornerRadius="4" Padding="10,6" Margin="0,2">
                                     <Grid ColumnDefinitions="80,*,Auto">
-                                        <TextBlock Grid.Column="0" Text="{Binding Kind}" FontSize="10" FontWeight="Bold" Foreground="#FFB300" />
-                                        <TextBlock Grid.Column="1" Text="{Binding Label}" FontSize="10" Foreground="#80CBC4" />
-                                        <TextBlock Grid.Column="2" Text="{Binding RotorWiringId}" FontSize="9" Foreground="#6E9C8E" />
+                                        <TextBlock Grid.Column="0" Text="{Binding Kind}" FontSize="10" FontWeight="Bold" Foreground="{StaticResource Accent}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Label}" FontSize="10" Foreground="{StaticResource NavText}" />
+                                        <TextBlock Grid.Column="2" Text="{Binding RotorWiringId}" FontSize="9" Foreground="{StaticResource MutedText}" />
                                     </Grid>
                                 </Border>
                             </DataTemplate>
@@ -102,22 +102,22 @@
                     </ItemsControl>
 
                     <TextBlock Text="Descriptive entry — loadable pipeline lands with further historical work."
-                               FontSize="10" FontStyle="Italic" Foreground="#6E9C8E" Margin="0,16,0,0"
+                               FontSize="10" FontStyle="Italic" Foreground="{StaticResource MutedText}" Margin="0,16,0,0"
                                IsVisible="{Binding HasStages, Converter={x:Static controls:InvertBoolConverter.Instance}}" />
 
                     <!-- Rotor specifications (wireframe 08) -->
-                    <TextBlock Text="ROTOR SPECIFICATIONS" FontSize="11" FontWeight="Bold" Foreground="#80CBC4"
+                    <TextBlock Text="ROTOR SPECIFICATIONS" FontSize="11" FontWeight="Bold" Foreground="{StaticResource NavText}"
                                Margin="0,16,0,8" IsVisible="{Binding HasStages}" />
-                    <Border Background="#002B22" CornerRadius="4" IsVisible="{Binding HasStages}">
+                    <Border Background="{StaticResource CanvasBg}" CornerRadius="4" IsVisible="{Binding HasStages}">
                         <ItemsControl ItemsSource="{Binding SelectedRotorSpecs}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate DataType="{x:Type vm:ConfigurationsViewModel+RotorSpecRow}">
-                                    <Border BorderBrush="#004D40" BorderThickness="0,0,0,1" Margin="10,5">
+                                    <Border BorderBrush="{StaticResource ContentBorder}" BorderThickness="0,0,0,1" Margin="10,5">
                                         <Grid ColumnDefinitions="150,90,70,*">
-                                            <TextBlock Grid.Column="0" Text="{Binding Component}" FontSize="10" FontWeight="Bold" Foreground="#E0E0E0" />
-                                            <TextBlock Grid.Column="1" Text="{Binding Wiring}" FontSize="10" Foreground="#80CBC4" FontFamily="Consolas, monospace" />
-                                            <TextBlock Grid.Column="2" Text="{Binding Turnover}" FontSize="10" Foreground="#FFB300" HorizontalAlignment="Center" />
-                                            <TextBlock Grid.Column="3" Text="{Binding Notes}" FontSize="9" Foreground="#6E9C8E" TextWrapping="Wrap" />
+                                            <TextBlock Grid.Column="0" Text="{Binding Component}" FontSize="10" FontWeight="Bold" Foreground="{StaticResource PrimaryText}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Wiring}" FontSize="10" Foreground="{StaticResource NavText}" FontFamily="Consolas, monospace" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Turnover}" FontSize="10" Foreground="{StaticResource Accent}" HorizontalAlignment="Center" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Notes}" FontSize="9" Foreground="{StaticResource MutedText}" TextWrapping="Wrap" />
                                         </Grid>
                                     </Border>
                                 </DataTemplate>

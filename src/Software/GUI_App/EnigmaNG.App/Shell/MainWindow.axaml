@@ -19,14 +19,15 @@
         Background="{StaticResource CanvasBg}">
 
     <!-- Palette comes from App.axaml <Application.Resources> (root-level attributes and
-         bindings resolve there). Style setters below use literal hex because {StaticResource}
-         in setters does not walk the resource tree (TASK_LOG A-010). -->
+         bindings resolve there via {StaticResource}). Style setters below use
+         {DynamicResource}, which does resolve in setters ({StaticResource} does not —
+         TASK_LOG A-010). -->
     <Window.Styles>
         <Style Selector="Button.railToggle /template/ ContentPresenter">
-            <Setter Property="Background" Value="#005D4F" />
+            <Setter Property="Background" Value="{DynamicResource ToggleBg}" />
         </Style>
         <Style Selector="Button.railToggle:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#006655" />
+            <Setter Property="Background" Value="{DynamicResource ToggleBorder}" />
         </Style>
         <Style Selector="Button.railNav">
             <Setter Property="Padding" Value="16,10" />
@@ -37,7 +38,7 @@
             <Setter Property="Background" Value="Transparent" />
         </Style>
         <Style Selector="Button.railNav:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#005D4F" />
+            <Setter Property="Background" Value="{DynamicResource ToggleBg}" />
         </Style>
         <Style Selector="Button.railSubNav">
             <Setter Property="Padding" Value="28,7" />
@@ -49,7 +50,7 @@
             <Setter Property="Background" Value="Transparent" />
         </Style>
         <Style Selector="Button.railSubNav:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#005D4F" />
+            <Setter Property="Background" Value="{DynamicResource ToggleBg}" />
         </Style>
 
         <!-- Right-edge expand affordance on section headers that carry sub-items (owner
@@ -72,7 +73,7 @@
             <Setter Property="Background" Value="Transparent" />
         </Style>
         <Style Selector="Button.railFlyoutItem:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#005D4F" />
+            <Setter Property="Background" Value="{DynamicResource ToggleBg}" />
         </Style>
     </Window.Styles>
 
@@ -135,7 +136,7 @@
                             </Grid>
                             <Button.Flyout>
                                 <Flyout Placement="Right">
-                                    <Border Background="#003D33" BorderBrush="#004D40" BorderThickness="1"
+                                    <Border Background="{StaticResource HeaderBg}" BorderBrush="{StaticResource ContentBorder}" BorderThickness="1"
                                             CornerRadius="6" Padding="4" MinWidth="180"
                                             DataContext="{Binding #HardwareRailButton.DataContext}"
                                             PointerEntered="OnRailFlyoutHover"
@@ -154,7 +155,7 @@
                                                 <TextBlock Text="&#9673;  Live Model"
                                                            Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=LiveModel}" />
                                             </Button>
-                                            <Border Height="1" Background="#005D4F" Margin="8,4" IsVisible="{Binding IsHardwareNavEnabled}" />
+                                            <Border Height="1" Background="{StaticResource ToggleBg}" Margin="8,4" IsVisible="{Binding IsHardwareNavEnabled}" />
                                             <!-- Saved configurations (wireframe 00-app-shell):
                                                  opens Hardware Configuration with that config selected. -->
                                             <ItemsControl x:Name="HardwareFlyoutSavedConfigs"
@@ -164,7 +165,7 @@
                                                     <DataTemplate>
                                                         <Button Classes="railFlyoutItem" Click="OnNavSavedConfig"
                                                                 IsEnabled="{Binding CanOpen}" ToolTip.Tip="{Binding ToolTip}">
-                                                            <TextBlock Text="{Binding Label}" Foreground="#80CBC4" />
+                                                            <TextBlock Text="{Binding Label}" Foreground="{StaticResource NavText}" />
                                                         </Button>
                                                     </DataTemplate>
                                                 </ItemsControl.ItemTemplate>
@@ -192,7 +193,7 @@
                                         Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=LiveModel}">
                                     <TextBlock Text="&#9673;  Live Model" />
                                 </Button>
-                                <Border Height="1" Background="#005D4F" Margin="12,5" IsVisible="{Binding IsHardwareNavEnabled}" />
+                                <Border Height="1" Background="{StaticResource ToggleBg}" Margin="12,5" IsVisible="{Binding IsHardwareNavEnabled}" />
                                 <ItemsControl x:Name="HardwareRailSavedConfigs"
                                               ItemsSource="{Binding SavedConfigurations}"
                                               IsEnabled="{Binding IsHardwareNavEnabled}">
@@ -200,7 +201,7 @@
                                         <DataTemplate>
                                             <Button Classes="railSubNav" Click="OnNavSavedConfig"
                                                     IsEnabled="{Binding CanOpen}" ToolTip.Tip="{Binding ToolTip}">
-                                                <TextBlock Text="{Binding Label}" Foreground="#80CBC4" />
+                                                <TextBlock Text="{Binding Label}" Foreground="{StaticResource NavText}" />
                                             </Button>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
@@ -227,7 +228,7 @@
                             </Grid>
                             <Button.Flyout>
                                 <Flyout Placement="Right">
-                                    <Border Background="#003D33" BorderBrush="#004D40" BorderThickness="1"
+                                    <Border Background="{StaticResource HeaderBg}" BorderBrush="{StaticResource ContentBorder}" BorderThickness="1"
                                             CornerRadius="6" Padding="4" MinWidth="180"
                                             DataContext="{Binding #EducationalRailButton.DataContext}"
                                             PointerEntered="OnRailFlyoutHover"

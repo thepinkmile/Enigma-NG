@@ -7,8 +7,8 @@
 
     <UserControl.Styles>
         <Style Selector="Border.panel">
-            <Setter Property="Background" Value="#003D33" />
-            <Setter Property="BorderBrush" Value="#004D40" />
+            <Setter Property="Background" Value="{DynamicResource HeaderBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource RailBg}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="8" />
             <Setter Property="Padding" Value="16" />
@@ -25,19 +25,19 @@
                         ToolTip.Tip="Show every location" />
                 <Button Click="OnFilterGerman" Padding="10,3" FontSize="11"
                         ToolTip.Tip="Show German / Axis-heartland locations only">
-                    <TextBlock Foreground="#CF6679"><Run Text="◇ "/><Run Text="German" Foreground="#E0E0E0" /></TextBlock>
+                    <TextBlock Foreground="{StaticResource TheaterGerman}"><Run Text="◇ "/><Run Text="German" Foreground="{StaticResource PrimaryText}" /></TextBlock>
                 </Button>
                 <Button Click="OnFilterAsiaPacific" Padding="10,3" FontSize="11"
                         ToolTip.Tip="Show Asian / Pacific theatre locations only">
-                    <TextBlock Foreground="#FFB74D"><Run Text="◇ "/><Run Text="Asian / Pacific" Foreground="#E0E0E0" /></TextBlock>
+                    <TextBlock Foreground="{StaticResource AccentWarm}"><Run Text="◇ "/><Run Text="Asian / Pacific" Foreground="{StaticResource PrimaryText}" /></TextBlock>
                 </Button>
                 <Button Click="OnFilterAllied" Padding="10,3" FontSize="11"
                         ToolTip.Tip="Show Allied-operation locations only">
-                    <TextBlock Foreground="#64B5F6"><Run Text="◇ "/><Run Text="Allied" Foreground="#E0E0E0" /></TextBlock>
+                    <TextBlock Foreground="{StaticResource TheaterAllied}"><Run Text="◇ "/><Run Text="Allied" Foreground="{StaticResource PrimaryText}" /></TextBlock>
                 </Button>
                 <Button Click="OnFilterOther" Padding="10,3" FontSize="11"
                         ToolTip.Tip="Show other / neutral locations only">
-                    <TextBlock Foreground="#B0BEC5"><Run Text="◇ "/><Run Text="Other" Foreground="#E0E0E0" /></TextBlock>
+                    <TextBlock Foreground="{StaticResource SecondaryText}"><Run Text="◇ "/><Run Text="Other" Foreground="{StaticResource PrimaryText}" /></TextBlock>
                 </Button>
                 <!-- Globe view mode toggle (owner stretch goal): orthographic sphere with the
                      same Natural Earth data and pins; drag rotates, scroll zooms. Default is
@@ -45,49 +45,49 @@
                 <Button x:Name="GlobeToggle" Click="OnToggleGlobe" Padding="10,3" FontSize="11"
                         HorizontalAlignment="Right" Margin="12,0,0,0"
                         ToolTip.Tip="Switch between the flat equirectangular map and the globe view">
-                    <TextBlock Foreground="#80CBC4"><Run x:Name="GlobeToggleIcon" Text="◉ "/><Run x:Name="GlobeToggleLabel" Text="Globe" Foreground="#E0E0E0" /></TextBlock>
+                    <TextBlock Foreground="{StaticResource NavText}"><Run x:Name="GlobeToggleIcon" Text="◉ "/><Run x:Name="GlobeToggleLabel" Text="Globe" Foreground="{StaticResource PrimaryText}" /></TextBlock>
                 </Button>
             </StackPanel>
 
-            <Border Grid.Row="1" Background="#001A12" BorderBrush="#004D40" BorderThickness="1"
+            <Border Grid.Row="1" Background="{StaticResource DeepCanvas}" BorderBrush="{StaticResource ContentBorder}" BorderThickness="1"
                     CornerRadius="8" MinHeight="360">
                 <Grid>
                     <Canvas x:Name="MapCanvas" ClipToBounds="True" />
                     <!-- Legend (wireframe 06 bottom-left) -->
-                    <Border Background="#CC00251C" BorderBrush="#004D40" BorderThickness="1" CornerRadius="6"
+                    <Border Background="{StaticResource LegendBg}" BorderBrush="{StaticResource ContentBorder}" BorderThickness="1" CornerRadius="6"
                             Padding="10,8" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10"
                             IsHitTestVisible="False">
                         <StackPanel Spacing="4">
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <Border Width="8" Height="8" Background="#CF6679" VerticalAlignment="Center" />
-                                <TextBlock Text="German / Axis heartland" FontSize="9" Foreground="#80CBC4" />
+                                <Border Width="8" Height="8" Background="{StaticResource TheaterGerman}" VerticalAlignment="Center" />
+                                <TextBlock Text="German / Axis heartland" FontSize="9" Foreground="{StaticResource NavText}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <Border Width="8" Height="8" Background="#64B5F6" VerticalAlignment="Center" />
-                                <TextBlock Text="Allied operations" FontSize="9" Foreground="#80CBC4" />
+                                <Border Width="8" Height="8" Background="{StaticResource TheaterAllied}" VerticalAlignment="Center" />
+                                <TextBlock Text="Allied operations" FontSize="9" Foreground="{StaticResource NavText}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <Border Width="8" Height="8" Background="#FFB74D" VerticalAlignment="Center" />
-                                <TextBlock Text="Asia / Pacific" FontSize="9" Foreground="#80CBC4" />
+                                <Border Width="8" Height="8" Background="{StaticResource AccentWarm}" VerticalAlignment="Center" />
+                                <TextBlock Text="Asia / Pacific" FontSize="9" Foreground="{StaticResource NavText}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <Border Width="8" Height="8" Background="#B0BEC5" VerticalAlignment="Center" />
-                                <TextBlock Text="Other / neutral" FontSize="9" Foreground="#80CBC4" />
+                                <Border Width="8" Height="8" Background="{StaticResource SecondaryText}" VerticalAlignment="Center" />
+                                <TextBlock Text="Other / neutral" FontSize="9" Foreground="{StaticResource NavText}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <Border Width="8" Height="8" Background="#FFB300" VerticalAlignment="Center" />
-                                <TextBlock Text="Selected location" FontSize="9" Foreground="#80CBC4" />
+                                <Border Width="8" Height="8" Background="{StaticResource Accent}" VerticalAlignment="Center" />
+                                <TextBlock Text="Selected location" FontSize="9" Foreground="{StaticResource NavText}" />
                             </StackPanel>
                         </StackPanel>
                     </Border>
                 </Grid>
             </Border>
             <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12" Margin="4,6,0,0">
-                <TextBlock FontSize="11" Foreground="#80CBC4" Text="{Binding ProjectionHint}" />
-                <TextBlock FontSize="11" Foreground="#6E9C8E"
+                <TextBlock FontSize="11" Foreground="{StaticResource NavText}" Text="{Binding ProjectionHint}" />
+                <TextBlock FontSize="11" Foreground="{StaticResource MutedText}"
                            Text="{Binding VisibleLocationCount, StringFormat={}{0} locations shown}" />
             </StackPanel>
-            <TextBlock Grid.Row="2" FontSize="9" Foreground="#6E9C8E" Margin="4,6,0,0"
+            <TextBlock Grid.Row="2" FontSize="9" Foreground="{StaticResource MutedText}" Margin="4,6,0,0"
                        HorizontalAlignment="Right" Text="{Binding MapAttribution}" />
 
             <!-- Location selection list UNDERNEATH the map panel (owner layout requirement).
@@ -95,24 +95,24 @@
                  obvious; selecting here (or clicking a pin) recentres both the flat map and
                  the globe on the location. -->
             <Border Grid.Row="3" Margin="0,10,0,0" Background="Transparent"
-                    BorderBrush="#004D40" BorderThickness="1" CornerRadius="8" Padding="8,6">
+                    BorderBrush="{StaticResource ContentBorder}" BorderThickness="1" CornerRadius="8" Padding="8,6">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="2,0,2,4">
-                        <TextBlock Text="LOCATIONS" FontSize="9" FontWeight="Bold" Foreground="#80CBC4" />
-                        <TextBlock Text="scroll for more — click to view on the map" FontSize="9" Foreground="#6E9C8E" />
+                        <TextBlock Text="LOCATIONS" FontSize="9" FontWeight="Bold" Foreground="{StaticResource NavText}" />
+                        <TextBlock Text="scroll for more — click to view on the map" FontSize="9" Foreground="{StaticResource MutedText}" />
                     </StackPanel>
                     <!-- Fixed height with the full location set always overflowing, so the
                          vertical scrollbar is permanently visible (scroll affordance). -->
                     <ListBox x:Name="LocationList"
                              ItemsSource="{Binding VisibleLocations}" SelectedItem="{Binding Selected}"
-                             Height="112" Background="Transparent" BorderBrush="#004D40" BorderThickness="1">
+                             Height="112" Background="Transparent" BorderBrush="{StaticResource ContentBorder}" BorderThickness="1">
                         <ListBox.ItemTemplate>
                             <DataTemplate DataType="{x:Type vm:MachineLocation}">
                                 <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,3">
                                     <Ellipse Width="10" Height="10" VerticalAlignment="Center"
                                              Fill="{Binding Theatre, Converter={x:Static vm:TheatreToBrushConverter.Instance}}" />
-                                    <TextBlock Text="{Binding Name}" FontSize="12" Foreground="#80CBC4" />
-                                    <TextBlock Text="{Binding Country}" FontSize="10" Foreground="#6E9C8E" />
+                                    <TextBlock Text="{Binding Name}" FontSize="12" Foreground="{StaticResource NavText}" />
+                                    <TextBlock Text="{Binding Country}" FontSize="10" Foreground="{StaticResource MutedText}" />
                                 </StackPanel>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
@@ -129,29 +129,29 @@
             <Border Classes="panel" VerticalAlignment="Top">
                 <StackPanel>
                     <TextBlock Text="{Binding Selected.Name}" FontSize="16" FontWeight="Bold" Foreground="White" />
-                    <TextBlock Text="{Binding Selected.Country}" FontSize="11" Foreground="#FFB300" Margin="0,2,0,8" />
+                    <TextBlock Text="{Binding Selected.Country}" FontSize="11" Foreground="{StaticResource Accent}" Margin="0,2,0,8" />
 
                     <!-- Place photo (when available) -->
-                    <Border Height="140" Background="#002B22" CornerRadius="6" Margin="0,0,0,10"
+                    <Border Height="140" Background="{StaticResource CanvasBg}" CornerRadius="6" Margin="0,0,0,10"
                             IsVisible="{Binding Selected.Image, Converter={x:Static controls:StringToBoolConverter.Instance}}">
                         <Image Source="{Binding Selected.Image, Converter={x:Static controls:EmbeddedImageConverter.Instance}}"
                                Stretch="UniformToFill" />
                     </Border>
 
-                    <TextBlock Text="{Binding Selected.Description}" FontSize="11" Foreground="#AAAAAA" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Selected.Description}" FontSize="11" Foreground="{StaticResource SecondaryText}" TextWrapping="Wrap" />
 
                     <!-- Related timeline events (cross-reference to the Timeline slice) -->
-                    <TextBlock Text="RELATED TIMELINE EVENTS" FontSize="9" FontWeight="Bold" Foreground="#80CBC4"
+                    <TextBlock Text="RELATED TIMELINE EVENTS" FontSize="9" FontWeight="Bold" Foreground="{StaticResource NavText}"
                                Margin="0,10,0,2" IsVisible="{Binding Selected.HasEvents}" />
                     <ItemsControl ItemsSource="{Binding Selected.Events}" IsVisible="{Binding Selected.HasEvents}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type x:String}">
-                                <TextBlock Text="{Binding .}" FontSize="10" Foreground="#5599DD" Margin="0,1"
+                                <TextBlock Text="{Binding .}" FontSize="10" Foreground="{StaticResource LinkText}" Margin="0,1"
                                            TextWrapping="Wrap" />
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <TextBlock Margin="0,10,0,0" FontSize="10" Foreground="#6E9C8E"
+                    <TextBlock Margin="0,10,0,0" FontSize="10" Foreground="{StaticResource MutedText}"
                                Text="{Binding Selected.EventCount, StringFormat={}{0} event(s) associated}}" />
                 </StackPanel>
             </Border>

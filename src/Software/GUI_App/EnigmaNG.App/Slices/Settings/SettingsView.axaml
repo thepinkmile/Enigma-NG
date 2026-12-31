@@ -6,8 +6,8 @@
 
     <UserControl.Styles>
         <Style Selector="Border.panel">
-            <Setter Property="Background" Value="#003D33" />
-            <Setter Property="BorderBrush" Value="#004D40" />
+            <Setter Property="Background" Value="{DynamicResource HeaderBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource RailBg}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="8" />
             <Setter Property="Padding" Value="16" />
@@ -15,7 +15,7 @@
         <Style Selector="TextBlock.sectionTitle">
             <Setter Property="FontSize" Value="11" />
             <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="Foreground" Value="#80CBC4" />
+            <Setter Property="Foreground" Value="{DynamicResource NavText}" />
             <Setter Property="Margin" Value="0,0,0,10" />
         </Style>
     </UserControl.Styles>
@@ -28,11 +28,11 @@
                 <StackPanel Spacing="8">
                     <TextBlock Classes="sectionTitle" Text="HARDWARE CONNECTION" />
                     <Grid ColumnDefinitions="180,*">
-                        <TextBlock Grid.Column="0" Text="REST API base URL" FontSize="11" Foreground="#80CBC4" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Text="REST API base URL" FontSize="11" Foreground="{StaticResource NavText}" VerticalAlignment="Center" />
                         <TextBox Grid.Column="1" Text="{Binding ApiBaseUrl}" PlaceholderText="http://127.0.0.1:5219" />
                     </Grid>
                     <Grid ColumnDefinitions="180,*">
-                        <TextBlock Grid.Column="0" Text="Telemetry poll (ms)" FontSize="11" Foreground="#80CBC4" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Text="Telemetry poll (ms)" FontSize="11" Foreground="{StaticResource NavText}" VerticalAlignment="Center" />
                         <NumericUpDown Grid.Column="1" Minimum="100" Maximum="10000" Increment="100" Value="{Binding TelemetryPollMs}" />
                     </Grid>
                 </StackPanel>
@@ -43,8 +43,8 @@
                 <StackPanel Spacing="8">
                     <TextBlock Classes="sectionTitle" Text="DISPLAY" />
                     <Grid ColumnDefinitions="180,*">
-                        <TextBlock Grid.Column="0" Text="Theme" FontSize="11" Foreground="#80CBC4" VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="1" Text="{Binding ThemeMode}" FontSize="11" Foreground="#E0E0E0" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Text="Theme" FontSize="11" Foreground="{StaticResource NavText}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding ThemeMode}" FontSize="11" Foreground="{StaticResource PrimaryText}" VerticalAlignment="Center" />
                     </Grid>
                     <Grid ColumnDefinitions="180,*">
                         <TextBlock Grid.Column="0" Text="Text size" FontSize="11" Foreground="{StaticResource NavText}" VerticalAlignment="Center" />
@@ -83,7 +83,7 @@
                             <DataTemplate DataType="{x:Type vm:DependencyLicense}">
                                 <Grid ColumnDefinitions="2*,70,110,*" MinHeight="22" Margin="0,1">
                                     <TextBlock Grid.Column="0" Text="{Binding Name}" FontSize="11"
-                                               Foreground="#E0F2F1" VerticalAlignment="Center"
+                                               Foreground="{StaticResource PrimaryText}" VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis" />
                                     <TextBlock Grid.Column="1" Text="{Binding Version}" FontSize="11"
                                                VerticalAlignment="Center" />
@@ -106,11 +106,11 @@
             <Border Classes="panel">
                 <StackPanel Spacing="6">
                     <TextBlock Classes="sectionTitle" Text="ABOUT" />
-                    <TextBlock Text="{Binding AppVersion}" FontSize="13" FontWeight="Bold" Foreground="#FFB300" />
+                    <TextBlock Text="{Binding AppVersion}" FontSize="13" FontWeight="Bold" Foreground="{StaticResource Accent}" />
                     <ItemsControl ItemsSource="{Binding AboutLinks}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type x:String}">
-                                <TextBlock Text="{Binding .}" FontSize="11" Foreground="#80CBC4" Margin="0,2" />
+                                <TextBlock Text="{Binding .}" FontSize="11" Foreground="{StaticResource NavText}" Margin="0,2" />
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
