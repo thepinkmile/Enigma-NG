@@ -221,7 +221,7 @@
 
 ---
 
-## Topic Studies (6 files)
+## Topic Studies (11 files)
 
 Long-form thematic studies that connect events, machines and people across the
 library. Each follows the same metadata-table + prose + Sources format; every
@@ -235,6 +235,11 @@ source lists its licence.
 | [Typex and SIGABA](topics/allied-rotor-machines-typex-sigaba.md) | The Allied rotor machines never broken — British Typex, American SIGABA, and the Combined Cipher Machine | 1936–1950s |
 | [The Hebern Lineage](topics/hebern-lineage-and-esa.md) | Edward Hebern's rotor invention and the American machine tradition — Navy Hebern machines, ESA, Secor and NL/SS | 1917–1960s |
 | [The Home Front](topics/home-front-and-civilian-context.md) | Women's services at Station X, recruitment and secrecy, and the blackout/rationing/conservation backdrop | 1939–1945 |
+| [The Caesar Cipher](topics/caesar-cipher.md) | The oldest trick in the book — Caesar's private correspondence, Atbash, frequency analysis, and the cipher's afterlife in ROT13 | c. 50 BC–present |
+| [The Birth of Cryptanalysis](topics/al-kindi-birth-of-cryptanalysis.md) | Al-Kindī's ninth-century Baghdad treatise — the first statistical attack on a cipher and the ripple to Bletchley | 9th century |
+| [The Race to the Rotor Machine](topics/the-race-to-the-rotor-machine.md) | Koch's Dutch patent of 7 October 1919, Damm's filing three days later, and why Enigma won by distribution rather than priority | 1918–1928 |
+| [People Around the Machine](topics/people-around-the-machine.md) | The biographical relay — Scherbius, Rejewski's trio, Professor Krygowski's course, Pyry, and Tutte's road to Colossus | 1918–1943 |
+| [The Long Arc](topics/the-long-arc.md) | Modern successors — one-time pads, Diffie–Hellman and RSA, the Soviet Fialka, and the lesson that the system, not the machine, failed | 1882–1977 |
 
 ---
 

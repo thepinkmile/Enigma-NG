@@ -1,6 +1,76 @@
 {
   "topics": [
     {
+      "id": "al-kindi-birth-of-cryptanalysis",
+      "title": "The Birth of Cryptanalysis — Al-Kindī and the Statistical Attack",
+      "summary": "Topic study: the ninth-century Baghdad polymath al-Kindī and his treatise on extracting obscured correspondence — the first known use of statistical inference against a cipher, the invention of frequency analysis, and the ripple from medieval Baghdad through Renaissance manual-writing to the statistical thinking behind Bletchley Park",
+      "when": "9th century (exact dating of al-Kindī's life is debated between sources)",
+      "where": "Baghdad, in the Abbasid caliphate's scholarly milieu",
+      "related": [
+        {
+          "label": "Al-Kindī",
+          "target": "al-kindi",
+          "kind": "profile"
+        },
+        {
+          "label": "Al-Kindī applies frequency analysis",
+          "target": "al-kindi-frequency-analysis-850",
+          "kind": "timeline"
+        },
+        {
+          "label": "The Caesar cipher",
+          "target": "caesar-cipher",
+          "kind": "topic"
+        },
+        {
+          "label": "Friedrich Kasiski",
+          "target": "friedrich-kasiski",
+          "kind": "profile"
+        }
+      ],
+      "image": "al-kindi-manuscript.png",
+      "imageCaption": "Al-Kindī manuscript page (representative)",
+      "sections": [
+        {
+          "heading": "From Code-Makers to Code-Breakers",
+          "paragraphs": [
+            "Ciphers were made long before anyone wrote down how to break them. The transition from code-makers to code-breakers — from crafting secrets to attacking them with method — is usually traced to **Abū Yūsuf Yaʿqūb ibn Isḥāq al-Kindī**, the Arab polymath of ninth-century Baghdad whose life is variously dated around the early to late 800s; sources differ on the exact years, so the honest label is simply \"the ninth century\". Al-Kindī was one of the greatest synthesizers of knowledge in the medieval world, translating and extending Greek science into Arabic, and his interests ran from optics and music to the arithmetic of decoding."
+          ]
+        },
+        {
+          "heading": "The Treatise",
+          "paragraphs": [
+            "Al-Kindī's cryptographic work survives in a treatise usually rendered as Risāla fī Istikhrāj al-Kutub al-Muʾammaha — \"On the Extraction of Letters, or On Deciphering Obscured Correspondence\". In it he addressed a problem his contemporaries faced constantly: Arabic was written without short vowel marks, so ciphered Arabic text lost even the vowels an attacker might have hoped to exploit. His solution was to attack the *statistics of the plaintext language* rather than the mechanics of the cipher — counting letter frequencies in a sample of ciphertext and matching them against the known frequency profile of Arabic letters. That step, from \"the cipher hides the message\" to \"the language leaks through the cipher\", is the first known use of statistical inference in cryptanalysis, and it is why al-Kindī's treatise is credited with the invention of frequency analysis and, with it, the birth of cryptanalysis as a discipline."
+          ]
+        },
+        {
+          "heading": "A Precursor: Al-Khalīl",
+          "paragraphs": [
+            "Al-Kindī did not appear from nowhere. The early grammarian **al-Khalīl ibn Aḥmad al-Farāhīdī** had already worked out systematic enumerations of permutations and combinations in his studies of Arabic cryptography, laying combinatorial groundwork that al-Kindī's statistical method could stand on. One supplied the tools of counting; the other pointed them at the enemy's letters."
+          ]
+        },
+        {
+          "heading": "The Ripple Through History",
+          "paragraphs": [
+            "The consequences travelled slowly but they travelled. Renaissance manual-writers such as Simonetta (whose 1474 cipher manual is a landmark of the tradition) inherited and refined cryptanalytic technique, and the sixteenth-to-nineteenth-century tradition of examining ciphertext statistics culminated in the great classical attacks of Kasiski and the others. The same habit of mind — treating a cipher as a statistical object rather than an impenetrable mystery — is what the Bletchley Park codebreakers would rely on again, at industrial scale, in 1939–1945. A Baghdad scholar's insight into letter frequencies sits, in a straight intellectual line, under the machinery that helped end the Second World War."
+          ]
+        },
+        {
+          "heading": "References",
+          "paragraphs": [
+            "• [1] Wikipedia: Al-Kindī — https://en.wikipedia.org/wiki/Al-Kindi",
+            "• [2] Wikipedia: Frequency analysis — https://en.wikipedia.org/wiki/Frequency_analysis",
+            "• [3] Wikipedia: Caesar cipher — https://en.wikipedia.org/wiki/Caesar_cipher"
+          ]
+        }
+      ],
+      "sources": [
+        "• Wikipedia: Al-Kindī — https://en.wikipedia.org/wiki/Al-Kindi (CC BY-SA 4.0)",
+        "• Wikipedia: Frequency analysis — https://en.wikipedia.org/wiki/Frequency_analysis (CC BY-SA 4.0)",
+        "• Wikipedia: Caesar cipher — https://en.wikipedia.org/wiki/Caesar_cipher (CC BY-SA 4.0)"
+      ]
+    },
+    {
       "id": "allied-rotor-machines-typex-sigaba",
       "title": "Typex and SIGABA — The Allied Rotor Machines That Were Never Broken",
       "summary": "Topic study: the British Typex and American SIGABA — rotor cipher machines developed independently of Enigma's lineage, never broken by the Axis, and the interoperability adapter (CCM) that let the Anglo-American alliance run both",
@@ -187,6 +257,84 @@
         "• Hinsley, F.H. et al., British Intelligence in the Second World War, 5 vols (HMSO, 1979–2002) — official history (Crown Copyright; cited, not quoted)",
         "• Smith, Michael, Station X: The Codebreakers of Bletchley Park (Channel 4 Books, 1998) (copyright; cited)",
         "• Roberts, David, The Enigma Files (Sidgwick & Jackson, 1980) (copyright; cited)"
+      ]
+    },
+    {
+      "id": "caesar-cipher",
+      "title": "The Caesar Cipher — The Oldest Trick in the Book",
+      "summary": "Topic study: the substitution cipher named for Julius Caesar — what the ancient sources actually say (and how the popular \"shift of three\" is a simplification), the mirror-image Atbash variant, why monoalphabetic ciphers fall to frequency analysis, and the cipher's surprising afterlife in ROT13 and inside Vigenère",
+      "when": "c. 50 BC (Caesar's private correspondence); the technique's history runs to the present",
+      "where": "Ancient Rome; the method spread across the Mediterranean and beyond",
+      "related": [
+        {
+          "label": "Julius Caesar",
+          "target": "julius-caesar",
+          "kind": "profile"
+        },
+        {
+          "label": "Caesar's cipher",
+          "target": "caesar-cipher-50bc",
+          "kind": "timeline"
+        },
+        {
+          "label": "The birth of cryptanalysis",
+          "target": "al-kindi-birth-of-cryptanalysis",
+          "kind": "topic"
+        },
+        {
+          "label": "Blaise de Vigenère",
+          "target": "blaise-de-vigenere",
+          "kind": "profile"
+        }
+      ],
+      "image": "julius-caesar.jpg",
+      "imageCaption": "Portrait of Julius Caesar (representative)",
+      "sections": [
+        {
+          "heading": "A Cipher for Private Correspondence",
+          "paragraphs": [
+            "The substitution cipher that bears Julius Caesar's name is, as far as the surviving record shows, one of the oldest described ciphers in Western history. Caesar used it — with a modification of the Latin alphabet — for private correspondence with officials in Rome. The cipher's defining idea is simple: replace each letter of the plaintext with another letter according to a fixed rule, so that a message readable to the sender becomes gibberish to everyone else. What looks naive today was, in a world of seals and couriers, a practical way to keep letters confidential in transit."
+          ]
+        },
+        {
+          "heading": "What the Sources Actually Say",
+          "paragraphs": [
+            "The classical citation is Suetonius, Life of Caesar 56, which reports that Augustus used a cipher of this kind — but with a rightward shift of one letter and no wraparound, so that a Z at the end of the alphabet became AA rather than starting again at A. Suetonius's account of Caesar's own usage describes a shift in which the last four letters of the alphabet were moved to the front for quick notes — the popular \"shift of three\" is a later simplification, so it is worth phrasing the history carefully. Aulus Gellius, writing later, refers to Caesar's remarks on his own letters surviving in the lost treatise on Caesar's epistles by the grammarian Probus — evidence that the cipher was attributed to Caesar in antiquity even before the texts we hold."
+          ]
+        },
+        {
+          "heading": "Atbash: The Mirror Variant",
+          "paragraphs": [
+            "Not every ancient substitution used a shift. Atbash, used with the Hebrew alphabet, reverses it: the first letter takes the place of the last, the second of the second-to-last, and so on. No key is needed at all — the rule is the mirror itself — which shows that the essential idea is not the shift but the fixed one-to-one remapping of letters."
+          ]
+        },
+        {
+          "heading": "Why It Falls: Frequency Analysis",
+          "paragraphs": [
+            "The Caesar cipher is monoalphabetic: one plaintext letter always becomes the same ciphertext letter. That makes letter frequencies in the ciphertext match those of the plaintext language, and a solver who knows the language can recover the mapping by counting. This weakness was not exploited in practice until the ninth century, when al-Kindī founded the statistical attack we now call frequency analysis — the subject of the companion topic The birth of cryptanalysis."
+          ]
+        },
+        {
+          "heading": "An Afterlife in Everyday Ciphers",
+          "paragraphs": [
+            "The idea never died. ROT13 — rotate every letter thirteen places — is the Caesar cipher's direct descendant and survives as an internet-era spoiler convention. And in the sixteenth century Blaise de Vigenère embedded simple alphabet substitutions inside a polyalphabetic scheme, so the Caesar cipher lives on as a component of far stronger systems, and as the standard first lesson in every cryptography course."
+          ]
+        },
+        {
+          "heading": "References",
+          "paragraphs": [
+            "• [1] Wikipedia: Caesar cipher — https://en.wikipedia.org/wiki/Caesar_cipher",
+            "• [2] Wikipedia: Atbash — https://en.wikipedia.org/wiki/Atbash",
+            "• [3] Wikipedia: Frequency analysis — https://en.wikipedia.org/wiki/Frequency_analysis"
+          ]
+        }
+      ],
+      "sources": [
+        "• Wikipedia: Caesar cipher — https://en.wikipedia.org/wiki/Caesar_cipher (CC BY-SA 4.0)",
+        "• Wikipedia: Atbash — https://en.wikipedia.org/wiki/Atbash (CC BY-SA 4.0)",
+        "• Wikipedia: Frequency analysis — https://en.wikipedia.org/wiki/Frequency_analysis (CC BY-SA 4.0)",
+        "• Suetonius, The Twelve Caesars (Life of Caesar 56) — ancient text, public domain, cited",
+        "• Aulus Gellius, Attic Nights — ancient text, public domain, cited via reference 1"
       ]
     },
     {
@@ -454,6 +602,94 @@
       ]
     },
     {
+      "id": "people-around-the-machine",
+      "title": "People Around the Machine — The Biographical Relay from Scherbius to Tutte",
+      "summary": "Topic study: the Enigma story as a relay of people rather than institutions — Arthur Scherbius who invented and branded the machine, the Polish trio who broke it before seeing one, the professor who taught them, and the British and Canadian mathematicians who carried the work into the Lorenz and Colossus chapter",
+      "when": "1918–1943",
+      "where": "Berlin; Warsaw and Poznań; Bletchley Park",
+      "related": [
+        {
+          "label": "Arthur Scherbius",
+          "target": "arthur-scherbius",
+          "kind": "profile"
+        },
+        {
+          "label": "Marian Rejewski",
+          "target": "marian-rejewski",
+          "kind": "profile"
+        },
+        {
+          "label": "William Tutte",
+          "target": "william-tutte",
+          "kind": "profile"
+        },
+        {
+          "label": "Scherbius patents the Enigma",
+          "target": "scherbius-patent-1918",
+          "kind": "timeline"
+        },
+        {
+          "label": "The Polish break of Enigma",
+          "target": "polish-enigma-break-1932",
+          "kind": "timeline"
+        },
+        {
+          "label": "Colossus at Tunbridge Wells",
+          "target": "colossus-tunny-1943",
+          "kind": "timeline"
+        }
+      ],
+      "image": null,
+      "imageCaption": null,
+      "sections": [
+        {
+          "heading": "The Maker: Arthur Scherbius (1878–1929)",
+          "paragraphs": [
+            "Every institutional history of Enigma passes through one man first: Arthur Scherbius, the German engineer who patented his rotor machine in 1918 and, crucially, branded it — the name \"Enigma\" was marketing as much as engineering. His company pushed the commercial models in the 1920s; the German Reichswehr took an interest in 1923, encrypted communications began to appear in German services from 1930, and by March 1935 the machine was standard equipment of the Wehrmacht. Scherbius died in 1929, never knowing that his best-known machine would become the most celebrated cipher device — or the most famous broken one — of the century."
+          ]
+        },
+        {
+          "heading": "The Breakers: Rejewski, Różycki and Zygalski",
+          "paragraphs": [
+            "The counter-story belongs to three mathematicians of the Polish Cipher Bureau. Marian Rejewski (1905–1980), with Różycki and Zygalski, reconstructed the wiring of the German military Enigma sight-unseen, using nothing but intercepted traffic and permutation theory, by late 1932. They then industrialized the break: a cryptologic card catalog for storing recovered keys and a bomba machine to hunt the daily settings. Their institutions have their own topic study — the Polish Cipher Bureau — but the relay here is about the people."
+          ]
+        },
+        {
+          "heading": "The Mentor: Professor Krygowski",
+          "paragraphs": [
+            "Behind the trio stood a teacher. From 15 January 1932, Professor Zdzisław Krygowski ran a secret cryptology course for Cipher Bureau officers at Poznań University, built on the foundations laid by Gustave Givierge's 1925 Cours de cryptographie — a French textbook that had systematized modern cipher theory. It was in that classroom that Polish codebreaking became a profession; Rejewski's breakthrough came within the year."
+          ]
+        },
+        {
+          "heading": "The Handover and the Heirs",
+          "paragraphs": [
+            "At Pyry on 25 July 1939, the Poles laid their methods, machines and techniques before French and British representatives — the moment the relay changed hands. Alan Turing at Bletchley Park would take the baton again in wartime, rebuilding the break after German procedures changed. And the statistical thread ran onward: W.T. Tutte (1917–2002) brought the same mathematical approach to the German Lorenz cipher, work that fed directly into Colossus, the machine that cracked it."
+          ]
+        },
+        {
+          "heading": "Why a Relay, Not a Roster",
+          "paragraphs": [
+            "Institutional histories flatten the human shape of this story. Enigma was broken, in the end, by people from three nations — a German patent attorney's imagination, Polish mathematicians and their professor, and British and Canadian analysts — each handing the next a harder problem than they had received."
+          ]
+        },
+        {
+          "heading": "References",
+          "paragraphs": [
+            "• [1] Wikipedia: Arthur Scherbius — https://en.wikipedia.org/wiki/Arthur_Scherbius",
+            "• [2] Wikipedia: Marian Rejewski — https://en.wikipedia.org/wiki/Marian_Rejewski",
+            "• [3] Wikipedia: William Tutte — https://en.wikipedia.org/wiki/William_Tutte",
+            "• [4] Wikipedia: Colossus (computer) — https://en.wikipedia.org/wiki/Colossus_(computer)"
+          ]
+        }
+      ],
+      "sources": [
+        "• Wikipedia: Arthur Scherbius — https://en.wikipedia.org/wiki/Arthur_Scherbius (CC BY-SA 4.0)",
+        "• Wikipedia: Marian Rejewski — https://en.wikipedia.org/wiki/Marian_Rejewski (CC BY-SA 4.0)",
+        "• Wikipedia: William Tutte — https://en.wikipedia.org/wiki/William_Tutte (CC BY-SA 4.0)",
+        "• Wikipedia: Colossus (computer) — https://en.wikipedia.org/wiki/Colossus_(computer) (CC BY-SA 4.0)"
+      ]
+    },
+    {
       "id": "polish-cipher-bureau",
       "title": "The Polish Cipher Bureau — Where Enigma First Fell",
       "summary": "Topic study: Poland's Biuro Szyfrów (Cipher Bureau) — the first organisation to break military Enigma (1932), the machine and methods it built to keep it broken (bomba, cyclometer, Zygalski sheets), the German key changes that ended the first window, and the Pyry handover of 1939 that seeded British and French codebreaking",
@@ -549,6 +785,160 @@
         "• Kozaczuk, Władysław, *Enigma: How the German Machine Cipher Was Broken, and",
         "How It Was Read by the Allies in World War II* (Carroll & Graf, 1984; from the German original) — the standard scholarly account (copyright; cited, not quoted)",
         "• Bletchley Park Trust — https://www.bletchleypark.org.uk/ (factual reference)"
+      ]
+    },
+    {
+      "id": "the-long-arc",
+      "title": "The Long Arc — From One-Time Pads to Public Key",
+      "summary": "Topic study: what came after Enigma — the one-time pad from Miller and Vernam through Mauborgne's random tape and Shannon's perfect secrecy, the Diffie–Hellman and RSA invention of public-key cryptography (with GCHQ's secret prior art), the rotor machine's stubborn afterlife in Soviet Fialka machines, and the Enigma lesson that the machine was sound but the system was not",
+      "when": "1882–1977 (with rotor successors to the 20th century)",
+      "where": "United States; United Kingdom; Soviet Union",
+      "related": [
+        {
+          "label": "Enigma in operational use",
+          "target": "enigma-in-operational-use",
+          "kind": "topic"
+        },
+        {
+          "label": "Enigma I (Wehrmacht)",
+          "target": "enigma-i-Wehrmacht",
+          "kind": "configuration"
+        },
+        {
+          "label": "William Friedman",
+          "target": "william-friedman",
+          "kind": "profile"
+        },
+        {
+          "label": "The race to the rotor machine",
+          "target": "the-race-to-the-rotor-machine",
+          "kind": "topic"
+        }
+      ],
+      "image": null,
+      "imageCaption": null,
+      "sections": [
+        {
+          "heading": "Act One: The One-Time Pad",
+          "paragraphs": [
+            "The theoretically perfect cipher predates the war it would vindicate. Frank Miller described an unbreakable \"telegraphic cipher code\" in 1882, and Gilbert Vernam of AT&T re-invented the idea in 1917: a teleprinter system in which the plaintext was combined with a key by exclusive-OR, taking US Patent 1,310,719 on 22 July 1919. What made Vernam's scheme more than a curiosity was Joseph Mauborgne's insight that the key must be a **completely random** tape, used once and destroyed — remove any pattern in the key and the system breaks. The pad's unbreakability was proved by Claude Shannon in 1941 in a classified report (published only after the war): with a random, single-use key as long as the message, the ciphertext leaks nothing — perfect secrecy. The price is brutal in practice: keys must be generated randomly, distributed safely, and never reused, which is why the pad served diplomatic and espionage links rather than armies."
+          ]
+        },
+        {
+          "heading": "Act Two: Public Key, or Locks with No Key",
+          "paragraphs": [
+            "The deeper problem — how strangers can agree a secret over an open channel — was solved in 1976 by Whitfield Diffie and Martin Hellman, whose paper introduced public-key exchange; Ralph Merkle's \"puzzles\" (1978) gave the field its name and a competing scheme. The idea had a classified earlier life: GCHQ's James Ellis, Clifford Cocks and Malcolm Williamson had developed equivalent concepts from 1969, revealed only in 1997. Independently, RSA — Rivest, Shamir and Adleman — published its system in 1977, building on a secret equivalent Clifford Cocks had found in 1973 at GCHQ. Public key ended the millennia-old requirement to share a secret before sharing anything else, and underpins essentially all modern encryption."
+          ]
+        },
+        {
+          "heading": "Act Three: The Rotors Lived On",
+          "paragraphs": [
+            "Rotor machines did not retire with the Enigma. The Soviet Union built the Fialka (M-125) family — a ten-rotor machine so trusted that it stayed secret until around 2005, decades after its users abandoned it. The Hagelin lineage carried the stepping principle through commercial and military machines for half a century, and Germany's own late-war work continued in stepping machines such as the Siemens and Halske T52. Mechanical ciphers, in short, had a long second act."
+          ]
+        },
+        {
+          "heading": "The Lesson: The Machine Was Sound; the System Was Not",
+          "paragraphs": [
+            "Enigma's engineers built a machine whose mathematics held up. What defeated it was procedure: repeated key settings, message \"depths\" — blocks of the same message sent under different settings at different stations — and human shortcuts around the rules. The codebreakers at Bletchley and Warsaw exploited procedure, not hardware. Every generation since has drawn the same moral: a strong algorithm run through weak habits is a broken cipher, and the habit — the system around the machine — is where security is won or lost."
+          ]
+        },
+        {
+          "heading": "References",
+          "paragraphs": [
+            "• [1] Wikipedia: One-time pad — https://en.wikipedia.org/wiki/One-time_pad",
+            "• [2] Wikipedia: Diffie–Hellman key exchange — https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange",
+            "• [3] Wikipedia: RSA (cryptosystem) — https://en.wikipedia.org/wiki/RSA_(cryptosystem)",
+            "• [4] Wikipedia: Fialka (cipher machine) — https://en.wikipedia.org/wiki/Fialka",
+            "• [5] Wikipedia: Siemens and Halske T52 — https://en.wikipedia.org/wiki/Siemens_and_Halske_T52"
+          ]
+        }
+      ],
+      "sources": [
+        "• Wikipedia: One-time pad — https://en.wikipedia.org/wiki/One-time_pad (CC BY-SA 4.0)",
+        "• Wikipedia: Diffie–Hellman key exchange — https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange (CC BY-SA 4.0)",
+        "• Wikipedia: RSA (cryptosystem) — https://en.wikipedia.org/wiki/RSA_(cryptosystem) (CC BY-SA 4.0)",
+        "• Wikipedia: Fialka (cipher machine) — https://en.wikipedia.org/wiki/Fialka (CC BY-SA 4.0)",
+        "• Wikipedia: Siemens and Halske T52 — https://en.wikipedia.org/wiki/Siemens_and_Halske_T52 (CC BY-SA 4.0)",
+        "• US Patent 1,310,719 (1919) — public-domain patent text, searchable via https://patents.google.com/"
+      ]
+    },
+    {
+      "id": "the-race-to-the-rotor-machine",
+      "title": "The Race to the Rotor Machine — Koch, Damm and a Contested Invention",
+      "summary": "Topic study: the rotor machine was not a single inventor's eureka — Hugo Koch filed a Dutch rotor-machine patent on 7 October 1919, Sweden's Arvid Gerhard Damm filed his three days later, and Edward Hebern's American line ran alongside both; Enigma was the most successful rotor machine, not the first",
+      "when": "1918–1928",
+      "where": "Berlin; The Hague; Stockholm",
+      "related": [
+        {
+          "label": "Hugo Koch",
+          "target": "hugo-koch",
+          "kind": "profile"
+        },
+        {
+          "label": "Scherbius patents the Enigma",
+          "target": "scherbius-patent-1918",
+          "kind": "timeline"
+        },
+        {
+          "label": "The Hebern lineage",
+          "target": "hebern-lineage-and-esa",
+          "kind": "topic"
+        },
+        {
+          "label": "Rotors and configurations",
+          "target": "rotor_configurations",
+          "kind": "configuration"
+        }
+      ],
+      "image": null,
+      "imageCaption": null,
+      "sections": [
+        {
+          "heading": "Three Inventors, Three Countries, One Idea",
+          "paragraphs": [
+            "The story of who invented the rotor cipher machine is best told as a race, not a solo. In the vacuum of the First World War, at least three engineers independently grasped that stepping rotors could make a cipher machine vastly stronger than any static substitution device. Hugo Koch of the Netherlands, Arvid Gerhard Damm of Sweden, and Edward Hebern of the United States filed rotor-machine patent applications within a short window of each other — and each had a different story to tell afterwards."
+          ]
+        },
+        {
+          "heading": "Koch: The Dutch Patent of 7 October 1919",
+          "paragraphs": [
+            "Hugo Koch, a Dutch engineer working for a Dutch business machine concern, filed a patent for a rotor machine on 7 October 1919 — among the very first rotor-machine filings in Europe, and ahead of Berlin. Koch's design used stepping discs to change the encoding path with each keystroke. Because of this filing, he is sometimes erroneously credited as the originator of the rotor machine idea outright; the fairer reading is that Koch was one of the first to patent it, in a field where several people were thinking the same thought at once."
+          ]
+        },
+        {
+          "heading": "Damm: Three Days Later, and a Business Behind Him",
+          "paragraphs": [
+            "Arvid Gerhard Damm (1869–1928), a Swedish engineer, filed his rotor-machine patent on 10 October 1919 — three days after Koch. Damm was not a one-patent tinkerer: as early as 1915 he had founded **AB Cryptograph** in Stockholm, a firm that became a predecessor of the famous Swiss crypto house Crypto AG. His company's B-13 machine, later in the 1920s, fed its keying to the Hagelin B-21 — and it was the Hagelin lineage built on that collaboration that won the Swedish General Staff order of 1928. Damm's role illustrates a point this library keeps returning to: the rotor idea was an air in the post-war air, and the people who breathed it built businesses, armies and dynasties around it."
+          ]
+        },
+        {
+          "heading": "The Standard Reference",
+          "paragraphs": [
+            "The scholarly account of the Dutch and Swedish contributions is best summed up by Candide de Leeuw's article \"The Dutch Invention of the Rotor Machine 1915–1923\" (Cryptologia 27, no. 1, 2003), which assembles the documentary evidence for Koch's and Damm's primacy claims — and for how easily credit can be misassigned a generation after the fact."
+          ]
+        },
+        {
+          "heading": "Enigma Was the Winner, Not the First",
+          "paragraphs": [
+            "Hebern's American rotor line is covered in its own topic — The Hebern lineage — and Scherbius's Enigma patent of 1918 sits on the timeline. Set the three filings side by side and the lesson is clear: the rotor machine was a convergent invention. Koch and Damm prove it was in the air by 1919; what made Enigma immortal was not priority but packaging — a commercial product, an eager military customer, and the most successful distribution any cipher machine has ever had."
+          ]
+        },
+        {
+          "heading": "References",
+          "paragraphs": [
+            "• [1] Wikipedia: Hugo Koch — https://en.wikipedia.org/wiki/Hugo_Koch",
+            "• [2] Wikipedia: Arvid Gerhard Damm — https://en.wikipedia.org/wiki/Arvid_Gerhard_Damm",
+            "• [3] de Leeuw, C.J., \"The Dutch Invention of the Rotor Machine 1915–1923\", Cryptologia 27(1), 2003 — https://doi.org/10.1080/0161-110391891775",
+            "• [4] Wikipedia: Rotor machine — https://en.wikipedia.org/wiki/Rotor_machine"
+          ]
+        }
+      ],
+      "sources": [
+        "• Wikipedia: Hugo Koch — https://en.wikipedia.org/wiki/Hugo_Koch (CC BY-SA 4.0)",
+        "• Wikipedia: Arvid Gerhard Damm — https://en.wikipedia.org/wiki/Arvid_Gerhard_Damm (CC BY-SA 4.0)",
+        "• Wikipedia: Rotor machine — https://en.wikipedia.org/wiki/Rotor_machine (CC BY-SA 4.0)",
+        "• de Leeuw, C.J., \"The Dutch Invention of the Rotor Machine 1915–1923\", Cryptologia 27(1), 2003 — https://doi.org/10.1080/0161-110391891775 (copyright; cited, not quoted)",
+        "• Wikipedia: Hebern rotor machine — https://en.wikipedia.org/wiki/Hebern_rotor_machine (CC BY-SA 4.0; cross-reference)"
       ]
     }
   ]

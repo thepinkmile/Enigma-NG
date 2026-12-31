@@ -9,7 +9,7 @@ using Xunit;
 namespace ThePinkMile.Enigmatic.UI.Tests;
 
 /// <summary>
-/// Educational Topics ("Learn") integration: the six prepared topic studies load from
+/// Educational Topics ("Learn") integration: the eleven prepared topic studies load from
 /// the embedded Content/topics.json, carry title/summary/metadata/sections/sources,
 /// resolve their deep-links against the existing Profiles/Configurations content, and
 /// render in the slice view.
@@ -17,11 +17,11 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 public sealed class TopicsLibraryTests
 {
     [AvaloniaFact]
-    public void TopicLibrary_Loads_All_Six_Topic_Studies()
+    public void TopicLibrary_Loads_All_Eleven_Topic_Studies()
     {
         var topics = TopicLibrary.Load();
 
-        Assert.Equal(6, topics.Count);
+        Assert.Equal(11, topics.Count);
         Assert.All(topics, t =>
         {
             Assert.NotEmpty(t.Id);
@@ -31,13 +31,20 @@ public sealed class TopicsLibraryTests
             Assert.NotEmpty(t.Sources);   // sources/licence section
         });
 
-        // The six studies named in the content-library commit.
+        // The six studies named in the original content-library commit…
         Assert.Contains(topics, t => t.Id == "bletchley-park-and-gccs");
         Assert.Contains(topics, t => t.Id == "polish-cipher-bureau");
         Assert.Contains(topics, t => t.Id == "enigma-in-operational-use");
         Assert.Contains(topics, t => t.Id == "allied-rotor-machines-typex-sigaba");
         Assert.Contains(topics, t => t.Id == "hebern-lineage-and-esa");
         Assert.Contains(topics, t => t.Id == "home-front-and-civilian-context");
+
+        // …plus the five crypto-history articles added with their citations.
+        Assert.Contains(topics, t => t.Id == "caesar-cipher");
+        Assert.Contains(topics, t => t.Id == "al-kindi-birth-of-cryptanalysis");
+        Assert.Contains(topics, t => t.Id == "the-race-to-the-rotor-machine");
+        Assert.Contains(topics, t => t.Id == "people-around-the-machine");
+        Assert.Contains(topics, t => t.Id == "the-long-arc");
     }
 
     [AvaloniaFact]
@@ -83,12 +90,12 @@ public sealed class TopicsLibraryTests
             var texts = view.GetLogicalDescendants().OfType<TextBlock>().Select(t => t.Text).ToList();
 
             // The selected topic's title + summary render in the detail card, and the
-            // rail carries all six topics (virtualised: assert on the item source, not
-            // on realised TextBlocks).
+            // rail carries all eleven topics (virtualised: assert on the item source,
+            // not on realised TextBlocks).
             Assert.Contains(vm.Selected!.Title, texts);
             Assert.Contains(vm.Selected.Summary, texts);
             var rail = view.GetLogicalDescendants().OfType<ListBox>().Single();
-            Assert.Equal(6, rail.Items.Count);
+            Assert.Equal(11, rail.Items.Count);
 
             // Selecting another topic updates the detail pane.
             var other = vm.Topics.Single(t => t.Id == "polish-cipher-bureau");
