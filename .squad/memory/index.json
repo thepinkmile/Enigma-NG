@@ -373,5 +373,15 @@
     "status": "active",
     "createdAt": "2026-12-30T22:33:46.860Z",
     "updatedAt": "2026-12-30T22:33:46.860Z"
+  },
+  {
+    "id": "625fee95-737b-4df4-8920-5b56c6b26f11",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Policy: docs/ = software+API docs only; TASK_LOG/ = planning/review/design",
+    "path": ".squad\\memory\\policy-inbox\\izzy-owner-via-copilot-cli-policy-docs-software-api-docs-only-task-log-planning-review-desi-625fee95.md",
+    "status": "active",
+    "createdAt": "2026-12-31T07:43:49.016Z",
+    "updatedAt": "2026-12-31T07:43:49.016Z"
   }
 ]
