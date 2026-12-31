@@ -55,7 +55,7 @@ the app, without redeploying the application.
 
 ## 2. Project layout
 
-```
+```text
 src\Software\GUI_App\
   EnigmaNG.HardwareApi\        (existing — DEVICE/RUNTIME data only)
   EnigmaNG.ContentApi\         (NEW — CONTENT data: profiles, locations,
@@ -201,7 +201,7 @@ embedded content; it enters a **degraded system state** and tells the user.
 
 The app (EnigmaNG.App) consumes content through an `IContentClient` abstraction:
 
-```
+```csharp
 IContentClient
   event Action<bool>? AvailabilityChanged      // fires on availability flip
   bool IsAvailable { get; }
