@@ -29,10 +29,17 @@
         <Style Selector="Button.railToggle:pointerover /template/ ContentPresenter">
             <Setter Property="Background" Value="{DynamicResource ToggleBorder}" />
         </Style>
+        <!-- HorizontalContentAlignment must be Stretch (owner feedback 2026-12-31, A3):
+             with Left the ContentPresenter arranges the icon row at its desired size on
+             the left, so the row's own HorizontalAlignment={Binding RailContentAlignment}
+             (Centre when collapsed) can never take effect — the content is never
+             stretched and has nothing to centre within. Stretch lets the row's binding
+             do the aligning: centred icons in the collapsed 72 px rail, left-aligned
+             icon+label rows when expanded. -->
         <Style Selector="Button.railNav">
             <Setter Property="Padding" Value="16,10" />
             <Setter Property="HorizontalAlignment" Value="Stretch" />
-            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         </Style>
         <Style Selector="Button.railNav /template/ ContentPresenter">
             <Setter Property="Background" Value="Transparent" />
@@ -53,14 +60,11 @@
             <Setter Property="Background" Value="{DynamicResource ToggleBg}" />
         </Style>
 
-        <!-- Right-edge expand affordance on section headers that carry sub-items (owner
-             feedback, 2026-12-30): a small ▸ appears while the header is hovered. -->
-        <Style Selector="Button.railNav TextBlock.expandArrow">
-            <Setter Property="IsVisible" Value="False" />
-        </Style>
-        <Style Selector="Button.railNav:pointerover TextBlock.expandArrow">
-            <Setter Property="IsVisible" Value="True" />
-        </Style>
+        <!-- Right-edge expand affordance on section headers that carry sub-items.
+             Owner feedback 2026-12-31 (A4): the hover-only ▸ was not noticed, so the
+             chevron is now a persistent affordance while the rail is expanded (bound
+             to IsRailExpanded on each header). Collapsed, the 72 px rail is icon-only
+             and the hover flyout is the affordance instead. -->
 
         <!-- Collapsed-rail flyout items: same look as the expanded rail sub-nav. -->
         <Style Selector="Button.railFlyoutItem">
@@ -117,7 +121,8 @@
                              (2026-12-30) the section carries Configuration and Live Model
                              (History moved to Educational); Configuration and the saved-
                              config list need the physical machine, Live Model does not.
-                             The ▸ on the right edge appears while hovered (owner feedback). -->
+                             The persistent ▸ on the right edge (expanded rail) marks the
+                             sub-menu (owner feedback A4). -->
                         <Button x:Name="HardwareRailButton" Classes="railNav" Click="OnToggleHardware"
                                 PointerEntered="OnRailPointerEntered" PointerExited="OnRailPointerExited"
                                 ToolTip.Tip="Hardware">
@@ -132,9 +137,17 @@
                                 </StackPanel>
                                 <TextBlock Grid.Column="1" Classes="expandArrow" Text="&#9656;" FontSize="11"
                                            Margin="0,0,6,0" VerticalAlignment="Center"
+                                           IsVisible="{Binding IsRailExpanded}"
                                            Foreground="{StaticResource NavText}" />
                             </Grid>
                             <Button.Flyout>
+                                <!-- Owner feedback A5: while this flyout's light-dismiss
+                                     overlay is up, the *other* section header keeps
+                                     receiving pointer input (OverlayInputPassThroughElement,
+                                     wired in CaptureRailFlyouts) and outside clicks pass
+                                     through instead of being swallowed
+                                     (OverlayDismissEventPassThrough), so hovering another
+                                     header switches the flyout with no click required. -->
                                 <Flyout Placement="Right">
                                     <Border Background="{StaticResource HeaderBg}" BorderBrush="{StaticResource ContentBorder}" BorderThickness="1"
                                             CornerRadius="6" Padding="4" MinWidth="180"
@@ -211,7 +224,8 @@
 
                         <!-- Educational (section header). Collapsed rail: flyout sub-menu.
                              Per owner feedback (2026-12-30) Educational also carries History;
-                             the ▸ on the right edge appears while hovered. -->
+                             the persistent ▸ on the right edge (expanded rail) marks the
+                             sub-menu (owner feedback A4). -->
                         <Button x:Name="EducationalRailButton" Classes="railNav" Click="OnToggleEducational"
                                 PointerEntered="OnRailPointerEntered" PointerExited="OnRailPointerExited"
                                 ToolTip.Tip="Educational">
@@ -224,9 +238,11 @@
                                 </StackPanel>
                                 <TextBlock Grid.Column="1" Classes="expandArrow" Text="&#9656;" FontSize="11"
                                            Margin="0,0,6,0" VerticalAlignment="Center"
+                                           IsVisible="{Binding IsRailExpanded}"
                                            Foreground="{StaticResource NavText}" />
                             </Grid>
                             <Button.Flyout>
+                                <!-- Overlay pass-through wiring — see the Hardware flyout (A5). -->
                                 <Flyout Placement="Right">
                                     <Border Background="{StaticResource HeaderBg}" BorderBrush="{StaticResource ContentBorder}" BorderThickness="1"
                                             CornerRadius="6" Padding="4" MinWidth="180"

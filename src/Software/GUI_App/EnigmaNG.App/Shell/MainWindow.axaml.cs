@@ -66,6 +66,32 @@ public partial class MainWindow : Window
                 _railFlyouts[button] = flyout;
             }
         }
+
+        ConfigureFlyoutHoverPassThrough();
+    }
+
+    /// <summary>
+    /// Owner feedback A5 (2026-12-31): while a rail flyout is open its light-dismiss
+    /// overlay swallowed pointer moves over the rest of the rail, so hovering the
+    /// *other* section header never raised PointerEntered and the flyout could only be
+    /// switched with a click. Letting the other header sit in the flyout's input
+    /// pass-through path restores hover-intent switching (OnRailPointerEntered →
+    /// ShowRailFlyout); outside clicks likewise pass through to whatever is
+    /// underneath instead of being eaten by the dismiss overlay.
+    /// </summary>
+    private void ConfigureFlyoutHoverPassThrough()
+    {
+        foreach (var (button, flyout) in _railFlyouts)
+        {
+            if (flyout is not Flyout railFlyout)
+            {
+                continue;
+            }
+
+            railFlyout.OverlayInputPassThroughElement =
+                _railFlyouts.Keys.FirstOrDefault(other => !ReferenceEquals(other, button));
+            railFlyout.OverlayDismissEventPassThrough = true;
+        }
     }
 
     private void OnShellPropertyChanged(object? sender, PropertyChangedEventArgs e)
