@@ -1,5 +1,7 @@
 using System.Diagnostics;
 using System.Net.Sockets;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 
 namespace ThePinkMile.Enigmatic;
 
@@ -18,6 +20,13 @@ namespace ThePinkMile.Enigmatic;
 /// to No-Hardware (educational) mode as it already does for an unreachable API.</item>
 /// <item>The child is stopped when the app exits (normal shutdown, and a
 /// <see cref="AppDomain.ProcessExit"/> backstop for early-exit paths).</item>
+/// <item>On Windows the child is additionally assigned to a job object with
+/// <c>JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE</c>, so the OS kills it even when the app
+/// dies without running any managed cleanup (task-kill, crash, power loss). This
+/// closes the orphan hole behind the stray <c>.NET Host</c> processes locking
+/// <c>EnigmaNG.HardwareApi.dll</c> (owner feedback E4): without it a hard-killed app
+/// left the child serving the port forever, and later launches saw the port in use
+/// and skipped both start and cleanup.</item>
 /// </list>
 /// </summary>
 public static class HardwareApiLauncher
@@ -30,6 +39,10 @@ public static class HardwareApiLauncher
     private static readonly TimeSpan ReadinessTimeout = TimeSpan.FromSeconds(6);
 
     private static Process? _child;
+
+    /// <summary>Windows kill-on-close job holding the child (E4). Closed in
+    /// <see cref="Stop"/>; if the app dies hard, the OS closes it and kills the job.</summary>
+    private static IntPtr _childJob;
 
     /// <summary>Attempts to launch the background API. Returns a disposable that stops
     /// the child, or <see langword="null"/> when nothing was started. Never throws.</summary>
@@ -62,6 +75,7 @@ public static class HardwareApiLauncher
             }
 
             _child = process;
+            AssignToKillJob(process);
             AppDomain.CurrentDomain.ProcessExit += (_, _) => Stop();
 
             // Best-effort readiness wait so the shell's first hardware probe finds the
@@ -80,21 +94,130 @@ public static class HardwareApiLauncher
     public static void Stop()
     {
         var process = Interlocked.Exchange(ref _child, null);
-        if (process is null)
+        if (process is not null)
+        {
+            try
+            {
+                // Kill immediately (owner feedback E4): the child is created with
+                // CreateNoWindow and redirected pipes, so it never receives a console
+                // signal and would never exit on its own — the old polite wait only
+                // delayed teardown by 2 s before the kill. Kill the whole tree so no
+                // dotnet host survives holding EnigmaNG.HardwareApi.dll locks.
+                if (!process.HasExited)
+                {
+                    process.Kill(entireProcessTree: true);
+                }
+
+                process.WaitForExit(2000);
+            }
+            catch
+            {
+                // Teardown failure is not worth crashing the app over; closing the
+                // job handle below still kills the child on Windows.
+            }
+        }
+
+        CloseChildJob();
+    }
+
+    /// <summary>Assigns the child to a Windows job object flagged
+    /// <c>KILL_ON_JOB_CLOSE</c>. When the last handle to the job closes — including
+    /// when the app process is terminated without running managed cleanup — the OS
+    /// kills every process in the job, so a stray <c>.NET Host</c> can never outlive
+    /// the app (E4 root-cause fix). Best-effort: any failure just falls back to the
+    /// managed cleanup paths.</summary>
+    private static void AssignToKillJob(Process process)
+    {
+        if (!OperatingSystem.IsWindows())
         {
             return;
         }
 
         try
         {
-            if (!process.HasExited && !process.WaitForExit(2000))
+            var job = CreateJobObjectW(IntPtr.Zero, null);
+            if (job == IntPtr.Zero)
             {
-                process.Kill(entireProcessTree: true);
+                return;
             }
+
+            var info = new JOBOBJECT_BASIC_LIMIT_INFORMATION
+            {
+                LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
+            };
+
+            if (!SetInformationJobObject(
+                    job, JOB_OBJECT_BASIC_LIMIT_INFORMATION, ref info,
+                    (uint)Marshal.SizeOf<JOBOBJECT_BASIC_LIMIT_INFORMATION>()) ||
+                !AssignProcessToJobObject(job, process.Handle))
+            {
+                CloseJobHandle(job);
+                return;
+            }
+
+            _childJob = job;
         }
         catch
         {
-            // Teardown failure is not worth crashing the app over.
+            // Job plumbing is a safety net; never fail the launch over it.
+        }
+    }
+
+    private static void CloseChildJob()
+    {
+        if (!OperatingSystem.IsWindows())
+        {
+            return;
+        }
+
+        var job = Interlocked.Exchange(ref _childJob, IntPtr.Zero);
+        if (job != IntPtr.Zero)
+        {
+            CloseJobHandle(job);
+        }
+    }
+
+    private const int JOB_OBJECT_BASIC_LIMIT_INFORMATION = 2;
+    private const uint JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE = 0x2000;
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct JOBOBJECT_BASIC_LIMIT_INFORMATION
+    {
+        public long PerProcessUserTimeLimit;
+        public long PerJobUserTimeLimit;
+        public uint LimitFlags;
+        public UIntPtr MinimumWorkingSetSize;
+        public UIntPtr MaximumWorkingSetSize;
+        public uint ActiveProcessLimit;
+        public UIntPtr Affinity;
+        public uint PriorityClass;
+        public uint SchedulingClass;
+    }
+
+    [SupportedOSPlatform("windows")]
+    private static extern IntPtr CreateJobObjectW(IntPtr lpJobAttributes, string? lpName);
+
+    [SupportedOSPlatform("windows")]
+    private static extern bool SetInformationJobObject(
+        IntPtr hJob, int jobObjectInformationClass,
+        ref JOBOBJECT_BASIC_LIMIT_INFORMATION jobObjectInformation, uint jobObjectInformationLength);
+
+    [SupportedOSPlatform("windows")]
+    private static extern bool AssignProcessToJobObject(IntPtr hJob, IntPtr hProcess);
+
+    [SupportedOSPlatform("windows")]
+    private static extern bool CloseHandle(IntPtr hObject);
+
+    [SupportedOSPlatform("windows")]
+    private static void CloseJobHandle(IntPtr handle)
+    {
+        try
+        {
+            CloseHandle(handle);
+        }
+        catch
+        {
+            // Nothing useful to do if the handle is already invalid.
         }
     }
 
