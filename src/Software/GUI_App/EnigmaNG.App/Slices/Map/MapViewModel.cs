@@ -104,8 +104,8 @@ public sealed partial class MapViewModel : ObservableObject
     /// <summary>Interaction hint under the map pane; reflects the active view mode and the
     /// zoom hand-off thresholds between the two views (owner zoom-transition requirement).</summary>
     public string ProjectionHint => GlobeMode
-        ? "Drag to rotate  ·  Scroll to zoom  —  Globe (far-side pins hidden)  ·  Zoom in past the limit for the flat map"
-        : "Drag to pan  ·  Scroll to zoom  —  European Theater  ·  Zoom out past the limit for the globe";
+        ? "Drag to rotate  ·  Scroll to pan  ·  Ctrl+scroll to zoom  —  Globe (far-side pins hidden)  ·  Zoom in past the limit for the flat map"
+        : "Drag or scroll to pan  ·  Ctrl+scroll to zoom  —  European Theater  ·  Zoom out past the limit for the globe";
 
     partial void OnGlobeModeChanged(bool value)
     {

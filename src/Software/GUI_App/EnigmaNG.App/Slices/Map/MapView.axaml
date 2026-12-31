@@ -13,32 +13,56 @@
             <Setter Property="CornerRadius" Value="8" />
             <Setter Property="Padding" Value="16" />
         </Style>
+        <!-- Theatre filter chip styles (UX audit N-8): identical visual family to the
+             Timeline slice's toggle chips, driven entirely by theme resource keys so the
+             checked/hover states stay consistent across slices. -->
+        <Style Selector="ToggleButton.theatreChip">
+            <Setter Property="Padding" Value="10,3" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="CornerRadius" Value="10" />
+        </Style>
+        <Style Selector="ToggleButton.theatreChip /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ToggleBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ToggleBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="ToggleButton.theatreChip:checked /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ChipCheckedBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
+        </Style>
+        <Style Selector="ToggleButton.theatreChip:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ChipHoverBg}" />
+        </Style>
     </UserControl.Styles>
 
     <Grid ColumnDefinitions="*,Auto" Margin="20,16">
         <!-- Map surface (centre pane): equirectangular European-theatre map with pins -->
         <Grid Grid.Column="0" RowDefinitions="Auto,*,Auto,Auto" Margin="0,0,12,0">
             <!-- Theatre filter chips (wireframe 06: All + German / Asian-Pacific / Allied / Other;
-                 "Selected" is the selection state shown on the map, not a filter chip) -->
+                 "Selected" is the selection state shown on the map, not a filter chip).
+                 UX audit N-8: the theatre chips are ToggleButtons with the same checked
+                 visual state as the Timeline slice's chips (theme-driven ChipCheckedBg +
+                 Accent border); the filter stays single-select, so the code-behind keeps
+                 exactly one chip checked to mirror vm.TheatreFilter. -->
             <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="6" Margin="0,0,0,8">
                 <Button Content="◇ All" Click="OnFilterAll" Padding="10,3" FontSize="11"
                         ToolTip.Tip="Show every location" />
-                <Button Click="OnFilterGerman" Padding="10,3" FontSize="11"
-                        ToolTip.Tip="Show German / Axis-heartland locations only">
+                <ToggleButton x:Name="ChipGerman" Classes="theatreChip" Click="OnFilterGerman"
+                              ToolTip.Tip="Show German / Axis-heartland locations only">
                     <TextBlock Foreground="{StaticResource TheaterGerman}"><Run Text="◇ "/><Run Text="German" Foreground="{StaticResource PrimaryText}" /></TextBlock>
-                </Button>
-                <Button Click="OnFilterAsiaPacific" Padding="10,3" FontSize="11"
-                        ToolTip.Tip="Show Asian / Pacific theatre locations only">
+                </ToggleButton>
+                <ToggleButton x:Name="ChipAsiaPacific" Classes="theatreChip" Click="OnFilterAsiaPacific"
+                              ToolTip.Tip="Show Asian / Pacific theatre locations only">
                     <TextBlock Foreground="{StaticResource AccentWarm}"><Run Text="◇ "/><Run Text="Asian / Pacific" Foreground="{StaticResource PrimaryText}" /></TextBlock>
-                </Button>
-                <Button Click="OnFilterAllied" Padding="10,3" FontSize="11"
-                        ToolTip.Tip="Show Allied-operation locations only">
+                </ToggleButton>
+                <ToggleButton x:Name="ChipAllied" Classes="theatreChip" Click="OnFilterAllied"
+                              ToolTip.Tip="Show Allied-operation locations only">
                     <TextBlock Foreground="{StaticResource TheaterAllied}"><Run Text="◇ "/><Run Text="Allied" Foreground="{StaticResource PrimaryText}" /></TextBlock>
-                </Button>
-                <Button Click="OnFilterOther" Padding="10,3" FontSize="11"
-                        ToolTip.Tip="Show other / neutral locations only">
+                </ToggleButton>
+                <ToggleButton x:Name="ChipOther" Classes="theatreChip" Click="OnFilterOther"
+                              ToolTip.Tip="Show other / neutral locations only">
                     <TextBlock Foreground="{StaticResource SecondaryText}"><Run Text="◇ "/><Run Text="Other" Foreground="{StaticResource PrimaryText}" /></TextBlock>
-                </Button>
+                </ToggleButton>
                 <!-- Globe view mode toggle (owner stretch goal): orthographic sphere with the
                      same Natural Earth data and pins; drag rotates, scroll zooms. Default is
                      the flat equirectangular map. -->
