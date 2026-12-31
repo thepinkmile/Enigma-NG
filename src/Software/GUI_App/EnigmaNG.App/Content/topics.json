@@ -54,14 +54,26 @@
           "paragraphs": [
             "The consequences travelled slowly but they travelled. Renaissance manual-writers such as Simonetta (whose 1474 cipher manual is a landmark of the tradition) inherited and refined cryptanalytic technique, and the sixteenth-to-nineteenth-century tradition of examining ciphertext statistics culminated in the great classical attacks of Kasiski and the others. The same habit of mind — treating a cipher as a statistical object rather than an impenetrable mystery — is what the Bletchley Park codebreakers would rely on again, at industrial scale, in 1939–1945. A Baghdad scholar's insight into letter frequencies sits, in a straight intellectual line, under the machinery that helped end the Second World War."
           ]
+        }
+      ],
+      "references": [
+        {
+          "ordinal": 1,
+          "citation": "Wikipedia: Al-Kindī",
+          "url": "https://en.wikipedia.org/wiki/Al-Kindi",
+          "license": "CC BY-SA 4.0"
         },
         {
-          "heading": "References",
-          "paragraphs": [
-            "• [1] Wikipedia: Al-Kindī — https://en.wikipedia.org/wiki/Al-Kindi",
-            "• [2] Wikipedia: Frequency analysis — https://en.wikipedia.org/wiki/Frequency_analysis",
-            "• [3] Wikipedia: Caesar cipher — https://en.wikipedia.org/wiki/Caesar_cipher"
-          ]
+          "ordinal": 2,
+          "citation": "Wikipedia: Frequency analysis",
+          "url": "https://en.wikipedia.org/wiki/Frequency_analysis",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 3,
+          "citation": "Wikipedia: Caesar cipher",
+          "url": "https://en.wikipedia.org/wiki/Caesar_cipher",
+          "license": "CC BY-SA 4.0"
         }
       ],
       "sources": [
@@ -162,6 +174,36 @@
           ]
         }
       ],
+      "references": [
+        {
+          "ordinal": 1,
+          "citation": "Wikipedia: Typex",
+          "url": "https://en.wikipedia.org/wiki/Typex",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 2,
+          "citation": "Wikipedia: SIGABA",
+          "url": "https://en.wikipedia.org/wiki/SIGABA",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 3,
+          "citation": "NSA Cryptologic Museum / SIGABA: A History and Statistical Analysis lineage of published NSA histories",
+          "license": "copyright; cited by title only"
+        },
+        {
+          "ordinal": 4,
+          "citation": "Deavours, Cipher A., and Kruh, Louis, Machine Cryptography and Modern Cryptanalysis (Artech House, 1985)",
+          "license": "copyright; cited"
+        },
+        {
+          "ordinal": 5,
+          "citation": "Bletchley Park Trust",
+          "url": "https://www.bletchleypark.org.uk/",
+          "license": "factual reference"
+        }
+      ],
       "sources": [
         "• Wikipedia: Typex — https://en.wikipedia.org/wiki/Typex (CC BY-SA 4.0)",
         "• Wikipedia: SIGABA — https://en.wikipedia.org/wiki/SIGABA (CC BY-SA 4.0)",
@@ -250,6 +292,41 @@
           ]
         }
       ],
+      "references": [
+        {
+          "ordinal": 1,
+          "citation": "Wikipedia: Bletchley Park",
+          "url": "https://en.wikipedia.org/wiki/Bletchley_Park",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 2,
+          "citation": "Wikipedia: Government Communications Headquarters",
+          "url": "https://en.wikipedia.org/wiki/Government_Communications_Headquarters",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 3,
+          "citation": "Bletchley Park Trust (museum and education charity)",
+          "url": "https://www.bletchleypark.org.uk/",
+          "license": "site content © Trust; used as factual reference"
+        },
+        {
+          "ordinal": 4,
+          "citation": "Hinsley, F.H. et al., British Intelligence in the Second World War, 5 vols (HMSO, 1979–2002)",
+          "note": "official history (Crown Copyright; cited, not quoted)"
+        },
+        {
+          "ordinal": 5,
+          "citation": "Smith, Michael, Station X: The Codebreakers of Bletchley Park (Channel 4 Books, 1998)",
+          "license": "copyright; cited"
+        },
+        {
+          "ordinal": 6,
+          "citation": "Roberts, David, The Enigma Files (Sidgwick & Jackson, 1980)",
+          "license": "copyright; cited"
+        }
+      ],
       "sources": [
         "• Wikipedia: Bletchley Park — https://en.wikipedia.org/wiki/Bletchley_Park (CC BY-SA 4.0)",
         "• Wikipedia: Government Communications Headquarters — https://en.wikipedia.org/wiki/Government_Communications_Headquarters (CC BY-SA 4.0)",
@@ -319,14 +396,36 @@
           "paragraphs": [
             "The idea never died. ROT13 — rotate every letter thirteen places — is the Caesar cipher's direct descendant and survives as an internet-era spoiler convention. And in the sixteenth century Blaise de Vigenère embedded simple alphabet substitutions inside a polyalphabetic scheme, so the Caesar cipher lives on as a component of far stronger systems, and as the standard first lesson in every cryptography course."
           ]
+        }
+      ],
+      "references": [
+        {
+          "ordinal": 1,
+          "citation": "Wikipedia: Caesar cipher",
+          "url": "https://en.wikipedia.org/wiki/Caesar_cipher",
+          "license": "CC BY-SA 4.0"
         },
         {
-          "heading": "References",
-          "paragraphs": [
-            "• [1] Wikipedia: Caesar cipher — https://en.wikipedia.org/wiki/Caesar_cipher",
-            "• [2] Wikipedia: Atbash — https://en.wikipedia.org/wiki/Atbash",
-            "• [3] Wikipedia: Frequency analysis — https://en.wikipedia.org/wiki/Frequency_analysis"
-          ]
+          "ordinal": 2,
+          "citation": "Wikipedia: Atbash",
+          "url": "https://en.wikipedia.org/wiki/Atbash",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 3,
+          "citation": "Wikipedia: Frequency analysis",
+          "url": "https://en.wikipedia.org/wiki/Frequency_analysis",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 4,
+          "citation": "Suetonius, The Twelve Caesars (Life of Caesar 56)",
+          "note": "ancient text, public domain, cited"
+        },
+        {
+          "ordinal": 5,
+          "citation": "Aulus Gellius, Attic Nights",
+          "note": "ancient text, public domain, cited via reference 1"
         }
       ],
       "sources": [
@@ -438,6 +537,48 @@
           ]
         }
       ],
+      "references": [
+        {
+          "ordinal": 1,
+          "citation": "Wikipedia: Enigma machine",
+          "url": "https://en.wikipedia.org/wiki/Enigma_machine",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 2,
+          "citation": "Wikipedia: Cryptanalysis of the Enigma",
+          "url": "https://en.wikipedia.org/wiki/Cryptanalysis_of_the_Enigma",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 3,
+          "citation": "Wikipedia: Operation Bodyguard",
+          "url": "https://en.wikipedia.org/wiki/Operation_Bodyguard",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 4,
+          "citation": "Sebag-Montefiore, Hugh, Enigma: The Battle for the Code (Weidenfeld & Nicolson, 2000)",
+          "note": "includes the Bodyguard cipher-protection arrangements (copyright; cited)"
+        },
+        {
+          "ordinal": 5,
+          "citation": "Welchman, Gordon, The Hut Six Story: Breaking the Enigma Codes (McGraw-Hill, 1982)",
+          "license": "copyright; cited"
+        },
+        {
+          "ordinal": 6,
+          "citation": "Bletchley Park Trust",
+          "url": "https://www.bletchleypark.org.uk/",
+          "license": "factual reference"
+        },
+        {
+          "ordinal": 7,
+          "citation": "Topologika (Enigma study group)",
+          "url": "https://www.topologika.org.uk/",
+          "license": "factual reference"
+        }
+      ],
       "sources": [
         "• Wikipedia: Enigma machine — https://en.wikipedia.org/wiki/Enigma_machine (CC BY-SA 4.0)",
         "• Wikipedia: Cryptanalysis of the Enigma — https://en.wikipedia.org/wiki/Cryptanalysis_of_the_Enigma (CC BY-SA 4.0)",
@@ -503,6 +644,37 @@
             "Three reasons the Hebern tradition earns its place beside Enigma in an educational machine simulator:",
             "1. Priority: the electromechanical rotor cipher was invented in California before Berlin. Telling the Enigma story without Hebern inverts the chronology. 2. Design contrast: Hebern's no-reflector, keyboard-to-lamp architecture is the clearest comparison point for teaching why Enigma's reflector choice created its fatal symmetry (a letter never enciphers to itself). 3. Institutional contrast: where Enigma was a commercial machine conscripted into military service, the Hebern line grew inside government procurement — Navy Hebern machines, Army programmes, Cold War contractors — a pattern that repeats through SIGABA and beyond."
           ]
+        }
+      ],
+      "references": [
+        {
+          "ordinal": 1,
+          "citation": "Wikipedia: Hebern rotor machine",
+          "url": "https://en.wikipedia.org/wiki/Hebern_rotor_machine",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 2,
+          "citation": "Wikipedia: Edward Hebern",
+          "url": "https://en.wikipedia.org/wiki/Edward_Hebern",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 3,
+          "citation": "Deavours, Cipher A., and Kruh, Louis, Machine Cryptography and Modern Cryptanalysis (Artech House, 1985)",
+          "note": "standard technical history including the Hebern→Secor→NL/SS lineage (copyright; cited)"
+        },
+        {
+          "ordinal": 4,
+          "citation": "Crypto Museum (machine histories and photographs)",
+          "url": "https://www.cryptomuseum.com/",
+          "license": "site content © Crypto Museum; used as factual reference"
+        },
+        {
+          "ordinal": 5,
+          "citation": "US Patent 1,392,305 (1921)",
+          "url": "https://patents.google.com/",
+          "note": "public-domain patent text, searchable via"
         }
       ],
       "sources": [
@@ -591,6 +763,49 @@
           ]
         }
       ],
+      "references": [
+        {
+          "ordinal": 1,
+          "citation": "Imperial War Museum",
+          "url": "https://www.iwm.org.uk/",
+          "license": "WW2 home-front collections; site content © IWM; factual reference"
+        },
+        {
+          "ordinal": 2,
+          "citation": "The National Archives (UK)",
+          "url": "https://www.nationalarchives.gov.uk/",
+          "license": "wartime records; Crown Copyright; factual reference"
+        },
+        {
+          "ordinal": 3,
+          "citation": "Wikipedia: Women's Land Army",
+          "url": "https://en.wikipedia.org/wiki/Women%27s_Land_Army",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 4,
+          "citation": "Wikipedia: Dig for Victory",
+          "url": "https://en.wikipedia.org/wiki/Dig_for_Victory",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 5,
+          "citation": "Wikipedia: British blackout",
+          "url": "https://en.wikipedia.org/wiki/Blackout_in_the_United_Kingdom",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 6,
+          "citation": "Bletchley Park Trust",
+          "url": "https://www.bletchleypark.org.uk/",
+          "license": "factual reference"
+        },
+        {
+          "ordinal": 7,
+          "citation": "Batey, Mavis, Dilly: The Man Who Broke Enigma (Biteback Publishing, 2009)",
+          "license": "copyright; cited"
+        }
+      ],
       "sources": [
         "• Imperial War Museum — https://www.iwm.org.uk/ (WW2 home-front collections; site content © IWM; factual reference)",
         "• The National Archives (UK) — https://www.nationalarchives.gov.uk/ (wartime records; Crown Copyright; factual reference)",
@@ -671,15 +886,32 @@
           "paragraphs": [
             "Institutional histories flatten the human shape of this story. Enigma was broken, in the end, by people from three nations — a German patent attorney's imagination, Polish mathematicians and their professor, and British and Canadian analysts — each handing the next a harder problem than they had received."
           ]
+        }
+      ],
+      "references": [
+        {
+          "ordinal": 1,
+          "citation": "Wikipedia: Arthur Scherbius",
+          "url": "https://en.wikipedia.org/wiki/Arthur_Scherbius",
+          "license": "CC BY-SA 4.0"
         },
         {
-          "heading": "References",
-          "paragraphs": [
-            "• [1] Wikipedia: Arthur Scherbius — https://en.wikipedia.org/wiki/Arthur_Scherbius",
-            "• [2] Wikipedia: Marian Rejewski — https://en.wikipedia.org/wiki/Marian_Rejewski",
-            "• [3] Wikipedia: William Tutte — https://en.wikipedia.org/wiki/William_Tutte",
-            "• [4] Wikipedia: Colossus (computer) — https://en.wikipedia.org/wiki/Colossus_(computer)"
-          ]
+          "ordinal": 2,
+          "citation": "Wikipedia: Marian Rejewski",
+          "url": "https://en.wikipedia.org/wiki/Marian_Rejewski",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 3,
+          "citation": "Wikipedia: William Tutte",
+          "url": "https://en.wikipedia.org/wiki/William_Tutte",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 4,
+          "citation": "Wikipedia: Colossus (computer)",
+          "url": "https://en.wikipedia.org/wiki/Colossus_(computer)",
+          "license": "CC BY-SA 4.0"
         }
       ],
       "sources": [
@@ -778,12 +1010,42 @@
           ]
         }
       ],
+      "references": [
+        {
+          "ordinal": 1,
+          "citation": "Wikipedia: Cipher Bureau (Poland)",
+          "url": "https://en.wikipedia.org/wiki/Cipher_Bureau_(Poland)",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 2,
+          "citation": "Wikipedia: Zygalski sheets",
+          "url": "https://en.wikipedia.org/wiki/Zygalski_sheets",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 3,
+          "citation": "Wikipedia: Marian Rejewski",
+          "url": "https://en.wikipedia.org/wiki/Marian_Rejewski",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 4,
+          "citation": "Kozaczuk, Władysław, Enigma: How the German Machine Cipher Was Broken, and How It Was Read by the Allies in World War II (Carroll & Graf, 1984; from the German original)",
+          "note": "the standard scholarly account (copyright; cited, not quoted)"
+        },
+        {
+          "ordinal": 5,
+          "citation": "Bletchley Park Trust",
+          "url": "https://www.bletchleypark.org.uk/",
+          "license": "factual reference"
+        }
+      ],
       "sources": [
         "• Wikipedia: Cipher Bureau (Poland) — https://en.wikipedia.org/wiki/Cipher_Bureau_(Poland) (CC BY-SA 4.0)",
         "• Wikipedia: Zygalski sheets — https://en.wikipedia.org/wiki/Zygalski_sheets (CC BY-SA 4.0)",
         "• Wikipedia: Marian Rejewski — https://en.wikipedia.org/wiki/Marian_Rejewski (CC BY-SA 4.0)",
-        "• Kozaczuk, Władysław, *Enigma: How the German Machine Cipher Was Broken, and",
-        "How It Was Read by the Allies in World War II* (Carroll & Graf, 1984; from the German original) — the standard scholarly account (copyright; cited, not quoted)",
+        "• Kozaczuk, Władysław, Enigma: How the German Machine Cipher Was Broken, and How It Was Read by the Allies in World War II (Carroll & Graf, 1984; from the German original) — the standard scholarly account (copyright; cited, not quoted)",
         "• Bletchley Park Trust — https://www.bletchleypark.org.uk/ (factual reference)"
       ]
     },
@@ -841,16 +1103,44 @@
           "paragraphs": [
             "Enigma's engineers built a machine whose mathematics held up. What defeated it was procedure: repeated key settings, message \"depths\" — blocks of the same message sent under different settings at different stations — and human shortcuts around the rules. The codebreakers at Bletchley and Warsaw exploited procedure, not hardware. Every generation since has drawn the same moral: a strong algorithm run through weak habits is a broken cipher, and the habit — the system around the machine — is where security is won or lost."
           ]
+        }
+      ],
+      "references": [
+        {
+          "ordinal": 1,
+          "citation": "Wikipedia: One-time pad",
+          "url": "https://en.wikipedia.org/wiki/One-time_pad",
+          "license": "CC BY-SA 4.0"
         },
         {
-          "heading": "References",
-          "paragraphs": [
-            "• [1] Wikipedia: One-time pad — https://en.wikipedia.org/wiki/One-time_pad",
-            "• [2] Wikipedia: Diffie–Hellman key exchange — https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange",
-            "• [3] Wikipedia: RSA (cryptosystem) — https://en.wikipedia.org/wiki/RSA_(cryptosystem)",
-            "• [4] Wikipedia: Fialka (cipher machine) — https://en.wikipedia.org/wiki/Fialka",
-            "• [5] Wikipedia: Siemens and Halske T52 — https://en.wikipedia.org/wiki/Siemens_and_Halske_T52"
-          ]
+          "ordinal": 2,
+          "citation": "Wikipedia: Diffie–Hellman key exchange",
+          "url": "https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 3,
+          "citation": "Wikipedia: RSA (cryptosystem)",
+          "url": "https://en.wikipedia.org/wiki/RSA_(cryptosystem)",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 4,
+          "citation": "Wikipedia: Fialka (cipher machine)",
+          "url": "https://en.wikipedia.org/wiki/Fialka",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 5,
+          "citation": "Wikipedia: Siemens and Halske T52",
+          "url": "https://en.wikipedia.org/wiki/Siemens_and_Halske_T52",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 6,
+          "citation": "US Patent 1,310,719 (1919)",
+          "url": "https://patents.google.com/",
+          "note": "public-domain patent text, searchable via"
         }
       ],
       "sources": [
@@ -922,15 +1212,38 @@
           "paragraphs": [
             "Hebern's American rotor line is covered in its own topic — The Hebern lineage — and Scherbius's Enigma patent of 1918 sits on the timeline. Set the three filings side by side and the lesson is clear: the rotor machine was a convergent invention. Koch and Damm prove it was in the air by 1919; what made Enigma immortal was not priority but packaging — a commercial product, an eager military customer, and the most successful distribution any cipher machine has ever had."
           ]
+        }
+      ],
+      "references": [
+        {
+          "ordinal": 1,
+          "citation": "Wikipedia: Hugo Koch",
+          "url": "https://en.wikipedia.org/wiki/Hugo_Koch",
+          "license": "CC BY-SA 4.0"
         },
         {
-          "heading": "References",
-          "paragraphs": [
-            "• [1] Wikipedia: Hugo Koch — https://en.wikipedia.org/wiki/Hugo_Koch",
-            "• [2] Wikipedia: Arvid Gerhard Damm — https://en.wikipedia.org/wiki/Arvid_Gerhard_Damm",
-            "• [3] de Leeuw, C.J., \"The Dutch Invention of the Rotor Machine 1915–1923\", Cryptologia 27(1), 2003 — https://doi.org/10.1080/0161-110391891775",
-            "• [4] Wikipedia: Rotor machine — https://en.wikipedia.org/wiki/Rotor_machine"
-          ]
+          "ordinal": 2,
+          "citation": "Wikipedia: Arvid Gerhard Damm",
+          "url": "https://en.wikipedia.org/wiki/Arvid_Gerhard_Damm",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 3,
+          "citation": "de Leeuw, C.J., \"The Dutch Invention of the Rotor Machine 1915–1923\", Cryptologia 27(1), 2003",
+          "url": "https://doi.org/10.1080/0161-110391891775",
+          "license": "copyright; cited, not quoted"
+        },
+        {
+          "ordinal": 4,
+          "citation": "Wikipedia: Rotor machine",
+          "url": "https://en.wikipedia.org/wiki/Rotor_machine",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "ordinal": 5,
+          "citation": "Wikipedia: Hebern rotor machine",
+          "url": "https://en.wikipedia.org/wiki/Hebern_rotor_machine",
+          "license": "CC BY-SA 4.0; cross-reference"
         }
       ],
       "sources": [

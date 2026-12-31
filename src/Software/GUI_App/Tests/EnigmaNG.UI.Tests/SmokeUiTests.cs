@@ -306,6 +306,37 @@ public class SmokeUiTests
     }
 
     [AvaloniaFact]
+    public void History_References_Come_From_Data_File_With_Public_Sources_Only()
+    {
+        var vm = new HistoryViewModel();
+
+        // Owner citation policy (audit N-4/W-1): references are data-driven from
+        // src\Data\history\references.json — every dossier cites at least one
+        // public source and no repo-internal path reaches visitor-facing text.
+        Assert.NotEmpty(vm.References);
+        Assert.All(vm.Machines, m => Assert.NotEmpty(m.References));
+        Assert.All(
+            vm.Machines.SelectMany(m => m.References),
+            r =>
+            {
+                Assert.DoesNotContain("src/", r.Citation);
+                Assert.DoesNotContain("(content library)", r.Citation);
+            });
+
+        // URLs are structured data (tappable hyperlinks), not bare <https://…> strings.
+        Assert.Contains(
+            vm.Machines.Single(m => m.DefinitionId == "enigma-d-commercial").References,
+            r => r.Url == "https://cryptomuseum.com/crypto/enigma/wiring.htm#13");
+        Assert.All(
+            vm.Machines.SelectMany(m => m.References).Where(r => r.Url is not null),
+            r =>
+            {
+                Assert.StartsWith("https://", r.Url);
+                Assert.DoesNotContain("<", r.Url!);
+            });
+    }
+
+    [AvaloniaFact]
     public void Configuration_SocketGrid_Toggles_Pairs()
     {
         var vm = new ConfigurationViewModel(new StubHardwareClient { Detected = false });

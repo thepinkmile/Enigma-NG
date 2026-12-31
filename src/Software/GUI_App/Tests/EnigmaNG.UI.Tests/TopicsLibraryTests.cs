@@ -28,8 +28,38 @@ public sealed class TopicsLibraryTests
             Assert.NotEmpty(t.Title);
             Assert.NotEmpty(t.Summary);   // metadata "What"
             Assert.NotEmpty(t.Sections);  // body sections survived generation
-            Assert.NotEmpty(t.Sources);   // sources/licence section
+            Assert.NotEmpty(t.Sources);   // legacy flat fallback (audit W-1)
+
+            // Owner citation policy (audit N-4/W-1): every article carries structured
+            // references, none of them leaks a bare "## Sources"/"## References"
+            // heading into the rendered sections, and every reference is numbered
+            // from 1 with a non-empty citation.
+            Assert.NotEmpty(t.References);
+            Assert.DoesNotContain(t.Sections, s =>
+                s.Heading.Equals("Sources", StringComparison.OrdinalIgnoreCase) ||
+                s.Heading.Equals("References", StringComparison.OrdinalIgnoreCase));
+            Assert.Equal(
+                t.References.Select((r, i) => i + 1),
+                t.References.Select(r => r.Ordinal).Order());
+            Assert.All(t.References, r =>
+            {
+                Assert.NotEmpty(r.Citation);
+                Assert.DoesNotContain("src/", r.Citation);
+            });
         });
+
+        // The structured references keep titles, URLs and licences apart.
+        var caesar = topics.Single(t => t.Id == "caesar-cipher");
+        Assert.Contains(caesar.References, r =>
+            r.Ordinal == 1 &&
+            r.Citation == "Wikipedia: Caesar cipher" &&
+            r.Url == "https://en.wikipedia.org/wiki/Caesar_cipher" &&
+            r.License == "CC BY-SA 4.0");
+        // Title parentheticals stay part of the citation, not the licence.
+        Assert.Contains(topics.Single(t => t.Id == "polish-cipher-bureau").References,
+            r => r.Citation == "Wikipedia: Cipher Bureau (Poland)" && r.License == "CC BY-SA 4.0");
+        // Book sources without a URL are kept as citations with notes.
+        Assert.Contains(caesar.References, r => r.Url is null && r.Note is not null);
 
         // The six studies named in the original content-library commit…
         Assert.Contains(topics, t => t.Id == "bletchley-park-and-gccs");
@@ -94,6 +124,10 @@ public sealed class TopicsLibraryTests
             // not on realised TextBlocks).
             Assert.Contains(vm.Selected!.Title, texts);
             Assert.Contains(vm.Selected.Summary, texts);
+
+            // Structured sources render as a numbered list at the article bottom
+            // (owner citation policy, audit N-4/W-1).
+            Assert.Contains(vm.Selected.References[0].NumberedLabel, texts);
             var rail = view.GetLogicalDescendants().OfType<ListBox>().Single();
             Assert.Equal(11, rail.Items.Count);
 

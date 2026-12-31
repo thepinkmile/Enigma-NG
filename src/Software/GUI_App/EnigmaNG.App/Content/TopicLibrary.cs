@@ -4,6 +4,40 @@ using Avalonia.Platform;
 
 namespace ThePinkMile.Enigmatic.Content;
 
+/// <summary>
+/// One structured citation for a topic study (owner citation policy — UX audit
+/// N-4/W-1). The generator harvests the `## References` / `## Sources` blocks of
+/// each study into this shape; the wire fields stay compatible with the
+/// EnigmaNG.ContentApi `TopicReference` entity (Ordinal / Citation / Url) so the
+/// same data can seed the future content service.
+/// </summary>
+public sealed record TopicReference
+{
+    [JsonPropertyName("ordinal")] public int Ordinal { get; init; }
+    [JsonPropertyName("citation")] public string Citation { get; init; } = "";
+    [JsonPropertyName("url")] public string? Url { get; init; }
+    [JsonPropertyName("license")] public string? License { get; init; }
+    [JsonPropertyName("note")] public string? Note { get; init; }
+
+    /// <summary>"3. Wikipedia: Atbash" — the numbered display line.</summary>
+    public string NumberedLabel => $"{Ordinal}. {Citation}";
+
+    public bool HasUrl => !string.IsNullOrEmpty(Url);
+
+    /// <summary>Licence and/or note as one display string, or null when neither exists.</summary>
+    public string? LicenseNote
+    {
+        get
+        {
+            var parts = new[] { License, Note }.Where(s => !string.IsNullOrEmpty(s));
+            var joined = string.Join("; ", parts);
+            return joined.Length > 0 ? joined : null;
+        }
+    }
+
+    public bool HasLicenseNote => LicenseNote is not null;
+}
+
 /// <summary>One cross-reference in a topic study's metadata `Related` row, normalised
 /// to a slice kind so the view can deep-link (profile/timeline/configuration/topic) or
 /// fall back to a plain reference.</summary>
@@ -31,6 +65,13 @@ public sealed class TopicDoc
     [JsonPropertyName("image")] public string? Image { get; init; }
     [JsonPropertyName("imageCaption")] public string? ImageCaption { get; init; }
     [JsonPropertyName("sections")] public IReadOnlyList<TopicSection> Sections { get; init; } = [];
+
+    /// <summary>Structured citations harvested from the study's `## References` /
+    /// `## Sources` blocks (audit N-4/W-1) — rendered as the article's Sources list.</summary>
+    [JsonPropertyName("references")] public IReadOnlyList<TopicReference> References { get; init; } = [];
+
+    /// <summary>Legacy flat sources list — read fallback during migration (audit W-1);
+    /// prefer <see cref="References"/> for rendering.</summary>
     [JsonPropertyName("sources")] public IReadOnlyList<string> Sources { get; init; } = [];
 }
 

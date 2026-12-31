@@ -21,7 +21,6 @@ public sealed record RotorSpecRow(string Name, string Wiring, string Turnover);
 /// <param name="ImageCaption">Photo caption.</param>
 /// <param name="ImageAttribution">Photo licence attribution.</param>
 /// <param name="Description">Library-sourced prose paragraphs.</param>
-/// <param name="References">Further-reading lines.</param>
 /// <param name="DefinitionId">ConfigurationCatalog definition providing the machine's stages.</param>
 public sealed record MachineDossier(
     string Name,
@@ -30,9 +29,13 @@ public sealed record MachineDossier(
     string ImageCaption,
     string ImageAttribution,
     IReadOnlyList<string> Description,
-    IReadOnlyList<string> References,
     string DefinitionId)
 {
+    /// <summary>Further-reading citations from src\Data\history\references.json
+    /// (owner citation policy — audit N-4/W-1: visitor-facing public sources,
+    /// never repo-internal paths).</summary>
+    public IReadOnlyList<HistoryReference> References => HistoryReferenceLibrary.For(DefinitionId);
+
     /// <summary>Combo/list display text.</summary>
     public override string ToString() => Name;
 }
@@ -65,10 +68,6 @@ public sealed partial class HistoryViewModel : ObservableObject
                 "a full loadable pipeline (shared with the Zählwerk A28 / Abwehr G wiring family); like all commercial " +
                 "machines of the type it carried no plugboard.",
             ],
-            [
-                "src/Data/configurations/enigma-d-commercial.md (content library)",
-                "Crypto Museum wiring: <https://cryptomuseum.com/crypto/enigma/wiring.htm#13>",
-            ],
             "enigma-d-commercial"),
 
         new(
@@ -84,10 +83,6 @@ public sealed partial class HistoryViewModel : ObservableObject
                 "Dilly Knox and Mavis Lever broke the table-only Enigma K in the Spanish Civil War (24 April 1937) — " +
                 "the first Enigma read by Bletchley Park, kept secret until 2000. Its wirings are preserved in the " +
                 "content library and modelled here as a loadable pipeline.",
-            ],
-            [
-                "src/Data/configurations/enigma-k-commercial.md (content library)",
-                "Crypto Museum wiring: <https://cryptomuseum.com/crypto/enigma/wiring.htm#29>",
             ],
             "enigma-k-commercial"),
 
@@ -109,11 +104,6 @@ public sealed partial class HistoryViewModel : ObservableObject
                 "with predictable operator procedures (stereotyped cribs). Despite procedural improvements throughout " +
                 "the war, the basic Enigma I architecture was never fundamentally redesigned.",
             ],
-            [
-                "Cryptomuseum.com — Enigma I (Wehrmacht / Luftwaffe Service Machine)",
-                "Wikipedia: Enigma machine — Wehrmacht variants and key settings",
-                "Bletchley Park Trust: How Enigma Was Broken — Turing's Bombe & Crib-Based Attack",
-            ],
             "enigma-i-wehrmacht"),
 
         new(
@@ -131,11 +121,6 @@ public sealed partial class HistoryViewModel : ObservableObject
                 "killed) provided the short-signal cribs that, with the new four-rotor Bombes, broke Shark. Naval " +
                 "Enigma was read continuously for the rest of the war.",
             ],
-            [
-                "Hinsley et al., British Intelligence in the Second World War (HMSO)",
-                "Harding, Stephen — The Last Battle",
-                "Wikipedia: Enigma machine — Four-rotor U-boat Enigma",
-            ],
             "enigma-m4-naval"),
 
         new(
@@ -151,10 +136,6 @@ public sealed partial class HistoryViewModel : ObservableObject
                 "Hut 8 read M3 traffic through Banburismus and the Bombes; captures from U-110 (May 1941) and later " +
                 "U-559 (October 1942) fed the naval reads. The U-boat arm moved to the four-rotor M4 in February 1942. " +
                 "Its wirings are preserved in the content library and modelled here as a loadable pipeline.",
-            ],
-            [
-                "src/Data/configurations/enigma-m3-naval.md (content library)",
-                "Hinsley et al., British Intelligence in the Second World War (HMSO)",
             ],
             "enigma-m3-naval"),
 
@@ -172,10 +153,6 @@ public sealed partial class HistoryViewModel : ObservableObject
                 "system and operations from El Alamein to Normandy. Because German agents kept using it after " +
                 "Dönitz banned Enigma for U-boats, the break stayed valuable to the Allies until VE-Day.",
             ],
-            [
-                "Maurice Jones — The Codebreakers of Bletchley Park",
-                "Wikipedia: Abwehr Enigma",
-            ],
             "enigma-g-abwehr"),
 
         new(
@@ -190,10 +167,6 @@ public sealed partial class HistoryViewModel : ObservableObject
                 "A single machine — ex-Swedish FRA — survived to the present and carries the wiring preserved in " +
                 "the content library; it is modelled here as a loadable pipeline, with the nine-notch stepping " +
                 "schedule approximated by the first documented turnover.",
-            ],
-            [
-                "src/Data/configurations/enigma-kd.md (content library)",
-                "Hamer/Sullivan/Weierud, Cryptologia (1998)",
             ],
             "enigma-kd"),
 
@@ -211,10 +184,6 @@ public sealed partial class HistoryViewModel : ObservableObject
                 "The Air Force wiring (the only known service wiring) is preserved in the content library and " +
                 "modelled here; the Swiss stationary-rightmost-rotor stepping anomaly is noted, not modelled.",
             ],
-            [
-                "src/Data/configurations/enigma-k-swiss.md (content library)",
-                "Crypto Museum — Swiss Enigma K",
-            ],
             "enigma-k-swiss"),
 
         new(
@@ -230,10 +199,6 @@ public sealed partial class HistoryViewModel : ObservableObject
                 "Roughly 300–400 units were delivered; about 70 were captured near Lorient in August 1944. The " +
                 "library-documented rotors and UKW are modelled here as a loadable pipeline; the unique ETW has no " +
                 "pipeline stage and the five-notch schedules collapse to the first documented turnover.",
-            ],
-            [
-                "src/Data/configurations/enigma-t-tirpitz.md (content library)",
-                "Crypto Museum — Enigma T",
             ],
             "enigma-t-tirpitz"),
 
@@ -251,10 +216,6 @@ public sealed partial class HistoryViewModel : ObservableObject
                 "Its wirings survive in the content library and are modelled here as a full pipeline: the A28's " +
                 "rotor set differs from the military I–V, and its reflector is shared with the Abwehr G machine.",
             ],
-            [
-                "Cryptomuseum.com — Zählwerk A28",
-                "src/Data/configurations/enigma-zählwerk-a28.md (content library)",
-            ],
             "enigma-zaehlwerk-a28"),
 
         new(
@@ -268,10 +229,6 @@ public sealed partial class HistoryViewModel : ObservableObject
                 "without plugboard for German rail administration traffic.",
                 "Railway Enigma traffic was intercepted and read during the war; its wirings are preserved in the " +
                 "content library and modelled here as a loadable pipeline.",
-            ],
-            [
-                "Cryptomuseum.com — Enigma K Railway",
-                "src/Data/configurations/enigma-k-railway.md (content library)",
             ],
             "enigma-k-railway"),
     ];
@@ -290,7 +247,7 @@ public sealed partial class HistoryViewModel : ObservableObject
     public string ImageCaption => Selected?.ImageCaption ?? string.Empty;
     public string ImageAttribution => Selected?.ImageAttribution ?? string.Empty;
     public IReadOnlyList<string> Description => Selected?.Description ?? [];
-    public IReadOnlyList<string> References => Selected?.References ?? [];
+    public IReadOnlyList<HistoryReference> References => Selected?.References ?? [];
 
     /// <summary>Rotor/reflector specification table generated from the selected machine's
     /// catalog definition (wirings resolved through the variant registry).</summary>

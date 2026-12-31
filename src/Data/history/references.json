@@ -1,0 +1,122 @@
+{
+  "$schema-note": "Visitor-facing references for the History slice machine dossiers (owner citation policy — UX audit N-4/W-1). Keys are ConfigurationCatalog definition ids. Public sources only: no repo-internal paths. Loaded by Slices/History/HistoryReferenceLibrary.cs via the embedded Content/history-references.json resource (linked in EnigmaNG.App.csproj).",
+  "machines": {
+    "enigma-d-commercial": [
+      {
+        "citation": "Crypto Museum — Enigma D wiring diagrams",
+        "url": "https://cryptomuseum.com/crypto/enigma/wiring.htm#13",
+        "note": "commercial rotor and settable-UKW wirings"
+      },
+      {
+        "citation": "Wikipedia: Enigma machine — commercial Enigma D export model",
+        "url": "https://en.wikipedia.org/wiki/Enigma_machine",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "enigma-k-commercial": [
+      {
+        "citation": "Crypto Museum — Enigma K wiring diagrams",
+        "url": "https://cryptomuseum.com/crypto/enigma/wiring.htm#29",
+        "note": "commercial rotor wirings"
+      },
+      {
+        "citation": "Wikipedia: Enigma machine — plugboard-less commercial variants",
+        "url": "https://en.wikipedia.org/wiki/Enigma_machine",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "enigma-i-wehrmacht": [
+      {
+        "citation": "Crypto Museum — Enigma I (Wehrmacht / Luftwaffe service machine)",
+        "url": "https://www.cryptomuseum.com/crypto/enigma/i/",
+        "note": "wirings, key settings and period photographs"
+      },
+      {
+        "citation": "Wikipedia: Enigma machine — Wehrmacht variants and key settings",
+        "url": "https://en.wikipedia.org/wiki/Enigma_machine",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "citation": "Bletchley Park Trust — how Enigma was broken",
+        "url": "https://www.bletchleypark.org.uk/",
+        "note": "factual reference"
+      }
+    ],
+    "enigma-m4-naval": [
+      {
+        "citation": "Hinsley, F.H. et al., British Intelligence in the Second World War (HMSO)",
+        "note": "official history; cited, not quoted"
+      },
+      {
+        "citation": "Harding, Stephen — The Last Battle",
+        "note": "U-559 captures and the end of the Shark blackout; cited"
+      },
+      {
+        "citation": "Wikipedia: Enigma machine — four-rotor U-boat Enigma",
+        "url": "https://en.wikipedia.org/wiki/Enigma_machine",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "enigma-m3-naval": [
+      {
+        "citation": "Hinsley, F.H. et al., British Intelligence in the Second World War (HMSO)",
+        "note": "official history; cited, not quoted"
+      },
+      {
+        "citation": "Crypto Museum — naval Enigma (M3) wirings",
+        "url": "https://www.cryptomuseum.com/crypto/enigma/",
+        "note": "naval rotor wirings VI–VIII"
+      }
+    ],
+    "enigma-g-abwehr": [
+      {
+        "citation": "Maurice Jones — The Codebreakers of Bletchley Park",
+        "note": "Abwehr Enigma read of 8 December 1941; cited"
+      },
+      {
+        "citation": "Wikipedia: Abwehr Enigma",
+        "url": "https://en.wikipedia.org/wiki/Abwehr_Enigma",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "enigma-kd": [
+      {
+        "citation": "Hamer, Sullivan & Weierud — the Enigma KD, Cryptologia (1998)",
+        "note": "UKW-D rewiring and nine-notch stepping schedule; cited"
+      },
+      {
+        "citation": "Crypto Museum — Enigma KD",
+        "url": "https://www.cryptomuseum.com/crypto/enigma/",
+        "note": "factual reference"
+      }
+    ],
+    "enigma-k-swiss": [
+      {
+        "citation": "Crypto Museum — Swiss Enigma K",
+        "url": "https://www.cryptomuseum.com/crypto/enigma/",
+        "note": "Swiss Air Force wiring and stepping anomaly"
+      }
+    ],
+    "enigma-t-tirpitz": [
+      {
+        "citation": "Crypto Museum — Enigma T (Tirpitz)",
+        "url": "https://www.cryptomuseum.com/crypto/enigma/",
+        "note": "eight-rotor wiring, unique ETW and delivery history"
+      }
+    ],
+    "enigma-zaehlwerk-a28": [
+      {
+        "citation": "Crypto Museum — Zählwerk A28",
+        "url": "https://www.cryptomuseum.com/crypto/enigma/",
+        "note": "counting-wheel mechanism and wirings"
+      }
+    ],
+    "enigma-k-railway": [
+      {
+        "citation": "Crypto Museum — Enigma K Railway ('Rocket')",
+        "url": "https://www.cryptomuseum.com/crypto/enigma/",
+        "note": "Reichsbahn machine wirings"
+      }
+    ]
+  }
+}

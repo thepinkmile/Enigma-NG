@@ -6,7 +6,7 @@
 | What | Complete historical encryption dataset: pre-Enigma ciphers, Enigma variants, Allied equivalents, codebreakers, operators, and post-war legacy |
 | When | c. 700 BC — 2021 AD |
 | Where | Global — Ancient Judah, Sparta, Rome, Baghdad, Renaissance Italy, Napoleonic Europe, WWI, WWII, Cold War, and post-war Britain |
-| Related | All files in `profiles/`, `timeline/`, `configurations/`, `topics/`, `images/` |
+| Related | All files in `profiles/`, `timeline/`, `configurations/`, `topics/`, `history/`, `images/` |
 
 ---
 
