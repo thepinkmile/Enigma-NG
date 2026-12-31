@@ -40,7 +40,9 @@ public sealed partial class ProfilesViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(HasImage), nameof(PhotoTrackWidth), nameof(PhotoHeight))]
     [ObservableProperty] private CipherProfile? _selected;
 
-    /// <summary>Case-insensitive search over name and role; empty shows every profile.</summary>
+    /// <summary>Case-insensitive search over profile NAMES only (owner feedback C2,
+    /// 2026-12-31); empty shows every profile. Role and biography text are deliberately
+    /// not searched — matching on body content made the filter feel arbitrary.</summary>
     [ObservableProperty] private string _searchText = string.Empty;
 
     public IReadOnlyList<CipherProfile> Profiles { get; }
@@ -60,12 +62,7 @@ public sealed partial class ProfilesViewModel : ObservableObject
                 return Profiles;
             }
 
-            return
-            [
-                .. Profiles.Where(p =>
-                    p.Name.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
-                    p.Role.Contains(SearchText, StringComparison.OrdinalIgnoreCase)),
-            ];
+            return [.. Profiles.Where(p => p.Name.Contains(SearchText, StringComparison.OrdinalIgnoreCase))];
         }
     }
 

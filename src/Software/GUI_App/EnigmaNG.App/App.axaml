@@ -42,6 +42,14 @@
             <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
             <Setter Property="BorderBrush" Value="{DynamicResource ToggleBorder}" />
         </Style>
+        <!-- Owner feedback A6 (2026-12-31): HyperlinkButton content renders through an
+             AccessText part (Avalonia 12 access-key text host), which the theme leaves on
+             a black foreground — the hyperlink's local Foreground (e.g. LinkText) never
+             reaches the painted text. Bind the part to the hyperlink's own foreground so
+             every citation/licence link paints its themed colour. -->
+        <Style Selector="HyperlinkButton AccessText">
+            <Setter Property="Foreground" Value="{Binding $parent[HyperlinkButton].Foreground}" />
+        </Style>
         <Style Selector="ListBoxItem">
             <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
         </Style>

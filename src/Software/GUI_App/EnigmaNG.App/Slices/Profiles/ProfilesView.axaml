@@ -7,6 +7,17 @@
              x:DataType="vm:ProfilesViewModel">
 
     <UserControl.Styles>
+        <!-- Owner feedback C3 (2026-12-31): make the selected profile stand out in the
+             right-hand list rail — checked-chip fill plus an accent outline so the
+             selection is unmistakable on the dark palette. Theme resources only. -->
+        <Style Selector="ListBoxItem:selected">
+            <Setter Property="Background" Value="{DynamicResource ChipCheckedBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ChipCheckedBg}" />
+        </Style>
         <Style Selector="Border.panel">
             <Setter Property="Background" Value="{DynamicResource HeaderBg}" />
             <Setter Property="BorderBrush" Value="{DynamicResource RailBg}" />
@@ -20,8 +31,8 @@
     <Grid ColumnDefinitions="*,340" Margin="20,16">
         <!-- Profile list (right rail) with search filter -->
         <StackPanel Grid.Column="1" Margin="12,0,0,0" Spacing="6">
-            <TextBox Text="{Binding SearchText}" PlaceholderText="Search name or role…" FontSize="11"
-                     ToolTip.Tip="Filters the profile list by name or role" />
+            <TextBox Text="{Binding SearchText}" PlaceholderText="Search profile name…" FontSize="11"
+                     ToolTip.Tip="Filters the profile list by profile name" />
         <ListBox ItemsSource="{Binding FilteredProfiles}" SelectedItem="{Binding Selected}"
                  Background="Transparent" BorderBrush="{StaticResource ContentBorder}">
             <ListBox.ItemTemplate>
