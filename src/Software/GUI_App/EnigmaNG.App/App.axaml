@@ -102,6 +102,16 @@
             <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
         </Style>
 
+        <!-- Owner feedback B2 (2026-12-31): 3D bevel look for every GridSplitter (Profiles
+             portrait bar, Configurations photo bar) — replaces the flat RailBg rectangle.
+             Raised bevel: light top/left edge, dark bottom/right edge on the SplitterFace
+             base; palette brushes only (BevelGridSplitterTemplate in the palette block).
+             Style beats the Material/Fluent ControlTheme template, same pattern as the
+             ScrollBar line-button templates above. -->
+        <Style Selector="GridSplitter">
+            <Setter Property="Template" Value="{DynamicResource BevelGridSplitterTemplate}" />
+        </Style>
+
         <!-- Popups / flyouts / tooltips default to theme (light) chrome; force the dark
              palette so popup text is never black-on-black or black-on-white chrome. -->
         <Style Selector="FlyoutPresenter">
@@ -179,6 +189,25 @@
                 </Path>
             </Border>
         </ControlTemplate>
+        <!-- 3D bevel GridSplitter (owner feedback B2): raised bar — light top/left edge,
+             dark bottom/right edge, palette face. Orientation-agnostic, so the same
+             template serves the vertical Profiles bar and the horizontal Configurations
+             bar; the view-level Width/Height still control the bar thickness. -->
+        <ControlTemplate x:Key="BevelGridSplitterTemplate">
+            <Border Background="{DynamicResource SplitterFace}"
+                    BorderBrush="{DynamicResource SplitterBevelDark}"
+                    BorderThickness="0,0,1,1">
+                <Border BorderBrush="{DynamicResource SplitterBevelLight}"
+                        BorderThickness="1,1,0,0" />
+            </Border>
+        </ControlTemplate>
+        <!-- GridSplitter bevel palette (owner feedback B2, 2026-12-31): the Profiles/
+             Configurations resize bars were a flat lighter-green rectangle; the owner asked
+             for a 3D bevel splitter. Raised-bevel tokens: light top/left edge, dark
+             bottom/right edge, mid-teal face (BevelSplitterTemplate below). -->
+        <SolidColorBrush x:Key="SplitterFace" Color="#004D40" /><!-- rail-tone face -->
+        <SolidColorBrush x:Key="SplitterBevelLight" Color="#00796B" /><!-- raised highlight edge -->
+        <SolidColorBrush x:Key="SplitterBevelDark" Color="#001A12" /><!-- recessed shadow edge -->
         <!-- Controls -->
         <SolidColorBrush x:Key="Accent" Color="#FFB300" />
         <SolidColorBrush x:Key="AccentText" Color="#000000" /><!-- dark text on Accent fills -->

@@ -61,7 +61,15 @@
                         <Image Source="{Binding Selected.Image, Converter={x:Static controls:EmbeddedImageConverter.Instance}}"
                                Stretch="UniformToFill" />
                     </Border>
-                    <GridSplitter Grid.Column="1" Width="8" Background="{StaticResource RailBg}" Margin="3,0,0,0"
+                    <!-- Explicit Resize wiring (owner feedback A10): pin direction/behaviour
+                         instead of relying on the Avalonia 12 Auto defaults (bounds-aspect
+                         heuristic + BasedOnAlignment). PreviousAndNext pairs the bound
+                         PhotoTrackWidth column (0) with the content column (2) — the
+                         splitter's own Auto column (1) is deliberately excluded: pairing it
+                         caps growth at ~3px because the algorithm floors the splitter's own
+                         track at its rendered height. Look: app-wide bevel style (B2). -->
+                    <GridSplitter Grid.Column="1" Width="8" Margin="3,0,0,0"
+                                  ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"
                                   IsVisible="{Binding HasImage}"
                                   ToolTip.Tip="Drag to resize the portrait" />
                     <StackPanel Grid.Column="2" Spacing="4" Margin="16,0,0,0" VerticalAlignment="Top">
