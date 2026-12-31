@@ -21,6 +21,19 @@ tests, 0 warnings, launch smoke OK), everything committed, no agents running. Ca
 `squad/{agent}-{task}` branches, agent-owned rebases, coordinator merges `--no-ff`. **Git rules:**
 explicit pathspecs (`git commit -- <paths>`), never `-A`; local commits only, never push.
 
+**FIRST ACTION after SESSION_START — recreate the nightly check-in schedule** (schedules are
+session-scoped and do not survive reboots). Create via the schedule tool: cron `0 6 * * *`, prompt:
+*"Daily 06:00 UTC check-in for the Enigmatic app (owner Izzy reviews at ~06:00; extension runs to
+~2027-01-05). By now: ensure ALL work in progress is committed, the solution builds with 0
+warnings, all three test suites are green, and the app is in a working state (do NOT auto-launch
+the app — the owner opens the solution himself). Prepare a concise progress report: what was
+completed (commit hashes + one-line summaries), current test totals, app state, open questions.
+Then PAUSE and wait for the owner's feedback. If something is broken at 06:00, fix it before
+reporting. Branch feature/ai-app-gen, local commits only, never push, path-scoped git add with
+explicit pathspecs, never -A. Use only the repo's Squad roster (.squad/team.md) for dispatches."*
+Note: recurring hardware-track todos also live in `.copilot\todos\todos.sql` (seeded per session);
+the app feedback queue is `OWNER_FEEDBACK_2026-12-31.md`.
+
 ### Prior handoff (2026-12-31 - checkpoint 229)
 
 **2026-12-31 - checkpoint 229.** Follow `.copilot\SESSION_START.md`, then read the current section

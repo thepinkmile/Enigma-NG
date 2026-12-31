@@ -1195,6 +1195,8 @@ owner-sourced module status LED. Leave the following broader workstreams queued:
 ## Next Session Start Point
 
 Follow `.copilot\SESSION_START.md`, then resume from checkpoint **230** and the current handoff.
+**FIRST ACTION: recreate the nightly check-in schedule** (cron `0 6 * * *`; exact prompt text is in
+`.copilot\handoff.md` — schedules are session-scoped and do not survive reboots).
 **NEXT SESSION'S WORK QUEUE: `src\Software\GUI_App\docs\OWNER_FEEDBACK_2026-12-31.md`** — owner
 feedback round 2 (regressions A1–A12, styling B1–B3, UX C1–C5, features D1–D5, answers E1–E4).
 Headlines: map geography bug (Bletchley seen in sea near Australia — A8, critical), visible
