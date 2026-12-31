@@ -1,5 +1,6 @@
 using System;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Shapes;
@@ -56,6 +57,14 @@ public partial class TimelineView : UserControl
                 if (args.PropertyName is nameof(TimelineViewModel.PixelsPerYear) or nameof(TimelineViewModel.Selected))
                 {
                     Rebuild(vm);
+                }
+
+                // Keyboard/list selection (UX audit N-3): when the selection arrives from the
+                // event list (arrow keys) rather than a visible marker click, pan the timeline
+                // so the selected event is inside the viewport.
+                if (args.PropertyName == nameof(TimelineViewModel.Selected) && vm.Selected is { } selected)
+                {
+                    EnsureEventVisible(vm, selected);
                 }
             };
             _subscribed = true;
@@ -193,6 +202,31 @@ public partial class TimelineView : UserControl
 
         vm.PixelsPerYear = outcome.PixelsPerYear; // raises PropertyChanged → Rebuild
         TimelineScroll.Offset = new Vector(outcome.OffsetX, TimelineScroll.Offset.Y);
+    }
+
+    /// <summary>Pans the timeline (clamped to the track bounds) until <paramref name="evt"/>'s
+    /// marker sits inside the viewport. No-op when the marker is already visible.</summary>
+    private void EnsureEventVisible(TimelineViewModel vm, TimelineEvent evt)
+    {
+        var markerX = (evt.Year - TimelineViewModel.StartYear) * vm.PixelsPerYear;
+        var viewport = TimelineScroll.Bounds.Width;
+        if (viewport <= 0)
+        {
+            return;
+        }
+
+        var offset = TimelineScroll.Offset.X;
+        if (markerX < offset)
+        {
+            offset = markerX - 24; // small left margin so the marker isn't flush with the edge
+        }
+        else if (markerX > offset + viewport - 40)
+        {
+            offset = markerX - viewport + 40;
+        }
+
+        var maxOffset = Math.Max(0, vm.TrackWidth - viewport);
+        TimelineScroll.Offset = new Vector(Math.Clamp(offset, 0, maxOffset), TimelineScroll.Offset.Y);
     }
 
     /// <summary>Pixels of timeline pan per unit of wheel / trackpad delta.</summary>
@@ -353,6 +387,8 @@ public partial class TimelineView : UserControl
             Padding = new Thickness(4),
         };
         ToolTip.SetTip(marker, evt.Title);
+        // Screen-reader name for the Canvas marker (UX audit N-3: shapes carried no name).
+        AutomationProperties.SetName(marker, $"{evt.Year} — {evt.Title}");
         marker.Click += (_, _) => vm.Selected = evt;
         return marker;
     }
