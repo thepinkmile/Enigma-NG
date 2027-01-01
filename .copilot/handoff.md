@@ -34,6 +34,21 @@ stored); no tool decompilation (public GitHub source/docs/issues only); mutation
 way-forwards are Avery's responsibility (no owner escalation); no mutation skips without owner
 per-case sign-off.
 
+**Additionally (additive to the normal startup):** recreate the morning stand-up schedule —
+schedules are session-scoped and do not survive reboots. Create via the schedule tool: cron
+`30 7 * * *`, prompt: *"Daily 07:30 UTC stand-up for the Enigmatic app (owner Izzy reviews at
+~07:30, aligned to his office arrival after 2027-01-04; extension runs to ~2027-01-05). By now:
+ensure ALL work in progress is committed, the solution builds with 0 warnings, all three test
+suites are green. Collect the results of any in-flight agent worktrees (check `.copilot/checkpoints/231-*.md`
+section 3 for the roster), merge or hold per owner feedback. Prepare the stand-up report: today's
+changes (commit hashes + summaries), agent results, test totals, open owner-decision queue from
+the checkpoint. AFTER presenting the report: run the agent-launcher performance log for the
+session (owner wants latest Strata stats for parameter tuning — `.copilot/agent-launchers/`).
+There are NO open assumptions to walk — decisions live in `src\Software\GUI_App\TASK_LOG\DECISIONS.md`
+(A-001…A-024, all owner rulings). Then PAUSE and wait for the owner's feedback. Branch
+feature/ai-app-gen, local commits only, never push, path-scoped git add with explicit pathspecs,
+never -A. Use only the repo's Squad roster (.squad/team.md) for dispatches."*
+
 ### Prior handoff (2027-01-01 - checkpoint 230)
 
 **2026-12-31 - checkpoint 230 (reboot handoff).** Follow `.copilot\SESSION_START.md` as usual —
