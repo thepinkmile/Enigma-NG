@@ -15,6 +15,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// pane, chip filters (All + theatres), the 7-dot zoom-level indicator, and zoom-tiered
 /// markers (dots at low zoom, year labels mid zoom, titles at 60+ px/yr).
 /// </summary>
+[Trait("Slice", "Timeline")]
+[Trait("Batch", "B6")]
 public sealed class TimelineFidelityTests
 {
     private static (TimelineView View, TimelineViewModel Vm, Window Window) ShowView()

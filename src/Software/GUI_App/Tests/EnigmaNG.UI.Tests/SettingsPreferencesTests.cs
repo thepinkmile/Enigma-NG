@@ -12,6 +12,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// (default behaviour, change notification, JSON persistence seam, window-level applier)
 /// and the CycloneDX-generated dependencies &amp; licenses table data.
 /// </summary>
+[Trait("Slice", "Chrome")]
+[Trait("Batch", "B2")]
 public sealed class SettingsPreferencesTests : IDisposable
 {
     public SettingsPreferencesTests()

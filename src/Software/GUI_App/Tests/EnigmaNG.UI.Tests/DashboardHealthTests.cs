@@ -14,6 +14,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// cycle over the stand-in's simulated failure profiles.
 /// </summary>
 [Collection(DemoTelemetryCollection.Name)] // toggles DemoTelemetry.Enabled — must not race (round-6 #5)
+[Trait("Slice", "Dashboard")]
+[Trait("Batch", "B3")]
 public sealed class DashboardHealthTests
 {
     /// <summary>Hardware-present stub with a configurable health snapshot.</summary>

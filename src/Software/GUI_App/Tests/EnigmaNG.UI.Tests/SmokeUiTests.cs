@@ -60,6 +60,8 @@ file sealed class StubHardwareClient : IHardwareClient
 }
 
 [Collection(DemoTelemetryCollection.Name)] // toggles DemoTelemetry.Enabled — must not race (round-6 #5)
+[Trait("Slice", "Shell")]
+[Trait("Batch", "B1")]
 public class SmokeUiTests
 {
     private static ShellViewModel CreateShell(bool hardwareDetected)

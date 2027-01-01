@@ -16,6 +16,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// two-finger swipe pans the camera (flat) or rotates the sphere (globe) while only
 /// Ctrl+wheel zooms (covered by the existing <c>WheelZoomForTest</c> hand-off tests).
 /// </summary>
+[Trait("Slice", "Map")]
+[Trait("Batch", "B5")]
 public class MapGestureConsistencyTests
 {
     private static (MapView View, Window Window, MapViewModel Vm) ShowMap()

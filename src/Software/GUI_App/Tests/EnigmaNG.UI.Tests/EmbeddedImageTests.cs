@@ -11,6 +11,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// Assets/Images/*). A regression here is silent at runtime (the converter swallows failures
 /// and shows a placeholder), so it is pinned by a test.
 /// </summary>
+[Trait("Slice", "Chrome")]
+[Trait("Batch", "B2")]
 public sealed class EmbeddedImageTests
 {
     [AvaloniaFact]

@@ -64,6 +64,8 @@ file sealed class FlyoutStubHardwareClient : IHardwareClient
 /// sub-item navigates and closes the flyout. Expanded-rail behaviour is unchanged
 /// (the section headers toggle the inline sub-nav and no flyout opens).
 /// </summary>
+[Trait("Slice", "Chrome")]
+[Trait("Batch", "B2")]
 public class RailFlyoutTests
 {
     private static ShellViewModel CreateShell(bool hardwareDetected)

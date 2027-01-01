@@ -15,6 +15,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// <see cref="TimelineViewModel.Selected"/>, plus automation names on the markers.
 /// These tests cover the list's filter/sort contract and the list↔canvas selection sync.
 /// </summary>
+[Trait("Slice", "Timeline")]
+[Trait("Batch", "B6")]
 public sealed class TimelineEventListTests
 {
     private static (TimelineView View, TimelineViewModel Vm, Window Window) ShowView()

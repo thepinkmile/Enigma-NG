@@ -12,6 +12,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// — never a direct reflector → lampboard link. Mirrors the return pass the MachineSimulator
 /// executes, per owner directive (2026-12-30).
 /// </summary>
+[Trait("Slice", "LiveModel")]
+[Trait("Batch", "B4")]
 public sealed class StageChainTests
 {
     private static string Label(StageChain.ChainNode node) => node.Stage.Label ?? node.Stage.Kind.ToString();

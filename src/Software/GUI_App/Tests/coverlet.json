@@ -1,0 +1,31 @@
+{
+  "//": "COV-1 shared coverlet configuration (owner coverage programme, TODO.md §Coverage programme). Consumed by run-coverage.ps1, which translates each testTypes entry into a VSTest runsettings DataCollector configuration for coverlet.collector 6.0.4 (the collector has no native coverlet.json reader). Filter syntax: [Assembly-Filter]Type-Filter for Include/Exclude; glob patterns for ExcludeByFile.",
+  "common": {
+    "//": "Applied to every test type. Exclusions are recorded at the top of each generated CoverageSummary.md so target maths is never gamed.",
+    "excludeAssemblyFilters": "[EnigmaNG.Desktop]*,[EnigmaNG.Mac]*,[EnigmaNG.Linux]*",
+    "excludeByFile": [
+      "**/*.feature.cs"
+    ],
+    "excludeByAttribute": [
+      "GeneratedCodeAttribute",
+      "CompilerGeneratedAttribute"
+    ]
+  },
+  "testTypes": {
+    "UnitTest": {
+      "//": "Unit suite: EnigmaNG.Models logic (xunit.v3). Target: >=90%.",
+      "project": "EnigmaNG.Models.Tests/EnigmaNG.Models.Tests.csproj",
+      "includeAssemblyFilters": "[EnigmaNG.Models]*"
+    },
+    "IntegrationTest": {
+      "//": "Integration suite: Reqnroll + Mvc.Testing over HardwareApi. Target: >=75%.",
+      "project": "EnigmaNG.Integration.Tests/EnigmaNG.Integration.Tests.csproj",
+      "includeAssemblyFilters": "[EnigmaNG.HardwareApi]*,[EnigmaNG.HardwareContracts]*,[EnigmaNG.Models]*"
+    },
+    "UITest": {
+      "//": "UI suite: Avalonia headless over EnigmaNG.App (also exercises Models/HardwareApi — overlaps are intentional; each test type keeps its own report). Batch runs via [Trait(\"Batch\",\"B#\")] / slice runs via [Trait(\"Slice\",...)] filters.",
+      "project": "EnigmaNG.UI.Tests/EnigmaNG.UI.Tests.csproj",
+      "includeAssemblyFilters": "[EnigmaNG.App]*,[EnigmaNG.Models]*,[EnigmaNG.HardwareApi]*,[EnigmaNG.HardwareContracts]*"
+    }
+  }
+}

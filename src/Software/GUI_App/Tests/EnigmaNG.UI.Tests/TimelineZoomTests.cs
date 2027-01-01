@@ -6,6 +6,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 
 /// <summary>Pins the timeline zoom model: track width, ruler density and marker
 /// placement all derive from the observable PixelsPerYear scale.</summary>
+[Trait("Slice", "Timeline")]
+[Trait("Batch", "B6")]
 public sealed class TimelineZoomTests
 {
     [AvaloniaFact]

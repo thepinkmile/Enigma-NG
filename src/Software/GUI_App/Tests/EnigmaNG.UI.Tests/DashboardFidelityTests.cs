@@ -14,6 +14,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// two-column Recent Activity split.
 /// </summary>
 [Collection(DemoTelemetryCollection.Name)] // toggles DemoTelemetry.Enabled — must not race (round-6 #5)
+[Trait("Slice", "Dashboard")]
+[Trait("Batch", "B3")]
 public sealed class DashboardFidelityTests
 {
     /// <summary>Configurable hardware stub: detected hardware with canned telemetry,

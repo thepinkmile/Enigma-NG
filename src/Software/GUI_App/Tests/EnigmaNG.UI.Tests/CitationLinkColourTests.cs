@@ -18,6 +18,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// hyperlink's own foreground; these tests lock that contract in so a future theme sweep
 /// cannot silently re-black the citation links.
 /// </summary>
+[Trait("Slice", "Chrome")]
+[Trait("Batch", "B2")]
 public sealed class CitationLinkColourTests
 {
     private static (Window Window, HyperlinkButton Link, AccessText Text) BuildStyledHyperlink(Brush foreground)

@@ -20,6 +20,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// flat to globe hand-off centre (the shipped bug clobbered it with the selected pin), the
 /// globe-to-flat hand-off depth (owner A7), and the explicit zoom controls (owner A9).
 /// </summary>
+[Trait("Slice", "Map")]
+[Trait("Batch", "B5")]
 public class MapGoldenGeographyTests
 {
     private static (MapView View, Window Window, MapViewModel Vm) ShowMap()

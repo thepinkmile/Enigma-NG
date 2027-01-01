@@ -25,6 +25,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// render. These tests lock that contract in so a future theme sweep cannot silently
 /// re-invisible the scrollbars.
 /// </summary>
+[Trait("Slice", "Chrome")]
+[Trait("Batch", "B2")]
 public sealed class ScrollBarVisibilityTests
 {
     /// <summary>No-hardware stub (same shape as ConfigurationScrollTests' scroll stub):

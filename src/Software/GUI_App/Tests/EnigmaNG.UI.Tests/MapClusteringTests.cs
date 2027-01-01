@@ -10,6 +10,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// logic over the same equirectangular projection the pins use, and the theatre filter
 /// is always applied before clustering.
 /// </summary>
+[Trait("Slice", "Map")]
+[Trait("Batch", "B5")]
 public class MapClusteringTests
 {
     private const double Radius = 56;

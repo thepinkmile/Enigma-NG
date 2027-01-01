@@ -21,6 +21,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// toggle is a check-state ToggleButton with no ON/OFF text.
 /// Same ForceLayout/UiTestBootstrap pattern as <see cref="LiveModelLayoutFidelityTests"/>.
 /// </summary>
+[Trait("Slice", "LiveModel")]
+[Trait("Batch", "B4")]
 public sealed class LiveModelTraceTests
 {
     private static void ForceLayout(Control control, double width, double height)

@@ -11,6 +11,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// only exercise the no-spawn paths, so they never launch a real process: the
 /// kill-on-close job-object plumbing itself is validated by the OS at runtime.
 /// </summary>
+[Trait("Slice", "Shell")]
+[Trait("Batch", "B1")]
 public class HardwareApiLauncherTests : IDisposable
 {
     private readonly string? _originalUrl =
