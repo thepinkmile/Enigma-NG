@@ -1,9 +1,16 @@
 {
   "stryker-config": {
-    "project": "EnigmaNG.Models/EnigmaNG.Models.csproj",
-    "mutate": [
-      "**/*.cs"
+    "project": "EnigmaNG.Models.csproj",
+    "test-projects": [
+      "GUI_App/Tests/EnigmaNG.Models.Tests/EnigmaNG.Models.Tests.csproj"
     ],
+    "test-runner": "mtp",
+    "mutate": [
+      "**/*.cs",
+      "!**/obj/**/*.cs",
+      "!**/bin/**/*.cs"
+    ],
+    "concurrency": 4,
     "coverage-analysis": "off"
   }
 }

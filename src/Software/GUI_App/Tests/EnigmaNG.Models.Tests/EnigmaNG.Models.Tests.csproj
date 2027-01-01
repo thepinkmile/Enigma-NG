@@ -6,6 +6,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>preview</LangVersion>
     <IsPackable>false</IsPackable>
+    <!-- Microsoft.Testing.Platform support for mutation testing (Stryker test-runner: mtp).
+         xunit.v3 test projects are MTP apps when built as executables; the VSTest adapter and
+         coverlet.collector references below remain for `dotnet test` and the COV-1 coverage flow. -->
+    <OutputType>Exe</OutputType>
+    <IsTestProject>true</IsTestProject>
     <RootNamespace>ThePinkMile.Enigmatic.Models.Tests</RootNamespace>
     <Product>Enigmatic</Product>
     <Company>ThePinkMile</Company>

@@ -1,0 +1,13 @@
+{
+  "stryker-config": {
+    "project": "EnigmaNG.Models.csproj",
+    "test-projects": [
+      "GUI_App/Tests/EnigmaNG.Models.Tests/EnigmaNG.Models.Tests.csproj"
+    ],
+    "mutate": [
+      "**/RotorStage.cs"
+    ],
+    "concurrency": 1,
+    "coverage-analysis": "off"
+  }
+}
