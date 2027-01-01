@@ -1,7 +1,13 @@
-# GUI App Rebuild — Assumptions & Owner-Reviewable Additions
+# GUI App Rebuild — Decisions Log (owner rulings & approved additions)
 
-> **Purpose:** every assumption made, and every beneficial addition created, during the
-> 2026-12-22 → 2026-12-30 GUI App rebuild task is recorded here with full detail so the
+> **Purpose (reclassified 2027-01-01 by owner directive):** every squad assumption raised during
+> the rebuild was presented to the owner and answered — **there are no open assumptions**. Each
+> entry below is therefore an **owner decision/ruling** (or an approved addition), recorded with
+> full detail. Entry IDs keep their original `A-NNN` numbering for cross-reference stability
+> (NOTES.md, TODO.md, stand-up reports); read them as `DECISION-NNN`.
+>
+> **Original purpose:** every assumption made, and every beneficial addition created, during the
+> 2026-12-22 → 2026-12-30 GUI App rebuild task is recorded here so the
 > owner can decide to keep or remove each one. This log is intentionally NOT part of
 > `design/Design_Log/` or any historical/checkpoint file — the task is self-contained.
 >
@@ -67,6 +73,8 @@
 - **Effect if changed:** only display strings change — wirings, definitions and tests are
   position-based and unaffected.
 - **Commit:** `82d5fdb` (before = parent `2123240`).
+- **OWNER CONFIRMED (2026-12-31):** correct as-is — displays the standard base64 chars as per the
+  relevant RFC. Keep.
 
 ## A-006 — CodeBreakers' plugboard is ASYMMETRIC; this model uses the historical symmetric involution
 
@@ -122,6 +130,8 @@
   `ThenTheSensorReportsAddress` documents this). If the property were renamed (e.g. `Address`),
   the wire key changes too.
 - **Commit:** `e9b950d` (before = parent `82d5fdb`).
+- **OWNER CONFIRMED (2026-12-31):** no issue with the casing — it is property-transfer formatting,
+  not a UI concern. Keep.
 
 ## A-009 — Avalonia 12: `IsVisible` is a plain bool (no tri-state Visibility enum)
 
@@ -211,6 +221,10 @@
   when connected and runs the pure software simulator otherwise.
 - **Before/After:** Before = `6988728~1` (LiveModel hardware-gated); After = `6988728`.
 - **Status:** implemented — reversible if the owner prefers Live Model to stay hardware-only.
+- **OWNER CONFIRMED (2026-12-31):** Live Model should ALWAYS be available. New candidate idea
+  (owner: "maybe", not yet approved for build): when hardware is available and configured, the
+  SEND button could gain a dropdown sub-item **"execute on hardware"** (default remains simulation).
+  Tracked as a backlog candidate — awaiting owner go-ahead.
 
 ## A-013 — M6 rotor-slice selection, reflectors and custom configuration set
 
@@ -232,6 +246,8 @@
 - **Before/After:** Before = `9611e6e~1` (identity-only variant); After = `9611e6e` (slice +
   catalog) and `6737df1` (loader).
 - **Status:** implemented — slice size / reflector scheme / configuration mix all adjustable.
+- **OWNER CONFIRMED (2026-12-31):** fine to start with — the custom configuration page will allow
+  users to alter these to any possible configuration anyway.
 
 ## A-014 — Self-contained software 3D renderer for the Live Model
 
@@ -247,6 +263,13 @@
   simulator. Face count kept ~450 for perf.
 - **Status:** implemented — upgrade path to a real 3D library remains open if the owner wants
   photorealistic visuals later.
+- **SUPERSEDED + OWNER POLICY (2026-12-31):** the self-built rasterizer has since been REPLACED by
+  the TinyFFR port (`Egodystonic.TinyFFR.Avalonia` 1.0.0, `MachineScene` + capability probe with
+  2D fallback for architectures without native libs — win-arm64, linux-arm64/CM5, osx-x64).
+  Owner decision: **do NOT build a self-built 3D renderer — stick with the library.** If TinyFFR
+  lacks something we need: (1) add a task to give issue feedback to the upstream repo; (2) if time
+  allows, fork the repo and submit suggested changes ourselves. ⛔ **No PRs / actioning on external
+  repos until the owner has manually reviewed any suggested changes** (standing rule).
 
 ## A-015 — Tooling placement for docs/packaging tasks
 
@@ -258,6 +281,10 @@
   bloat the repo. Owner decides later whether to install/promote them.
 - **Status:** implemented — regeneration commands documented in `docs\USAGE.md` §9 and
   `TASK_LOG\MUTATION_TESTING.md`.
+- **OWNER RULE (2026-12-31):** promotion depends on future usage — **if a portable tool will be
+  needed later, promote it into the repo**. **Release artifacts must NEVER be committed** — that is
+  the CI/CD pipeline's job when that stage arrives. Per-tool promote/keep decisions (Doxygen,
+  stryker, vpk) still to be made at the next stand-up, weighing repo size.
 
 ## A-016 — History slice is educational (ungated from hardware)
 
@@ -276,3 +303,77 @@
 - **Status:** implemented — `ShellViewModel.Navigate` gate, `MainWindow.axaml` nav move,
   `SmokeUiTests.Shell_Refuses_Hardware_Slices_In_NoHardware_Mode` updated, USAGE.md §4
   updated.
+
+## A-017 — Implementation stage order re-ruled by owner (2027-01-01)
+
+- **What:** Squad plan A–F reordered: A=coverage, B=shell+scaffold, C=view templates,
+  D=3D workbench, E=docking spike, F=plugin host, **G=new: bit-by-bit migration of existing
+  slices to plugins**. All functionality lands before docking/plugin features.
+- **Why:** owner directive — "get all the functionality in place before we add the docking and
+  plugin features". Recorded in IMPLEMENTATION_PLAN.md header.
+- **Status:** recorded; plan sign-off implied by ordering ruling.
+
+## A-018 — ContentApi image storage: blob in DB with triple hashing (owner 11:23)
+
+- **What:** `ContentImage` gains the image bytes (BLOB) plus **MD5, SHA256 and SHA512** columns;
+  dedup/verification by content hashes, filename is metadata only. Embedded resources rejected
+  (forces app rebuilds).
+- **Why:** owner production practice — filenames are bad dedup keys; single hash risks collision.
+  Single portable .db content artifact matches the kiosk drop-in-update workflow.
+- **Status:** approved for implementation (queued; Jordan/ContentApi).
+
+## A-019 — Abstractions library per API (owner 11:23)
+
+- **What:** each API (ContentApi **and** HardwareApi) gets an **Abstractions** project holding its
+  DTOs + interfaces, referenced by both the API implementation and all consumers (app, plugins).
+  ContentApi app-side reads use clean DTOs, not EnigmaNG.Models behaviour types.
+- **Status:** approved for implementation (queued).
+
+## A-020 — ContentApi generic storage: TPH + EAV metadata (owner 11:23)
+
+- **What:** all content entity types stored via **Table-Per-Hierarchy in one table** (no
+  per-entity tables) so plugin-added entity types need no schema change; per-entity metadata in a
+  **metadata table (entity ref, Name, Value)**; EF projects generic rows into concrete DTOs; each
+  plugin supplies a generic→concrete **converter**; old plugins ignore extra data (back-compat).
+- **⚠ Impact:** current per-entity schema + migrations need rework (design task, Jordan).
+- **Status:** approved as target architecture; rework queued.
+
+## A-021 — Plugin library: dual spike before commitment (owner 11:23)
+
+- **What:** short spike of **both** `Asv.Avalonia.Plugin` (owner leaning) and
+  `McMaster.NETCore.Plugins` (research recommendation) before choosing; hand-rolled ALC avoided
+  if possible. Library rules apply (no restricted/paid/unmaintained/archived licences).
+  Dotted menu-key namespace + Alex's plugin scheme lock agreed.
+- **Status:** recorded; spike sits at Stage F (E1) of the reordered plan.
+
+## A-022 — Workbench scene, stepping wiring, rotor variants (owner 11:23, re-answer)
+
+- **What:** scene = Machine (LiveModel-style); software-defined components = ghosted blocks under
+  the rotors in the enclosing box. Rotors expose DATA in/out + STEPPING in/out (trigger,
+  direction, step-count); StepperController outputs feed ONLY rotor stepping connectors; SIGABA
+  topology as owner described (5×26-Char → RoutingController → 5×10-Numeric → StepperController →
+  3rd set 26-Char); odometer = step-out → next step-in. Blank rotor = normal rotor, direct
+  pass-through. Each variant sized to its charset; **24-Greek variant under consideration**.
+  Programmability-readiness: script-typed StepperController/RoutingController from day one
+  (canned scripts = first implementations; no rewrite when VHDL-like scripting lands).
+- **Status:** recorded; feeds Jordan's ADR revision + Stage D. SIGABA topology fact-check queued.
+
+## A-023 — Location policy (owner 11:23)
+
+- **What:** research agent launched to identify location details; content entities reference
+  **location entities** (which carry lat/lon) — no duplicated coordinates; every entity with a
+  location reference gets a map pin. Negative-longitude: parser/extension tasks own conversion;
+  researched content must conform to current format; converted raw inputs must **record the
+  original value** in the content.
+- **Status:** research dispatched; policy recorded.
+
+## A-024 — Testing rules consolidation (owner 11:23)
+
+- **What:** B1–B7 traits enforced on all NEW tests; **Stryker config fix = P1 (explicit go)**;
+  NO mutation skips without explicit good reason + owner sign-off per case (probes are extra
+  verification, never an excuse); InterUnit suites to implement; ContentApi.Tests project approved
+  (existing tests may migrate to fit); snapshot goldens added but only REQUIRED to pass on release
+  PRs (develop→main); tests-coverage.yml deferred with CI (owner+Keboo); MigrationTesting becomes
+  a **PR template** for release/upgrade PRs; COV-2 sequencing agreed (full coverage before layout
+  changes, except tests that the layout changes would make irrelevant).
+- **Status:** recorded; Stryker fix dispatched to Avery.

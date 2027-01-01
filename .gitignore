@@ -469,3 +469,6 @@ src/Software/GUI_App/Tests/EnigmaNG.Integration.Tests/Features/*.feature.cs
 
 # Session scratch tooling (agent working scripts)
 .copilot/scratch/
+
+# Owner app-review screenshots (personal review artefacts, never committed)
+src/Software/GUI_App/.izzy_issues/

@@ -1,6 +1,6 @@
 # Content Library Audit & In-App Integration Plan
 
-> Companion to `ASSUMPTIONS.md` / `TIMELOG.md`. Records the state of the educational
+> Companion to `DECISIONS.md` (formerly `ASSUMPTIONS.md`) / `TIMELOG.md`. Records the state of the educational
 > content library at `src\Data` and the plan to surface it inside the app. Written during
 > the 2026-12-22 → 2026-12-30 rebuild so the owner can review on return.
 

@@ -383,5 +383,75 @@
     "status": "active",
     "createdAt": "2026-12-31T07:43:49.016Z",
     "updatedAt": "2026-12-31T07:43:49.016Z"
+  },
+  {
+    "id": "128d0560-53fd-473a-8cfc-358b3562ae69",
+    "class": "DECISION",
+    "loadGuidance": "ALWAYS",
+    "title": "Owner directive: per-agent worktree protocol is permanent; final-wave squad-wide app review",
+    "path": ".squad\\decisions\\inbox\\izzy-owner-via-copilot-cli-owner-directive-per-agent-worktree-protocol-is-permanent-final-w-128d0560.md",
+    "status": "active",
+    "createdAt": "2026-12-31T08:34:39.969Z",
+    "updatedAt": "2026-12-31T08:34:39.969Z"
+  },
+  {
+    "id": "ecf8d0a0-0d16-4296-b046-6e9a6da817d9",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Owner policy: no external-repo PRs without manual owner review; stick with TinyFFR 3D library",
+    "path": ".squad\\memory\\policy-inbox\\izzy-owner-via-copilot-cli-owner-policy-no-external-repo-prs-without-manual-owner-review-st-ecf8d0a0.md",
+    "status": "active",
+    "createdAt": "2026-12-31T11:04:17.782Z",
+    "updatedAt": "2026-12-31T11:04:17.782Z"
+  },
+  {
+    "id": "0d1d1509-cdad-4fad-8b0e-0d4399489be6",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Owner directive: proactive idea generation and detail attention — competition standard",
+    "path": ".squad\\memory\\policy-inbox\\izzy-owner-via-copilot-cli-owner-directive-proactive-idea-generation-and-detail-attention-c-0d1d1509.md",
+    "status": "active",
+    "createdAt": "2026-12-31T12:06:57.784Z",
+    "updatedAt": "2026-12-31T12:06:57.784Z"
+  },
+  {
+    "id": "78324e13-2d64-421a-8e44-aeb914b59691",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Owner policy: test-coverage targets per test type (unit 90%, integration 75%, zero surviving mutations)",
+    "path": ".squad\\memory\\policy-inbox\\izzy-owner-via-copilot-cli-owner-policy-test-coverage-targets-per-test-type-unit-90-integra-78324e13.md",
+    "status": "active",
+    "createdAt": "2026-12-31T13:00:11.404Z",
+    "updatedAt": "2026-12-31T13:00:11.404Z"
+  },
+  {
+    "id": "08dbe447-d901-48d7-a4eb-7fc380f6a52c",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Policy clarification: Inter-Unit tests = chained multi-unit function-path tests (owner definition)",
+    "path": ".squad\\memory\\policy-inbox\\izzy-owner-via-copilot-cli-policy-clarification-inter-unit-tests-chained-multi-unit-functio-08dbe447.md",
+    "status": "active",
+    "createdAt": "2026-12-31T13:25:48.245Z",
+    "updatedAt": "2026-12-31T13:25:48.245Z"
+  },
+  {
+    "id": "b076ca03-753b-420b-a859-791661b4ee8d",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Enigma-NG standing directives (all sessions)",
+    "path": ".squad\\memory\\policy-inbox\\avery-enigma-ng-standing-directives-all-sessions-b076ca03.md",
+    "status": "active",
+    "createdAt": "2026-12-31T14:38:00.954Z",
+    "updatedAt": "2026-12-31T14:38:00.954Z"
+  },
+  {
+    "id": "c1820d2d-0d26-4cb2-8e44-b154a3971dec",
+    "class": "LOCAL",
+    "loadGuidance": "ON-DEMAND",
+    "title": "Enigma-NG standing directives snapshot",
+    "path": ".squad\\memory\\local\\enigma-ng-standing-directives-snapshot-c1820d2d.md",
+    "status": "active",
+    "createdAt": "2027-01-01T11:33:19.940Z",
+    "updatedAt": "2027-01-01T11:33:19.940Z"
   }
 ]
