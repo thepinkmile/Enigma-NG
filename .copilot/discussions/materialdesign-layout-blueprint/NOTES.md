@@ -763,6 +763,23 @@ event pins become first-class (A8-class bug on the content side). Awaiting owner
 - Gaps: NSA/CSS sites unreachable; Mucklow/Savard/Lee/Lasry cited via Crypto Museum as UNVERIFIED
   pointers; all mechanical findings rest on the directly-read 1944 patent (authoritative).
 
+## 6. Overnight agent results (collected post-checkpoint-231; merges HELD for stand-up review)
+
+### Sam — location fix wave COMPLETE (~22:30 UTC, `wt-sam-geo`, uncommitted, merge held)
+- **New:** `src/Data/locations.json` canonical registry (100 entries); `LocationRegistry.cs`
+  (schema-free, TPH-rework-safe, no migrations); app-side `GeoRegistry.cs`; 16 integration +
+  5 UI tests (B5 trait).
+- **Modified (28):** `ParseGps` double-sign fix + registry-driven `UpsertLocationsAsync` + legacy
+  duplicate pruning; `MapViewModel` — all 19 pins registry-sourced, −177.38 / Cape Matapan
+  hardcodes removed; CONTENT_INTEGRATION.md §6; **22 `src/Data` markdown files** — E1–E8
+  corrections + 10 double-sign rows normalised, originals recorded inline
+  (`[corrected 2027-01-01: raw …]`); E5 (Różycki loss) marked unverified, not seeded.
+- **Verification:** build 0/0; **Models 70/70 · UI 258/258 · Integration 44/44** (new tests).
+- **Registry:** 89 Verified · 8 Approximate · 3 Unverified (flagged, never guessed); Bletchley
+  converged to one row (legacy 3 duplicates pruned); still-unresolvable documented (Riverbank,
+  Elmers School, Gayhurst, Boxmoor, Marylebone).
+- **Holds respected:** no configurations/topics seeding; no schema changes — TPH-ready.
+
 ### Owner feedback block (12:45 UTC) — QUEUED; hold all implementation until workbench ADR review done
 - **Topics/Profiles seeding:** queue a task to seed the owner's local ContentApi DB so he can
   verify fixes (run ContentApi with `--seed src\Data` / SeedDirectory).
