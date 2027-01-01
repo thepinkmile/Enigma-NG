@@ -37,6 +37,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// same way Avalonia's own GridSplitterTests do — the GridSplitter IS a Thumb and resizes
 /// off those events; headless has no real pointer.
 /// </summary>
+[Trait("Slice", "Configurations")]
+[Trait("Batch", "B7")]
 public sealed class GridSplitterResizeTests
 {
     private static void ForceLayout(Control control, double width, double height)
@@ -212,14 +214,14 @@ public sealed class GridSplitterResizeTests
             var borders = splitter.GetVisualDescendants().OfType<Border>().ToList();
             Assert.NotEmpty(borders);
 
-            var face = (IBrush)Application.Current!.Resources["SplitterFace"];
-            var light = (IBrush)Application.Current.Resources["SplitterBevelLight"];
-            var dark = (IBrush)Application.Current.Resources["SplitterBevelDark"];
+            var face = (IBrush)Application.Current!.Resources["SplitterFace"]!;
+            var light = (IBrush)Application.Current.Resources["SplitterBevelLight"]!;
+            var dark = (IBrush)Application.Current.Resources["SplitterBevelDark"]!;
 
             Assert.Contains(borders, b => ReferenceEquals(b.Background, face));
             Assert.Contains(borders, b => ReferenceEquals(b.BorderBrush, light));
             Assert.Contains(borders, b => ReferenceEquals(b.BorderBrush, dark));
-            Assert.DoesNotContain(borders, b => ReferenceEquals(b.Background, (IBrush)Application.Current.Resources["RailBg"]));
+            Assert.DoesNotContain(borders, b => ReferenceEquals(b.Background, (IBrush)Application.Current.Resources["RailBg"]!));
         }
         finally { window.Close(); }
     }

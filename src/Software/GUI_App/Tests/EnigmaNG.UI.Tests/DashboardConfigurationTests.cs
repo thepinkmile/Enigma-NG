@@ -13,6 +13,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// human-readable summary, and keeps a sensible default when nothing is stored.
 /// </summary>
 [Collection(DemoTelemetryCollection.Name)] // toggles DemoTelemetry.Enabled — must not race (round-6 #5)
+[Trait("Slice", "Dashboard")]
+[Trait("Batch", "B3")]
 public class DashboardConfigurationTests
 {
     /// <summary>Minimal hardware stub: detected hardware with a canned configuration payload.</summary>

@@ -15,6 +15,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// scrollbar, and the background-press deselect targeting (marker/scrollbar presses keep
 /// the selection, everything else clears it).
 /// </summary>
+[Trait("Slice", "Timeline")]
+[Trait("Batch", "B6")]
 public sealed class TimelineInteractionTests
 {
     private static (TimelineView View, TimelineViewModel Vm, Window Window) ShowView()

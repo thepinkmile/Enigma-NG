@@ -20,6 +20,10 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Avalonia.Headless.XUnit" Version="12.2.2" />
+    <PackageReference Include="coverlet.collector" Version="6.0.4">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
     <!-- The core library excludes TinyFFR native assets (PER_OS_BUILD_PLAN.md head/core
          split), so the test host supplies the native runtimes directly — mirroring what
          the EnigmaNG.Desktop head does — for the MachineScene smoke test. NuGet selects

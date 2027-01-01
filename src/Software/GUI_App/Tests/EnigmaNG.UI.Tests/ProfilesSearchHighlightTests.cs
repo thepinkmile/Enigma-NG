@@ -16,6 +16,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// made the filter feel arbitrary: "only finds relevant content after 3 characters");
 /// C3 — the selected profile must be highlighted in the right-hand selection list.
 /// </summary>
+[Trait("Slice", "Profiles")]
+[Trait("Batch", "B7")]
 public sealed class ProfilesSearchHighlightTests
 {
     [AvaloniaFact]

@@ -9,6 +9,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// Map slice regression tests: the vector coastline layer and the location pins must share
 /// one equirectangular projection so pins land on the real geography they represent.
 /// </summary>
+[Trait("Slice", "Map")]
+[Trait("Batch", "B5")]
 public class MapProjectionTests
 {
     [AvaloniaFact]

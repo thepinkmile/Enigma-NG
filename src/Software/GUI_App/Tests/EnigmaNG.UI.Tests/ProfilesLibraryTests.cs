@@ -9,6 +9,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// profiles.json (generated from src\Data by Content/generate_profiles.py) must
 /// load, carry full biographies, and honour the manifest's licence exclusions.
 /// </summary>
+[Trait("Slice", "Profiles")]
+[Trait("Batch", "B7")]
 public sealed class ProfilesLibraryTests
 {
     [AvaloniaFact]

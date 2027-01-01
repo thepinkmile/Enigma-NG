@@ -14,6 +14,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// resolve their deep-links against the existing Profiles/Configurations content, and
 /// render in the slice view.
 /// </summary>
+[Trait("Slice", "Topics")]
+[Trait("Batch", "B7")]
 public sealed class TopicsLibraryTests
 {
     [AvaloniaFact]

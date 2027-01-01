@@ -15,6 +15,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// viewing Paris keeps the English Channel and the English pins on screen — plus the
 /// globe ↔ flat-map zoom-transition maths.
 /// </summary>
+[Trait("Slice", "Map")]
+[Trait("Batch", "B5")]
 public class MapGeographyTests
 {
     /// <summary>World pixels per degree of the 2048×1024 equirectangular canvas.</summary>

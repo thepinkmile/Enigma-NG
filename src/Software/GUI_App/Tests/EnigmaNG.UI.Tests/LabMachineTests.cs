@@ -8,6 +8,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// <c>MachineScene</c> drive the app's <c>EnigmaNG.Models</c> simulator: golden vector parity
 /// with the classic Enigma I behaviour, scene-convention stroke shape and settings validation.
 /// </summary>
+[Trait("Slice", "LiveModel")]
+[Trait("Batch", "B4")]
 public class LabMachineTests
 {
     [Fact]

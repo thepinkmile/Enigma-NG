@@ -10,6 +10,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// Live Model slice tests: proves the <c>ThePinkMile.Enigmatic.Models</c> simulator is wired correctly to
 /// the UI view-model (golden vector, clear/reset, view instantiation).
 /// </summary>
+[Trait("Slice", "LiveModel")]
+[Trait("Batch", "B4")]
 public class LiveModelUiTests
 {
     [AvaloniaFact]

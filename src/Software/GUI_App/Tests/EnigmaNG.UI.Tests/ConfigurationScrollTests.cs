@@ -14,6 +14,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// ScrollViewer, so the plugboard sockets, key-space calc and apply feedback clipped
 /// off-screen. Same ForceLayout pattern as DashboardFidelityTests' scroll test.
 /// </summary>
+[Trait("Slice", "Configuration")]
+[Trait("Batch", "B7")]
 public sealed class ConfigurationScrollTests
 {
     /// <summary>Minimal hardware stub (probe never succeeds); the Configuration view's

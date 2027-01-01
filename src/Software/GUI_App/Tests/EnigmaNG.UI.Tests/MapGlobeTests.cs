@@ -10,6 +10,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// clipping, camera rotation, VM camera state, and the view-level toggle behaviour
 /// (no clustering in globe mode, far-side pins culled, flat mode unaffected).
 /// </summary>
+[Trait("Slice", "Map")]
+[Trait("Batch", "B5")]
 public class MapGlobeTests
 {
     private const double Eps = 1e-9;

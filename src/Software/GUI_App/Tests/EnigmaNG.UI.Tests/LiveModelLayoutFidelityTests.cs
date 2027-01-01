@@ -17,6 +17,8 @@ namespace ThePinkMile.Enigmatic.UI.Tests;
 /// Uses the same ForceLayout/UiTestBootstrap manual-layout pattern as
 /// <see cref="DashboardFidelityTests"/>.
 /// </summary>
+[Trait("Slice", "LiveModel")]
+[Trait("Batch", "B4")]
 public sealed class LiveModelLayoutFidelityTests
 {
     // Window minimum is 960x600; the shell chrome (64px header + 40px status bar)
