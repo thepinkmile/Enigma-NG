@@ -585,6 +585,23 @@ event pins become first-class (A8-class bug on the content side). Awaiting owner
 - **Rowan:** proposals need full elaboration (provided in chat).
 - **Sam:** owner believes answered — only S-Q1 decision (back-fill vs ship-with-existing) remains.
 
+### Avery Stryker follow-up — COMPLETE (17:50 UTC): REAL mutation score achieved
+- **Rebased** onto 4524ea41 (clean FF, zero conflicts; 70/70 Models.Tests green post-rebase).
+  Changed files uncommitted in wt-avery-coverage: stryker-config.json (MTP runner + scoping),
+  Models.Tests.csproj (OutputType=Exe + IsTestProject for MTP), MUTATION_TESTING.md (full record),
+  stryker-config-scoped.json (new).
+- **Route (upstream-verified, professional):** VsTest+xunit.v3 permanently broken (Stryker #3117,
+  #3920 — xunit.v3 runs tests out-of-process); Stryker 5.x **MTP runner** resolves it (#3094);
+  setup matches Stryker's official UnitTests.XUnit integration project; VSTest/coverlet flow
+  preserved. No decompilation (rule honoured; stored as POLICY memory).
+- **REAL SCORE: 53.98% / 56.14% / 55.74%** across three consecutive 31s runs (399–415 killed,
+  1 timeout = genuine infinite loop, no errors).
+- **Survivor triage (326):** ~210 catalog/description STRING mutants (real test gap — top
+  priority), ~15 guard-condition (missing ArgumentOutOfRangeException boundary tests), ~60
+  exception-message strings (near-equivalent). No excludes added (no-skip rule honoured).
+- **Merge status:** pending owner word (build-affecting csproj change; owner mid app-review).
+- Slot freed → coverage-script retirement dispatched to Avery (owner-approved queue item).
+
 ### SIGABA addendum research — COMPLETE (16:35 UTC; report appended, prior sections intact)
 - **New decisive sources:** CSP 1100(C) Navy Operating Instructions (16 May 1944, declassified —
   read in full; the machine *as actually used*), Pekelney ECMApp.java (1996, preserves historical

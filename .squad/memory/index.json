@@ -453,5 +453,15 @@
     "status": "active",
     "createdAt": "2027-01-01T11:33:19.940Z",
     "updatedAt": "2027-01-01T11:33:19.940Z"
+  },
+  {
+    "id": "69e4b6f0-c538-4cc3-af75-0ac66e37b595",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Owner standing rules: mutation-testing ownership + no binary decompilation",
+    "path": ".squad\\memory\\policy-inbox\\izzyo-owner-via-coordinator-owner-standing-rules-mutation-testing-ownership-no-binary-decomp-69e4b6f0.md",
+    "status": "active",
+    "createdAt": "2027-01-01T17:59:37.419Z",
+    "updatedAt": "2027-01-01T17:59:37.419Z"
   }
 ]
