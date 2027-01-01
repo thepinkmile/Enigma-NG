@@ -16,16 +16,31 @@ public sealed record ResolvedTopicLink(TopicLink Link, string? ResolvedLabel)
 }
 
 /// <summary>
-/// Educational Topics ("Learn") slice: the six prepared topic studies from the
-/// <c>src\Data\topics</c> content library (embedded via Content/topics.json and
-/// TopicLibrary), rendered as reading cards with metadata, sections, sources and
-/// deep-links to the Profiles / Configurations / Timeline content where it exists.
+/// Educational Topics ("Learn") slice: the prepared topic studies from the
+/// <c>src\Data\topics</c> content library, loaded through <see cref="IContentClient"/>
+/// (Content REST API when reachable, embedded <c>Content/topics.json</c> seed
+/// otherwise — ADR_CONTENT_API.md §7), rendered as reading cards with metadata,
+/// sections, sources and deep-links to the Profiles / Configurations / Timeline
+/// content where it exists.
 /// Navigation wiring lives in the shell (a rail item + slice registration); this VM
 /// exposes <see cref="RelatedLinkActivation"/> for the shell to hook once wired.
 /// </summary>
 public sealed partial class TopicsViewModel : ObservableObject
 {
-    public IReadOnlyList<TopicDoc> Topics { get; }
+    /// <summary>Topic studies — embedded seed at startup, replaced by the Content REST
+    /// API content when a client is injected and the refresh lands (ADR §7).</summary>
+    [NotifyPropertyChangedFor(nameof(ResolvedRelated))]
+    [ObservableProperty]
+    private IReadOnlyList<TopicDoc> _topics = [];
+
+    /// <summary>Profiles used to resolve "profile" deep-link chips; refreshed together
+    /// with the topics so chips resolve against the same content source.</summary>
+    private IReadOnlyList<LibraryProfile> _profiles = [];
+
+    private readonly IContentClient? _content;
+
+    /// <summary>Which link of the fallback chain last served the topic content.</summary>
+    public ContentSource ContentSource { get; private set; } = ContentSource.Embedded;
 
     [ObservableProperty]
     private TopicDoc? _selected;
@@ -39,15 +54,80 @@ public sealed partial class TopicsViewModel : ObservableObject
     /// </summary>
     public Action<TopicLink>? RelatedLinkActivation { get; set; }
 
+    /// <summary>Embedded-seed construction (tests, harness, offline floor).</summary>
     public TopicsViewModel()
-        : this(TopicLibrary.Load())
     {
+        Topics = TopicLibrary.Load();
+        _profiles = ProfileLibrary.Load();
+        Selected = Topics.FirstOrDefault();
+    }
+
+    /// <summary>Content-API construction (DI): seeds from the embedded corpus so the
+    /// slice renders immediately, then refreshes topics + profiles from the Content
+    /// REST API in the background. The refresh never throws (RestContentClient owns
+    /// the fallback chain).</summary>
+    public TopicsViewModel(IContentClient? content)
+        : this()
+    {
+        _content = content;
+        if (_content is not null)
+        {
+            _ = RefreshSafelyAsync();
+        }
     }
 
     internal TopicsViewModel(IReadOnlyList<TopicDoc> topics)
     {
         Topics = topics;
+        _profiles = ProfileLibrary.Load();
         Selected = topics.FirstOrDefault();
+    }
+
+    /// <summary>Pulls topics and profiles through the injected client and swaps them in,
+    /// preserving the selected topic by id. No-op without a client. When the Content
+    /// API is unavailable there is no fallback content (owner decision 2026-12-31):
+    /// the source is marked Unavailable and the shell's degraded state takes over.</summary>
+    public async Task RefreshAsync(CancellationToken cancellationToken = default)
+    {
+        if (_content is null)
+        {
+            return;
+        }
+
+        var topicsRead = await _content.GetTopicsAsync(cancellationToken);
+        if (topicsRead.Source != ContentSource.LiveApi)
+        {
+            ContentSource = ContentSource.Unavailable;
+            return;
+        }
+
+        var profilesRead = await _content.GetProfilesAsync(cancellationToken);
+        ContentSource = ContentSource.LiveApi;
+        Apply(topicsRead.Items, profilesRead.Items);
+    }
+
+    private async Task RefreshSafelyAsync()
+    {
+        try
+        {
+            await RefreshAsync();
+        }
+        catch (Exception)
+        {
+            // Content stays on the embedded seed; never crash the slice over content.
+        }
+    }
+
+    private void Apply(IReadOnlyList<TopicDoc> topics, IReadOnlyList<LibraryProfile> profiles)
+    {
+        var keepId = Selected?.Id;
+        Topics = topics;
+        _profiles = profiles;
+        Selected = string.IsNullOrEmpty(keepId)
+            ? topics.FirstOrDefault()
+            : topics.FirstOrDefault(t => string.Equals(t.Id, keepId, StringComparison.OrdinalIgnoreCase))
+              ?? topics.FirstOrDefault();
+        OnPropertyChanged(nameof(ResolvedRelated));
     }
 
     /// <summary>Resolved deep-links for the selected topic (refreshed on selection).</summary>
@@ -71,11 +151,11 @@ public sealed partial class TopicsViewModel : ObservableObject
     {
         string? resolved = link.Kind switch
         {
-            "profile" => ProfileLibrary.Load()
+            "profile" => _profiles
                 .FirstOrDefault(p => IdEquals(p.Id, link.Target)) is { } profile
                 ? $"Profile: {profile.Name}"
                 : null,
-            "topic" => TopicLibrary.Load()
+            "topic" => Topics
                 .FirstOrDefault(t => IdEquals(t.Id, link.Target)) is { } topic
                 ? $"Topic: {topic.Title}"
                 : null,

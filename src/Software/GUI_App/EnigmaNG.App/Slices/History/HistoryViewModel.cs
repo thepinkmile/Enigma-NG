@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
+using ThePinkMile.Enigmatic.Content;
 using ThePinkMile.Enigmatic.Models;
 
 namespace ThePinkMile.Enigmatic.Slices.History;
@@ -31,10 +32,15 @@ public sealed record MachineDossier(
     IReadOnlyList<string> Description,
     string DefinitionId)
 {
-    /// <summary>Further-reading citations from src\Data\history\references.json
-    /// (owner citation policy — audit N-4/W-1: visitor-facing public sources,
-    /// never repo-internal paths).</summary>
-    public IReadOnlyList<HistoryReference> References => HistoryReferenceLibrary.For(DefinitionId);
+    /// <summary>Content-API-sourced citations for this dossier, set when the
+    /// IContentClient refresh lands; null keeps the embedded references.json copy.</summary>
+    public IReadOnlyList<HistoryReference>? ReferenceOverride { get; init; }
+
+    /// <summary>Further-reading citations (owner citation policy — audit N-4/W-1:
+    /// visitor-facing public sources, never repo-internal paths): the Content REST
+    /// API rows when the client provided any for this definition id, otherwise the
+    /// embedded src\Data\history\references.json copy.</summary>
+    public IReadOnlyList<HistoryReference> References => ReferenceOverride ?? HistoryReferenceLibrary.For(DefinitionId);
 
     /// <summary>Combo/list display text.</summary>
     public override string ToString() => Name;
@@ -52,7 +58,15 @@ public sealed partial class HistoryViewModel : ObservableObject
 {
     private static readonly VariantRegistry s_registry = VariantRegistry.CreateWithBuiltIns();
 
-    public IReadOnlyList<MachineDossier> Machines { get; } =
+    private readonly IContentClient? _content;
+
+    /// <summary>Which link of the fallback chain last served the dossier citations.</summary>
+    public ContentSource ContentSource { get; private set; } = ContentSource.Embedded;
+
+    /// <summary>Machine list — rebuilt with API-sourced citation overrides when the
+    /// IContentClient refresh lands (ADR_CONTENT_API.md §7).</summary>
+    [ObservableProperty]
+    private IReadOnlyList<MachineDossier> _machines =
     [
         new(
             "Enigma D — Commercial Export (First Settable-UKW Enigma)",
@@ -237,7 +251,88 @@ public sealed partial class HistoryViewModel : ObservableObject
         nameof(ImageAttribution), nameof(Description), nameof(References), nameof(RotorSpecs), nameof(HasImage))]
     [ObservableProperty] private MachineDossier? _selected;
 
-    public HistoryViewModel() => Selected = Machines[0];
+    /// <summary>Embedded-seed construction (tests, harness, offline floor).</summary>
+    public HistoryViewModel()
+    {
+        Selected = Machines[0];
+    }
+
+    /// <summary>Content-API construction (DI): renders the embedded dossiers immediately,
+    /// then refreshes machine-dossier citations from the Content REST API in the
+    /// background. The refresh never throws (RestContentClient owns the chain).</summary>
+    public HistoryViewModel(IContentClient? content)
+        : this()
+    {
+        _content = content;
+        if (_content is not null)
+        {
+            _ = RefreshSafelyAsync();
+        }
+    }
+
+    /// <summary>Pulls the dossier citations through the injected client and rebuilds the
+    /// machine list with them, preserving the selected machine. No-op without a client.
+    /// When the Content API is unavailable there is no fallback content (owner decision
+    /// 2026-12-31): the source is marked Unavailable and the shell's degraded state
+    /// takes over; the embedded dossier copy is left untouched.</summary>
+    public async Task RefreshAsync(CancellationToken cancellationToken = default)
+    {
+        if (_content is null)
+        {
+            return;
+        }
+
+        var citations = await _content.GetConfigurationCitationsAsync(cancellationToken);
+        if (citations.Source != ContentSource.LiveApi)
+        {
+            ContentSource = ContentSource.Unavailable;
+            return;
+        }
+
+        ContentSource = ContentSource.LiveApi;
+
+        var byDefinition = new Dictionary<string, List<HistoryReference>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var citation in citations.Items)
+        {
+            if (!byDefinition.TryGetValue(citation.DefinitionId, out var list))
+            {
+                byDefinition[citation.DefinitionId] = list = [];
+            }
+
+            list.Add(new HistoryReference
+            {
+                Citation = citation.Citation,
+                Url = citation.Url,
+                License = citation.License,
+                Note = citation.Note,
+            });
+        }
+
+        var keepId = Selected?.DefinitionId;
+        Machines =
+        [
+            .. Machines.Select(m => m with
+            {
+                ReferenceOverride = byDefinition.TryGetValue(m.DefinitionId, out var references) ? references : null,
+            }),
+        ];
+        Selected = string.IsNullOrEmpty(keepId)
+            ? Machines[0]
+            : Machines.FirstOrDefault(m => string.Equals(m.DefinitionId, keepId, StringComparison.OrdinalIgnoreCase))
+              ?? Machines[0];
+    }
+
+    private async Task RefreshSafelyAsync()
+    {
+        try
+        {
+            await RefreshAsync();
+        }
+        catch (Exception)
+        {
+            // Citations stay on the embedded copy; never crash the slice over content.
+        }
+    }
 
     public bool HasImage => !string.IsNullOrEmpty(Selected?.Image);
 

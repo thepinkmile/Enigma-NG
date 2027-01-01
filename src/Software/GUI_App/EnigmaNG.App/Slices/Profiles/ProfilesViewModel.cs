@@ -25,9 +25,11 @@ public sealed record CipherProfile(
 /// <summary>
 /// Educational Profiles slice (wireframe 07): every figure from the <c>src\Data</c>
 /// content library (30 profiles, c. 700 BC → 2021) with full biographies loaded at
-/// runtime from the embedded <c>Content/profiles.json</c> (see ProfileLibrary).
-/// Portraits are the PD / CC / CC0 assets in <c>src\Data\images</c> with manifest-
-/// correct attributions; disputed assets are excluded by the generator.
+/// runtime through <see cref="IContentClient"/> — the Content REST API when the
+/// service is reachable, the embedded <c>Content/profiles.json</c> seed otherwise
+/// (ADR_CONTENT_API.md §7). Portraits are the PD / CC / CC0 assets in
+/// <c>src\Data\images</c> with manifest-correct attributions; disputed assets are
+/// excluded by the generator.
 /// </summary>
 public sealed partial class ProfilesViewModel : ObservableObject
 {
@@ -45,12 +47,20 @@ public sealed partial class ProfilesViewModel : ObservableObject
     /// not searched — matching on body content made the filter feel arbitrary.</summary>
     [ObservableProperty] private string _searchText = string.Empty;
 
-    public IReadOnlyList<CipherProfile> Profiles { get; }
+    /// <summary>Profile list — embedded seed at startup, replaced by the Content REST API
+    /// content when a client is injected and the refresh lands (ADR_CONTENT_API.md §7).</summary>
+    [NotifyPropertyChangedFor(nameof(FilteredProfiles))]
+    [ObservableProperty] private IReadOnlyList<CipherProfile> _profiles = [];
+
+    private readonly IContentClient? _content;
+
+    /// <summary>Which link of the fallback chain last served the profile content.</summary>
+    public ContentSource ContentSource { get; private set; } = ContentSource.Embedded;
 
     /// <summary>Deep-link index (N-5, UX audit 2026-12-30): content-library id → profile,
     /// so the shell can select the profile a Topics chip promises instead of leaving the
-    /// list rail on its default first entry.</summary>
-    private readonly Dictionary<string, CipherProfile> _profilesById;
+    /// list rail on its default first entry. Rebuilt on every content refresh.</summary>
+    private Dictionary<string, CipherProfile> _profilesById = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Profiles matching <see cref="SearchText"/> — drives the list rail.</summary>
     public IReadOnlyList<CipherProfile> FilteredProfiles
@@ -107,12 +117,82 @@ public sealed partial class ProfilesViewModel : ObservableObject
     /// <summary>Portrait height, kept proportional to the user-resized width (default 160 → 200).</summary>
     public double PhotoHeight => Math.Round(_photoTrackWidth * 1.25);
 
+    /// <summary>Embedded-seed construction (tests, harness, offline floor).</summary>
     public ProfilesViewModel()
+        : this(null)
     {
+    }
+
+    /// <summary>Content-API construction (DI): seeds from the embedded corpus so the
+    /// slice renders immediately, then refreshes from the Content REST API in the
+    /// background. The refresh never throws — unreachable content falls back to the
+    /// embedded copy (RestContentClient owns the chain).</summary>
+    public ProfilesViewModel(IContentClient? content)
+    {
+        _content = content;
         var built = Build(out var byId);
-        Profiles = built;
         _profilesById = byId;
-        Selected = Profiles[0];
+        Profiles = built;
+        Selected = Profiles.Count > 0 ? Profiles[0] : null;
+        if (_content is not null)
+        {
+            _ = RefreshSafelyAsync();
+        }
+    }
+
+    /// <summary>Pulls the profile content through the injected client and swaps it in,
+    /// preserving the selected profile by name. No-op without a client. When the
+    /// Content API is unavailable there is no fallback content (owner decision
+    /// 2026-12-31): the source is marked Unavailable and the shell's degraded state
+    /// takes over; the last good content is left untouched.</summary>
+    public async Task RefreshAsync(CancellationToken cancellationToken = default)
+    {
+        if (_content is null)
+        {
+            return;
+        }
+
+        var read = await _content.GetProfilesAsync(cancellationToken);
+        if (read.Source != ContentSource.LiveApi)
+        {
+            ContentSource = ContentSource.Unavailable;
+            return;
+        }
+
+        ContentSource = ContentSource.LiveApi;
+        Apply(read.Items);
+    }
+
+    private async Task RefreshSafelyAsync()
+    {
+        try
+        {
+            await RefreshAsync();
+        }
+        catch (Exception)
+        {
+            // Content stays on the embedded seed; never crash the slice over content.
+        }
+    }
+
+    private void Apply(IReadOnlyList<LibraryProfile> items)
+    {
+        var byId = new Dictionary<string, CipherProfile>(StringComparer.OrdinalIgnoreCase);
+        var list = new List<CipherProfile>(items.Count);
+        foreach (var p in items)
+        {
+            var profile = new CipherProfile(p.Name, p.Role, p.Bio, p.Image, p.Attribution);
+            list.Add(profile);
+            byId[p.Id] = profile;
+        }
+
+        var keepName = Selected?.Name;
+        Profiles = list;
+        _profilesById = byId;
+        Selected = keepName is null
+            ? list.FirstOrDefault()
+            : list.FirstOrDefault(p => string.Equals(p.Name, keepName, StringComparison.OrdinalIgnoreCase))
+              ?? list.FirstOrDefault();
     }
 
     /// <summary>

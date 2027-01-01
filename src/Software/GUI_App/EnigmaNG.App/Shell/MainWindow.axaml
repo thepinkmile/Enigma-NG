@@ -225,9 +225,12 @@
                         <!-- Educational (section header). Collapsed rail: flyout sub-menu.
                              Per owner feedback (2026-12-30) Educational also carries History;
                              the persistent ▸ on the right edge (expanded rail) marks the
-                             sub-menu (owner feedback A4). -->
+                             sub-menu (owner feedback A4).
+                             IsContentAvailable: the Content API serves this section's
+                             content; unavailable = disabled (no fallback, DEC-111). -->
                         <Button x:Name="EducationalRailButton" Classes="railNav" Click="OnToggleEducational"
                                 PointerEntered="OnRailPointerEntered" PointerExited="OnRailPointerExited"
+                                IsEnabled="{Binding IsEducationalNavEnabled}"
                                 ToolTip.Tip="Educational">
                             <Grid ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12"
@@ -250,27 +253,33 @@
                                             PointerEntered="OnRailFlyoutHover"
                                             PointerExited="OnRailFlyoutPointerExited">
                                         <StackPanel Spacing="2">
-                                            <Button x:Name="EducationalFlyoutHistory" Classes="railFlyoutItem" Click="OnNavHistory">
+                                            <Button x:Name="EducationalFlyoutHistory" Classes="railFlyoutItem" Click="OnNavHistory"
+                                                    IsEnabled="{Binding IsEducationalNavEnabled}">
                                                 <TextBlock Text="&#9675;  History"
                                                            Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=History}" />
                                             </Button>
-                                            <Button x:Name="EducationalFlyoutTimeline" Classes="railFlyoutItem" Click="OnNavTimeline">
+                                            <Button x:Name="EducationalFlyoutTimeline" Classes="railFlyoutItem" Click="OnNavTimeline"
+                                                    IsEnabled="{Binding IsEducationalNavEnabled}">
                                                 <TextBlock Text="&#9675;  Timeline"
                                                            Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Timeline}" />
                                             </Button>
-                                            <Button x:Name="EducationalFlyoutMap" Classes="railFlyoutItem" Click="OnNavMap">
+                                            <Button x:Name="EducationalFlyoutMap" Classes="railFlyoutItem" Click="OnNavMap"
+                                                    IsEnabled="{Binding IsEducationalNavEnabled}">
                                                 <TextBlock Text="&#9675;  Map"
                                                            Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Map}" />
                                             </Button>
-                                            <Button x:Name="EducationalFlyoutProfiles" Classes="railFlyoutItem" Click="OnNavProfiles">
+                                            <Button x:Name="EducationalFlyoutProfiles" Classes="railFlyoutItem" Click="OnNavProfiles"
+                                                    IsEnabled="{Binding IsEducationalNavEnabled}">
                                                 <TextBlock Text="&#9675;  Profiles"
                                                            Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Profiles}" />
                                             </Button>
-                                            <Button x:Name="EducationalFlyoutConfigurations" Classes="railFlyoutItem" Click="OnNavConfigurations">
+                                            <Button x:Name="EducationalFlyoutConfigurations" Classes="railFlyoutItem" Click="OnNavConfigurations"
+                                                    IsEnabled="{Binding IsEducationalNavEnabled}">
                                                 <TextBlock Text="&#9675;  Configurations"
                                                            Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Configurations}" />
                                             </Button>
-                                            <Button x:Name="EducationalFlyoutTopics" Classes="railFlyoutItem" Click="OnNavTopics">
+                                            <Button x:Name="EducationalFlyoutTopics" Classes="railFlyoutItem" Click="OnNavTopics"
+                                                    IsEnabled="{Binding IsEducationalNavEnabled}">
                                                 <TextBlock Text="&#9675;  Topics"
                                                            Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Topics}" />
                                             </Button>
@@ -283,27 +292,27 @@
                         <!-- Educational sub-nav -->
                         <Border IsVisible="{Binding EducationalSubNavVisible}" Background="{StaticResource SubNavBg}">
                             <StackPanel>
-                                <Button Classes="railSubNav" Click="OnNavHistory"
+                                <Button Classes="railSubNav" Click="OnNavHistory" IsEnabled="{Binding IsEducationalNavEnabled}"
                                         Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=History}">
                                     <TextBlock Text="&#9675;  History" />
                                 </Button>
-                                <Button Classes="railSubNav" Click="OnNavTimeline"
+                                <Button Classes="railSubNav" Click="OnNavTimeline" IsEnabled="{Binding IsEducationalNavEnabled}"
                                         Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Timeline}">
                                     <TextBlock Text="&#9675;  Timeline" />
                                 </Button>
-                                <Button Classes="railSubNav" Click="OnNavMap"
+                                <Button Classes="railSubNav" Click="OnNavMap" IsEnabled="{Binding IsEducationalNavEnabled}"
                                         Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Map}">
                                     <TextBlock Text="&#9675;  Map" />
                                 </Button>
-                                <Button Classes="railSubNav" Click="OnNavProfiles"
+                                <Button Classes="railSubNav" Click="OnNavProfiles" IsEnabled="{Binding IsEducationalNavEnabled}"
                                         Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Profiles}">
                                     <TextBlock Text="&#9675;  Profiles" />
                                 </Button>
-                                <Button Classes="railSubNav" Click="OnNavConfigurations"
+                                <Button Classes="railSubNav" Click="OnNavConfigurations" IsEnabled="{Binding IsEducationalNavEnabled}"
                                         Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Configurations}">
                                     <TextBlock Text="&#9675;  Configurations" />
                                 </Button>
-                                <Button Classes="railSubNav" Click="OnNavTopics"
+                                <Button Classes="railSubNav" Click="OnNavTopics" IsEnabled="{Binding IsEducationalNavEnabled}"
                                         Foreground="{Binding ActiveSlice, Converter={x:Static shell:SliceToForegroundConverter.Instance}, ConverterParameter=Topics}">
                                     <TextBlock Text="&#9675;  Topics" />
                                 </Button>

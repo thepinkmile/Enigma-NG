@@ -16,7 +16,9 @@ public sealed class ContentApiDbContext(DbContextOptions<ContentApiDbContext> op
     public DbSet<TimelineEvent> TimelineEvents => Set<TimelineEvent>();
     public DbSet<MachineConfiguration> Configurations => Set<MachineConfiguration>();
     public DbSet<Topic> Topics => Set<Topic>();
-    public DbSet<TopicReference> TopicReferences => Set<TopicReference>();
+    public DbSet<ContentReference> ContentReferences => Set<ContentReference>();
+    public DbSet<ContentLink> ContentLinks => Set<ContentLink>();
+    public DbSet<ContentImage> ContentImages => Set<ContentImage>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -50,17 +52,33 @@ public sealed class ContentApiDbContext(DbContextOptions<ContentApiDbContext> op
         {
             e.HasKey(t => t.Id);
             e.HasIndex(t => t.ContentVersion);
-            e.HasMany(t => t.References)
-             .WithOne()
-             .HasForeignKey(r => r.TopicId)
-             .OnDelete(DeleteBehavior.Cascade);
         });
 
-        modelBuilder.Entity<TopicReference>(e =>
+        // Citations are their own catalog table linked to any entity type
+        // (owner decision 2026-12-31 — DEC-111), not an owned topic collection.
+        modelBuilder.Entity<ContentReference>(e =>
         {
             e.HasKey(r => r.Id);
-            e.HasIndex(r => new { r.TopicId, r.Ordinal }).IsUnique();
+            e.HasIndex(r => new { r.EntityType, r.EntityId, r.Ordinal }).IsUnique();
+            e.HasIndex(r => new { r.EntityType, r.EntityId });
+            e.HasIndex(r => r.ContentVersion);
             e.Property(r => r.Citation).IsRequired();
+        });
+
+        modelBuilder.Entity<ContentLink>(e =>
+        {
+            e.HasKey(l => l.Id);
+            e.HasIndex(l => new { l.SourceType, l.SourceId });
+            e.HasIndex(l => new { l.TargetType, l.TargetId });
+            e.HasIndex(l => new { l.SourceType, l.SourceId, l.TargetType, l.TargetId, l.Kind }).IsUnique();
+            e.HasIndex(l => l.ContentVersion);
+        });
+
+        modelBuilder.Entity<ContentImage>(e =>
+        {
+            e.HasKey(i => i.Id);
+            e.HasIndex(i => i.ContentVersion);
+            e.Property(i => i.License).IsRequired();
         });
     }
 }

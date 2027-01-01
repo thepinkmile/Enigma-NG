@@ -20,6 +20,22 @@ public sealed class Profile : ISeedable
     /// <summary>Human-readable date span (When metadata field).</summary>
     public string WhenText { get; set; } = "";
 
+    /// <summary>
+    /// Date of birth as authored text (Born metadata field or biography prose);
+    /// historical dates are frequently fuzzy ("c. 1899", "23 June 1912"), so this
+    /// stays text. Birth/death PLACE links live in <c>ContentLink</c> rows.
+    /// </summary>
+    public string? BirthDate { get; set; }
+
+    /// <summary>Date of death as authored text (Died metadata field); null for living figures.</summary>
+    public string? DeathDate { get; set; }
+
+    /// <summary>
+    /// Key achievements as authored prose/list text (Achievements metadata field),
+    /// kept verbatim — achievements are content, not presentation.
+    /// </summary>
+    public string? Achievements { get; set; }
+
     /// <summary>Human-readable location text (Where metadata field).</summary>
     public string WhereText { get; set; } = "";
 
