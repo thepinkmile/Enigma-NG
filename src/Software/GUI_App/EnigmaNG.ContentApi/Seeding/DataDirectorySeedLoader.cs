@@ -23,6 +23,7 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
         int Topics,
         int ContentReferences,
         int ContentLinks,
+        int ContentImages,
         IReadOnlyList<string> Skipped);
 
     /// <summary>Imports (upserts) every recognized document under dataDirectory.</summary>
@@ -42,6 +43,7 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
         var topics = await ImportTopicsAsync(db, Path.Combine(dataDirectory, "topics"), now, skipped, ct);
         var configurationReferences = await ImportConfigurationReferencesAsync(db, dataDirectory, now, ct);
         var locations = await UpsertLocationsFromCorpusAsync(db, dataDirectory, now, ct);
+        var contentImages = await ImportContentImagesAsync(db, dataDirectory, now, ct);
 
         // Persist the entity rows before building links: the link builder resolves
         // target entity kinds against the stored catalog.
@@ -51,12 +53,144 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
         await db.SaveChangesAsync(ct);
         var report = new ImportReport(
             profiles, locations, timeline, configurations, topics,
-            await db.ContentReferences.CountAsync(ct), contentLinks, skipped);
+            await db.ContentReferences.CountAsync(ct), contentLinks, contentImages, skipped);
         logger.LogInformation(
-            "Seed import complete: {Profiles} profiles, {Locations} locations, {Timeline} timeline events, {Configs} configurations, {Topics} topics, {References} references, {Links} links, {Skipped} skipped.",
-            report.Profiles, report.Locations, report.TimelineEvents, report.Configurations, report.Topics, report.ContentReferences, report.ContentLinks, report.Skipped.Count);
+            "Seed import complete: {Profiles} profiles, {Locations} locations, {Timeline} timeline events, {Configs} configurations, {Topics} topics, {References} references, {Links} links, {Images} images, {Skipped} skipped.",
+            report.Profiles, report.Locations, report.TimelineEvents, report.Configurations, report.Topics, report.ContentReferences, report.ContentLinks, report.ContentImages, report.Skipped.Count);
         return report;
     }
+
+    /// <summary>
+    /// Imports image provenance metadata (attribution/licence) from
+    /// src\Data\images\manifest.md — the authoritative licence-tracking document
+    /// (owner decision 2026-12-31: metadata about ALL images linked to the image).
+    /// Only the five-column <c>| Filename | Subject | Licence | Attribution |
+    /// Commons Source |</c> tables are harvested (the manifest's prose and
+    /// "no portrait available" tables are skipped). Rows are keyed by filename and
+    /// pruned when the manifest drops them, so the store mirrors the file.
+    /// </summary>
+    private async Task<int> ImportContentImagesAsync(ContentApiDbContext db, string dataDirectory, DateTime now, CancellationToken ct)
+    {
+        var file = Path.Combine(dataDirectory, "images", "manifest.md");
+        if (!File.Exists(file))
+        {
+            return 0;
+        }
+
+        string doc;
+        try
+        {
+            doc = await File.ReadAllTextAsync(file, ct);
+        }
+        catch (IOException e)
+        {
+            logger.LogWarning(e, "Seed skip (unreadable): {File}", file);
+            return 0;
+        }
+
+        var images = ParseImageManifest(doc);
+        var existing = await db.ContentImages.ToDictionaryAsync(i => i.Id, StringComparer.Ordinal);
+        var count = 0;
+        foreach (var (filename, image) in images)
+        {
+            if (!existing.TryGetValue(filename, out var row))
+            {
+                row = new ContentImage { Id = filename };
+                db.ContentImages.Add(row);
+                existing[filename] = row;
+            }
+
+            ApplyChanged(row, r =>
+            {
+                r.Subject = image.Subject;
+                r.License = image.License;
+                r.Attribution = image.Attribution;
+                r.SourceUrl = image.SourceUrl;
+                r.SourceFile = "images/manifest.md";
+            }, now);
+            count++;
+        }
+
+        // Prune images the manifest no longer lists.
+        foreach (var row in existing.Values.Where(r => !images.ContainsKey(r.Id)))
+        {
+            db.ContentImages.Remove(row);
+        }
+
+        return count;
+    }
+
+    /// <summary>
+    /// Parses the manifest's image tables into (filename → metadata). A table is a
+    /// run of <c>|</c>-delimited lines whose header's first cell is "Filename";
+    /// the Commons source cell is a markdown link, from which the URL is extracted.
+    /// </summary>
+    private static Dictionary<string, ContentImage> ParseImageManifest(string doc)
+    {
+        var images = new Dictionary<string, ContentImage>(StringComparer.Ordinal);
+        var inImageTable = false;
+        foreach (var raw in doc.Split('\n'))
+        {
+            var line = raw.Trim();
+            if (!line.StartsWith('|'))
+            {
+                inImageTable = false;
+                continue;
+            }
+
+            var cells = line.Trim('|').Split('|');
+            var first = cells.Length > 0 ? cells[0].Trim() : "";
+
+            if (first.Equals("Filename", StringComparison.OrdinalIgnoreCase))
+            {
+                inImageTable = true;
+                continue;
+            }
+
+            if (!inImageTable || first.Length == 0 || first.All(c => c is '-' or ' '))
+            {
+                continue; // separator row or outside an image table
+            }
+
+            // Data row: Filename | Subject | Licence | Attribution | Commons Source
+            var filename = first;
+            var subject = cells.Length > 1 ? cells[1].Trim() : "";
+            var license = cells.Length > 2 ? cells[2].Trim() : "";
+            var attribution = cells.Length > 3 ? cells[3].Trim() : "";
+            var source = cells.Length > 4 ? cells[4].Trim() : "";
+
+            images[filename] = new ContentImage
+            {
+                Id = filename,
+                Subject = subject,
+                License = license,
+                Attribution = attribution,
+                SourceUrl = ExtractMarkdownLinkUrl(source),
+            };
+        }
+
+        return images;
+    }
+
+    private static string? ExtractMarkdownLinkUrl(string cell)
+    {
+        var match = MarkdownLinkPattern().Match(cell);
+        if (match.Success)
+        {
+            return match.Groups[1].Value;
+        }
+
+        // The manifest writes "None"/"n/a" in cells with no Commons source; those
+        // are absence markers, not URLs.
+        var trimmed = cell.Trim();
+        return trimmed.Length == 0 || trimmed.Equals("None", StringComparison.OrdinalIgnoreCase)
+               || trimmed.Equals("N/A", StringComparison.OrdinalIgnoreCase)
+            ? null
+            : trimmed;
+    }
+
+    [GeneratedRegex(@"\[[^\]]*\]\(([^)]+)\)")]
+    private static partial Regex MarkdownLinkPattern();
 
     /// <summary>
     /// Imports the History slice's machine-dossier citations from

@@ -31,7 +31,17 @@ public sealed class ContentApiWiringTests
     private const string ProfilesPayload = """
         [{"id":"oliver-strachey","name":"Oliver Strachey","summary":"Table-top cryptanalyst",
           "whenText":"1899-1983","whereText":"Bletchley Park","imagePath":"../images/oliver-strachey.jpg",
-          "bodyMarkdown":"# Early life\n\nBorn in Liverpool.\n\n## Bletchley\n\nBroke Enigma traffic."}]
+          "bodyMarkdown":"# Early life\n\nBorn in Liverpool.\n\n## Bletchley\n\nBroke Enigma traffic."},
+         {"id":"dilly-knox","name":"Dilly Knox","summary":"Classicist cryptanalyst",
+          "whenText":"1884","whereText":"Bletchley Park","imagePath":"../images/dilly-knox.jpg",
+          "bodyMarkdown":"## Career\n\nClassical cryptanalysis pioneer."}]
+        """;
+
+    private const string ImagesPayload = """
+        [{"id":"oliver-strachey.jpg","subject":"Oliver Strachey","license":"CC BY-SA 4.0",
+          "attribution":"Photo: Bletchley Park Trust","sourceUrl":"https://commons.wikimedia.org/wiki/File:Strachey.jpg"},
+         {"id":"dilly-knox.jpg","subject":"Dilly Knox","license":"PD-1945",
+          "attribution":"None required","sourceUrl":null}]
         """;
 
     private const string TopicsPayload = """
@@ -57,17 +67,18 @@ public sealed class ContentApiWiringTests
     [AvaloniaFact]
     public void LiveProfiles_Map_To_LibraryShapes_With_Bio_And_Image_Filename()
     {
-        var client = CreateClient(request =>
+        var client = CreateClient(request => request.RequestUri!.AbsolutePath switch
         {
-            Assert.Equal("/api/content/profiles", request.RequestUri!.AbsolutePath);
-            return Json(ProfilesPayload);
+            "/api/content/profiles" => Json(ProfilesPayload),
+            "/api/content/images" => Json(ImagesPayload),
+            _ => throw new InvalidOperationException(request.RequestUri.AbsolutePath),
         });
 
         var read = client.GetProfilesAsync().GetAwaiter().GetResult();
 
         Assert.Equal(ContentSource.LiveApi, read.Source);
-        var profile = Assert.Single(read.Items);
-        Assert.Equal("oliver-strachey", profile.Id);
+        Assert.Equal(2, read.Items.Count);
+        var profile = Assert.Single(read.Items, p => p.Id == "oliver-strachey");
         Assert.Equal("Oliver Strachey", profile.Name);
         Assert.Equal("Table-top cryptanalyst", profile.Role);
         Assert.Equal("oliver-strachey.jpg", profile.Image);
@@ -75,6 +86,41 @@ public sealed class ContentApiWiringTests
             new[] { "Early life", "Born in Liverpool.", "Bletchley", "Broke Enigma traffic." },
             profile.Bio.Select(b => b.Text).ToArray());
         Assert.Equal(new[] { true, false, true, false }, profile.Bio.Select(b => b.Heading).ToArray());
+    }
+
+    [AvaloniaFact]
+    public void LiveProfiles_Carry_Image_Attribution_Joined_By_Filename()
+    {
+        // Owner decision 2026-12-31: attribution/licence metadata lives in the API's
+        // images table; API-sourced profiles keep their attribution via the join.
+        var client = CreateClient(request => request.RequestUri!.AbsolutePath switch
+        {
+            "/api/content/profiles" => Json(ProfilesPayload),
+            "/api/content/images" => Json(ImagesPayload),
+            _ => throw new InvalidOperationException(request.RequestUri.AbsolutePath),
+        });
+
+        var read = client.GetProfilesAsync().GetAwaiter().GetResult();
+
+        Assert.Equal("Photo: Bletchley Park Trust", read.Items.Single(p => p.Id == "oliver-strachey").Attribution);
+        // The manifest's "None required" sentinel renders as no attribution line.
+        Assert.Null(read.Items.Single(p => p.Id == "dilly-knox").Attribution);
+    }
+
+    [AvaloniaFact]
+    public void FailedImagesRead_Keeps_Profiles_Unattributed()
+    {
+        // Attribution is metadata, not content: a failed images read must not drop
+        // the profiles the API did serve (availability still flips — FetchAsync).
+        var client = CreateClient(request => request.RequestUri!.AbsolutePath == "/api/content/images"
+            ? throw new HttpRequestException("images endpoint down")
+            : Json(ProfilesPayload));
+
+        var read = client.GetProfilesAsync().GetAwaiter().GetResult();
+
+        Assert.Equal(ContentSource.LiveApi, read.Source);
+        Assert.Equal(2, read.Items.Count);
+        Assert.All(read.Items, p => Assert.Null(p.Attribution));
     }
 
     [AvaloniaFact]

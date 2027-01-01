@@ -18,6 +18,7 @@ public sealed class ContentApiDbContext(DbContextOptions<ContentApiDbContext> op
     public DbSet<Topic> Topics => Set<Topic>();
     public DbSet<ContentReference> ContentReferences => Set<ContentReference>();
     public DbSet<ContentLink> ContentLinks => Set<ContentLink>();
+    public DbSet<ContentImage> ContentImages => Set<ContentImage>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -71,6 +72,13 @@ public sealed class ContentApiDbContext(DbContextOptions<ContentApiDbContext> op
             e.HasIndex(l => new { l.TargetType, l.TargetId });
             e.HasIndex(l => new { l.SourceType, l.SourceId, l.TargetType, l.TargetId, l.Kind }).IsUnique();
             e.HasIndex(l => l.ContentVersion);
+        });
+
+        modelBuilder.Entity<ContentImage>(e =>
+        {
+            e.HasKey(i => i.Id);
+            e.HasIndex(i => i.ContentVersion);
+            e.Property(i => i.License).IsRequired();
         });
     }
 }

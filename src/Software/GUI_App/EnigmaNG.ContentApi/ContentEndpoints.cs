@@ -62,7 +62,7 @@ public static class ContentEndpoints
     }
 
     private static readonly string[] KnownEntities =
-        ["profiles", "locations", "timeline", "configurations", "topics", "references", "links"];
+        ["profiles", "locations", "timeline", "configurations", "topics", "references", "links", "images"];
 
     private static bool IsKnownEntity(string entity) =>
         KnownEntities.Contains(entity, StringComparer.OrdinalIgnoreCase);
@@ -131,6 +131,16 @@ public static class ContentEndpoints
                 return (rows.Select(l => (l.Id, l.ContentVersion)).ToArray(), rows);
             }
 
+            case "images":
+            {
+                // Image provenance metadata (attribution/licence), keyed by filename
+                // (DEC-111); content rows join by image filename.
+                var rows = await db.ContentImages.AsNoTracking()
+                    .OrderBy(i => i.Id)
+                    .ToListAsync();
+                return (rows.Select(i => (i.Id, i.ContentVersion)).ToArray(), rows);
+            }
+
             default:
                 return ([], Array.Empty<object>()); // guarded by IsKnownEntity
         }
@@ -157,6 +167,9 @@ public static class ContentEndpoints
             case "links":
                 return await db.ContentLinks.AsNoTracking()
                     .FirstOrDefaultAsync(l => l.Id == id);
+            case "images":
+                return await db.ContentImages.AsNoTracking()
+                    .FirstOrDefaultAsync(i => i.Id == id);
             default:
                 return null; // guarded by IsKnownEntity
         }

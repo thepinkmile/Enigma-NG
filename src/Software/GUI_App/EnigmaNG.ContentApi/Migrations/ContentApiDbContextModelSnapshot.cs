@@ -15,12 +15,49 @@ partial class ContentApiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261231142221_ContentGraphRework";
+    public override string LastMigrationId => "20270101025213_AddContentImages";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder.HasAnnotation("ProductVersion", "11.0.1");
+
+        modelBuilder.Entity("ThePinkMile.Enigmatic.ContentApi.Entities.ContentImage", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Attribution")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("ContentVersion")
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("License")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("SourceFile")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("SourceUrl")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Subject")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("UpdatedUtc")
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ContentVersion");
+
+                b.ToTable("ContentImages");
+            });
 
         modelBuilder.Entity("ThePinkMile.Enigmatic.ContentApi.Entities.ContentLink", b =>
             {

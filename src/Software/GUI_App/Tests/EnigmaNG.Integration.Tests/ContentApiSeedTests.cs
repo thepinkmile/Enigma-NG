@@ -121,15 +121,36 @@ public sealed class ContentApiSeedTests : IDisposable
         }
         """;
 
+    private const string ImageManifest = """
+        # Image manifest
+
+        Licence tracking for every image in the corpus (owner decision 2026-12-31).
+
+        ## People
+
+        | Filename | Subject | Licence | Attribution | Commons Source |
+        | --- | --- | --- | --- | --- |
+        | oliver-strachey.jpg | Oliver Strachey | CC BY-SA 4.0 | Photo: Bletchley Park Trust | [Commons](https://commons.wikimedia.org/wiki/File:Strachey.jpg) |
+        | dilly-knox.jpg | Dilly Knox | PD-1945 | None required | None |
+
+        Prose between tables is not harvested.
+
+        | Excluded | Reason |
+        | --- | --- |
+        | something.jpg | Not an image table |
+        """;
+
     private void WriteCorpus(string? stracheyOverride = null, string? references = null)
     {
         Directory.CreateDirectory(Path.Combine(_root, "profiles"));
         Directory.CreateDirectory(Path.Combine(_root, "topics"));
         Directory.CreateDirectory(Path.Combine(_root, "history"));
+        Directory.CreateDirectory(Path.Combine(_root, "images"));
         File.WriteAllText(Path.Combine(_root, "profiles", "oliver-strachey.md"), stracheyOverride ?? StracheyDoc);
         File.WriteAllText(Path.Combine(_root, "profiles", "dilly-knox.md"), KnoxDoc);
         File.WriteAllText(Path.Combine(_root, "topics", "caesar-cipher.md"), CaesarTopicDoc);
         File.WriteAllText(Path.Combine(_root, "history", "references.json"), references ?? ReferencesJson);
+        File.WriteAllText(Path.Combine(_root, "images", "manifest.md"), ImageManifest);
     }
 
     private ContentApiDbContext CreateDb()
@@ -157,6 +178,18 @@ public sealed class ContentApiSeedTests : IDisposable
         Assert.Equal(1, report.Topics);
         Assert.Equal(1, report.Locations); // deduplicated: both profiles sit at Bletchley Park
         Assert.Equal(5, report.ContentReferences); // 2 topic + 3 machine citations
+        Assert.Equal(2, report.ContentImages); // manifest tables harvested, prose and other tables skipped
+
+        // Image attribution metadata (owner decision 2026-12-31): keyed by filename,
+        // Commons source parsed out of the manifest's markdown link.
+        var stracheyImage = await db.ContentImages.SingleAsync(i => i.Id == "oliver-strachey.jpg");
+        Assert.Equal("CC BY-SA 4.0", stracheyImage.License);
+        Assert.Equal("Photo: Bletchley Park Trust", stracheyImage.Attribution);
+        Assert.Equal("https://commons.wikimedia.org/wiki/File:Strachey.jpg", stracheyImage.SourceUrl);
+        var knoxImage = await db.ContentImages.SingleAsync(i => i.Id == "dilly-knox.jpg");
+        Assert.Equal("None required", knoxImage.Attribution); // sentinel stored verbatim; the app filters it
+        Assert.Null(knoxImage.SourceUrl);
+        Assert.DoesNotContain(await db.ContentImages.ToListAsync(), i => i.Id == "something.jpg");
 
         // Profile lifecycle columns (When-span fallback + Related CSV).
         var strachey = await db.Profiles.SingleAsync(p => p.Id == "oliver-strachey");
@@ -316,6 +349,37 @@ public sealed class ContentApiEndpointTests : IDisposable
         revalidate.Headers.TryAddWithoutValidation("If-None-Match", etag2);
         var notModified = await client.SendAsync(revalidate);
         Assert.Equal<HttpStatusCode>(HttpStatusCode.NotModified, notModified.StatusCode);
+    }
+
+    [Fact]
+    public async Task Images_Entity_Exposes_Attribution_Metadata()
+    {
+        var options = new DbContextOptionsBuilder<ContentApiDbContext>()
+            .UseSqlite($"Data Source={_dbPath}").Options;
+        await using (var db = new ContentApiDbContext(options))
+        {
+            await db.Database.MigrateAsync();
+            db.ContentImages.Add(new ContentImage
+            {
+                Id = "oliver-strachey.jpg",
+                Subject = "Oliver Strachey",
+                License = "CC BY-SA 4.0",
+                Attribution = "Photo: Bletchley Park Trust",
+                SourceUrl = "https://commons.wikimedia.org/wiki/File:Strachey.jpg",
+            });
+            await db.SaveChangesAsync();
+        }
+
+        var client = _factory.CreateClient();
+        var collection = await client.GetAsync("/api/content/images");
+        Assert.Equal(HttpStatusCode.OK, collection.StatusCode);
+        var rows = await collection.Content.ReadFromJsonAsync<List<ContentImage>>();
+        var image = Assert.Single(rows!);
+        Assert.Equal("oliver-strachey.jpg", image.Id);
+        Assert.Equal("Photo: Bletchley Park Trust", image.Attribution);
+
+        var item = await client.GetAsync("/api/content/images/oliver-strachey.jpg");
+        Assert.Equal(HttpStatusCode.OK, item.StatusCode);
     }
 
     [Fact]

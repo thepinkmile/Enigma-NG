@@ -40,7 +40,16 @@ public sealed class RestContentClient : IContentClient
             return new ContentRead<LibraryProfile>([], ContentSource.Unavailable);
         }
 
-        return new ContentRead<LibraryProfile>(MapProfiles(payload.RootElement), ContentSource.LiveApi);
+        // Image provenance (owner decision 2026-12-31): attribution/licence metadata
+        // lives in the API's images table, keyed by filename. A failed images read
+        // does not drop the profiles — attribution is metadata, not content — but
+        // FetchAsync has already flipped availability on failure.
+        using var images = await FetchAsync("images", cancellationToken);
+        var attributionByImage = BuildAttributionMap(images);
+
+        return new ContentRead<LibraryProfile>(
+            MapProfiles(payload.RootElement, attributionByImage),
+            ContentSource.LiveApi);
     }
 
     public async Task<ContentRead<TopicDoc>> GetTopicsAsync(CancellationToken cancellationToken = default)
@@ -62,7 +71,7 @@ public sealed class RestContentClient : IContentClient
             return new ContentRead<TopicDoc>([], ContentSource.Unavailable);
         }
 
-        var profiles = MapProfiles(profilesPayload.RootElement);
+        var profiles = MapProfiles(profilesPayload.RootElement, null);
         var refsByEntity = GroupReferences(references.RootElement);
         var linksBySource = GroupLinks(links.RootElement, "topic");
 
@@ -197,11 +206,14 @@ public sealed class RestContentClient : IContentClient
 
     // --- API payload → app-shape mapping ---
 
-    private static IReadOnlyList<LibraryProfile> MapProfiles(JsonElement payload)
+    private static IReadOnlyList<LibraryProfile> MapProfiles(
+        JsonElement payload,
+        IReadOnlyDictionary<string, string>? attributionByImage)
     {
         var result = new List<LibraryProfile>();
         foreach (var item in EnumerateArray(payload))
         {
+            var image = FileNameOrNull(GetString(item, "imagePath"));
             result.Add(new LibraryProfile
             {
                 Id = GetString(item, "id"),
@@ -209,12 +221,44 @@ public sealed class RestContentClient : IContentClient
                 Role = GetString(item, "summary"),
                 When = GetString(item, "whenText"),
                 Where = GetString(item, "whereText"),
-                Image = FileNameOrNull(GetString(item, "imagePath")),
+                Image = image,
+                Attribution = image is not null
+                    && attributionByImage is not null
+                    && attributionByImage.TryGetValue(image, out var attribution)
+                    ? attribution
+                    : null,
                 Bio = ParseBio(GetString(item, "bodyMarkdown")),
             });
         }
 
         return result;
+    }
+
+    /// <summary>Builds the filename → attribution lookup from the API's images table.
+    /// Rows whose attribution is empty or the manifest's "None required" sentinel are
+    /// omitted, so the app renders no attribution line for them.</summary>
+    private static IReadOnlyDictionary<string, string>? BuildAttributionMap(JsonDocument? images)
+    {
+        if (images is null)
+        {
+            return null;
+        }
+
+        var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var item in EnumerateArray(images.RootElement))
+        {
+            var id = GetString(item, "id");
+            var attribution = GetString(item, "attribution").Trim();
+            if (id.Length == 0 || attribution.Length == 0
+                || attribution.Equals("None required", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            map[id] = attribution;
+        }
+
+        return map;
     }
 
     private static Dictionary<string, IReadOnlyList<TopicReference>> GroupReferences(JsonElement payload)
