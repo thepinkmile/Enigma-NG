@@ -176,10 +176,12 @@ Owner coverage targets (standing policy):
   locations, 42 timeline events, 21 configurations, 11 topics, 110 references, 370 links, 37
   images, 0 skipped**. DB: `EnigmaNG.ContentApi\bin\Debug\net11.0\content.db`. NOTE: 71 locations
   still carry the dedup defect (Sam's fix wave in progress, not merged).
-- [~] **ContentApi ADR v2 + Workbench ADR v0.3** — DISPATCHED 15:52 (Jordan, `wt-jordan-adr`).
-- [ ] **Retire `run-coverage.ps1`** — document raw coverage commands (coverlet via
-  `dotnet test --collect` + `dotnet reportgenerator`) in USAGE.md; owner + Keboo review at CI
-  implementation.
+- [x] **ContentApi ADR v2 + Workbench ADR v0.3** — DONE (Jordan, `a458c38d`): v0.3 owner-review-
+  pending with all 14:18/15:18 rulings; v2 folds A-018/A-019/A-020; markdownlint clean.
+- [x] **Retire `run-coverage.ps1`** — DONE (Avery): script moved to `.recycle-bin/`; USAGE.md §2
+  "Coverage reporting (manual)" documents raw `dotnet test --collect` + `dotnet reportgenerator`
+  commands + merged AllTests command + CI note; coverlet.json retained as manual/CI exclusion
+  reference. Owner + Keboo review at CI implementation.
 - [~] **Location fix wave (P — before layout-template changes):** DISPATCHED 15:52 (Sam,
   `wt-sam-geo`, branch squad/sam-geo-fix) — parser double-sign fix, dedup fix, canonical registry,
   E1–E8 corrections, verification-status marking, MapViewModel convergence; configurations/topics

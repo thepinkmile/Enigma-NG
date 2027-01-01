@@ -1,5 +1,5 @@
 {
-  "//": "COV-1 shared coverlet configuration (owner coverage programme, TODO.md §Coverage programme). Consumed by run-coverage.ps1, which translates each testTypes entry into a VSTest runsettings DataCollector configuration for coverlet.collector 6.0.4 (the collector has no native coverlet.json reader). Filter syntax: [Assembly-Filter]Type-Filter for Include/Exclude; glob patterns for ExcludeByFile.",
+  "//": "COV-1 shared coverlet configuration (owner coverage programme, TODO.md §Coverage programme). The former consumer Tests/run-coverage.ps1 was retired 2027-01-01 (owner-approved); this file is now the manual reference for the VSTest runsettings DataCollector configuration used with dotnet test --collect (see docs/USAGE.md 'Coverage reporting (manual)') and will feed the future GitHub Actions CI coverage workflow. The coverlet.collector 6.0.4 collector has no native coverlet.json reader, so the lists below are copied into each runsettings by hand. Filter syntax: [Assembly-Filter]Type-Filter for Include/Exclude; glob patterns for ExcludeByFile.",
   "common": {
     "//": "Applied to every test type. Exclusions are recorded at the top of each generated CoverageSummary.md so target maths is never gamed.",
     "excludeAssemblyFilters": "[EnigmaNG.Desktop]*,[EnigmaNG.Mac]*,[EnigmaNG.Linux]*",

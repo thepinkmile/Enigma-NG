@@ -69,6 +69,70 @@ dotnet test .\src\Software\GUI_App\Tests\EnigmaNG.Integration.Tests\EnigmaNG.Int
 dotnet test .\src\Software\GUI_App\Tests\EnigmaNG.UI.Tests\EnigmaNG.UI.Tests.csproj
 ```
 
+### Coverage reporting (manual)
+
+> The `Tests/run-coverage.ps1` wrapper was **retired 2027-01-01** (owner-approved; now in
+> `.recycle-bin/`). The raw commands below replace it. The shared exclusion lists live in
+> **`Tests/coverlet.json`** — coverlet.collector 6.0.4 has no native reader for it, so its
+> `common` and per-`testTypes` entries are copied by hand into the runsettings shown next.
+> It remains the authority for what is included/excluded and will feed the CI workflow.
+
+**1. Per-suite coverage collection** — one run per test project (the three `testTypes`
+entries in `coverlet.json`), writing raw Cobertura files into a per-suite folder:
+
+```powershell
+# from src\Software\GUI_App; repeat per suite, swapping project/Include/results dir:
+dotnet test .\Tests\EnigmaNG.Models.Tests\EnigmaNG.Models.Tests.csproj -c Debug `
+  --collect:"XPlat Code Coverage" --settings <runsettings>.xml `
+  --results-directory .\artifacts\coverage\UnitTest\raw
+```
+
+The runsettings file the old script generated (substitute the `Include` filter from the
+matching `testTypes` entry — `UnitTest` = `[EnigmaNG.Models]*`, `IntegrationTest` =
+`[EnigmaNG.HardwareApi]*,[EnigmaNG.HardwareContracts]*,[EnigmaNG.Models]*`, `UITest` =
+`[EnigmaNG.App]*,[EnigmaNG.Models]*,[EnigmaNG.HardwareApi]*,[EnigmaNG.HardwareContracts]*`):
+
+```xml
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat code coverage">
+        <Configuration>
+          <Format>cobertura</Format>
+          <Exclude>[EnigmaNG.Desktop]*,[EnigmaNG.Mac]*,[EnigmaNG.Linux]*</Exclude>
+          <Include>[EnigmaNG.Models]*</Include>
+          <ExcludeByFile>**/*.feature.cs</ExcludeByFile>
+          <ExcludeByAttribute>GeneratedCodeAttribute,CompilerGeneratedAttribute</ExcludeByAttribute>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>
+```
+
+**2. Per-suite report generation** — ReportGenerator 5.6.5 from `.config/dotnet-tools.json`
+(run `dotnet tool restore` from `src\Software\GUI_App` once per session):
+
+```powershell
+dotnet reportgenerator "-reports:.\artifacts\coverage\UnitTest\raw\**\coverage.cobertura.xml" `
+  -targetdir:.\artifacts\coverage\UnitTest\html -reporttypes:Html;MarkdownSummaryGithub
+```
+
+`MarkdownSummaryGithub` writes `SummaryGithub.md` into the html dir — promote it to
+`<suite>\CoverageSummary.md`, and record the applied `coverlet.json` exclusion list at the
+top of it (the no-gaming rule: target maths must always show what was excluded).
+
+**3. Merged AllTests report** — Cobertura files from all suites merge by file:
+
+```powershell
+dotnet reportgenerator "-reports:.\artifacts\coverage\**\coverage.cobertura.xml" `
+  -targetdir:.\artifacts\coverage\AllTests\html -reporttypes:Html;MarkdownSummaryGithub
+```
+
+> **CI note:** the GitHub Actions coverage workflow (owner + Kevin Bost — deferred) will be
+> the permanent trigger; it will run these same commands and consume the HTML/Markdown
+> outputs for PR comments. Until then, coverage runs are manual as documented above.
+
 ---
 
 ## 3. Startup and the two modes

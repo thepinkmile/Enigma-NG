@@ -463,5 +463,15 @@
     "status": "active",
     "createdAt": "2027-01-01T17:59:37.419Z",
     "updatedAt": "2027-01-01T17:59:37.419Z"
+  },
+  {
+    "id": "dadcfc0e-48b9-4602-9df5-0986f9956395",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Enigma-NG standing directives (read 2027-01-01 research sub-agent)",
+    "path": ".squad\\memory\\policy-inbox\\typex-research-subagent-enigma-ng-standing-directives-read-2027-01-01-research-sub-agent-dadcfc0e.md",
+    "status": "active",
+    "createdAt": "2027-01-01T20:48:02.498Z",
+    "updatedAt": "2027-01-01T20:48:02.498Z"
   }
 ]
