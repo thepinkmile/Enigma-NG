@@ -235,3 +235,4 @@ Checkpoints are listed in chronological order. Checkpoint 1 is the oldest, highe
 | 228 | Post-hibernation recovery: globe + fault-surface completion, production sweep, DI crash fix | 228-post-hibernation-recovery-and-production-sweep.md |
 | 229 | Owner feedback round + first worktree-mode overnight waves | 229-owner-feedback-round-and-worktree-waves.md |
 | 230 | Owner feedback round 2 logged; reboot handoff | 230-owner-feedback-round2-reboot-handoff.md |
+| 231 | Feedback round 3, ADR v0.3/v2, research wave, artifact-rule remediation | 231-feedback-round3-adr-v03-research-and-remediation.md |

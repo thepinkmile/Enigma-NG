@@ -6,6 +6,33 @@
 
 ---
 
+## Current Status (2027-01-01 21:45 UTC — checkpoint 231; REBOOT-SAFE HANDOFF)
+
+**Resume here first.** Read `.copilot\checkpoints\231-feedback-round3-adr-v03-research-and-remediation.md`.
+
+Branch `feature/ai-app-gen` @ `aed0fa5e`, tree clean. Owner feedback round 3 fully recorded in
+`.copilot\discussions\materialdesign-layout-blueprint\NOTES.md`; decisions A-017…A-024 in
+`src\Software\GUI_App\TASK_LOG\DECISIONS.md` (reclassified from ASSUMPTIONS.md — no open
+assumptions remain). Workbench ADR **v0.3** + ContentApi ADR **v2** committed, awaiting owner
+review. Stryker mutation testing WORKING (~54–56%, `765ccbe`). Coverage script retired; USAGE.md
+documents raw commands. Content DB seeded for owner verification. Research reports (SIGABA,
+location) in `TASK_LOG\`; Typex research in flight (**public sources only** guardrail).
+
+**Five agents in flight overnight** (collect at 07:30 stand-up): Sam (location fix wave),
+Alex (SIGABA content recreation), typex-research, Avery (test-gap closure), Jordan (PoE+ + CLEAR
+fixes). **Morning tasks after the stand-up report:** run the agent-launcher performance log for
+this session (owner wants Strata-tuning stats), then refresh checkpoint/plan/handoff with
+overnight results. Owner reboots his laptop tomorrow morning — this handoff is the clean start.
+
+**Standing rules added today:** research/analysis artifacts go in repo `TASK_LOG\` (never session
+storage — violation remediated, POLICY memory stored); no tool decompilation (public GitHub
+source/docs/issues only); mutation-testing outcome is Avery's responsibility (no way-forward
+escalation); no mutation skips without owner per-case sign-off.
+
+The sections below are historical (checkpoint ≤ 230 arcs).
+
+---
+
 ## Active workstream: Enigmatic app rebuild (Squad-routed, checkpoint 227)
 
 The Squad team is executing the owner's GUI rebuild brief on branch `feature/ai-app-gen`

@@ -7,6 +7,35 @@ keep near the design docs but is **not** itself a source of design truth.
 
 ## ⏭️ Next Session — Start Here
 
+**2027-01-01 - checkpoint 231 (reboot handoff).** Follow `.copilot\SESSION_START.md` as usual —
+the standard startup process (directives + squad initialisation + global todo seed) is unchanged
+and must not be skipped or replaced. Then read
+**`.copilot\checkpoints\231-feedback-round3-adr-v03-research-and-remediation.md`**, the Current
+Status section of `.copilot\plan.md`, and `src\Software\GUI_App\TASK_LOG\TODO.md` (work queue).
+The authoritative feedback record is
+`.copilot\discussions\materialdesign-layout-blueprint\NOTES.md`; owner decisions A-001…A-024 live
+in `src\Software\GUI_App\TASK_LOG\DECISIONS.md` (reclassified from ASSUMPTIONS.md — **there are
+no open assumptions**; entries are owner rulings). State at handoff: `feature/ai-app-gen` @
+`aed0fa5e`, tree clean; Stryker mutation testing working (~54–56%, `765ccbe`); workbench ADR
+**v0.3** + ContentApi ADR **v2** committed awaiting owner review; content DB seeded for owner
+verification; research reports in `TASK_LOG\` (SIGABA + location; Typex in flight). **Five agents
+were in flight overnight** (Sam location-fix wave, Alex SIGABA content recreation, typex-research,
+Avery test-gap closure, Jordan PoE+/CLEAR fixes) — check their worktrees/branches for results and
+merge or hold per owner feedback. **Morning tasks:** 07:30 UTC stand-up report → run the
+agent-launcher performance log for the session (owner wants Strata-tuning stats) → refresh
+checkpoint/plan/handoff → PAUSE for owner feedback. Cadence: daily **07:30 UTC** stand-ups
+(moved from 06:00 to align with the owner's office arrival after 2027-01-04); extension to
+~2027-01-05; owner shuts down 2027-01-04 and returns to work 04/01. Working model: per-agent
+worktrees on `squad/{agent}-{task}` branches, agent-owned rebases, coordinator merges `--no-ff`.
+**Git rules:** explicit pathspecs (`git commit -- <paths>`), never `-A`; local commits only,
+never push. **New standing rules (2027-01-01):** repo-bound agent artifacts go in
+`src\Software\GUI_App\TASK_LOG\` — never session storage (violation remediated; POLICY memory
+stored); no tool decompilation (public GitHub source/docs/issues only); mutation-testing
+way-forwards are Avery's responsibility (no owner escalation); no mutation skips without owner
+per-case sign-off.
+
+### Prior handoff (2027-01-01 - checkpoint 230)
+
 **2026-12-31 - checkpoint 230 (reboot handoff).** Follow `.copilot\SESSION_START.md` as usual —
 the standard startup process (directives + squad initialisation + global todo seed) is unchanged
 and must not be skipped or replaced. For THIS work thread, session state is app-local:

@@ -473,5 +473,35 @@
     "status": "active",
     "createdAt": "2027-01-01T20:48:02.498Z",
     "updatedAt": "2027-01-01T20:48:02.498Z"
+  },
+  {
+    "id": "3adf1caa-07ce-49ee-bfec-007954752bb4",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Artifact location rule — research artifacts go in repo TASK_LOG, never session storage",
+    "path": ".squad\\memory\\policy-inbox\\izzyo-owner-via-coordinator-artifact-location-rule-research-artifacts-go-in-repo-task-log-ne-3adf1caa.md",
+    "status": "active",
+    "createdAt": "2027-01-01T21:42:40.857Z",
+    "updatedAt": "2027-01-01T21:42:40.857Z"
+  },
+  {
+    "id": "a056e737-a166-4006-90d1-c0b6f0530246",
+    "class": "POLICY",
+    "loadGuidance": "ALWAYS",
+    "title": "Enigma-NG directive standing rules (Avery session)",
+    "path": ".squad\\memory\\policy-inbox\\avery-enigma-ng-directive-standing-rules-avery-session-a056e737.md",
+    "status": "active",
+    "createdAt": "2027-01-01T22:03:13.641Z",
+    "updatedAt": "2027-01-01T22:03:13.641Z"
+  },
+  {
+    "id": "e13d3567-e3e0-43da-af37-dadf5bf29fcb",
+    "class": "LOCAL",
+    "loadGuidance": "ON-DEMAND",
+    "title": "Enigma-NG standing directives snapshot",
+    "path": ".squad\\memory\\local\\jordan-enigma-ng-standing-directives-snapshot-e13d3567.md",
+    "status": "active",
+    "createdAt": "2027-01-01T22:13:12.628Z",
+    "updatedAt": "2027-01-01T22:13:12.628Z"
   }
 ]
