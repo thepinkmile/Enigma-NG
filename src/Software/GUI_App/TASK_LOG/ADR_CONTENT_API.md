@@ -97,6 +97,7 @@ on every seed import that changes the row), and `UpdatedUtc`.
 | `Topic` | `Id`, `Title`, `Summary`, `WhenText`, `WhereText`, `ImagePath`, `ImageCaption`, `BodyMarkdown`, `SectionsJson`, `RelatedIds` (CSV), `SourceFile` | Mirrors the Topics pipeline output (`topics.json`) so the API can replace the embedded JSON as the Learn slice's source. |
 | `ContentReference` | `Id` (`{entityType}:{entityId}#{ordinal}`), `EntityType`, `EntityId`, `Ordinal`, `Citation`, `Url?`, `License?`, `Note?`, `SourceFile?` | **Citations are their own table linked to any catalog entity (amendment 4)** — not an owned topic collection. `EntityType`/`EntityId` point at the cited row ("topic", "configuration", and as parser fidelity grows "profile", …), so the owner's citation policy is enforceable across every entity type. Unique on `(EntityType, EntityId, Ordinal)`. |
 | `ContentLink` | `Id` (`{sourceType}:{sourceId}-{kind}-{targetType}:{targetId}`), `SourceType`, `SourceId`, `Kind`, `TargetType`, `TargetId`, `SourceFile?` | **Cross-entity link graph (amendment 4).** `Kind` names the relationship ("related", and later "birthplace"/"deathplace"/"event-location"); target entity kinds are resolved at seed time so consumers never guess. First wave populates "related" from the `RelatedIds` CSV of profiles/topics/timeline. |
+| `ContentImage` | `Id` (filename), `Subject`, `License`, `Attribution`, `SourceUrl?`, `SourceFile` | **Image attribution metadata (owner follow-up 2026-12-31):** licence/attribution for every image in the corpus, seeded from `src\Data\images\manifest.md` (the authoritative licence-tracking document) and keyed by filename so a shared image carries its licence once. Content rows join by filename; the app restores `Attribution` on API-sourced profiles ("None required" renders as no attribution line). |
 
 Design notes:
 
@@ -158,6 +159,9 @@ each Markdown file:
    catalog is stored, so target entity kinds are typed and unresolvable targets
    are skipped rather than left dangling.
 5. Remaining prose → `BodyMarkdown` verbatim.
+6. `images\manifest.md` → `ContentImage` rows (filename-keyed attribution/
+   licence; the manifest's `Filename`-headed tables are harvested, prose and
+   other tables skipped; rows pruned when the manifest drops them).
 
 The loader is a **stub-quality first wave**: correct on the current corpus shape,
 tolerant of unknown fields, and reporting skipped files rather than failing the
@@ -171,7 +175,7 @@ Read-only in the first wave (content authoring stays in git):
 | Endpoint | Purpose |
 | -------- | ------- |
 | `GET /health` | Liveness + content stats (entity counts, schema version). |
-| `GET /api/content/{entity}` | Collection: `profiles`, `locations`, `timeline`, `configurations`, `topics`, `references`, `links`. Collection-level `ETag` (hash of `id:ContentVersion` keys); `304` on `If-None-Match`. |
+| `GET /api/content/{entity}` | Collection: `profiles`, `locations`, `timeline`, `configurations`, `topics`, `references`, `links`, `images`. Collection-level `ETag` (hash of `id:ContentVersion` keys); `304` on `If-None-Match`. |
 | `GET /api/content/{entity}/{id}` | Single item by slug id. Item `ETag` = hash of the row's `ContentVersion` + `UpdatedUtc`; honors `If-None-Match` → `304`. `404` for unknown ids. |
 
 Unknown `{entity}` segments return `404` with a fixed error body (no reflection
@@ -279,7 +283,11 @@ Fit with ContentApi (amendment 4 — citations become their own table):
 
 ## 10. Out of scope (later waves)
 
-- Write endpoints (POST/PUT content) — authoring stays in git.
+- Write endpoints (POST/PUT content) — authoring stays in git. **Note (owner,
+  2026-12-31 blueprint):** the owner has **accepted a ContentApi ingest write
+  surface for FUTURE plugin content** (blueprint §4 item 4 — plugin content
+  migrations into the API database). No code now; the seed importer is the current
+  write path, and any future ingest surface is a separate design.
 - Full-text search, FTS5 indexes.
 - Birth/death *place* extraction into `ContentLink` rows (the lifecycle date
   columns land now; place-link parsing is a later wave); structured references
