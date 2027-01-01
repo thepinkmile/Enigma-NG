@@ -2,14 +2,27 @@
 
 | Field | Value |
 | ----- | ----- |
-| Status | **Draft v0.2 — revised against the MaterialDesign Layout Blueprint** (NOTES.md 2026-12-31); owner review pending (no DEC filed until approved) |
+| Status | **Draft v0.3 — owner review pending** (folds the completed owner v0.2 review: NOTES.md 2027-01-01 14:18 / 14:53 / 15:18 UTC; no DEC filed until approved) |
 | Project | Enigma-NG |
 | Author | Jordan (Senior Software Engineer) |
 | Version | 0.1.0 |
 | Associated Hardware Revision | Rev A (n/a — software-only) |
-| Last Updated | 2026-12-31 |
-| Source requests | OWNER_FEEDBACK_2026-12-31.md items **D3** (workbench vision), **D1** (SIGABA/Typex); blueprint: `.copilot/discussions/materialdesign-layout-blueprint/NOTES.md` §2, §3 (3D Viewer addenda), §6 (component taxonomy) |
+| Last Updated | 2027-01-01 |
+| Source requests | OWNER_FEEDBACK_2026-12-31.md items **D3** (workbench vision), **D1** (SIGABA/Typex); blueprint: `.copilot/discussions/materialdesign-layout-blueprint/NOTES.md` §2, §3 (3D Viewer addenda), §6 (component taxonomy); owner v0.2 review rulings (NOTES.md, 2027-01-01) |
 
+> **Revision note (v0.3):** the owner's v0.2 review is COMPLETE (14:18 UTC) with SIGABA model
+> clarifications (15:18 UTC). This revision folds in ALL of his rulings: reflector limit relaxed
+> to **1 per 5-rotor mini-stack** (§2); **Stator re-classified SOFTWARE-DEFINED** with up to 6
+> mini-stacks and Hardware-API-detected availability (§3.1); **Blank re-defined** as a normal
+> rotor configured pure pass-through (§3.2); double-dropdown **"Custom..." + Save** behaviour
+> (§4); 3D viewer **mini-stack adding** + **"load detected hardware layout" button**
+> (IZZY-ADDENDUM-1, §4.1); interim 2D editor **rejected** and "step-router" **retired** —
+> **StepperController** is the correct name (§6, §9); **Wave 4 split** — full-scripting blocks
+> first, abstraction layers as wrappers (§6.2, §8); all six §9 items **resolved by owner
+> ruling** (§9); §10/§11 corrections (workbench NOT gated on docking/plugins; governing
+> theming-scope statement); SIGABA canned-profile model inputs (§6); and a reserved **Typex
+> placeholder section** (§12).
+>
 > **Revision note (v0.2):** the owner's layout blueprint covered significant redesign in
 > the workbench's area. This revision adopts the blueprint as authoritative where it
 > speaks: the workbench is the **Configuration page** (3D Viewer view + canned-settings
@@ -56,8 +69,8 @@ The layout blueprint (NOTES.md) then fixed the workbench's **hosting and shape**
 machine description) plus the new **versioned export/import** format (§7). The SIGABA
 stepping requirement is satisfied by the software-defined **StepperController**
 component with a pre-canned static SIGABA profile (§6); its programmable successor
-(text + Scratch-like inline code view; eventually the blueprint's VHDL-style
-scripting language for software-defined components) is deferred (§6.3).
+(the defined scripting-language model first, with simple-script and Scratch-like
+wrappers layered on top — §6.2, §8 Wave 4) is deferred.
 
 This ADR remains **design only** — nothing is built here.
 
@@ -81,6 +94,12 @@ ContentApi entities) so the taxonomy is **data-driven and open-ended** — fed b
 plugin/content model — rather than hard-coded in UI. The existing `MachineDefinition`
 stays the serializable machine document; taxonomy metadata (component types, sub-types,
 canned settings) lives beside it as catalog data.
+
+**Reflector limit — relaxed (owner ruling 14:18):** today's pipeline validation ("at most
+one Reflector") becomes **1 reflector per 5-rotor mini-stack**, and the reflector is
+**optional per stack**. This enables **2× complete 5-rotor processes merged by a
+RoutingController** (§6.1) — e.g. the SIGABA-family topologies where two cipher banks run
+independently.
 
 Existing pieces the workbench builds on (do **not** duplicate):
 
@@ -110,21 +129,34 @@ fed by plugin/content data — never hard-coded UI lists).
 | --------- | ------ | ----- |
 | Keyboard | hardware | |
 | Lampboard | hardware | |
-| Stator | hardware | The Enigma-NG stator (30-rotor mini-stack system); first-class component in the workbench. |
+| Stator | **software-defined** | The Enigma-NG stator (30-rotor mini-stack system). **Re-classified by owner ruling (14:18):** SOFTWARE-DEFINED, not hardware — **optional per mini-stack**, sitting on the **right side** of each mini-stack (reflector = left side). Configurable character map like a rotor but **static / non-rotating**; historical configurations are **pass-through**. |
 | Rotor | hardware | Sub-types below; settings §3.3. |
 | Reflector | hardware | Settings §3.3. |
 | Plugboard | hardware | Settings §3.3. |
 | StepperController | **software-defined** | Inputs/outputs + calculation script; pre-canned static SIGABA profile first (§6). |
 | RoutingController | **software-defined** | Inputs/outputs + routing script (merging inputs → distributing outputs; may map at BIT level). Powers the "link components for signal routing" workbench feature. |
 
-### 3.2 Sub-types (hardware components only)
+**Mini-stacks and sub-type reach (owner ruling 14:18):** the system supports **up to 6
+mini-stacks** per configuration — not all necessarily present; the **Hardware REST API
+supplies the detected availability** (see §4.1). **Keyboard, Lampboard and Plugboard gain
+the rotor sub-types** (§3.2) like Rotor. Where such a component does not support the
+maximum charset of the installed rotors, the system **degrades the charset** accordingly;
+variants can **mix within one full configuration** (e.g. SIGABA).
+
+### 3.2 Sub-types
 
 - **10-Numeric** — SIGABA / Zählwerk-style numeric rotors.
 - **26-Character** — the historical rotor type (Latin-26; `VariantRegistry` wirings).
 - **64-Character** — the owner's custom base64 set (A-005 / `MachineAlphabet.Base64_64`).
-- **Blank** — **rotor only**: lets 5 physical hardware rotors in a mini-stack replicate
-  machines with less than a multiple of 5 rotors (directly relevant to the owner's
-  physical SIGABA replica and to odd rotor counts generally).
+
+Sub-types apply to **Rotor** and — per the owner's v0.3 ruling — also to **Keyboard,
+Lampboard and Plugboard**; Stator, StepperController and RoutingController are
+software-defined and carry no rotor sub-types.
+
+**Blank is NOT a distinct variant** (owner correction 14:18): it is a **normal rotor
+configured as pure pass-through** within a mini-stack. It remains the means by which 5
+physical hardware rotors in a mini-stack replicate machines with less than a multiple of 5
+rotors (the owner's physical SIGABA replica; odd rotor counts generally).
 
 ### 3.3 Component settings
 
@@ -175,13 +207,29 @@ UI expression of these pins: signal links AND step IN/OUT links, typed by pin
 - **Canned-settings view (second Configuration view):** authoring **pre-canned settings
   for rotors** (and, by extension, other component types) — the source the double
   dropdown consumes. The **canned-configuration library is a first-class data
-  concept** (component-type presets: rotor wirings, keyboard layouts, …); likely lives
-  with the content/model catalog (ContentApi entities — see §5.3 and the owner-accepted
-  future plugin content-migration write surface).
-- **Interim surface:** until the docking framework and plugin host land (blueprint
-  decisions still open), a functional stage-list editor on the existing
-  `StageChain`/panel surfaces may serve as the interim host for the same data
-  contract — flagged in §9 as a sequencing question for the owner.
+  concept** (component-type presets: rotor wirings, keyboard layouts, …) and lives in
+  **ContentApi (owner ruling §9.5, Option A — see §5.3)** together with the owner-accepted
+  future plugin content-migration write surface.
+- **"Custom..." in the double dropdown (owner ruling 14:18):** when a component's current
+  configuration no longer matches any pre-canned setting, the second dropdown shows
+  **"Custom..."** plus a **Save** button that stores the configuration as a **new pre-canned
+  setting for that component + sub-type**.
+- **Interim surface — WITHDRAWN (owner ruling 14:18, §9.1):** NO interim 2D stage-list
+  editor. The workbench feature works first; structural features (docking/plugin hosting)
+  come later (§8 sequencing note). The `StageChain` control remains an auxiliary
+  signal-order preview (§2 table) only, not an authoring host.
+
+### 4.1 Mini-stack adding + detected hardware layout (IZZY-ADDENDUM-1)
+
+- The Configuration **3D viewer supports adding mini-stacks**: a mini-stack is a
+  **mechanical component** providing extra rotor spacing. A configuration allows
+  **minimum 1 and maximum 6 mini-stacks** (matching the §3.1 cap; detected hardware
+  availability bounds what is actually usable).
+- The Configuration page gains a **"load detected hardware layout" button** that
+  pre-loads the workbench from the discovered hardware (the Hardware REST API availability
+  report, §3.1) so the user then configures specifics on top of the real layout. The button
+  is **disabled when no hardware is present** (owner ruling §9.2 — the only
+  hardware-gated actions are **Apply** and this preload).
 
 ## 5. Presets, canned settings, and content integration
 
@@ -203,6 +251,16 @@ as data, not code.
 - Citations/related-content for any workbench-authored dossier flow through the
   ContentApi **citations table + cross-entity links** (DEC-111) — the Content Viewer's
   Related Content + Citations sections are the app-side face of that model.
+- **Canned-settings library home — Option A: ContentApi (owner ruling, §9.5).** The
+  canned-settings library lives in ContentApi. User-custom configurations are **also**
+  stored there as a **derived configuration type** — origin is determinable, so
+  user-created entries are **excluded from the timeline etc.** Saves to the shared store
+  raise a **confirmation popup** (shared-location security risk). Additions recorded by
+  the owner: a **user-configurable profile export directory** as the default export
+  target (§7), and **startup in-memory injection** — after the ContentApi connection
+  instantiates, exported configuration files load as temporary **in-memory** configs. The
+  injection also works **without ContentApi available** — feasible via the existing
+  degraded-mode wiring of `IContentClient` (ContentApi ADR §7); stated here for v0.3.
 - The owner has **accepted the ContentApi ingest write surface for FUTURE plugin
   content** (blueprint §4 item 4: plugin content migrations). No code now; the
   workbench's canned-settings library should be designed so plugin-provided presets
@@ -238,9 +296,22 @@ calculation script**. Alignment:
   definition exists).
 - **Validation:** a pipeline with a StepperController must have ≥1 input bank and ≥1
   driven rotor bank; the controller is not a signal endpoint.
-- **Naming:** the feedback log's "step-router" IS the StepperController (blueprint §6
-  coordinator note). The ADR adopts the blueprint name; "step-router" remains as the
-  informal alias.
+- **First-bank input model (owner clarification 15:18):** the SIGABA canned profile
+  initially **replicates the historical 4-live-wire control input** — the control bank is
+  driven by 4 live wires, possibly via a software-defined **static-input block**. Users may
+  map **ANY input** into the system (message keystrokes could wire to feed both parts if
+  required).
+- **Fan-in validation rule (owner clarification 15:18):** fan-out (1 output → many inputs)
+  is **native**; fan-in (many outputs → 1 input) is a drive conflict resolvable **only via
+  a RoutingController merge**. Encoded as a **workbench validation rule**: direct fan-in
+  links are rejected, with the workbench prompting a RoutingController insertion instead.
+- **Index/numeric bank default:** the numeric bank is set at the initial state and **never
+  stepped** by default (historical behaviour — static/manual); users **MAY wire stepping
+  into it** via the relevant components if they wish.
+- **Naming (v0.3 correction):** "step-router" is **retired** — it was an artefact of a
+  previous faulty assumption (that StepperController and RoutingController are the same
+  component type — technically wrong; owner ruling 14:18). **StepperController** is the
+  correct name, used exclusively from v0.3.
 
 ### 6.1 RoutingController (signal routing)
 
@@ -252,13 +323,14 @@ scripting surface follows the StepperController's programmable wave.
 
 ### 6.2 Programmable successor (deferred — owner)
 
-The StepperController/RoutingController scripts become **user-programmable** with a
-**mini inline code view**: text code plus a **Scratch-like block visual** for younger
-students (D3), converging with the blueprint's eventual **VHDL-style scripting
-language** for software-defined components (§6). Properties for number of
-inputs/outputs only, for now. **Design hook planted now:** the stepping/routing
-script is an abstraction (fixed profile today, programmable later) so the SIGABA
-profile is not re-authored when this lands.
+**Order REVERSED (owner ruling 14:18):** the **defined scripting-language model comes
+FIRST**; the simplification layers — a **simple script** view, then a **Scratch-like
+block visual** for younger students (D3) — are layered **on top** as wrappers. They
+**coexist**: the higher abstraction wraps the lower; none replaces the others.
+Properties for number of inputs/outputs only, for now. **Design hook planted now:** the
+stepping/routing script is an abstraction (fixed profile today, programmable later) so
+the SIGABA profile is not re-authored when this lands, and the initial workbench
+implementation is programmability-ready — canned scripts are simply the first scripts.
 
 ## 7. Export / import (blueprint §3 addendum 2)
 
@@ -269,60 +341,68 @@ profile is not re-authored when this lands.
 - **Import wizard:** validates required plugin presence/versions against the installed
   set, then populates the workbench.
 - **Apply:** unchanged — Apply to hardware is gated on hardware availability (D2);
-  authoring/saving/exporting is not.
+  authoring/saving/exporting is not. **Bulk configuration on hardware-less instances is
+  supported** (owner ruling §9.2): ONLY **Apply** is hardware-gated — the "load detected
+  hardware layout" preload button (§4.1) is likewise disabled without hardware.
+- **Export target default (owner idea, §9.5):** exports default to the
+  **user-configurable profile export directory**, feeding the startup in-memory injection
+  path (§5.3).
 - The export envelope supersedes any ad-hoc "save as custom configuration" file shape;
   the in-app custom-configuration store continues to read `MachineDefinition`
   documents (the envelope's payload).
 
 ## 8. Waves (revised)
 
-1. **Wave 1 — data contract + interim editor:** §3 taxonomy as data (Models/ContentApi
-   catalog entities), `MachineDefinition`/stage extensions for Stator/StepperController/
-   RoutingController + sub-types, the versioned export/import format, and a functional
-   stage-list editor (StageChain-based interim host) with the right-drawer-style
-   properties surface (single-type selection, same-type multi-select bulk edit) —
-   delivering authoring value before the docking/plugin groundwork lands.
+1. **Wave 1 — data contract:** §3 taxonomy as data (Models/ContentApi catalog
+   entities), `MachineDefinition`/stage extensions for Stator/StepperController/
+   RoutingController + sub-types (Keyboard/Lampboard/Plugboard included per §3.2),
+   and the versioned export/import format. **No interim 2D editor** (owner ruling
+   §9.1) — the interim stage-list editor proposal is dropped.
 2. **Wave 2 — Configuration 3D Viewer view:** the shared 3D base wrapper (T2) with
    drag-and-drop re-order, signal/step link wiring (§3.4), 3D picking → properties
-   drawer, and the double-dropdown canned-settings UX — hosted in the page-content-area
-   docking model once the blueprint's docking-framework and plugin-host decisions land.
+   drawer, the double-dropdown canned-settings UX incl. "Custom..." (§4), mini-stack
+   adding and the detected-hardware-layout button (§4.1) — delivered as a feature
+   **first**; integration into the page-content-area docking model follows later
+   (§10 correction), it is not a prerequisite.
 3. **Wave 3 — canned-settings view + canned library:** authoring pre-canned settings
-   (rotors first), the library as first-class data (ContentApi-aligned), and the
-   import wizard.
-4. **Wave 4 (deferred) — programmable StepperController/RoutingController:** mini
-   inline code view (text + Scratch-like blocks), converging with the VHDL-style
-   scripting language for software-defined components.
+   (rotors first), the library as first-class data in ContentApi (§5.3 Option A, incl.
+   the derived user-configuration type, confirmation popup, export directory and
+   startup in-memory injection), and the import wizard.
+4. **Wave 4 — programmable StepperController/RoutingController (SPLIT per owner
+   ruling):** provide the blocks required for **FULL SCRIPTING FIRST** (the defined
+   scripting-language model), **then** the abstraction layers — simple script, then
+   Scratch-like blocks — **as wrappers** around the common code blocks. The abstractions
+   coexist with the full language; the higher abstraction wraps the lower (§6.2).
 
-**Sequencing dependency flag (§9):** Waves 2–3 hosting depends on two open blueprint
-decisions — the **docking framework** (AvaloniaDock vs alternatives; "NOT decided — for
-the plugin-architecture deep-dive") and the **plugin host** (DotNetCorePlugins
-evaluation dispatched). Wave 1 is deliberately host-agnostic so it can proceed
-independently.
+**Sequencing note (v0.3 correction):** the workbench is **NOT gated** on the docking
+framework or plugin-host decisions — feature first, then split into the docking/plugin
+model (owner ruling, §10). Wave 1 is host-agnostic; Waves 2–3 land as working features
+and are docked in afterwards.
 
-## 9. Conflicts / tensions to flag for the owner
+## 9. Owner rulings on the v0.2 flags (14:18 UTC — all resolved)
 
-The owner may roll this ADR into the blueprint discussion; these are the points where
-the draft (or this revision) needs an owner ruling:
+All six items v0.2 flagged for the owner have been ruled on:
 
-1. **Interim 2D editor vs 3D-first.** The blueprint's Configuration page is 3D-centric,
-   but its hosting (docking framework, plugin host) is undecided. This ADR proposes a
-   thin **interim stage-list editor (Wave 1)** so authoring value lands before those
-   decisions; the alternative is committing to 3D-first and waiting. **Owner to pick.**
-2. **Detail surface form.** Draft v0.1 proposed modal detail-card dialogs; the blueprint
-   mandates the right-drawer properties panel. **Revised to the drawer** — confirming
-   the drawer also serves bulk multi-select editing (T2) on hardware-less machines.
-3. **Step-router naming.** Adopted the blueprint's **StepperController** name; the
-   feedback log's "step-router" is kept as an informal alias only.
-4. **Stator in the workbench.** The §6 taxonomy adds **Stator** as a top-level hardware
-   component; the draft predates it. Wave 1 models it as a component type; whether the
-   workbench exposes stator internals (rotor-bank composition) or treats it as a
-   container is a blueprint question.
-5. **Canned-settings library home.** Proposed beside the content/model catalog
-   (ContentApi-aligned) so plugin migrations can feed it; the blueprint leaves the home
-   open ("design detail for the blueprint").
-6. **Programmable-language convergence.** D3's text + Scratch-like view vs §6's
-   eventual VHDL-style language: treated as one roadmap (blocks now, language later);
-   confirm they are intended to converge rather than coexist.
+1. **Interim 2D editor — REJECTED.** No interim stage-list editor: the feature works
+   first; structural features (docking/plugin hosting) come later. Waves updated
+   accordingly (§8).
+2. **Bulk configuration on hardware-less instances — YES.** Drawer bulk editing (T2)
+   works with no hardware present; ONLY **Apply** is hardware-gated (and the
+   detected-hardware preload button, §4.1, is disabled without hardware).
+3. **"Step-router" — RETIRED.** It came from a previous faulty assumption (that the
+   StepperController and RoutingController are the same component type — technically
+   wrong). **StepperController** is the correct name (§6).
+4. **Stator — ANSWERED by §3.1.** Software-defined; optional per mini-stack; right side
+   of the stack (reflector = left side); static configurable character map; historical
+   configurations are pass-through.
+5. **Canned-settings library home — Option A: ContentApi.** Full detail, including the
+   derived user-configuration type, confirmation popup, user-configurable export
+   directory and startup in-memory injection (with and without ContentApi available),
+   recorded in §5.3.
+6. **Programmable-language order — REVERSED.** The defined scripting-language model is
+   defined FIRST; simplification wrappers (simple script, then Scratch-like blocks) are
+   layered on top; they **coexist** — the higher abstraction wraps the lower (§6.2,
+   §8 Wave 4).
 
 ## 10. Consequences
 
@@ -330,23 +410,40 @@ the draft (or this revision) needs an owner ruling:
   the SIGABA stepping contract is fixed now via the StepperController (unblocking D1);
   the workbench rides the blueprint's shared 3D base and docking model instead of
   forking them; taxonomy is data-driven around the owner's actual hardware.
-- **Negative / cost:** Waves 2–3 wait on the docking/plugin decisions; the 3D viewer is
+- **Negative / cost:** the 3D viewer is
   slot-snapped WYSIWYG (not free-form 3D); the StepperController needs a runtime
   stepping-engine hook in `EnigmaNG.Models` (separate item); export/import adds a
   versioned file format to maintain.
+- **Correction (owner, 14:18):** the workbench is **NOT gated** on the docking/plugin
+  systems — feature first, then split. The v0.2 "Waves 2–3 wait on the docking/plugin
+  decisions" cost item is withdrawn.
 - **Mitigations:** Wave 1 is host-agnostic and ships value early; SIGABA is scoped
   (pre-canned profile); the script abstraction protects later programmability from
   churning SIGABA definitions.
 
 ## 11. Out of scope (later waves / other owners)
 
+**Governing statement (owner ruling, 14:18):** the ADR owns **nothing about theming or
+style beyond the workbench implementation and its drawer/tool content** — that statement
+covers all itemised out-of-scope theming/style items (the docking/plugin library choice
+and the map-library item are removed from this list accordingly).
+
 - **Building any of this** — design only; owner reviews before a wave starts.
-- Docking-framework choice and plugin-host implementation (blueprint/plugin-architecture
-  deep-dive; DotNetCorePlugins evaluation is a dispatched research item).
 - Navigation/menu registration (shell owner — Alex; ultimately plugin menu contributions).
 - The runtime stepping-engine hook consuming StepperController profiles
   (`EnigmaNG.Models` implementation item).
 - Free-form 3D manipulation (slot-snapped WYSIWYG only).
-- Typex modelling (separate machine-family definition; not the workbench, not the SIGABA path).
-- Map-library research (Geo Viewer — separate blueprint item).
 - Any change to map/globe, LiveModel trace, GridSplitters, or global scrollbar styles.
+
+## 12. Typex canned profile (placeholder)
+
+Deep **Typex research is in flight** (separate agent; report pending). This section is a
+reserved placeholder for:
+
+- the **Typex canned profile** (stepping/routing topology and pre-canned settings) once
+  the research establishes it; and
+- any **taxonomy gaps** the research reveals (§3 additions, new sub-types, or component
+  types the workbench must support).
+
+No findings are speculated or recorded here; this section is filled from the research
+report when it lands.

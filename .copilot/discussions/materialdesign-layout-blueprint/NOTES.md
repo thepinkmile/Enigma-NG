@@ -585,6 +585,17 @@ event pins become first-class (A8-class bug on the content side). Awaiting owner
 - **Rowan:** proposals need full elaboration (provided in chat).
 - **Sam:** owner believes answered — only S-Q1 decision (back-fill vs ship-with-existing) remains.
 
+### Jordan ADR revisions — COMPLETE (18:45 UTC; merged to feature/ai-app-gen for owner review)
+- **ADR_CONFIG_WORKBENCH.md → Draft v0.3** (owner review pending): all 14:18/15:18 rulings folded
+  in — reflector per mini-stack, Stator software-defined, K/L/P sub-types + charset degradation,
+  Blank = pass-through rotor, Custom.../Save dropdown, §4.1 mini-stack adding (1–6) + load-detected-
+  hardware button, Option A canned library + derived user-config type + popup + startup injection,
+  SIGABA 4-live-wire/fan-in→RoutingController rules, language-model-first, Wave 4 split, §9 resolved,
+  §10/§11 corrected, §12 Typex placeholder. markdownlint clean.
+- **ADR_CONTENT_API.md → v2**: Abstractions libraries (A-019), TPH+EAV generic storage + forward-only
+  migration path (A-020), image BLOB + triple hashes (A-018), `GET /images/{id}/data`, DTOs in
+  Abstractions. DEC-111 stays as filed (suggested `Amends: DEC-111` note; Design_Log untouched).
+
 ### Avery Stryker follow-up — COMPLETE (17:50 UTC): REAL mutation score achieved
 - **Rebased** onto 4524ea41 (clean FF, zero conflicts; 70/70 Models.Tests green post-rebase).
   Changed files uncommitted in wt-avery-coverage: stryker-config.json (MTP runner + scoping),

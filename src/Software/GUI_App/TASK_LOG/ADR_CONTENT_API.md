@@ -2,14 +2,28 @@
 
 | Field | Value |
 | ----- | ----- |
-| Status | **Accepted** — owner review 2026-12-31 with amendments (applied below); filed as **DEC-111** |
+| Status | **Accepted (as DEC-111) — v2 revision** folding the owner's 11:23 UTC decisions A-018 / A-019 / A-020 (`TASK_LOG/DECISIONS.md`); DEC-111 stays as filed |
 | Project | Enigma-NG |
 | Author | Jordan (Senior Software Engineer) |
 | Version | 0.1.0 |
 | Associated Hardware Revision | Rev A (n/a — software-only) |
-| Last Updated | 2026-12-31 |
-| Design log | **DEC-111** (`design\Design_Log\DEC-111_contentapi-versioned-content-service-and-citations-for-all-content.md`) |
+| Last Updated | 2027-01-01 |
+| Design log | **DEC-111** (`design\Design_Log\DEC-111_contentapi-versioned-content-service-and-citations-for-all-content.md`) — stays as filed (already-approved decision). This ADR v2 carries the deltas and suggests a **DEC amendment** entry (`Amends: DEC-111`) for the Design_Log owner to file; no Design_Log file is touched here (TERTIARY). |
 
+> **Revision note (v2, 2027-01-01):** the owner's 11:23 UTC review produced three
+> architecture decisions, recorded as **A-018 / A-019 / A-020** in `TASK_LOG/DECISIONS.md`:
+> (1) **A-020 generic storage** — Table-Per-Hierarchy: ONE table for all entity types
+> (no per-entity tables), per-entity metadata in an EAV metadata table, EF projecting
+> generic rows into concrete DTOs via per-plugin converters, with a migration path from
+> the current per-entity schema (§3.1–§3.2); (2) **A-018 image blobs** — `ContentImage`
+> gains the image bytes (BLOB) plus **MD5, SHA256 and SHA512**, hash-based dedup
+> (filename = metadata only), and a `GET .../images/{id}/data` endpoint (§3.3, §5, §6);
+> (3) **A-019 Abstractions libraries** — `EnigmaNG.ContentApi.Abstractions` and
+> `EnigmaNG.HardwareApi.Abstractions` hold DTOs + interfaces shared by implementations
+> and consumers; app-side content reads use clean DTOs, not `EnigmaNG.Models` behaviour
+> types (§2, §7). **DEC-111 remains as filed** — an already-approved decision, not an ADR
+> needing re-review; a suggested DEC amendment reference is recorded above and in §9.
+>
 > **Owner amendments (2026-12-31, applied throughout):** (1) separate API confirmed;
 > (2) the SQLite file lives in the **ContentApi application directory**, not a user
 > profile; (3) the DB is populated **externally by the owner's CI/CD pipeline** and
@@ -57,18 +71,30 @@ the app, without redeploying the application.
 
 ```text
 src\Software\GUI_App\
-  EnigmaNG.HardwareApi\        (existing — DEVICE/RUNTIME data only)
-  EnigmaNG.ContentApi\         (NEW — CONTENT data: profiles, locations,
-                                timeline, configurations, topics)
-    EnigmaNG.ContentApi.csproj   (Web SDK console, net11.0)
-    Program.cs                   (minimal-API host, migration + seed bootstrap)
-    Entities\                    (EF entity classes)
-    ContentApiDbContext.cs       (EF Core DbContext, SQLite)
-    Migrations\                  (EF Core migrations, embedded in assembly)
+  EnigmaNG.HardwareApi\                 (existing — DEVICE/RUNTIME data only)
+  EnigmaNG.HardwareApi.Abstractions\    (NEW — A-019: DTOs + interfaces for
+                                         the Hardware API)
+  EnigmaNG.ContentApi\                  (CONTENT data: profiles, locations,
+                                         timeline, configurations, topics)
+    EnigmaNG.ContentApi.csproj          (Web SDK console, net11.0)
+    Program.cs                          (minimal-API host, migration + seed bootstrap)
+    Entities\                           (EF entity classes)
+    ContentApiDbContext.cs              (EF Core DbContext, SQLite)
+    Migrations\                         (EF Core migrations, embedded in assembly)
     Seeding\
-      DataDirectorySeedLoader.cs (parses src\Data\*.md into entities)
-    appsettings.json             (defaults: URL, DB path, seed directory)
+      DataDirectorySeedLoader.cs        (parses src\Data\*.md into entities)
+    appsettings.json                    (defaults: URL, DB path, seed directory)
+  EnigmaNG.ContentApi.Abstractions\     (NEW — A-019: content DTOs + client
+                                         interfaces shared by implementation
+                                         and consumers)
 ```
+
+**Abstractions libraries (A-019 — owner 11:23):** each API gets an **Abstractions**
+project holding its **DTOs + interfaces**, referenced by BOTH the API implementation and
+all consumers (app, plugins). `EnigmaNG.ContentApi.Abstractions` and
+`EnigmaNG.HardwareApi.Abstractions` are the two instances. App-side content reads use
+these **clean DTOs**, never `EnigmaNG.Models` behaviour types (§7) — consumers depend on
+the contract, not on server-side or domain behaviour code.
 
 Rationale for a separate project rather than endpoints inside
 `EnigmaNG.HardwareApi`: the Hardware API's charter is device/runtime data
@@ -88,6 +114,11 @@ Namespace `ThePinkMile.Enigmatic.ContentApi.Entities`. All seeded entities carry
 a stable string `Id` (the source-file slug), a `ContentVersion` (integer, bumped
 on every seed import that changes the row), and `UpdatedUtc`.
 
+The table below defines the **logical** entity model — the shapes EF projects and the
+REST surface serves. Under **A-020** the **physical** storage is generic: one table for
+all entity types plus an EAV metadata table (§3.1), with a migration path from the
+current per-entity schema (§3.2).
+
 | Entity | Key fields | Notes |
 | ------ | ---------- | ----- |
 | `Profile` | `Id`, `Name`, `Summary`, `WhenText`, `BirthDate?`, `DeathDate?`, `Achievements?`, `WhereText`, `Latitude?`, `Longitude?`, `ImagePath`, `ImageCaption`, `BodyMarkdown`, `RelatedIds` (CSV), `SourceFile` | Maps 1:1 to `src\Data\profiles\*.md`. GPS parsed from the `Where` metadata field where present (drives the Map slice). **Lifecycle fields (amendment 4):** `BirthDate`/`DeathDate` from the `Born`/`Died` metadata rows, falling back to a conservative split of the `When` date span ("3 November 1874 – 14 May 1960"); `Achievements` from the `Achievements` row. Birth/death *place* links are `ContentLink` rows. |
@@ -97,7 +128,7 @@ on every seed import that changes the row), and `UpdatedUtc`.
 | `Topic` | `Id`, `Title`, `Summary`, `WhenText`, `WhereText`, `ImagePath`, `ImageCaption`, `BodyMarkdown`, `SectionsJson`, `RelatedIds` (CSV), `SourceFile` | Mirrors the Topics pipeline output (`topics.json`) so the API can replace the embedded JSON as the Learn slice's source. |
 | `ContentReference` | `Id` (`{entityType}:{entityId}#{ordinal}`), `EntityType`, `EntityId`, `Ordinal`, `Citation`, `Url?`, `License?`, `Note?`, `SourceFile?` | **Citations are their own table linked to any catalog entity (amendment 4)** — not an owned topic collection. `EntityType`/`EntityId` point at the cited row ("topic", "configuration", and as parser fidelity grows "profile", …), so the owner's citation policy is enforceable across every entity type. Unique on `(EntityType, EntityId, Ordinal)`. |
 | `ContentLink` | `Id` (`{sourceType}:{sourceId}-{kind}-{targetType}:{targetId}`), `SourceType`, `SourceId`, `Kind`, `TargetType`, `TargetId`, `SourceFile?` | **Cross-entity link graph (amendment 4).** `Kind` names the relationship ("related", and later "birthplace"/"deathplace"/"event-location"); target entity kinds are resolved at seed time so consumers never guess. First wave populates "related" from the `RelatedIds` CSV of profiles/topics/timeline. |
-| `ContentImage` | `Id` (filename), `Subject`, `License`, `Attribution`, `SourceUrl?`, `SourceFile` | **Image attribution metadata (owner follow-up 2026-12-31):** licence/attribution for every image in the corpus, seeded from `src\Data\images\manifest.md` (the authoritative licence-tracking document) and keyed by filename so a shared image carries its licence once. Content rows join by filename; the app restores `Attribution` on API-sourced profiles ("None required" renders as no attribution line). |
+| `ContentImage` | `Id` (filename), `Subject`, `License`, `Attribution`, `SourceUrl?`, `SourceFile`, **`ImageBytes` (BLOB), `Md5`, `Sha256`, `Sha512`** | **Image attribution metadata (owner follow-up 2026-12-31)** + **image blob storage (A-018, owner 11:23):** licence/attribution for every image in the corpus, seeded from `src\Data\images\manifest.md`; the entity now also carries the **image bytes** with a triple content hash, and **dedup is by content hash** (filename = metadata only). Content rows join by filename; the app restores `Attribution` on API-sourced profiles ("None required" renders as no attribution line). Detail in §3.3. |
 
 Design notes:
 
@@ -113,6 +144,60 @@ Design notes:
   restated per consumer.
 - Enum-free: no owned enums in any migration so the schema stays stable across
   waves.
+
+### 3.1 Generic storage — Table-Per-Hierarchy + EAV metadata (A-020, owner 11:23)
+
+**Decision (7.3.3-B):** ContentApi storage must be **GENERIC** —
+**Table-Per-Hierarchy: ONE table for all entity types** (no per-entity tables), so
+plugin-added entity types need **no schema change**.
+
+- **One `ContentEntity` table** holds every entity row: stable `Id` (slug), entity-type
+  discriminator, the shared columns (`ContentVersion`, `UpdatedUtc`, `SourceFile`), and
+  its type-specific structured fields as **EAV metadata rows** rather than typed columns.
+- **`ContentEntityMetadata` table (EAV):** one row per (entity ref, `Name`, `Value`) —
+  per-entity fields such as `BirthDate`, `SortKey`, `BodyMarkdown`, `SectionsJson` live
+  here.
+- **EF projection:** the DbContext projects the generic rows into the **concrete DTOs**
+  of the logical model above (which remain the REST shapes); **each plugin supplies a
+  generic→concrete converter** for its own entity types — core converters ship with
+  ContentApi.
+- **Backwards compatibility:** old plugins **ignore extra data** — unknown entity types
+  and unknown metadata rows pass through untouched, so newer content never breaks an
+  older consumer.
+- Binary payloads (image bytes, §3.3) are kept in a dedicated BLOB store keyed by entity
+  id so the generic table stays free of blobs; every other field rides the generic row +
+  EAV metadata.
+
+### 3.2 Migration path from the current per-entity schema
+
+The current ContentApi schema (per-entity tables + shipped migrations, including
+`AddContentImages`) needs rework — the recorded impact of A-020. Path:
+
+1. **Forward-only EF migration** creates the generic `ContentEntity` +
+   `ContentEntityMetadata` tables alongside the existing per-entity tables.
+2. **Data-copy migration** moves each per-entity row into a generic row + metadata rows
+   (the entity's converter defines the field mapping); `Id`, `ContentVersion` and
+   `UpdatedUtc` carry over unchanged, so ETag/`ContentVersion` semantics survive.
+3. **Per-entity tables are dropped** in a subsequent migration — nothing reads them
+   directly once the DbContext projects the generic rows.
+4. **Shipped `.db` files upgrade** through the existing `Database.Migrate()` startup
+   bootstrap; the owner's CI/CD seed pipeline targets the new schema directly.
+5. **Plugin converters** ship with each plugin that adds entity types; no plugin needs
+   to know the physical schema beyond the converter contract.
+
+### 3.3 Image blob storage + triple hashing (A-018, owner 11:23)
+
+- `ContentImage` gains the **image bytes (BLOB)** plus **MD5, SHA256 and SHA512**
+  columns per image — owner production practice: filenames are bad dedup keys and a
+  single hash risks collision, so all three hashes are stored.
+- **Hash-based dedup:** identical bytes are stored once and shared between image rows;
+  **filename is metadata only**.
+- New endpoint **`GET /api/content/images/{id}/data`** serves the raw bytes (§6);
+  attribution/licence metadata remains on the metadata row.
+- The **seed importer copies the bytes** from `src\Data\images\` during ingest,
+  computing all three hashes.
+- Embedded resources remain **rejected** (they force app rebuilds — defeating the
+  ContentApi purpose); the single portable `.db` artifact is the delivery vehicle.
 
 ## 4. SQLite file location, CI/CD population, and migrations strategy
 
@@ -161,7 +246,9 @@ each Markdown file:
 5. Remaining prose → `BodyMarkdown` verbatim.
 6. `images\manifest.md` → `ContentImage` rows (filename-keyed attribution/
    licence; the manifest's `Filename`-headed tables are harvested, prose and
-   other tables skipped; rows pruned when the manifest drops them).
+   other tables skipped; rows pruned when the manifest drops them). The importer
+   also **copies the image bytes and computes MD5/SHA256/SHA512** (A-018, §3.3);
+   dedup is by content hash.
 
 The loader is a **stub-quality first wave**: correct on the current corpus shape,
 tolerant of unknown fields, and reporting skipped files rather than failing the
@@ -177,6 +264,7 @@ Read-only in the first wave (content authoring stays in git):
 | `GET /health` | Liveness + content stats (entity counts, schema version). |
 | `GET /api/content/{entity}` | Collection: `profiles`, `locations`, `timeline`, `configurations`, `topics`, `references`, `links`, `images`. Collection-level `ETag` (hash of `id:ContentVersion` keys); `304` on `If-None-Match`. |
 | `GET /api/content/{entity}/{id}` | Single item by slug id. Item `ETag` = hash of the row's `ContentVersion` + `UpdatedUtc`; honors `If-None-Match` → `304`. `404` for unknown ids. |
+| `GET /api/content/images/{id}/data` | Raw image bytes (A-018, §3.3). Item `ETag` from the image row's `ContentVersion`; honors `If-None-Match` → `304`; `404` for unknown ids. Attribution/licence metadata stays on the `images` collection rows. |
 
 Unknown `{entity}` segments return `404` with a fixed error body (no reflection
 over entity types by arbitrary name — the route table maps the known entities
@@ -203,7 +291,11 @@ cross-entity link graph (amendment 4); consumers filter by `EntityType`/
 When the Content API is unavailable the app does not silently serve stale or
 embedded content; it enters a **degraded system state** and tells the user.
 
-The app (EnigmaNG.App) consumes content through an `IContentClient` abstraction:
+The app (EnigmaNG.App) consumes content through an `IContentClient` abstraction. Per
+**A-019**, every type referenced here (`ContentRead<T>`, `LibraryProfile`, `TopicDoc`,
+`ConfigurationCitation`) lives in **`EnigmaNG.ContentApi.Abstractions`** — clean
+contract DTOs shared with the server; app-side content reads use these DTOs, **never
+`EnigmaNG.Models` behaviour types** (§2):
 
 ```csharp
 IContentClient
@@ -271,15 +363,27 @@ Fit with ContentApi (amendment 4 — citations become their own table):
   (drop-in `.db`); citations machine-readable, enforceable, and linked to any
   entity type; cross-entity link graph enables deep-linking and future graph
   queries; Hardware API charter untouched; outages are visible, not silently
-  masked by stale content.
+  masked by stale content. v2 additions: **plugin-added entity types need no schema
+  change** (TPH + EAV, A-020); **images ride the same portable `.db` with integrity
+  hashes** (A-018); the **Abstractions split** (A-019) keeps consumers off server-side
+  and Models types.
 - **Negative / cost:** a second service to run and test; SQLite adds a
   persistence layer the Hardware API doesn't have; the seed parser is a new
   maintenance surface tied to the Markdown corpus shape; **with no fallback the
   Educational section is unavailable whenever ContentApi is down** — a deliberate
-  trade (honesty over a stale offline copy) per amendment 5.
+  trade (honesty over a stale offline copy) per amendment 5. v2 additions: EAV
+  indirection makes ad-hoc SQL queries over typed fields harder (queries go through
+  the DTO projection); per-entity converters are a new maintenance surface; the
+  one-time schema rework (§3.2) touches the shipped migrations.
 - **Mitigations:** minimal-API keeps ContentApi tiny; the CI/CD pipeline owns DB
   population so the running service only reads; parser is tolerant and reports
-  skips; the degraded state is explicit and recoverable.
+  skips; the degraded state is explicit and recoverable; the TPH migration is
+  forward-only and data-preserving (§3.2); old plugins ignore extra data by
+  contract (A-020 back-compat).
+- **Design_Log note:** **DEC-111 stays as filed** (already-approved decision). A new
+  Design_Log entry with `Amends: DEC-111` covering the A-018/A-019/A-020 deltas is
+  **suggested** for the Design_Log owner to file — per the TERTIARY directive no
+  existing DEC file is modified here.
 
 ## 10. Out of scope (later waves)
 
