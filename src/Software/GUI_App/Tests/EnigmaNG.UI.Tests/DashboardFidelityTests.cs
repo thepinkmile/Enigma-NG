@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Headless.XUnit;
 using Avalonia.LogicalTree;
 using Avalonia.Threading;
@@ -296,6 +297,43 @@ public sealed class DashboardFidelityTests
                 "Recent Activity must come after Thermal Monitor in the panel stack");
             Assert.True(recentPanel.Bounds.Top >= thermalPanel.Bounds.Bottom,
                 "Recent Activity must sit below Thermal Monitor");
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public void Poe_Status_Foreground_Uses_Theme_Accent_Not_Near_Black()
+    {
+        // Owner A12: the PoE+ "active" status rendered near-black on the dark dashboard —
+        // the plugboard SocketPaletteConverter's cabled-socket label colour (#001208) had
+        // leaked onto the Dashboard status text. It must resolve to the theme Accent brush.
+        var vm = new DashboardViewModel(new FidelityStubClient());
+        vm.RefreshAsync().GetAwaiter().GetResult();
+        Assert.True(vm.HasHardware);
+        Assert.Equal("● ACTIVE", vm.PoeStateText);
+
+        var view = new DashboardView { DataContext = vm };
+        var window = new Avalonia.Controls.Window { Content = view, Width = 1280, Height = 720 };
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+
+        try
+        {
+            var app = Avalonia.Application.Current!;
+            Assert.True(app.TryGetResource("Accent", null, out var accentValue), "the Accent theme resource must resolve");
+            var accent = Assert.IsAssignableFrom<Avalonia.Media.ISolidColorBrush>(accentValue);
+
+            var poeStatus = view.GetLogicalDescendants()
+                .OfType<Avalonia.Controls.TextBlock>()
+                .Single(t => t.Text == vm.PoeStateText);
+
+            var painted = Assert.IsAssignableFrom<Avalonia.Media.ISolidColorBrush>(poeStatus.Foreground);
+            Assert.True(painted.Color.A > 0, "PoE status foreground must not be transparent");
+            Assert.NotEqual(Avalonia.Media.Colors.Black, painted.Color);
+            Assert.Equal(accent.Color, painted.Color);
         }
         finally
         {

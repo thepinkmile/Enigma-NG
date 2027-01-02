@@ -1,5 +1,6 @@
 using System.Linq;
 using Avalonia.Headless.XUnit;
+using ThePinkMile.Enigmatic.Models;
 using ThePinkMile.Enigmatic.Slices.LiveModel;
 using ThePinkMile.Enigmatic.Visualization;
 using Xunit;
@@ -37,6 +38,46 @@ public class LiveModelUiTests
         Assert.Equal(string.Empty, vm.CiphertextLog);
         Assert.Equal("AAA", vm.RotorPositions);
     }
+
+    [AvaloniaFact]
+    public void LiveModel_Clear_Restores_Loaded_Configuration_Initial_Positions()
+    {
+        // Owner ruling: CLEAR must reset to the LOADED configuration's initial windows, not a
+        // hardcoded "AAA" — the machine mimics every machine type, so start windows vary by
+        // definition (and rotor count). A config that starts away from A catches the regression.
+        var vm = new LiveModelViewModel();
+        vm.LoadConfiguration(ConfigurationWithNonAInitialWindows());
+
+        Assert.True(vm.VisualizationSupported, "the test configuration must map onto the scene");
+        var initial = vm.RotorPositions;
+        Assert.NotEqual("AAA", initial); // this configuration deliberately starts away from A
+
+        // Drive the rotors off their initial windows…
+        foreach (var c in "AAA") vm.PressKey(c);
+        Assert.NotEqual(initial, vm.RotorPositions);
+
+        // …then CLEAR must restore the loaded start state, not "AAA".
+        vm.Clear();
+        Assert.Equal(initial, vm.RotorPositions);
+        Assert.Equal(string.Empty, vm.PlaintextLog);
+        Assert.Equal(string.Empty, vm.CiphertextLog);
+    }
+
+    /// <summary>A scene-shaped definition (three rotors listed fastest-first + one reflector)
+    /// whose initial rotor windows are deliberately away from A, so CLEAR-to-initial is
+    /// observable and distinct from the old hardcoded "AAA" reset.</summary>
+    private static MachineDefinition ConfigurationWithNonAInitialWindows() => new()
+    {
+        Id = "test-non-a-start",
+        Name = "Test — non-A start windows",
+        Stages =
+        [
+            new MachineStageDefinition { Kind = MachineStageKind.Rotor, RotorVariantId = "enigma-alpha26-historical", RotorWiringId = "III", RingSetting = 0, Position = 2 },
+            new MachineStageDefinition { Kind = MachineStageKind.Rotor, RotorVariantId = "enigma-alpha26-historical", RotorWiringId = "II", RingSetting = 0, Position = 4 },
+            new MachineStageDefinition { Kind = MachineStageKind.Rotor, RotorVariantId = "enigma-alpha26-historical", RotorWiringId = "I", RingSetting = 0, Position = 6 },
+            new MachineStageDefinition { Kind = MachineStageKind.Reflector, ReflectorVariantId = "enigma-alpha26-historical", ReflectorWiringId = "UKW-B" },
+        ],
+    };
 
     [AvaloniaFact]
     public void LiveModel_NonLetter_Keys_Are_Ignored()

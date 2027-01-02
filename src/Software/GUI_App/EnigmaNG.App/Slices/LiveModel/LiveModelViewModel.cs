@@ -20,11 +20,16 @@ public sealed partial class LiveModelViewModel : ObservableObject
 {
     private LabMachine _machine;
 
+    /// <summary>Rotor window positions (signal order) the active machine started with. CLEAR
+    /// restores these instead of assuming a fixed "AAA" start: the loaded configuration carries
+    /// its own initial windows and the machine family's rotor count varies.</summary>
+    private int[] _initialRotorPositions = [];
+
     [ObservableProperty] private string _plaintextLog = string.Empty;
     [ObservableProperty] private string _ciphertextLog = string.Empty;
     [ObservableProperty] private string _litLamp = string.Empty;
     [ObservableProperty] private string _activeTrace = string.Empty;
-    [ObservableProperty] private string _rotorPositions = "AAA";
+    [ObservableProperty] private string _rotorPositions = string.Empty;
     [ObservableProperty] private bool _signalTraceOn = true;
     [ObservableProperty] private bool _isExploded;
     [ObservableProperty] private string _configurationName = "Enigma I — Wehrmacht (default)";
@@ -57,7 +62,13 @@ public sealed partial class LiveModelViewModel : ObservableObject
     /// </summary>
     public bool VisualizationSupported { get; private set; } = true;
 
-    public LiveModelViewModel() => _machine = new LabMachine();
+    public LiveModelViewModel()
+    {
+        _machine = new LabMachine();
+        // Derive the window readout from the machine rather than hardcoding a start state.
+        RotorPositions = _machine.Positions;
+        CaptureInitialRotorPositions();
+    }
 
     /// <summary>Handles one key press: step the machine, run the signal, update the display.</summary>
     public void PressKey(char key)
@@ -94,7 +105,9 @@ public sealed partial class LiveModelViewModel : ObservableObject
         return strokes;
     }
 
-    /// <summary>Clears the logs and resets the rotors to AAA.</summary>
+    /// <summary>Clears the logs and resets the rotors to the loaded configuration's initial
+    /// positions — not a fixed "AAA": configurations carry their own start windows and the
+    /// machine family's rotor count varies.</summary>
     public void Clear()
     {
         PlaintextLog = string.Empty;
@@ -102,7 +115,7 @@ public sealed partial class LiveModelViewModel : ObservableObject
         LitLamp = string.Empty;
         ActiveTrace = string.Empty;
         LastStroke = null;
-        _machine.Simulator.ResetRotorPositions(0, 0, 0);
+        _machine.Simulator.ResetRotorPositions(_initialRotorPositions);
         RotorPositions = _machine.Positions;
     }
 
@@ -126,6 +139,9 @@ public sealed partial class LiveModelViewModel : ObservableObject
         var machine = TryBuildMachine(definition);
         VisualizationSupported = machine is not null;
         _machine = machine ?? new LabMachine();
+        // The freshly built machine sits at the configuration's initial windows; remember them
+        // so CLEAR restores this start state instead of a hardcoded one.
+        CaptureInitialRotorPositions();
         PlaintextLog = string.Empty;
         CiphertextLog = string.Empty;
         LitLamp = string.Empty;
@@ -136,6 +152,12 @@ public sealed partial class LiveModelViewModel : ObservableObject
         // only rebuilt on navigation (Loaded), so its rotor labels refresh on the next stroke.
         RotorPositions = _machine.Positions;
     }
+
+    /// <summary>Records the machine's current rotor windows (signal order) as the start state
+    /// <see cref="Clear"/> restores. Read from the live pipeline so it stays correct for any
+    /// rotor count — never a hardcoded three-letter assumption.</summary>
+    private void CaptureInitialRotorPositions() =>
+        _initialRotorPositions = [.. _machine.Simulator.Pipeline.Rotors.Select(static r => r.Position)];
 
     /// <summary>
     /// Maps a definition onto the scene's machine when possible; null when the shape or the

@@ -124,7 +124,7 @@
                                          in demo mode, honest fallback otherwise. -->
                                     <TextBlock Text="{Binding PoeDetailText}" FontSize="11" Foreground="{StaticResource NavText}" HorizontalAlignment="Center" />
                                     <TextBlock Text="{Binding PoeStateText}" FontSize="11" FontWeight="Bold"
-                                               Foreground="{Binding HasHardware, Converter={x:Static controls:SocketPaletteConverter.Instance}, ConverterParameter=text}"
+                                               Foreground="{Binding HasHardware, Converter={x:Static dashboard:PowerStateBrushConverter.Instance}}"
                                                HorizontalAlignment="Center" />
                                 </StackPanel>
                             </Border>
