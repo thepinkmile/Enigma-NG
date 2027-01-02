@@ -765,6 +765,24 @@ event pins become first-class (A8-class bug on the content side). Awaiting owner
 
 ## 6. Overnight agent results (collected post-checkpoint-231; merges HELD for stand-up review)
 
+### Avery — Stryker test-gap closure COMPLETE (~00:10 UTC, `wt-avery-tests`, uncommitted, merge held)
+- **Tests 70 → 186, all green** (5 new files: guard boundaries ~50, catalog data integrity golden
+  pins, variant data integrity, config loader, signal trace; 2 extended).
+- **Mutation score: 51.28% baseline → 70.85% final** (524 killed / 216 survived); scoped
+  `ConfigurationCatalog.cs` run = **100% killed**.
+- **Key discovery:** ~186 of 216 remaining survivors are **Stryker/MTP static-initializer harness
+  artifacts** (mutated static initializers never re-run under the reused test host) — proven by
+  scoped runs + manual probe-then-revert. Other 30: 21 guard exception-message strings (left per
+  triage), 9 provably equivalent/unreachable. **Zero unexplained gaps.** No excludes added.
+- **Dead-data candidates (owner review):** variant/rotor/reflector/alphabet display `Name`
+  strings consumed by no production code (wire into UI or remove); unreachable MachinePipeline
+  endpoint-reflector guard + MachineSimulator "Unexpected stage kind" arms.
+- **Status:** Models 186/186 · UI 253/253 · Integration 27/27 · build 0/0. MUTATION_TESTING.md
+  updated with full results.
+- **⚠ MERGE-ORDER CAVEAT:** Alex's wave adds `sigaba` config (21→22) + `SigabaEcmMark2Variant`
+  (variants 9→10); Avery's golden-pin tests assert the OLD counts (21 configs / 9 variants).
+  Merge Alex FIRST, then re-run + update Avery's golden pins before merging hers.
+
 ### Jordan — PoE+ contrast + CLEAR fixes COMPLETE (~23:45 UTC, `wt-jordan-ui`, uncommitted, merge held)
 - **Fix 1 (PoE+ black status):** root cause = `DashboardView.axaml:127` reused
   `SocketPaletteConverter` (Configuration plugboard palette) — `CabledText = #001208` near-black
