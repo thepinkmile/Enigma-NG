@@ -35,6 +35,17 @@ public class WiringTests
     }
 
     [Fact]
+    public void Wiring_FromCharacterMap_Rejects_Unknown_Characters()
+    {
+        // The unknown-character guard must fire BEFORE the generic range check: pinning the
+        // message distinguishes the two ArgumentException sources (a dropped guard would let
+        // the value fall through to the Wiring constructor's range validation instead).
+        var ex = Assert.Throws<ArgumentException>(
+            () => Wiring.FromCharacterMap("EKM1LGDQVZNTOWYHXUSPAIBRCJ", MachineAlphabet.Alpha26));
+        Assert.Contains("not in alphabet", ex.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Inverse_Undoes_The_Mapping()
     {
         var w = Wiring.FromCharacterMap("EKMFLGDQVZNTOWYHXUSPAIBRCJ", MachineAlphabet.Alpha26);

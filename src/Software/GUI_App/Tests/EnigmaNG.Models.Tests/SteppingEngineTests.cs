@@ -108,6 +108,20 @@ public class SteppingEngineTests
     }
 
     [Fact]
+    public void Zero_Magnitude_Positional_Step_Is_Allowed_And_Is_A_No_Op()
+    {
+        // The guard rejects only NEGATIVE magnitudes; a per-position 0 is legal.
+        var steps = new PositionalStep[2];
+        steps[0] = new PositionalStep(StepDirection.Forward, 1);
+        steps[1] = new PositionalStep(StepDirection.Forward, 0);
+        var rules = new SteppingRuleSet([new StepRule([SteppingTrigger.Always], positionalSteps: steps)]);
+
+        var rotor = new RotorStage(Wiring.Identity(26), 0, 1); // profile position 1 → magnitude 0
+        new SteppingEngine().StepKey([rotor], rules);
+        Assert.Equal(1, rotor.Position);
+    }
+
+    [Fact]
     public void Zero_Magnitude_Is_A_No_Op_Move()
     {
         var rotors = new[] { new RotorStage(Wiring.Identity(26), 0, 5) };
