@@ -47,8 +47,8 @@ SIGABA's fundamental innovation was its three-bank, 15-rotor architecture — ra
 | Bank | Name | Count | Steps? | Function |
 | --- | --- | --- | --- | --- |
 | Rear | Cipher rotors ("alphabet maze") | 5 | Yes, irregularly | Primary encryption — equivalent to Enigma's rotor assembly |
-| Middle | Control rotors ("stepping maze") | 5 | Yes | Receive 4 input signals; outputs grouped into 9 groups feeding index rotors |
-| Front | Index rotors | 5 | **No** (fixed during operation) | Combined with control rotors, determine which 1–4 of 5 output lines carry power — advancing cipher rotors |
+| Middle | Control rotors ("stepping maze") | 5 | Yes - cam cascade on wheels 3/4/2; wheels 1 and 5 static per message | Receive 4 constant live-wire inputs (CSP-889: F, G, H, I); their 26 output paths are hardwired into 9 leads feeding 9 of the 10 index paths |
+| Front | Index rotors | 5 | **No** (fixed during operation) | Stationary and manually set; their 10 outputs are paired into 5 magnet leads ({0,9}, {1,2}, {3,4}, {5,6}, {7,8}) — determining which 1–4 of the 5 cipher rotors advance per keystroke |
 
 The control and index rotors together generated a **pseudo-random, irregular stepping pattern** for the cipher rotors. Any number from 1 to 4 cipher rotors might advance at each keypress —
 completely unpredictably. This made attacks exploiting Enigma-style stepping patterns mathematically impossible.
@@ -108,7 +108,19 @@ SIGABA remained in service through the **1950s** until replaced by the KL-7 (AFS
 
 ## Sources
 
-- Mucklow, Timothy J., "The SIGABA/ECM II Cipher Machine: 'A Beautiful Idea'," Center for Cryptologic History, NSA, 2015
+- US Patent 6,175,625 — Safford & Seiler, "Enciphering Machine", filed 15 December 1944,
+  issued 16 January 2001 — primary mechanical/electrical description (bank structure, 4 live
+  wires, 26-to-9 grouping, five stepping magnets, cam cascade)
+- CSP 1100(C) — Navy Operating Instructions, Electric Code Machine Mark II, 16 May 1944
+  (declassified; primary wartime operating document, sections 203-204)
+- Crypto Museum — "Electric cipher machine (ECM) Mark II / SIGABA" —
+  <https://www.cryptomuseum.com/crypto/usa/sigaba/index.htm>
+- Pekelney, ECMApp.java (1996); Lasry/Bouchaudy sigabajf (2024); hckme4/SigabaMK2 —
+  open-source implementations corroborating the 26-to-9 grouping, 10-to-5 paired magnet
+  outputs, and 1-4-of-5 cipher rotor stepping
+- Mucklow, Timothy J., "The SIGABA/ECM II Cipher Machine: 'A Beautiful Idea'," Center for
+  Cryptologic History, NSA, 2015 (cited via Crypto Museum; not directly readable from the
+  verification environment)
 - Fagone, Jason, *The Woman Who Smashed Codes*, Crown, 2017
 - Wikipedia, "SIGABA" — [https://en.wikipedia.org/wiki/SIGABA](https://en.wikipedia.org/wiki/SIGABA)
 - Crypto Museum, "SIGABA" — [https://www.cryptomuseum.com/crypto/usa/sigaba](https://www.cryptomuseum.com/crypto/usa/sigaba)

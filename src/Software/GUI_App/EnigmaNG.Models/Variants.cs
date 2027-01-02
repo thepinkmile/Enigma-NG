@@ -119,6 +119,7 @@ public sealed class VariantRegistry
         registry.Register(new HistoricalMachines.Alpha26TirpitzVariant());
         registry.Register(new HistoricalMachines.Alpha26ZaehlwerkVariant());
         registry.Register(new HistoricalMachines.Alpha26RailwayVariant());
+        registry.Register(new SigabaEcmMark2Variant());
         return registry;
     }
 }
@@ -155,8 +156,69 @@ public sealed class Alpha26HistoricalVariant : IRotorVariant
 }
 
 /// <summary>
+/// SIGABA (ECM Mark II / CSP-889) variant - structure-only catalogue. The historical maze
+/// wiring patterns were never publicly released; only the rotor structure is public (US
+/// Patent 6,175,625, Safford &amp; Seiler, filed 1944; verified 2027-01-01 against the
+/// patent and the CSP 1100(C) Navy Operating Instructions). The identity placeholder
+/// wirings below make the pre-canned SIGABA definition structurally runnable; they are
+/// NOT historical wirings and must never be presented as such.
+/// Encoded structure: 15 rotors in three banks of five (this variant owns the 5x26
+/// control and 5x26 cipher rotors; the 5x10 stationary index wheels are owned by
+/// <see cref="Numeric10Variant"/>), no reflector, paper-tape output (no lampboard).
+/// Stepping (5 stepping magnets selecting any 1-4 of 5 cipher rotors per keystroke,
+/// plus the control-bank cam cascade on wheels 3/4/2) is not expressible in the current
+/// SteppingRuleSet schema - see <see cref="DefaultStepping"/>.
+/// </summary>
+public sealed class SigabaEcmMark2Variant : IRotorVariant
+{
+    public string Id => "sigaba-ecm-mark-2";
+    public string Name => "SIGABA (ECM Mark II)";
+    public MachineAlphabet Alphabet => MachineAlphabet.Alpha26;
+
+    public IReadOnlyList<RotorWiringInfo> Rotors { get; } =
+    [
+        // Control bank ("stepping maze"): 5x26, fed by 4 constant live wires
+        // (CSP-889 injections F, G, H, I). Steps via the cam cascade: wheel 3 every
+        // keystroke, wheel 4 via the wheel-3 cam contact, wheel 2 via both; wheels 1
+        // and 5 static per message (patent boss-122 cascade; CSP 1100(C) 203(d)(2)).
+        new("control-c1", "Control C1 (static per message)", Wiring.Identity(MachineAlphabet.Alpha26.Size), 0),
+        new("control-c2", "Control C2 (slowest, cam-driven)", Wiring.Identity(MachineAlphabet.Alpha26.Size), 0),
+        new("control-c3", "Control C3 (centre, every keystroke)", Wiring.Identity(MachineAlphabet.Alpha26.Size), 0),
+        new("control-c4", "Control C4 (medium, cam-driven)", Wiring.Identity(MachineAlphabet.Alpha26.Size), 0),
+        new("control-c5", "Control C5 (static per message)", Wiring.Identity(MachineAlphabet.Alpha26.Size), 0),
+
+        // Cipher bank ("alphabet maze"): 5x26, the only bank in the message path.
+        // Stepped by 5 independent stepping magnets driven by the 5 paired index
+        // outputs; any 1-4 of the 5 rotors advance exactly one step per keystroke.
+        new("cipher-k1", "Cipher K1", Wiring.Identity(MachineAlphabet.Alpha26.Size), 0),
+        new("cipher-k2", "Cipher K2", Wiring.Identity(MachineAlphabet.Alpha26.Size), 0),
+        new("cipher-k3", "Cipher K3", Wiring.Identity(MachineAlphabet.Alpha26.Size), 0),
+        new("cipher-k4", "Cipher K4", Wiring.Identity(MachineAlphabet.Alpha26.Size), 0),
+        new("cipher-k5", "Cipher K5", Wiring.Identity(MachineAlphabet.Alpha26.Size), 0)
+    ];
+
+    /// <summary>SIGABA has no reflector - the message passes one way through the cipher bank.</summary>
+    public IReadOnlyList<ReflectorWiringInfo> Reflectors { get; } = [];
+
+    /// <summary>
+    /// SIGABA stepping is deliberately not modelled by the classic rule engine: the real
+    /// machine selects any 1-4 of 5 cipher rotors per keystroke via 5 magnets driven by the
+    /// control/index chain, with a separate control-bank cam cascade. That requires the
+    /// software-defined StepperController/RoutingController components (blueprint Section 6
+    /// taxonomy), which the current schema cannot express yet.
+    /// </summary>
+    /// <exception cref="NotSupportedException">Always - see remarks.</exception>
+    public SteppingRuleSet DefaultStepping(int rotorCount) =>
+        throw new NotSupportedException(
+            "SIGABA stepping (5 stepping magnets selecting any 1-4 of 5 cipher rotors per keystroke, plus the " +
+            "control-bank cam cascade) is not expressible in the current SteppingRuleSet schema; a " +
+            "StepperController/RoutingController profile is required (see ConfigurationCatalog SIGABA definition notes).");
+}
+
+/// <summary>
 /// 10-numeric variant. The catalogue ships the identity wiring plus a placeholder set;
 /// historical numeric machines (if any are specified by the owner) extend this plugin.
+/// Also owns the stationary 10-contact index wheels of the SIGABA pre-canned definition.
 /// </summary>
 public sealed class Numeric10Variant : IRotorVariant
 {

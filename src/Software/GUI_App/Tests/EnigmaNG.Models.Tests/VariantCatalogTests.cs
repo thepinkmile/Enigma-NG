@@ -39,9 +39,10 @@ public class VariantCatalogTests
     {
         var all = ConfigurationCatalog.All;
 
-        // 11 historical machines (Enigma I, M4, M3, Abwehr G, D, K, KD, Swiss-K, Tirpitz,
-        // Zählwerk A28, K Railway) + 10 custom Base64-64 configurations.
-        Assert.Equal(21, all.Count);
+        // 11 historical Enigma machines (Enigma I, M4, M3, Abwehr G, D, K, KD, Swiss-K,
+        // Tirpitz, Zählwerk A28, K Railway) + SIGABA (ECM Mark II) + 10 custom Base64-64
+        // configurations.
+        Assert.Equal(22, all.Count);
 
         var enigmaI = all.Single(d => d.Id == "enigma-i-wehrmacht");
         Assert.Equal(3, enigmaI.Stages.Count(s => s.Kind == MachineStageKind.Rotor));

@@ -11,6 +11,10 @@ public static class ConfigurationCatalog
 {
     public const string HistoricalVariantId = "enigma-alpha26-historical";
     public const string CustomVariantId = "enigma-ng-base64-64";
+    public const string SigabaVariantId = "sigaba-ecm-mark-2";
+
+    /// <summary>Numeric-10 variant id (owns the SIGABA stationary 10-contact index wheels).</summary>
+    public const string Numeric10VariantId = "enigma-numeric10";
     public const string M4VariantId = "enigma-m4-naval";
     public const string M3VariantId = "enigma-m3-naval";
     public const string KdVariantId = "enigma-kd";
@@ -37,6 +41,7 @@ public static class ConfigurationCatalog
             EnigmaTirpitz(),
             EnigmaZaehlwerkA28(),
             EnigmaKRailway(),
+            SigabaEcmMark2(),
         };
 
         var rotorIds = new Base6464Variant().Rotors.Select(r => r.Id).ToArray();
@@ -267,6 +272,70 @@ public static class ConfigurationCatalog
             new() { Kind = MachineStageKind.Rotor, RotorVariantId = TirpitzVariantId, RotorWiringId = "VIII", Position = 0, Label = "Rotor VIII (slow)" },
             new() { Kind = MachineStageKind.Reflector, ReflectorVariantId = TirpitzVariantId, ReflectorWiringId = "UKW-T", Label = "UKW-T" },
             new() { Kind = MachineStageKind.Lampboard, Label = "Lampboard" },
+        ],
+    };
+
+    /// <summary>
+    /// SIGABA (ECM Mark II, CSP-889) - recreated 2027-01-01 from verified research (US
+    /// Patent 6,175,625 + CSP 1100(C) Navy Operating Instructions, 1944; corroborated by the
+    /// Pekelney/Lasry/SigabaMK2 open-source implementations). Encodes the historical
+    /// topology: control bank 5x26 fed by 4 constant live wires (F, G, H, I), stationary
+    /// index bank 5x10, cipher bank 5x26 stepped by 5 magnets (any 1-4 of 5 per keystroke),
+    /// no reflector, no plugboard, tape output. Model limitations (documented, not silently
+    /// encoded): the wiring stages are structural placeholders (historical maze wirings are
+    /// unpublished); historically the message crossed the cipher bank only, while this linear
+    /// definition lays out the control - index - cipher chain in signal order for the
+    /// workbench; and the magnet/cascade stepping needs the StepperController/
+    /// RoutingController extensions from the blueprint Section 6 taxonomy - see
+    /// <see cref="SigabaEcmMark2Variant.DefaultStepping"/>.
+    /// </summary>
+    private static MachineDefinition SigabaEcmMark2() => new()
+    {
+        Id = "sigaba",
+        Name = "SIGABA (ECM Mark II / CSP-889)",
+        Description =
+            "US strategic cipher machine, verified 2027-01-01 against US Patent 6,175,625 and the CSP 1100(C) " +
+            "Navy Operating Instructions (1944). 15 rotors in three banks of five: the control bank (5x26) is fed " +
+            "by 4 constant live wires (CSP-889: F, G, H, I) and steps by a cam cascade (wheel 3 every keystroke, " +
+            "wheel 4 via the wheel-3 cam contact, wheel 2 via both; wheels 1 and 5 static per message); its 26 " +
+            "output paths are hardwired into 9 leads feeding 9 of the 10 stationary index-wheel paths (5x10, set " +
+            "manually, never stepped); the index outputs are paired {0,9},{1,2},{3,4},{5,6},{7,8} into 5 stepping " +
+            "magnet leads that advance any 1-4 of the 5 cipher rotors (5x26) exactly one step per keystroke. " +
+            "No reflector, no plugboard, no lampboard - output is paper tape. Rotor stages here are structural " +
+            "placeholders: the historical maze wirings were never published. Historically the message crossed the " +
+            "cipher bank only; this linear pipeline shows the control - index - cipher chain in signal order, and " +
+            "faithful magnet/cascade stepping awaits the software-defined StepperController/RoutingController " +
+            "components (blueprint Section 6).",
+        SourceVariantId = SigabaVariantId,
+        Stages =
+        [
+            new() { Kind = MachineStageKind.Keyboard, Label = "Keyboard" },
+
+            // Control bank ("stepping maze") - 4 live-wire inputs, cam-cascade stepped.
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = SigabaVariantId, RotorWiringId = "control-c1", Position = 0, Label = "Control C1 (static per message)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = SigabaVariantId, RotorWiringId = "control-c2", Position = 0, Label = "Control C2 (slowest, cam-driven)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = SigabaVariantId, RotorWiringId = "control-c3", Position = 0, Label = "Control C3 (centre, every keystroke)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = SigabaVariantId, RotorWiringId = "control-c4", Position = 0, Label = "Control C4 (medium, cam-driven)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = SigabaVariantId, RotorWiringId = "control-c5", Position = 0, Label = "Control C5 (static per message)" },
+
+            // Index bank - stationary 10-contact wheels (numeric-10 domain), manual set.
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = Numeric10VariantId, RotorWiringId = "identity", Position = 0, Label = "Index I1 (static, manual)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = Numeric10VariantId, RotorWiringId = "identity", Position = 0, Label = "Index I2 (static, manual)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = Numeric10VariantId, RotorWiringId = "identity", Position = 0, Label = "Index I3 (static, manual)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = Numeric10VariantId, RotorWiringId = "identity", Position = 0, Label = "Index I4 (static, manual)" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = Numeric10VariantId, RotorWiringId = "identity", Position = 0, Label = "Index I5 (static, manual)" },
+
+            // Cipher bank ("alphabet maze") - the only bank in the message path.
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = SigabaVariantId, RotorWiringId = "cipher-k1", Position = 0, Label = "Cipher K1" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = SigabaVariantId, RotorWiringId = "cipher-k2", Position = 0, Label = "Cipher K2" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = SigabaVariantId, RotorWiringId = "cipher-k3", Position = 0, Label = "Cipher K3" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = SigabaVariantId, RotorWiringId = "cipher-k4", Position = 0, Label = "Cipher K4" },
+            new() { Kind = MachineStageKind.Rotor, RotorVariantId = SigabaVariantId, RotorWiringId = "cipher-k5", Position = 0, Label = "Cipher K5" },
+
+            // SIGABA has no lampboard - output is printed paper tape. The pipeline schema
+            // requires a Lampboard endpoint; it stands in for the printer here (model
+            // extension proposed: a Printer/TapeOutput stage kind).
+            new() { Kind = MachineStageKind.Lampboard, Label = "Printer (paper tape - no lampboard)" },
         ],
     };
 

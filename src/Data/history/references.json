@@ -117,6 +117,31 @@
         "url": "https://www.cryptomuseum.com/crypto/enigma/",
         "note": "Reichsbahn machine wirings"
       }
+    ],
+    "sigaba": [
+      {
+        "citation": "US Patent 6,175,625 — Safford & Seiler, \"Enciphering Machine\" (filed 15 Dec 1944, issued 16 Jan 2001)",
+        "url": "https://patents.google.com/patent/US6175625B1/en",
+        "note": "primary; bank structure, 4 live wires, 26-to-9 grouping, five stepping magnets, control cam cascade"
+      },
+      {
+        "citation": "CSP 1100(C) — Navy Operating Instructions, Electric Code Machine Mark II, 16 May 1944 (declassified)",
+        "note": "primary wartime operating document; sections 203-204"
+      },
+      {
+        "citation": "Crypto Museum — Electric cipher machine (ECM) Mark II / SIGABA",
+        "url": "https://www.cryptomuseum.com/crypto/usa/sigaba/index.htm",
+        "note": "bank contacts, tape output, CCM variants"
+      },
+      {
+        "citation": "Wikipedia: SIGABA",
+        "url": "https://en.wikipedia.org/wiki/SIGABA",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "citation": "Pekelney ECMApp.java (1996); Lasry/Bouchaudy sigabajf (2024); hckme4/SigabaMK2",
+        "note": "open-source implementations corroborating CONTROL_INDEX_889, 10-to-5 paired magnet outputs, 1-4-of-5 cipher rotor stepping; verified 2027-01-01"
+      }
     ]
   }
 }

@@ -52,11 +52,16 @@ pressure the Japanese had shown against PURPLE. Under **William Friedman's**
 Signal Intelligence Service — with **Frank Rowlett** among the designers — the
 machine reached an unusual complexity:
 
-- **Fifteen rotor cylinders**: ten cipher wheels and five enciphering wheels —
-  no reflector — with star-wheel-driven irregular cycling that made the
-  stepping effectively **non-capturable**, so the stepping sequence could not
-  be predicted or recreated from captured gear.
-- No reflector path of the Enigma kind, and no letter-fixed property to exploit.
+- **Fifteen rotors in three banks of five** (verified 2027-01-01 against US Patent
+  6,175,625 and the CSP 1100(C) Navy Operating Instructions): five 26-contact
+  **cipher wheels** - the only wheels in the message path - five 26-contact **control
+  wheels** fed by four constant live wires, and five stationary 10-contact **index
+  wheels** that select which one to four cipher rotors advance per keystroke. The
+  control-derived stepping was effectively **non-capturable**, so the stepping
+  sequence could not be predicted or recreated from captured gear.
+- No reflector and no lampboard: the signal passes one way through the cipher bank
+  (encipher/decipher duality comes from a 26-pole mode switch), and output is printed
+  on paper tape. No letter-fixed property to exploit.
 - Adopted for **joint Army–Navy service in 1940–41** and used throughout the
   war for diplomatic and high-value military traffic; the PURPLE break and the
   "Magic" intercept programme ran alongside it, not on it.
@@ -89,6 +94,13 @@ engineering allowed it.
 
 - Wikipedia: *Typex* — <https://en.wikipedia.org/wiki/Typex> (CC BY-SA 4.0)
 - Wikipedia: *SIGABA* — <https://en.wikipedia.org/wiki/SIGABA> (CC BY-SA 4.0)
+- US Patent 6,175,625 - Safford & Seiler, "Enciphering Machine", filed 15 Dec 1944, issued
+  16 Jan 2001 - <https://patents.google.com/patent/US6175625B1/en> (primary; SIGABA bank
+  structure and stepping chain)
+- CSP 1100(C) - Navy Operating Instructions, Electric Code Machine Mark II, 16 May 1944
+  (declassified; primary wartime operating document)
+- Crypto Museum - "Electric cipher machine (ECM) Mark II / SIGABA" -
+  <https://www.cryptomuseum.com/crypto/usa/sigaba/index.htm>
 - NSA Cryptologic Museum / *SIGABA: A History and Statistical Analysis* lineage of published NSA histories (copyright; cited by title only)
 - Deavours, Cipher A., and Kruh, Louis, *Machine Cryptography and Modern Cryptanalysis* (Artech House, 1985) (copyright; cited)
 - Bletchley Park Trust — <https://www.bletchleypark.org.uk/> (factual reference)

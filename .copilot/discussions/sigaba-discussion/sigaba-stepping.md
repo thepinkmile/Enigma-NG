@@ -1,5 +1,15 @@
 # CPLD Stepping Control Subsystem Design Specification
 
+> **⚠️ NOT AUTHORITATIVE - do not compile or build from this document (flagged 2027-01-01).**
+> This draft's stepping basis (a 4-bit / 4-line control input, centre-outward actuation mapping
+> and parity-style direction logic) derives from the superseded F1-F4 scheme in
+> `sigaba-design.md`, which verification against US Patent 6,175,625 and the CSP 1100(C) Navy
+> Operating Instructions (1944) showed matches no historical machine. The verified scheme is
+> documented in `sigaba-design.md` (5 stepping magnets, any 1-4 of 5 cipher rotors per
+> keystroke; separate control-bank cam cascade on wheels 3/4/2; 26-to-9 control-to-index
+> grouping; 10 index outputs paired {0,9},{1,2},{3,4},{5,6},{7,8}). Any CPLD rework must follow
+> that document and requires owner approval before implementation.
+
 ## Project: Generic Modular Cipher Machine (SIGABA Variant Logic)
 
 This document contains the complete mathematical, logical, and structural specifications for compiling the 4-bit dynamic control bank feedback loop into a CPLD framework.
