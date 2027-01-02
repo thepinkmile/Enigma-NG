@@ -765,6 +765,31 @@ event pins become first-class (A8-class bug on the content side). Awaiting owner
 
 ## 6. Overnight agent results (collected post-checkpoint-231; merges HELD for stand-up review)
 
+### Alex — SIGABA content correction wave COMPLETE (~23:00 UTC, `wt-alex-sigaba`, uncommitted, merge held)
+- **sigaba-design.md fully recreated** with provenance banner (verified vs US 6,175,625 +
+  CSP 1100(C) + Pekelney/Lasry/SigabaMK2); invalid F1–F4/K3 scheme replaced in place with the
+  verified scheme (4 live wires, 26→9 grouping, 9-of-10 index feed, 10→5 pairs, 5 magnets /
+  1–4-of-5, cam cascade 3→4→2, multi-trace table, mux-exactness, CSP-2900 variant, §8 audit of
+  removed scheme). Old version backed up to `.recycle-bin/`.
+- **sigaba-stepping.md**: NOT-AUTHORITATIVE banner added (its 4-line CPLD basis matches no
+  source; must not be compiled). Full CPLD rewrite deliberately NOT done — pending owner approval.
+- **src/Data content:** `configurations/sigaba.md` recreated (verified banner + sources; Mucklow/
+  Lasry-2023 marked UNVERIFIED); `topics/allied-rotor-machines-typex-sigaba.md` wrong
+  "ten cipher wheels" claim fixed (+ mirrored in `topics.json`); timeline SIGABA entry sharpened;
+  `history/references.json` sigaba entry added = verification marking via existing machinery.
+- **Models:** new `SigabaEcmMark2Variant` (structural placeholders — wirings unpublished) +
+  `sigaba` ConfigurationCatalog definition (Keyboard → Control C1–C5 → Index I1–I5 static →
+  Cipher K1–K5 → printer endpoint; no reflector/plugboard). Pipeline-buildable; simulation
+  intentionally blocked (`NotSupportedException`) pending stepping extensions — no silent fallback.
+- **Tests:** variant count 21→22; new `SigabaDefinitionTests` (7). **Models 77/77 · Integration
+  27/27**, build 0/0, markdownlint clean; Sam's seed loader untouched.
+- **Model extension proposals (owner/Jordan):** StepperController/RoutingController stage kinds;
+  Printer/TapeOutput stage kind; multi-chain parallel paths (control chain vs message path);
+  verification metadata (VerifiedDate/VerifiedAgainst — ADR v2 TPH absorbs); mode-switch property.
+- **Follow-ups pending owner:** CPLD rewrite approval; SIGABA UI promotion; DB re-seed after merge.
+- **Merge note:** overlaps Sam's wave on `src/Data` markdown (timeline/topic files) — conflict-
+  careful merge required at stand-up.
+
 ### Sam — location fix wave COMPLETE (~22:30 UTC, `wt-sam-geo`, uncommitted, merge held)
 - **New:** `src/Data/locations.json` canonical registry (100 entries); `LocationRegistry.cs`
   (schema-free, TPH-rework-safe, no migrations); app-side `GeoRegistry.cs`; 16 integration +
