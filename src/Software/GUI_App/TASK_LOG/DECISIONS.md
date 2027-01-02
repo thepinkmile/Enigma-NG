@@ -377,3 +377,35 @@
   a **PR template** for release/upgrade PRs; COV-2 sequencing agreed (full coverage before layout
   changes, except tests that the layout changes would make irrelevant).
 - **Status:** recorded; Stryker fix dispatched to Avery.
+
+## A-025 — Map pins must come from ContentApi, not an embedded resource (owner 2027-01-02)
+
+- **What:** the Map slice reads pin coordinates from an **embedded static resource** (`GeoRegistry`
+  deserialising `locations.json` baked into `EnigmaNG.App`), bypassing ContentApi entirely —
+  `IContentClient` has no locations method and `MapViewModel` never touches it. This deviates from
+  the architecture where ALL educational content reads go through the Content REST API (owner
+  decision 2026-12-31, no fallback; Educational section disabled when the API is down) and from
+  A-023 (content entities reference location **entities** — the DB `MachineLocation` rows). The DB
+  already has a `MachineLocation` table seeded from the same registry; the GUI just never reads it.
+  The embedded-resource approach also caused the owner-visible stale-map bug (a coordinate fix needs
+  a full rebuild to re-embed; a stale embedded resource renders a stale map).
+  **Fix:** add `IContentClient.GetLocationsAsync` + a ContentApi endpoint; `MapViewModel` reads
+  `MachineLocation` rows from the DB like every other slice. Keep `locations.json` as the **seed**
+  source only (registry → seed → DB → API → map stays single-source) so coordinate fixes flow through
+  a DB re-seed, not a rebuild.
+- **Sequencing constraint (owner):** this is its **own task, launched immediately at next-session
+  start**, and it MUST be in place **before any ADR v2 / TPH implementation work begins** — when the
+  owner gives the ADR v2 go-ahead, the TPH work must build on this corrected data path.
+- **Status:** recorded; queued as the first task of the next session (pre-TPH).
+
+## A-026 — The app must not launch its own dependencies (owner 2027-01-02)
+
+- **What:** `EnigmaNG.Desktop\Program.cs` currently auto-starts the Hardware API as a background
+  child process (`HardwareApiLauncher.TryLaunch()`). The app **must not** launch its dependencies —
+  in the real system these are started by the OS via **systemd**. **Remove the auto-start code** from
+  the app.
+- **Documentation:** the correct startup must be documented so it works the same way as the owner's
+  VS solution debugging configuration (multi-project start-up): **ContentApi (:5218) → HardwareApi
+  (:5219) → App**. Update the run instructions (root copilot-instructions "run the desktop app" line
+  and any TASK_LOG/agent-launcher notes) to reflect starting both APIs first, then the app.
+- **Status:** recorded; queued as a first-batch task (next session).

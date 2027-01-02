@@ -866,6 +866,67 @@ event pins become first-class (A8-class bug on the content side). Awaiting owner
   Elmers School, Gayhurst, Boxmoor, Marylebone).
 - **Holds respected:** no configurations/topics seeding; no schema changes — TPH-ready.
 
+## 7. Owner feedback 2027-01-02 (08:25 + 09:36) — decisions + merge execution
+
+### Naming
+- Owner's name is **Izzy** — do not refer to him as "owner" in communications.
+
+### Merge execution (approved 09:36, "do the merges now") — ALL COMPLETE
+- `bb816d73` Sam location fix wave · `634db5d7` Alex SIGABA content wave ·
+  `dc4079f0` Avery test-gap closure (golden pins updated: configs 21→22 @ index 11,
+  variants 10→11, sigaba TheoryData pin) · `9dc1f006` Jordan UI fixes.
+- No Sam/Alex file overlap (verified). Golden-pin maintenance done as part of Avery's merge.
+- Post-merge: **Models 194 · UI 260 · Integration 44 = 498/498 green, build 0/0.**
+- Build gotcha found: file copies preserve old timestamps → Avalonia XAML (BAML) precompiler
+  skips changed views on incremental builds → touch files or force rebuild after copies.
+
+### Izzy's answers/decisions (08:25 + 09:36)
+1. **Test DB:** confirmed — integration tests already use REAL SQLite (temp per-class GUID dirs +
+   WebApplicationFactory + `EnigmaNg:ContentDb` connection-string swap + IDisposable cleanup +
+   real Migrate()). Matches ThrowawayDb's guarantees; adopt/standardise the library when Jordan
+   touches fixtures for TPH.
+2. **SIGABA↔CPLD:** app work has NO CPLD dependency — CPLD belongs to the physical replica's
+   firmware (sysfs driver-mapped files; drivers + firmware own CPLD specifics, driven by detected
+   EncoderModule versions). `sigaba-stepping.md` is a hardware-side doc; its non-historical
+   stepping basis flagged, hardware-side fix OPTIONAL and separate from the app.
+3. **Stryker artifact:** explained (static initializers run once per reused MTP host process →
+   mutated versions never execute → false survivors). Izzy: research community fixes first; his
+   leaning = lazy-initialisation refactor (static initialisers = bad smell) — production change,
+   needs his sign-off.
+4. **Dead data:** DEFERRED until after layout-discussion implementation (unused bits expected
+   during transition). Name-strings will be displayed once Custom component definitions (workbench)
+   let users name configurations; **Id should become GUID** (Izzy preference — text strings bad as
+   Ids); Id-as-text noted for future work.
+5. **TPH:** start AFTER Izzy reviews ADR v2 post-reboot (his sequence: reboot → ADR v2 review →
+   approve → dispatch Jordan).
+6. **D1 Apply-only gating:** SETTLED — no gap (Apply only when hardware exists). Removed from queue.
+7. **Kiosk:** NO special build — OS configuration on CM5 (autostart etc.) handles it. **Teaching
+   session queued** (kiosk + hardening options; hardening likely v1.1 milestone) — after layout
+   implementation tasks launch.
+8. **Model extensions:** #1 StepperController/RoutingController stage kinds — **APPROVED**.
+   #2 Printer stage kind — **REJECTED** (config can specify "Printer"; his hardware routes via
+   lampboard; the app IS the printer). #3 multi-chain — **DISCUSSION** (Izzy thought SIGABA has a
+   software-defined static-input component for control rotors — discuss depth). #4 verification
+   metadata — **TPH absorbs**. #5 mode-switch — **DISCUSSION** (Izzy wants to understand what it
+   does).
+9. **Typex gaps:** G1 ring-setting — **already supported** (RingSetting = offset from start
+   position to first face character; confirmed in MachineStageDefinition). G2 multi-notch —
+   **covered by Izzy's step-config design** (trigger array + direction + step-count). G3
+   arbitrary plugboard permutation — **DISCUSSION**. G4 two stators/stack — **DISCUSSION**.
+   G5 rotor orientation — Izzy: likely a char-map flag (default A→B, flag flips to B→A).
+   Step-before-encipher ordering — **DISCUSSION** (affects firmware stepping).
+   **typex.md content-fix wave APPROVED** (correct factual inaccuracies like SIGABA).
+10. **Izzy's post-reboot sequence:** reboot → I launch Stryker-research agent (+ golden-pin
+    maintenance if needed — done) while he reviews ADR v2 → he approves → dispatch Jordan (TPH) →
+    he reviews ADR v0.3 → deeper discussions of "interesting" items (#3, #5, G3, G4, step-order) →
+    CPLD changes discussion (for the online hardware squad) → then queue further tasks.
+
+### Hardware-squad note task (queued)
+- Izzy wants the verified historical details added as a note to the hardware docs so the ONLINE
+  hardware squad doesn't build wrong hardware. Authoritative corrected sources now: recreated
+  `sigaba-design.md` (verified scheme + §8 audit of removed scheme), `TASK_LOG/SIGABA_RESEARCH`,
+  `TASK_LOG/TYPEX_RESEARCH`. Awaiting Izzy's go to dispatch (or include post-reboot).
+
 ### Owner feedback block (12:45 UTC) — QUEUED; hold all implementation until workbench ADR review done
 - **Topics/Profiles seeding:** queue a task to seed the owner's local ContentApi DB so he can
   verify fixes (run ContentApi with `--seed src\Data` / SeedDirectory).

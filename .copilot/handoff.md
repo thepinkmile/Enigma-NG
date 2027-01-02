@@ -7,7 +7,129 @@ keep near the design docs but is **not** itself a source of design truth.
 
 ## ⏭️ Next Session — Start Here
 
-**2027-01-01 - checkpoint 231 (reboot handoff).** Follow `.copilot\SESSION_START.md` as usual —
+**2027-01-02 - checkpoint 231 addendum (post-merge; Izzy reboots today).** Address the owner as
+**Izzy** (never "owner"). Follow `.copilot\SESSION_START.md` as usual (directives + squad init +
+global todo seed — unchanged, never skip). Then read, in order:
+1. `.copilot\checkpoints\231-feedback-round3-adr-v03-research-and-remediation.md` **§6 addendum**
+2. `.copilot\plan.md` → **Current Status**
+3. `.copilot\discussions\materialdesign-layout-blueprint\NOTES.md` **§7** (Izzy's 08:25/09:36
+   decisions — the authoritative feedback record for today)
+4. `src\Software\GUI_App\TASK_LOG\DECISIONS.md` (A-001…A-024 — all owner rulings; **no open
+   assumptions exist**)
+5. `src\Software\GUI_App\TASK_LOG\TODO.md` (work queue)
+
+**State at handoff:** `feature/ai-app-gen`, tree clean. ALL overnight waves MERGED per Izzy's
+approval: `bb816d73` Sam (location registry/parser/dedup/E1–E8), `634db5d7` Alex (SIGABA verified
+content + ECM Mark II definition), `dc4079f0` Avery (Models 70→194, mutation 51.28%→70.85%, golden
+pins updated), `9dc1f006` Jordan (PoE+ contrast + CLEAR fixes). **Post-merge 498/498 green
+(Models 194 · UI 260 · Integration 44), build 0/0.** Perf snapshot recorded (`e2c79a95`).
+
+---
+
+### DETAILED ACTION PLAN (Izzy's ruling — execute in order; do NOT skip ahead)
+
+**Phase 0 — Session resume (immediate)**
+- Run SESSION_START; recreate the daily **07:30 UTC stand-up schedule** if absent (schedules are
+  session-scoped and do not survive the reboot).
+- Verify tree clean + `dotnet build` 0/0 + the three suites green (expect 498/498).
+
+**Phase 1 — Approved dispatches (launch as background agents)**
+- **⚠️ FIRST — Map → ContentApi data-path fix (A-025), launch immediately at session start** (Izzy
+  directive 2027-01-02, its own task): the Map slice reads pin coordinates from the **embedded static
+  resource** (`GeoRegistry` → baked-in `locations.json`) and never touches ContentApi (`IContentClient`
+  has no locations method) — a deviation from the Content-API-for-all-educational-content architecture
+  (owner 2026-12-31, no fallback) and from A-023 (content references DB location entities). **Fix:**
+  add `IContentClient.GetLocationsAsync` + a ContentApi endpoint; `MapViewModel` reads `MachineLocation`
+  rows from the DB like every other slice; keep `locations.json` as the **seed** source only
+  (registry → seed → DB → API → map single-source) so coordinate fixes flow via DB re-seed, not rebuild.
+  **Sequencing constraint: this MUST be in place before any ADR v2 / TPH implementation begins** — when
+  Izzy gives the ADR v2 go-ahead, the TPH work builds on this corrected path. Route to a backend/content
+  agent (Jordan or a ContentApi specialist); coordinate with the TPH work so they don't collide.
+- **Remove dependency auto-start + document correct startup (A-026)** (Izzy directive 2027-01-02): the
+  app must NOT launch its own dependencies — in the real system **systemd** starts them. Remove the
+  `HardwareApiLauncher.TryLaunch()` auto-start from `EnigmaNG.Desktop\Program.cs` (and the related
+  `ENIGMANG_HARDWARE_API_EXE` auto-launch help text). Document the correct startup so it matches
+  Izzy's VS solution debugging configuration (multi-project start-up): **ContentApi (:5218) →
+  HardwareApi (:5219) → App**. Update the root copilot-instructions "run the desktop app" line + any
+  TASK_LOG/agent-launcher notes. Can run in parallel with A-025 (no file overlap).
+- **Stryker research agent** (Izzy item 2): investigate community fixes for the static-initializer /
+  MTP harness artifact (~186 of 216 survivors are false). Sources: Stryker.NET GitHub issues/PRs,
+  xunit.v3/vstest interaction, available flags/configs. **No decompilation.** Deliverable: options
+  matrix + recommendation, INCLUDING feasibility of a lazy-initialisation refactor of hot static
+  initialisers (Izzy's likely endgame — static initialisers are a bad smell to him — but that is a
+  PRODUCTION change needing his explicit sign-off). Route to Avery (mutation owner) or a research agent.
+- **typex.md content-fix wave** (APPROVED): correct the factual errors flagged in
+  `TASK_LOG/TYPEX_RESEARCH_2027-01-01.md` §7.3 — "no reflector / not self-reciprocal" (wrong: Typex
+  is reflective), "2 notches per rotor" (wrong: 4–9), "Mk III most widely used" (wrong: Mark II),
+  overstated "never broken" (Germans briefly exploited Dunkirk/Tobruk captures). Add citations; mark
+  verified. Same pattern as Alex's SIGABA wave.
+- **Hardware-squad note task** (QUEUED — Izzy wants it for the ONLINE hardware squad so no wrong
+  hardware gets built): add a verified-historical-details note to the hardware docs. Authoritative
+  sources: recreated `.copilot/discussions/sigaba-discussion/sigaba-design.md` (+ §8 audit),
+  `TASK_LOG/SIGABA_RESEARCH_2027-01-01.md`, `TASK_LOG/TYPEX_RESEARCH_2027-01-01.md`. Key SIGABA facts
+  the firmware must honour: 5 stepping magnets selecting any 1–4 of 5 cipher rotors per keystroke
+  (never 0, never all 5); control-bank cam cascade (wheel 3 every keystroke, wheel 4 via wheel-3 cam,
+  wheel 2 via both, wheels 1 & 5 static per message); routing 26→9 leads → 9-of-10 index paths → 10
+  paired into 5 magnet leads (pairs {0,9},{1,2},{3,4},{5,6},{7,8}); control chain fed by 4 constant
+  live wires (CSP-889 F/G/H/I; CSP-2900 = 6 injections + alternating direction); index wheels 5×10
+  static/manual; cipher bank one-way no reflector; 26-pole mode switch O/P/R/E/D; paper-tape output;
+  positions latched per keystroke (clutch lockout); rotor maze wirings UNPUBLISHED. Confirm scope
+  with Izzy before dispatching.
+
+**Phase 2 — Housekeeping**
+- **Worktree cleanup**: all five worktrees' waves are merged — verify nothing unmerged remains, then
+  move `wt-sam-geo`, `wt-alex-sigaba`, `wt-avery-tests`, `wt-jordan-ui`, `wt-avery-coverage` to
+  `.recycle-bin\` (QUATERNARY) and delete the merged `squad/*` branches. Keep `feature/ai-app-gen`.
+  (Izzy previously required verification before removal.)
+- Commit any remaining session artifacts (path-scoped).
+
+**Phase 3 — Izzy's ADR reviews (his task; support, don't pre-empt)**
+- Izzy reviews **ADR v2 (ContentApi)** → on his approval, dispatch **Jordan** to implement: TPH
+  single-table storage + EAV metadata table + plugin converters; image BLOB + MD5/SHA256/SHA512
+  (hash dedup, filename = metadata); Abstractions libraries for BOTH APIs
+  (`EnigmaNG.ContentApi.Abstractions`, `EnigmaNG.HardwareApi.Abstractions`); seed-loader adaptation;
+  **unlock seed-all-entity-types** (configurations/topics — was held for TPH); forward-only migration
+  path from the per-entity schema; test fixtures — standardise the DB test pattern (Izzy suggested
+  ThrowawayDb; current pattern = temp per-class SQLite + WebApplicationFactory + `EnigmaNg:ContentDb`
+  connection-string swap + IDisposable cleanup + real Migrate() — adopt/standardise whichever he
+  prefers).
+- Izzy reviews **ADR v0.3 (workbench)** → fold any feedback (v0.4 if needed).
+
+**Phase 4 — Deeper discussions with Izzy (after his ADR reviews; roll outcomes into ADR v0.3)**
+- **Multi-chain / parallel signal paths** (model extension #3): Izzy thought SIGABA has a
+  software-defined static-input component for the control rotors — clarify what Alex's proposal means
+  and decide the model.
+- **Mode-switch representation** (#5): explain to Izzy what O/P/R/E/D actually does (encipher/decipher
+  duality by reversing maze connections, no reflector) and decide.
+- **Typex G3** (arbitrary non-pair plugboard permutations) + **G4** (two stators per stack) +
+  **step-before-encipher ordering** (affects firmware stepping) — discuss each in depth. (G1 ring
+  setting and G2 multi-notch are ALREADY covered — RingSetting field + Izzy's trigger-array step
+  config; G5 rotor orientation ≈ char-map flag per Izzy.)
+- **CPLD discussion** for the online hardware squad — confirm the correct stepping info so the
+  hardware squad builds from verified facts.
+
+**Phase 5 — After discussions**
+- Launch the **layout-discussion implementation** (IMPLEMENTATION_PLAN.md stages A–G) once Izzy signs
+  off the plan + ADR v0.3.
+- **Kiosk teaching session** (queued by Izzy — after layout tasks launch): OS-level kiosk config on
+  CM5 (autostart etc.; NO special build) + the "hardening" options (likely a v1.1 milestone item).
+- **Dead-data cleanup** — DEFERRED until after layout implementation (Izzy: unused bits expected
+  during transition; Name-strings display once Custom component definitions land; **Id→GUID** is
+  Izzy's future preference).
+- **Double-step callout** topic (queued discussion from earlier stand-up).
+
+---
+
+**Git rules:** explicit pathspecs (`git commit -- <paths>`), never `-A`; local commits only, never
+push. **Standing rules:** repo-bound artifacts go in `src\Software\GUI_App\TASK_LOG\` (never session
+storage); no tool decompilation (public GitHub source/docs/issues only); mutation-testing way-forwards
+are Avery's responsibility (no escalation to Izzy); no mutation skips without Izzy's per-case
+sign-off; **file copies preserve old timestamps — touch or force-rebuild after copying (Avalonia BAML
+incremental trap)**; D1 Apply-only gating is SETTLED (no gap); kiosk = OS config, no special build.
+**Known launcher issue:** the automated Strata perf-CSV poller stops at the 12 h `MaxSamples` cap —
+see `.copilot\agent-launchers\PERF-CSV-CAPTURE-ISSUE.md` (online model to fix before next session).
+
+### Prior handoff (2027-01-01 - checkpoint 231)
 the standard startup process (directives + squad initialisation + global todo seed) is unchanged
 and must not be skipped or replaced. Then read
 **`.copilot\checkpoints\231-feedback-round3-adr-v03-research-and-remediation.md`**, the Current

@@ -6,30 +6,40 @@
 
 ---
 
-## Current Status (2027-01-01 21:45 UTC — checkpoint 231; REBOOT-SAFE HANDOFF)
+## Current Status (2027-01-02 09:50 UTC — checkpoint 231 addendum; ALL WAVES MERGED)
 
-**Resume here first.** Read `.copilot\checkpoints\231-feedback-round3-adr-v03-research-and-remediation.md`.
+**Resume here first.** Read `.copilot\checkpoints\231-feedback-round3-adr-v03-research-and-remediation.md`
+(incl. §6 addendum). Branch `feature/ai-app-gen`, tree clean at the merge commits.
 
-Branch `feature/ai-app-gen` @ `aed0fa5e`, tree clean. Owner feedback round 3 fully recorded in
-`.copilot\discussions\materialdesign-layout-blueprint\NOTES.md`; decisions A-017…A-024 in
-`src\Software\GUI_App\TASK_LOG\DECISIONS.md` (reclassified from ASSUMPTIONS.md — no open
-assumptions remain). Workbench ADR **v0.3** + ContentApi ADR **v2** committed, awaiting owner
-review. Stryker mutation testing WORKING (~54–56%, `765ccbe`). Coverage script retired; USAGE.md
-documents raw commands. Content DB seeded for owner verification. Research reports (SIGABA,
-location) in `TASK_LOG\`; Typex research in flight (**public sources only** guardrail).
+**Merged 2027-01-02 (Izzy-approved):** `bb816d73` Sam location wave (registry, parser+dedup
+fixes, E1–E8, pins de-hardcoded) · `634db5d7` Alex SIGABA content (verified scheme,
+SigabaEcmMark2Variant + definition) · `dc4079f0` Avery test-gap closure (Models 70→194,
+mutation 51.28%→70.85%, golden pins updated for SIGABA) · `9dc1f006` Jordan UI fixes
+(PoE+ contrast, CLEAR resets to loaded initials). **Post-merge: Models 194 · UI 260 ·
+Integration 44 = 498/498 green, build 0/0.** Perf snapshot: `e2c79a95`.
 
-**Five agents in flight overnight** (collect at 07:30 stand-up): Sam (location fix wave),
-Alex (SIGABA content recreation), typex-research, Avery (test-gap closure), Jordan (PoE+ + CLEAR
-fixes). **Morning tasks after the stand-up report:** run the agent-launcher performance log for
-this session (owner wants Strata-tuning stats), then refresh checkpoint/plan/handoff with
-overnight results. Owner reboots his laptop tomorrow morning — this handoff is the clean start.
+**Izzy reboots his laptop today.** Post-reboot sequence (his ruling, updated 2027-01-02 ~10:20 UTC):
+**FIRST (immediately at session start, its own task) — fix the Map → ContentApi data path (A-025):**
+the map currently reads pins from an embedded static resource (`GeoRegistry`/`locations.json`) instead
+of ContentApi; add `IContentClient.GetLocationsAsync` + endpoint, have `MapViewModel` read
+`MachineLocation` DB rows, keep `locations.json` as seed source only. **This must land before any
+ADR v2 / TPH work begins.** Then **remove the app's dependency auto-start (A-026):** delete
+`HardwareApiLauncher.TryLaunch()` from `EnigmaNG.Desktop\Program.cs` (systemd owns service start in
+production) and document the correct startup — ContentApi (:5218) → HardwareApi (:5219) → App, matching
+Izzy's VS multi-project debug configuration. Then launch the Stryker-research agent → he reviews ADR
+v2 → approve → dispatch Jordan (TPH implementation) → he reviews ADR v0.3 → deeper discussions
+(multi-chain, mode-switch, Typex G3/G4, step-order) → CPLD discussion for the online hardware squad →
+queue further tasks. Approved pending: typex.md content-fix wave; hardware-squad note task (verified
+SIGABA/Typex details for the hardware docs). Decisions record: NOTES.md §7; `TASK_LOG/DECISIONS.md`
+A-001…A-026. No open assumptions.
 
-**Standing rules added today:** research/analysis artifacts go in repo `TASK_LOG\` (never session
-storage — violation remediated, POLICY memory stored); no tool decompilation (public GitHub
-source/docs/issues only); mutation-testing outcome is Avery's responsibility (no way-forward
-escalation); no mutation skips without owner per-case sign-off.
+**Standing rules:** research/analysis artifacts go in repo `TASK_LOG\` (never session storage);
+no tool decompilation (public GitHub source/docs/issues only); mutation-testing outcome is
+Avery's responsibility (no way-forward escalation); no mutation skips without Izzy's per-case
+sign-off; file copies preserve old timestamps — touch/force-rebuild after copying (Avalonia
+BAML incremental trap).
 
-The sections below are historical (checkpoint ≤ 230 arcs).
+The sections below are historical (checkpoint ≤ 231 arcs).
 
 ---
 

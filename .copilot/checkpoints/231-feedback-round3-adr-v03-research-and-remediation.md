@@ -91,3 +91,23 @@ agent artifacts go in `src/Software/GUI_App/TASK_LOG/`**.
 - Kiosk forced-build confirmation; D1 Apply-only-gating discussion; double-step callout topic.
 - ContentApi rework timing (TPH wave) vs coverage programme sequencing.
 - Worktree cleanup of the five in-flight worktrees after merges.
+
+## 6. POST-CHECKPOINT ADDENDUM (2027-01-02 stand-up; merges EXECUTED)
+
+All five waves MERGED per Izzy's approval (order Sam → Alex → Avery → Jordan):
+`bb816d73` Sam location wave · `634db5d7` Alex SIGABA content · `dc4079f0` Avery test-gap
+(golden pins updated: configs 21→22 @11, variants 10→11, sigaba TheoryData pin) ·
+`9dc1f006` Jordan PoE+/CLEAR fixes. Post-merge: **Models 194 · UI 260 · Integration 44 =
+498/498 green, build 0/0**. Perf snapshot recorded (`e2c79a95`).
+
+Izzy's 08:25/09:36 decisions (full record in NOTES.md §7): dead-data DEFERRED post-layout
+(Id→GUID preference noted); TPH starts AFTER his ADR v2 review; D1 gating SETTLED (no gap);
+kiosk = OS config, NO special build, teaching session queued (hardening = v1.1 candidate);
+model extensions #1 APPROVED / #2 REJECTED / #3+#5 DISCUSSION / #4 TPH-absorbed; Typex G1+G2
+already covered, G3/G4/step-order DISCUSSION, G5 = char-map flag idea; **typex.md content-fix
+wave APPROVED**; Stryker: research first, lazy-init refactor likely (needs sign-off);
+hardware-squad note task QUEUED (verified details for the online hardware squad).
+
+Izzy's post-reboot sequence: reboot → Stryker-research agent launched → his ADR v2 review →
+approve → Jordan (TPH) → ADR v0.3 review → deeper discussions (#3/#5/G3/G4/step-order) →
+CPLD discussion → queue further tasks.
