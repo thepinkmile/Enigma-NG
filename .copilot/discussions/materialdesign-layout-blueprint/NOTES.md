@@ -765,6 +765,22 @@ event pins become first-class (A8-class bug on the content side). Awaiting owner
 
 ## 6. Overnight agent results (collected post-checkpoint-231; merges HELD for stand-up review)
 
+### Jordan — PoE+ contrast + CLEAR fixes COMPLETE (~23:45 UTC, `wt-jordan-ui`, uncommitted, merge held)
+- **Fix 1 (PoE+ black status):** root cause = `DashboardView.axaml:127` reused
+  `SocketPaletteConverter` (Configuration plugboard palette) — `CabledText = #001208` near-black
+  intended as label-on-amber, invisible on dark dashboard. Fixed with new
+  `PowerStateBrushConverter` resolving **theme resource keys** (active→Accent, idle→MutedText)
+  via TryGetResource — no hex literals; legitimate ConfigurationView use untouched. Regression
+  test added (foreground == theme Accent, not black).
+- **Fix 2 (CLEAR reset):** root cause = `Clear()` called `ResetRotorPositions(0,0,0)` — three
+  hardcoded zeros. Fixed: resets to `_initialRotorPositions` captured **count-agnostically** from
+  the live pipeline in constructor + LoadConfiguration; display default derived from machine.
+  New test: non-A windows → CLEAR restores loaded initials (not "AAA"); existing AAA default test
+  still passes.
+- **Validation:** build 0/0; **UI 255 · Models 70 · Integration 27** all green. 5 files changed
+  (4 modified + 1 new converter). Scope control documented (SocketPaletteConverter, historically-
+  accurate 3-rotor strings, LabMachine scene limits, hex-literal converters left alone).
+
 ### Typex research — COMPLETE (~23:30 UTC; report in `TASK_LOG/TYPEX_RESEARCH_2027-01-01.md`, 54.5 KB)
 - **Structure (VERIFIED, 5+ sources):** reflective 5-rotor Enigma derivative — 26-key keyboard
   (Z=FIGS/V=LETTS/X=space protocol) → single-ended input plugboard → reversed entry disc →
