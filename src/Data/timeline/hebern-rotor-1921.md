@@ -5,7 +5,7 @@
 | Who | Edward Herber Hebern |
 | What | Grant of US patent 1,392,305 (filed 1921, from development begun c. 1917) covering the first electromechanical rotor cipher machine; the founding event of the American rotor-machine tradition |
 | When | 1921 (patent family granted 1921–1927; development from c. 1917) |
-| Where | Oakland, California, USA (37.8044°N, -122.2712°W) — Hebern Cryptographic Machine Company |
+| Where | Oakland, California, USA (37.8044°N, 122.2712°W) [corrected 2027-01-01: raw 37.8044°N, -122.2712°W] — Hebern Cryptographic Machine Company |
 | Related | [Edward Hebern](../profiles/edward-hebern.md), [Hugo Koch](../profiles/hugo-koch.md), [Frank Rowlett](../profiles/frank-rowlett.md), [SIGABA](../configurations/sigaba.md), [Scherbius patent](scherbius-patent-1918.md) |
 
 ## The Machine

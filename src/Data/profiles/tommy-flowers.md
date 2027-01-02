@@ -5,7 +5,7 @@
 | Who | Thomas "Tommy" Flowers OBE |
 | What | British Post Office telecommunications engineer; designer and builder of **Colossus**, the first programmable electronic digital computer, built to read the Lorenz "Tunny" cipher traffic for Bletchley Park |
 | When | Born 1905; Colossus Mark 1 operational December 1943; Mark 2 in 1944 |
-| Where | Born: Royton, Lancashire, England (53.576°N, -2.140°W); built: Post Office Research Station, Dollis Hill, London (51.555°N, -0.2375°W); installed: Bletchley Park, Buckinghamshire (51.9975°N, 0.7406°W) |
+| Where | Born: Royton, Lancashire, England (53.576°N, 2.140°W); built: Post Office Research Station, Dollis Hill, London (51.555°N, 0.2375°W); installed: Bletchley Park, Buckinghamshire (51.9975°N, 0.7406°W) [corrected 2027-01-01: raw longitudes -2.140°W and -0.2375°W] |
 | Related | [Colossus and Tunny](../timeline/colossus-tunny-1943.md), [William Tutte](william-tutte.md) |
 
 ![Tommy Flowers, portrait (public domain, via Wikimedia Commons)](../images/tommy-flowers.jpg)

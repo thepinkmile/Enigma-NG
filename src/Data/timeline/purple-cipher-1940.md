@@ -5,7 +5,7 @@
 | Who | US Army Signal Intelligence Service (William F. Friedman, Frank Rowlett, Genevieve Grotjan); US Navy OP-20-G; Washington-Honolulu-Manila "Magic" intercept chain |
 | What | The US breaks the Japanese diplomatic "PURPLE" cipher machine and begins reading top-level Japanese communications; the decrypted traffic shapes the diplomacy that precedes the attack on Pearl Harbor, and the Navy's parallel work on the "JN-25" naval code foreshadows the mid-war cryptanalytic race in the Pacific |
 | When | PURPLE broken September–October 1940 (first Purple message solved 25–26 September 1940); Magic intelligence flows through 1941; JN-25 partially read from 1942 |
-| Where | Washington DC (38.9°N, -77.0°W — Signal Intelligence Service, Riverbank/Abbey Potomac); Pearl Harbor, Hawaii (21.35°N, -157.95°W) |
+| Where | Washington DC (38.9°N, 77.0°W — Signal Intelligence Service, Riverbank/Abbey Potomac) [corrected 2027-01-01: raw 38.9°N, -77.0°W]; Pearl Harbor, Hawaii (21.35°N, 157.95°W) [corrected 2027-01-01: raw 21.35°N, -157.95°W] |
 | Related | [Alan Turing](../profiles/alan-turing.md) (contemporary Allied cipher machine work), SIGABA context ([SIGABA Enters Service](sigaba-enters-service-1941.md)) |
 
 ## The Machine and the Box

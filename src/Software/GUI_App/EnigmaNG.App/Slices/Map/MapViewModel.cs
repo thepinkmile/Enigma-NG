@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using ThePinkMile.Enigmatic.Content;
 using ThePinkMile.Enigmatic.Controls;
 
 namespace ThePinkMile.Enigmatic.Slices.Map;
@@ -161,69 +162,96 @@ public sealed partial class MapViewModel : ObservableObject
         }
     }
 
-    public IReadOnlyList<MachineLocation> Locations { get; } =
-    [
-        new("Bletchley Park", "United Kingdom",
-            "Headquarters of Britain's Government Code and Cypher School (GC&CS) from 1939 to 1963; home of the Bombe and the Enigma-breaking effort. At its peak the estate housed some ten thousand staff, and Hut 6 (Army Enigma), Hut 8 (naval Enigma) and the Newman's/Special List sections grew out of its huts. Ultra decrypts were distributed from here to the armies, navies and air forces of the Allies.",
-            51.99, -0.74, Alliance.Allied, Theatre.Allied, 8, "bletchley-park-mansion.jpg",
-            ["Bletchley Park established", "Bletchley Park Bombe", "Geese letter to Churchill"]),
-        new("Berlin", "Germany",
-            "Centre of Enigma manufacture, distribution and military cipher administration: Chiffriermaschinen AG built the machines and the RSHA/OKW cipher offices issued their key sheets. The city's traffic was a prime target of the bombing campaign and of SIS/MI6 sources later in the war.",
-            52.52, 13.40, Alliance.Axis, Theatre.German, 6, null, ["Scherbius patent", "ChiMaAG founded"]),
-        new("Warsaw", "Poland",
-            "The Polish Cipher Bureau (Biuro Szyfrów) achieved the first reconstruction of the Enigma's wiring in the early 1930s. Its mathematicians — Rejewski, Różycki and Zygalski — built the cyclometer and the Polish bomba that read German Army traffic until 1938.",
-            52.23, 21.01, Alliance.Allied, Theatre.Allied, 4, null, ["Polish breakthrough", "Pyry conference"]),
-        new("Paris", "France",
-            "Under occupation, Paris hosted the German military administration's cipher office and the Abwehr/SD stations that handled Enigma traffic for Western Europe. After the war, French services and museums preserved the machine heritage — today an Enigma collection stands in the city.",
-            48.86, 2.35, Alliance.Allied, Theatre.Allied, 5),
-        new("Moscow", "USSR",
-            "Soviet-side cipher cooperation and Lend-Lease communications during the war; Red Army cipher traffic and the Allied link were both studied by Western services. Soviet cryptographers also worked on Enigma-adjacent systems throughout the conflict.",
-            55.75, 37.62, Alliance.Allied, Theatre.Allied, 3),
-        // Italy was an Axis partner rather than an occupied territory; the wireframe's four
-        // theatre categories fold the Axis heartland sphere into "German".
-        new("Rome", "Italy",
-            "Regia Marineria cipher machines and Italian Enigma variants across the Mediterranean theatre. Italian naval and diplomatic Enigmas were broken repeatedly by Bletchley Park and by Italian-traffic specialists in Malta and Algiers.",
-            41.90, 12.50, Alliance.Axis, Theatre.German, 3),
-        new("Cairo", "Egypt",
-            "North African theatre cryptanalysis and signals intelligence from the desert war; Y-branch units in the Middle East read Italian and German air-force Enigma traffic that shaped Rommel's supply crisis.",
-            30.04, 31.24, Alliance.Allied, Theatre.Allied, 2),
-        new("Gleiwitz", "Germany",
-            "Cipher-machine manufacture and the Abwehr's research establishment in Silesia. The nearby radio station was the site of the staged 'Gleiwitz incident' of 1 September 1939 — a false-flag broadcast used to justify the invasion of Poland.",
-            50.29, 18.67, Alliance.Axis, Theatre.German, 1),
-        new("Lorient", "France",
-            "Atlantic U-boat base whose Enigma traffic was a primary target of Allied cryptanalysis. The Bay of Biscay boat flows read from Lorient and other Atlantic ports fed the U-boat crisis assessments of 1940–1943.",
-            47.75, -3.37, Alliance.Axis, Theatre.German, 4, null, ["Enigma T (Tirpitz)"]),
-        new("London", "United Kingdom",
-            "Broadway Buildings was GC&CS's home before the move to Bletchley Park; Ultra was distributed from the capital to the armies, navies and air forces of the Allies. The city remained the administrative heart of British signals intelligence throughout the war.",
-            51.51, -0.13, Alliance.Allied, Theatre.Allied, 2),
-        new("Cambridge", "United Kingdom",
-            "Welchman, Alexander and Milner-Barry — the university men recruited into Bletchley's huts — came via Cambridge; the city's mathematical talent fed Hut 6 and Hut 8 directly. Turing's own pre-war work on the Bombe shaped the machine's design.",
-            52.20, 0.12, Alliance.Allied, Theatre.Allied, 3),
-        new("Bydgoszcz", "Poland",
-            "Polish Cipher Bureau station where Rejewski, Różycki and Zygalski broke the Enigma in 1932. The station's work — and the French and British handover of the results at Pyry in 1939 — stands as the foundation of all later Enigma-breaking.",
-            53.12, 18.00, Alliance.Allied, Theatre.Allied, 2, null, ["Polish breakthrough"]),
-        new("Cape Matapan", "Greece",
-            "First naval battle decided by Enigma intelligence (March 1941): decrypts of Italian naval signals let the Mediterranean fleet ambush a superior Italian force. The victory closed the Mediterranean to Axis surface reinforcements for months.",
-            34.90, 22.40, Alliance.Allied, Theatre.Allied, 1, null, ["Cape Matapan decrypts"]),
-        new("Dollis Hill", "United Kingdom",
-            "Post Office Research Station where Tommy Flowers built Colossus — the first programmable electronic computer — to read the Lorenz 'Tunny' cipher. The machine ran William Tutte's statistical attack on Hitler's teleprinter traffic from December 1943.",
-            51.555, -0.2375, Alliance.Allied, Theatre.Allied, 1, null, ["Colossus reads Tunny"]),
-        new("Washington, D.C.", "United States",
-            "US Army Signal Intelligence Service broke Japan's PURPLE diplomatic cipher machine here in 1940; 'Magic' decrypts shaped the road to Pearl Harbor. Friedman, Rowlett and Genevieve Grotjan's stepping insight cracked the Fuji cipher that had stalled American cryptanalysis.",
-            38.89, -77.03, Alliance.Allied, Theatre.Allied, 2, null, ["Japanese PURPLE broken", "SIGABA joint adoption"]),
-        new("Tokyo", "Japan",
-            "Seat of the Japanese diplomatic and naval cipher systems — the 'Fuji' PURPLE machine and the JNA-60 attaché cipher — read by US 'Magic' cryptanalysts from 1940 until the war's end. The Pacific-theatre cipher story runs parallel to (and independently of) the European Enigma effort.",
-            35.68, 139.69, Alliance.Axis, Theatre.AsiaPacific, 2, null, ["Pacific War begins"]),
-        new("Midway Atoll", "United States (territory)",
-            "The broken JN-25 fleet cipher plus the 'AF' water-shortage ruse confirmed Midway as the Japanese objective; Ultra intelligence let Nimitz ambush the Mobile Force in June 1942 — the Pacific's turning point, decided by cryptanalysis as much as by carriers.",
-            28.20, -177.38, Alliance.Allied, Theatre.AsiaPacific, 1, null, ["Midway / JN-25"]),
-        new("Bern", "Switzerland",
-            "Neutral wartime hub where the Swiss signal intelligence service studied Enigma K and later NEMA traffic from all sides. Bern's archives and the Swiss cipher-machine industry kept the machine's commercial lineage alive through and after the war.",
-            46.95, 7.44, Alliance.Neutral, Theatre.Other, 1),
-        new("Madrid", "Spain",
-            "During the Spanish Civil War, Dilly Knox broke the table-only Enigma K used by Franco's forces on 24 April 1937 — Britain's first Enigma read, kept secret until 2000. Spain's neutrality made it a listening post for both Allied and Axis cipher work.",
-            40.42, -3.70, Alliance.Axis, Theatre.Other, 1, null, ["Spanish Civil War break"]),
-    ];
+    public IReadOnlyList<MachineLocation> Locations { get; } = BuildLocations();
+
+    /// <summary>
+    /// Curated display records (descriptions, related events, theatre tags) for the
+    /// Map slice. Every pin's coordinates come from the canonical location registry
+    /// (src\Data\locations.json, embedded and read via <see cref="GeoRegistry"/>) —
+    /// the same file the ContentApi seed loader upserts MachineLocation rows from —
+    /// so app pins and seeded locations can never drift apart (owner ruling
+    /// 2027-01-01; the Midway −177.38-vs-content −178.5 divergence is the
+    /// regression this design prevents). Hardcoded coordinate constants are banned:
+    /// <see cref="GeoRegistry.Get"/> throws for unknown slugs instead of falling
+    /// back to a stale constant.
+    /// </summary>
+    private static IReadOnlyList<MachineLocation> BuildLocations()
+    {
+        MachineLocation Curated(
+            string slug, string name, string country, string description,
+            Alliance alliance, Theatre theatre, int eventCount,
+            string? image = null, IReadOnlyList<string>? events = null)
+        {
+            var geo = GeoRegistry.Get(slug);
+            return new MachineLocation(
+                name, country, description, geo.Latitude, geo.Longitude,
+                alliance, theatre, eventCount, image, events);
+        }
+
+        return
+        [
+            Curated("bletchley-park", "Bletchley Park", "United Kingdom",
+                "Headquarters of Britain's Government Code and Cypher School (GC&CS) from 1939 to 1963; home of the Bombe and the Enigma-breaking effort. At its peak the estate housed some ten thousand staff, and Hut 6 (Army Enigma), Hut 8 (naval Enigma) and the Newman's/Special List sections grew out of its huts. Ultra decrypts were distributed from here to the armies, navies and air forces of the Allies.",
+                Alliance.Allied, Theatre.Allied, 8, "bletchley-park-mansion.jpg",
+                ["Bletchley Park established", "Bletchley Park Bombe", "Geese letter to Churchill"]),
+            Curated("berlin", "Berlin", "Germany",
+                "Centre of Enigma manufacture, distribution and military cipher administration: Chiffriermaschinen AG built the machines and the RSHA/OKW cipher offices issued their key sheets. The city's traffic was a prime target of the bombing campaign and of SIS/MI6 sources later in the war.",
+                Alliance.Axis, Theatre.German, 6, null, ["Scherbius patent", "ChiMaAG founded"]),
+            Curated("warsaw", "Warsaw", "Poland",
+                "The Polish Cipher Bureau (Biuro Szyfrów) achieved the first reconstruction of the Enigma's wiring in the early 1930s. Its mathematicians — Rejewski, Różycki and Zygalski — built the cyclometer and the Polish bomba that read German Army traffic until 1938.",
+                Alliance.Allied, Theatre.Allied, 4, null, ["Polish breakthrough", "Pyry conference"]),
+            Curated("paris", "Paris", "France",
+                "Under occupation, Paris hosted the German military administration's cipher office and the Abwehr/SD stations that handled Enigma traffic for Western Europe. After the war, French services and museums preserved the machine heritage — today an Enigma collection stands in the city.",
+                Alliance.Allied, Theatre.Allied, 5),
+            Curated("moscow", "Moscow", "USSR",
+                "Soviet-side cipher cooperation and Lend-Lease communications during the war; Red Army cipher traffic and the Allied link were both studied by Western services. Soviet cryptographers also worked on Enigma-adjacent systems throughout the conflict.",
+                Alliance.Allied, Theatre.Allied, 3),
+            // Italy was an Axis partner rather than an occupied territory; the wireframe's four
+            // theatre categories fold the Axis heartland sphere into "German".
+            Curated("rome", "Rome", "Italy",
+                "Regia Marineria cipher machines and Italian Enigma variants across the Mediterranean theatre. Italian naval and diplomatic Enigmas were broken repeatedly by Bletchley Park and by Italian-traffic specialists in Malta and Algiers.",
+                Alliance.Axis, Theatre.German, 3),
+            Curated("cairo", "Cairo", "Egypt",
+                "North African theatre cryptanalysis and signals intelligence from the desert war; Y-branch units in the Middle East read Italian and German air-force Enigma traffic that shaped Rommel's supply crisis.",
+                Alliance.Allied, Theatre.Allied, 2),
+            Curated("gliwice", "Gleiwitz", "Germany",
+                "Cipher-machine manufacture and the Abwehr's research establishment in Silesia. The nearby radio station was the site of the staged 'Gleiwitz incident' of 1 September 1939 — a false-flag broadcast used to justify the invasion of Poland.",
+                Alliance.Axis, Theatre.German, 1),
+            Curated("lorient", "Lorient", "France",
+                "Atlantic U-boat base whose Enigma traffic was a primary target of Allied cryptanalysis. The Bay of Biscay boat flows read from Lorient and other Atlantic ports fed the U-boat crisis assessments of 1940–1943.",
+                Alliance.Axis, Theatre.German, 4, null, ["Enigma T (Tirpitz)"]),
+            Curated("london", "London", "United Kingdom",
+                "Broadway Buildings was GC&CS's home before the move to Bletchley Park; Ultra was distributed from the capital to the armies, navies and air forces of the Allies. The city remained the administrative heart of British signals intelligence throughout the war.",
+                Alliance.Allied, Theatre.Allied, 2),
+            Curated("cambridge", "Cambridge", "United Kingdom",
+                "Welchman, Alexander and Milner-Barry — the university men recruited into Bletchley's huts — came via Cambridge; the city's mathematical talent fed Hut 6 and Hut 8 directly. Turing's own pre-war work on the Bombe shaped the machine's design.",
+                Alliance.Allied, Theatre.Allied, 3),
+            Curated("bydgoszcz", "Bydgoszcz", "Poland",
+                "Polish Cipher Bureau station where Rejewski, Różycki and Zygalski broke the Enigma in 1932. The station's work — and the French and British handover of the results at Pyry in 1939 — stands as the foundation of all later Enigma-breaking.",
+                Alliance.Allied, Theatre.Allied, 2, null, ["Polish breakthrough"]),
+            Curated("cape-matapan", "Cape Matapan", "Greece",
+                "First naval battle decided by Enigma intelligence (March 1941): decrypts of Italian naval signals let the Mediterranean fleet ambush a superior Italian force. The victory closed the Mediterranean to Axis surface reinforcements for months.",
+                Alliance.Allied, Theatre.Allied, 1, null, ["Cape Matapan decrypts"]),
+            Curated("dollis-hill", "Dollis Hill", "United Kingdom",
+                "Post Office Research Station where Tommy Flowers built Colossus — the first programmable electronic computer — to read the Lorenz 'Tunny' cipher. The machine ran William Tutte's statistical attack on Hitler's teleprinter traffic from December 1943.",
+                Alliance.Allied, Theatre.Allied, 1, null, ["Colossus reads Tunny"]),
+            Curated("washington-dc", "Washington, D.C.", "United States",
+                "US Army Signal Intelligence Service broke Japan's PURPLE diplomatic cipher machine here in 1940; 'Magic' decrypts shaped the road to Pearl Harbor. Friedman, Rowlett and Genevieve Grotjan's stepping insight cracked the Fuji cipher that had stalled American cryptanalysis.",
+                Alliance.Allied, Theatre.Allied, 2, null, ["Japanese PURPLE broken", "SIGABA joint adoption"]),
+            Curated("tokyo", "Tokyo", "Japan",
+                "Seat of the Japanese diplomatic and naval cipher systems — the 'Fuji' PURPLE machine and the JNA-60 attaché cipher — read by US 'Magic' cryptanalysts from 1940 until the war's end. The Pacific-theatre cipher story runs parallel to (and independently of) the European Enigma effort.",
+                Alliance.Axis, Theatre.AsiaPacific, 2, null, ["Pacific War begins"]),
+            Curated("midway-atoll", "Midway Atoll", "United States (territory)",
+                "The broken JN-25 fleet cipher plus the 'AF' water-shortage ruse confirmed Midway as the Japanese objective; Ultra intelligence let Nimitz ambush the Mobile Force in June 1942 — the Pacific's turning point, decided by cryptanalysis as much as by carriers.",
+                Alliance.Allied, Theatre.AsiaPacific, 1, null, ["Midway / JN-25"]),
+            Curated("bern", "Bern", "Switzerland",
+                "Neutral wartime hub where the Swiss signal intelligence service studied Enigma K and later NEMA traffic from all sides. Bern's archives and the Swiss cipher-machine industry kept the machine's commercial lineage alive through and after the war.",
+                Alliance.Neutral, Theatre.Other, 1),
+            Curated("madrid", "Madrid", "Spain",
+                "During the Spanish Civil War, Dilly Knox broke the table-only Enigma K used by Franco's forces on 24 April 1937 — Britain's first Enigma read, kept secret until 2000. Spain's neutrality made it a listening post for both Allied and Axis cipher work.",
+                Alliance.Axis, Theatre.Other, 1, null, ["Spanish Civil War break"]),
+        ];
+    }
 
     public MapViewModel() => Selected = Locations[0];
 

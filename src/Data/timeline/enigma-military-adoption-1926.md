@@ -5,7 +5,7 @@
 | Who | Reichsmarine (German Imperial Navy); ChiMaAG (manufacturer) |
 | What | First military adoption of the Enigma machine — the German Navy (*Reichsmarine*, later *Kriegsmarine*) begins deploying the Enigma C (*Funkschlüssel C*) for all wireless communications; sets the standard that the Wehrmacht and Luftwaffe would follow in 1928 and 1935 respectively |
 | When | 1926 (Enigma C naval deployment) |
-| Where | German Naval Headquarters, Berlin; fleet deployments across North Sea and Baltic (54.5°N, 10.5°E approx) |
+| Where | German Naval Headquarters, Berlin; fleet deployments across the North Sea and the southern Baltic (southern-Baltic marker: 54.5°N, 10.5°E approx) [relabelled 2027-01-01: the marker point is Mecklenburg Bight, southern Baltic — the label previously claimed both seas] |
 | Related | [Enigma C Naval](../configurations/enigma-c-naval.md), [Enigma I Wehrmacht](../configurations/enigma-i-Wehrmacht.md), [ChiMaAG founding](chimaag-founding-1923.md), [Polish break 1932](polish-enigma-break-1932.md) |
 
 ## The Decision

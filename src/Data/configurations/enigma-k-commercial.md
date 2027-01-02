@@ -5,7 +5,7 @@
 | Who | ChiMaAG (until 1934); Heimsoeth und Rinke (H&R) after 1934; manufactured by Konski und Krüger (K&K) |
 | What | Commercial/diplomatic Enigma without plugboard; sold to Austria, Spain, Italy, Sweden, Croatia; broken by Dilly Knox and Mavis Lever in Spanish Civil War and WWII |
 | When | Introduced 1927; sold commercially through 1940s; used in various nations into WWII |
-| Where | Manufactured in Berlin-Tempelhof, Germany (52.4700°N, 13.3900°E); used across Europe |
+| Where | Manufactured in Berlin-Tempelhof, Germany (52.4633°N, 13.3864°E) [canonicalised 2027-01-01: raw 52.4700°N, 13.3900°E]; used across Europe |
 | Related | [Dilly Knox](../profiles/dilly-knox.md), [Enigma D Commercial](enigma-d-commercial.md), [Swiss-K Enigma](enigma-k-swiss.md), [Enigma T Tirpitz](enigma-t-tirpitz.md), [Railway Enigma](enigma-k-railway.md) |
 
 ![Enigma K commercial model — no plugboard variant used by diplomatic services (CC BY-SA)](../images/enigma-k-commercial.jpg)

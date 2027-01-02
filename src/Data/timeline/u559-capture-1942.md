@@ -5,7 +5,7 @@
 | Who | Lieutenant Francis Fasson; Able Seaman Colin Grazier; NAAFI canteen assistant Tommy Brown; HMS *Petard* crew; Bletchley Park Hut 8 |
 | What | HMS *Petard* forces U-559 to the surface; Fasson and Grazier board the sinking submarine and pass critical M4 Enigma documents to the surface before drowning — the material breaks the 10-month Shark blackout and reopens Allied intelligence on U-boat traffic |
 | When | 30 October 1942 |
-| Where | Eastern Mediterranean, 31.6°N, 32.5°E (north of the Nile Delta, Egypt) |
+| Where | Eastern Mediterranean, 32.5°N, 33.0°E (north of the Nile Delta, Egypt) [corrected 2027-01-01: raw 31.6°N, 32.5°E — uboat.net loss marker] |
 | Related | [Fasson and Grazier](../profiles/fasson-and-grazier.md), [Enigma M4 Naval](../configurations/enigma-m4-naval.md), [M4 Shark blackout](m4-blackout-1942.md) |
 
 ## The Action

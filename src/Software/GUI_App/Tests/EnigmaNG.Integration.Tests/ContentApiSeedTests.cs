@@ -140,6 +140,27 @@ public sealed class ContentApiSeedTests : IDisposable
         | something.jpg | Not an image table |
         """;
 
+    // Canonical location registry fixture (owner ruling 2027-01-01: locations are
+    // seeded from src\Data\locations.json, not extracted per document).
+    private const string LocationsJson = """
+        {
+          "updatedUtc": "2027-01-01",
+          "locations": [
+            {
+              "slug": "bletchley-park",
+              "name": "Bletchley Park, Buckinghamshire",
+              "latitude": 51.9975,
+              "longitude": -0.7406,
+              "sourceUrl": "https://www.openstreetmap.org/way/235892598",
+              "source": "OSM Nominatim (2027-01-01)",
+              "verification": "Verified",
+              "note": "test fixture",
+              "aliases": ["bletchley park", "bletchley"]
+            }
+          ]
+        }
+        """;
+
     private void WriteCorpus(string? stracheyOverride = null, string? references = null)
     {
         Directory.CreateDirectory(Path.Combine(_root, "profiles"));
@@ -151,6 +172,7 @@ public sealed class ContentApiSeedTests : IDisposable
         File.WriteAllText(Path.Combine(_root, "topics", "caesar-cipher.md"), CaesarTopicDoc);
         File.WriteAllText(Path.Combine(_root, "history", "references.json"), references ?? ReferencesJson);
         File.WriteAllText(Path.Combine(_root, "images", "manifest.md"), ImageManifest);
+        File.WriteAllText(Path.Combine(_root, "locations.json"), LocationsJson);
     }
 
     private ContentApiDbContext CreateDb()

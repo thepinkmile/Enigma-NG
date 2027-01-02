@@ -5,7 +5,7 @@
 | Who | Jerzy Witold Różycki |
 | What | Polish mathematician and cryptologist; member of the three-person team (with Rejewski and Zygalski) that broke Enigma; invented the "clock" method for identifying rotor positions; died at sea 1942 |
 | When | 24 July 1909 – 9 January 1942 |
-| Where | Born: Oleksandrivka, Ukraine (then Russian Empire) (48.9700°N, 32.2600°E); primary work: Warsaw, Poland — Cipher Bureau (52.2297°N, 21.0122°E); died: Mediterranean Sea (approx. 38°N, 5°E) |
+| Where | Born: Oleksandrivka, Ukraine (then Russian Empire) (48.9700°N, 32.2600°E); primary work: Warsaw, Poland — Cipher Bureau (52.2297°N, 21.0122°E); died: Mediterranean Sea (approx. 38°N, 5°E) [loss position unverified — point is inland Algeria; owner review pending, not seeded to the location registry] |
 | Related | [Marian Rejewski](marian-rejewski.md), [Henryk Zygalski](henryk-zygalski.md), [Gustave Bertrand](gustave-bertrand.md), [Polish Enigma break](../timeline/polish-enigma-break-1932.md) |
 
 ![Jerzy Różycki, Polish cryptologist (public domain)](../images/jerzy-rozycki.jpg)

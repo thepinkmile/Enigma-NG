@@ -5,7 +5,7 @@
 | Who | Giovan Battista Bellaso (inventor, 1553); Blaise de Vigenère (popularised and extended, 1586) |
 | What | The repeating-key polyalphabetic cipher — the dominant European encryption system from 1553 to 1854 (300 years); nicknamed "le chiffre indéchiffrable"; broken by Babbage (1854) and Kasiski (1863) using the technique of finding the key period |
 | When | Bellaso pamphlet: 1553; Vigenère *Traicté des Chiffres*: 1586; broken: 1854 (Babbage) / 1863 (Kasiski) |
-| Where | Bellaso: Brescia, Lombardy, Italy (45.5416°N, 10.2118°E); Vigenère: Paris, France (48.8566°N, 2.3522°E) |
+| Where | Bellaso: Brescia, Lombardy, Italy (45.7796°N, 10.4259°E) [corrected 2027-01-01: raw 45.5416°N, 10.2118°E]; Vigenère: Paris, France (48.8566°N, 2.3522°E) |
 | Related | [Giovan Battista Bellaso](../profiles/giovan-battista-bellaso.md), [Blaise de Vigenère](../profiles/blaise-de-vigenere.md), [Trithemius tabula recta](trithemius-polygraphia-1508.md), [Breaking the Vigenère](babbage-vigenere-break-1854.md) |
 
 ## The Cipher

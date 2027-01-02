@@ -42,7 +42,7 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
         var configurations = await ImportConfigurationsAsync(db, Path.Combine(dataDirectory, "configurations"), now, skipped, ct);
         var topics = await ImportTopicsAsync(db, Path.Combine(dataDirectory, "topics"), now, skipped, ct);
         var configurationReferences = await ImportConfigurationReferencesAsync(db, dataDirectory, now, ct);
-        var locations = await UpsertLocationsFromCorpusAsync(db, dataDirectory, now, ct);
+        var locations = await UpsertLocationsAsync(db, dataDirectory, now, ct);
         var contentImages = await ImportContentImagesAsync(db, dataDirectory, now, ct);
 
         // Persist the entity rows before building links: the link builder resolves
@@ -459,7 +459,7 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
         foreach (var (id, doc) in EnumerateDocuments(dir, skipped))
         {
             var meta = ParseMetadata(doc);
-            var (lat, lon) = ParseGps(meta.GetValueOrDefault("Where", ""));
+            var (lat, lon) = WhereGeoParser.FirstValidPair(meta.GetValueOrDefault("Where", ""));
             if (!existing.TryGetValue(id, out var profile))
             {
                 profile = new Profile { Id = id };
@@ -501,7 +501,7 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
         foreach (var (id, doc) in EnumerateDocuments(dir, skipped))
         {
             var meta = ParseMetadata(doc);
-            var (lat, lon) = ParseGps(meta.GetValueOrDefault("Where", ""));
+            var (lat, lon) = WhereGeoParser.FirstValidPair(meta.GetValueOrDefault("Where", ""));
             if (!existing.TryGetValue(id, out var row))
             {
                 row = new TimelineEvent { Id = id };
@@ -593,17 +593,30 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
     }
 
     /// <summary>
-    /// Upserts MachineLocation rows from GPS coordinates found in profile and
-    /// timeline Where metadata, deduplicated by normalized place name
-    /// (owner decision 2026-12-31: dedup + cross-entity links — DEC-111): many
-    /// documents at Bletchley Park collapse into one location row, which the
-    /// profile/timeline/birth-death ContentLink rows then point at. Locations
-    /// are fully derived from the corpus, so rows the corpus no longer produces
-    /// are removed.
+    /// Upserts MachineLocation rows from the canonical location registry
+    /// (src\Data\locations.json — owner ruling 2027-01-01: content entities
+    /// REFERENCE location entities; coordinates live in the registry only).
+    /// One row per real place: the historical per-document free-text extraction
+    /// (which produced a near-duplicate row per document — DEC-111's intent was
+    /// never met) is replaced by registry-slug rows, and rows the registry no
+    /// longer lists are pruned. The profiles/timeline corpus scan now only
+    /// attributes each registry entry to the FIRST document whose Where text
+    /// resolves to it (SourceFile + description provenance); rejected or
+    /// unparsed coordinate pairs are logged, never silently dropped.
     /// </summary>
-    private async Task<int> UpsertLocationsFromCorpusAsync(ContentApiDbContext db, string dataDirectory, DateTime now, CancellationToken ct)
+    private async Task<int> UpsertLocationsAsync(ContentApiDbContext db, string dataDirectory, DateTime now, CancellationToken ct)
     {
-        var desired = new Dictionary<string, (string Name, double Lat, double Lon, string Where, string SourceFile)>(StringComparer.Ordinal);
+        var registry = LocationRegistry.TryLoadFromFile(Path.Combine(dataDirectory, "locations.json"));
+        if (registry is null)
+        {
+            logger.LogWarning(
+                "Seed skip (missing): {File} — no location rows seeded; the canonical location registry is required.",
+                Path.Combine(dataDirectory, "locations.json"));
+            return 0;
+        }
+
+        // First referencing document per registry slug (profiles/timeline, deterministic file order).
+        var referenceBySlug = new Dictionary<string, (string SourceFile, string Where)>(StringComparer.Ordinal);
         foreach (var folder in new[] { "profiles", "timeline" })
         {
             var dir = Path.Combine(dataDirectory, folder);
@@ -627,83 +640,65 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
                 }
 
                 var where = ParseMetadata(doc).GetValueOrDefault("Where", "");
-                var (lat, lon) = ParseGps(where);
-                if (lat is null || lon is null)
+                if (where.Length == 0)
                 {
                     continue;
                 }
 
-                var place = ExtractPlaceName(where);
-                var locId = place is null ? null : Slugify(place);
-                if (locId is null)
+                foreach (var rejected in WhereGeoParser.Scan(where).Where(m => !m.IsValid))
                 {
-                    continue; // bare coordinates without a named place are not a location row
+                    logger.LogWarning(
+                        "Seed location warning ({File}): coordinate pair '{Raw}' rejected — {Reason}.",
+                        $"{folder}/{id}.md", rejected.Raw, rejected.RejectionReason);
                 }
 
-                // First document naming the place wins (deterministic: files are ordered).
-                if (desired.ContainsKey(locId))
+                if (WhereGeoParser.Scan(where).Count == 0 && WhereGeoParser.LooksLikeCoordinates(where))
                 {
-                    continue;
+                    logger.LogWarning(
+                        "Seed location warning ({File}): Where text carries coordinates but no pair parsed — '{Where}'.",
+                        $"{folder}/{id}.md", Truncate(where, 120));
                 }
 
-                desired[locId] = (place!, lat.Value, lon.Value, where, $"{folder}/{id}.md");
+                foreach (var location in registry.ResolveWhere(where))
+                {
+                    if (!referenceBySlug.ContainsKey(location.Slug))
+                    {
+                        referenceBySlug[location.Slug] = ($"{folder}/{id}.md", where);
+                    }
+                }
             }
         }
 
         var existing = await db.Locations.ToDictionaryAsync(l => l.Id, StringComparer.Ordinal);
-        foreach (var (locId, entry) in desired)
+        foreach (var entry in registry.Locations)
         {
-            if (!existing.TryGetValue(locId, out var loc))
+            if (!existing.TryGetValue(entry.Slug, out var loc))
             {
-                loc = new MachineLocation { Id = locId };
+                loc = new MachineLocation { Id = entry.Slug };
                 db.Locations.Add(loc);
-                existing[locId] = loc;
+                existing[entry.Slug] = loc;
             }
 
+            var referenced = referenceBySlug.TryGetValue(entry.Slug, out var reference);
             ApplyChanged(loc, m =>
             {
                 m.Name = entry.Name;
-                m.Latitude = entry.Lat;
-                m.Longitude = entry.Lon;
-                m.Description = Truncate(entry.Where, 300);
-                m.SourceFile = entry.SourceFile;
+                m.Latitude = entry.Latitude;
+                m.Longitude = entry.Longitude;
+                m.Description = Truncate(referenced ? reference.Where : entry.Note, 300);
+                m.SourceFile = referenced ? reference.SourceFile : "locations.json";
             }, now);
         }
 
-        foreach (var row in existing.Values.Where(r => !desired.ContainsKey(r.Id)))
+        // Prune rows the registry no longer lists — this is what converges the
+        // historical per-document duplicates (e.g. three Bletchley rows) onto the
+        // single canonical slug row.
+        foreach (var row in existing.Values.Where(r => registry.Find(r.Id) is null))
         {
             db.Locations.Remove(row);
         }
 
-        return desired.Count;
-    }
-
-    /// <summary>
-    /// Strips the GPS pair, parentheticals and punctuation from a Where string to
-    /// leave the named place ("Bletchley Park (51.9981°N, 0.7411°W)" → "Bletchley Park").
-    /// Returns null when no place name remains.
-    /// </summary>
-    private static string? ExtractPlaceName(string where)
-    {
-        var cleaned = GpsPattern().Replace(where, " ");
-        cleaned = System.Text.RegularExpressions.Regex.Replace(cleaned, @"\([^)]*\)", " ");
-        cleaned = System.Text.RegularExpressions.Regex.Replace(cleaned, @"[,;:.\s]+", " ").Trim(' ', ',', ';', ':', '.', '-', '(', ')');
-        cleaned = Truncate(cleaned, 80).Trim();
-        return cleaned.Length == 0 ? null : cleaned;
-    }
-
-    private static string? Slugify(string value)
-    {
-        var slug = new string(value.ToLowerInvariant()
-            .Select(c => char.IsLetterOrDigit(c) ? c : '-')
-            .ToArray());
-        while (slug.Contains("--"))
-        {
-            slug = slug.Replace("--", "-");
-        }
-
-        slug = slug.Trim('-');
-        return slug.Length == 0 ? null : slug;
+        return registry.Locations.Count;
     }
 
     /// <summary>Applies mutations, bumping ContentVersion/UpdatedUtc only on real changes.</summary>
@@ -776,52 +771,11 @@ public sealed partial class DataDirectorySeedLoader(ILogger<DataDirectorySeedLoa
     }
 
     /// <summary>
-    /// Parses the first "lat°[NS], lon°[EW]" pair in a Where string.
-    /// Returns (null, null) when no coordinates are present.
+    /// GPS parsing lives in <see cref="WhereGeoParser"/> (shared with the
+    /// registry's Where resolution): hemisphere-convention pairs plus the legacy
+    /// double-sign form, with the raw matched text preserved and rejections
+    /// surfaced rather than silently dropped.
     /// </summary>
-    private static (double? Lat, double? Lon) ParseGps(string where)
-    {
-        var match = GpsPattern().Match(where);
-        if (!match.Success)
-        {
-            return (null, null);
-        }
-
-        double lat, lon;
-        try
-        {
-            lat = double.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture);
-            lon = double.Parse(match.Groups[3].Value, CultureInfo.InvariantCulture);
-        }
-        catch (FormatException)
-        {
-            return (null, null); // malformed coordinate text — tolerate and skip
-        }
-        catch (OverflowException)
-        {
-            return (null, null);
-        }
-
-        if (lat is < 0 or > 90 || lon is < 0 or > 180)
-        {
-            return (null, null); // not a real coordinate pair
-        }
-
-        if (match.Groups[2].Value.Contains('S', StringComparison.OrdinalIgnoreCase))
-        {
-            lat = -lat;
-        }
-
-        if (match.Groups[4].Value.Contains('W', StringComparison.OrdinalIgnoreCase))
-        {
-            lon = -lon;
-        }
-
-        return (lat, lon);
-    }
-
-    [GeneratedRegex(@"(\d+(?:\.\d+)?)\s*°?\s*([NS]),\s*(\d+(?:\.\d+)?)\s*°?\s*([EW])", RegexOptions.IgnoreCase)]
-    private static partial Regex GpsPattern();
 
     private static string? ExtractFirstImage(string doc)
     {

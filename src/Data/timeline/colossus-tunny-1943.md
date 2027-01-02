@@ -5,7 +5,7 @@
 | Who | Tommy Flowers (Post Office Research Station, Dollis Hill); Max Newman; William Tutte; Bletchley Park Test Head; US Navy analogues (Baker/NATOC context) |
 | What | The first programmable electronic digital computer — Colossus — is built to read the Lorenz "Tunny" cipher machine traffic (Hitler's high-command teleprinter links), proving that electronic computation could defeat electromechanical ciphers |
 | When | Colossus Mark 1 operational December 1943 (first success at Wanborough, breaking the "Ziggurats" key); Mark 2 in 1944; programme effectively ended by VE-Day |
-| Where | Bletchley Park, Buckinghamshire (51.9975°N, 0.7406°W); Post Office Research Station, Dollis Hill, London (51.555°N, -0.2375°W) |
+| Where | Bletchley Park, Buckinghamshire (51.9975°N, 0.7406°W); Post Office Research Station, Dollis Hill, London (51.555°N, 0.2375°W) [corrected 2027-01-01: raw 51.555°N, -0.2375°W] |
 | Related | [Bletchley Park Established](bletchley-park-1939.md), [Alan Turing](../profiles/alan-turing.md) (contemporary Hut 8 work), [Ultra Declassified](ultra-declassification-1974.md) |
 
 ## The Problem: Tunny

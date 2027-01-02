@@ -5,7 +5,7 @@
 | Who | Giovan Battista Bellaso |
 | What | Italian cryptographer; inventor of the proper Vigenère cipher in 1553 (the system that Blaise de Vigenère later published and received credit for); introduced the use of a passphrase as a repeating key to select rows from the tabula recta |
 | When | c. 1505 – c. 1581 (exact dates unknown) |
-| Where | Brescia, Lombardy, Italy (45.5416°N, 10.2118°E) |
+| Where | Brescia, Lombardy, Italy (45.7796°N, 10.4259°E) [corrected 2027-01-01: raw 45.5416°N, 10.2118°E — ~27 km SSW of Brescia] |
 | Related | [Johannes Trithemius](johannes-trithemius.md), [Blaise de Vigenère](blaise-de-vigenere.md), [Charles Babbage](charles-babbage.md), [Friedrich Kasiski](friedrich-kasiski.md), [Vigenère cipher](../timeline/vigenere-cipher-1553.md) |
 
 ## Portrait

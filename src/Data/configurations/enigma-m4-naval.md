@@ -5,7 +5,7 @@
 | Who | Heimsoeth und Rinke (H&R) designer; Konski und Krüger (K&K) and Olympia (manufacturers) |
 | What | German Kriegsmarine 4-rotor Enigma; used by U-boats (TRITON/SHARK procedure) and battleships (NEPTUN); caused 10-month Allied blackout Feb–Dec 1942 |
 | When | Distributed from May 1941; activated 1 February 1942; used until end of WWII |
-| Where | Manufactured in Berlin-Tempelhof, Germany (52.4700°N, 13.3900°E); deployed globally aboard U-boats and warships |
+| Where | Manufactured in Berlin-Tempelhof, Germany (52.4633°N, 13.3864°E) [canonicalised 2027-01-01: raw 52.4700°N, 13.3900°E]; deployed globally aboard U-boats and warships |
 | Related | [Alan Turing](../profiles/alan-turing.md), [Hugh Alexander](../profiles/hugh-alexander.md), [Enigma M3](enigma-m3-naval.md), [Enigma I Wehrmacht](enigma-i-Wehrmacht.md) |
 
 ![Enigma M4 naval 4-rotor cipher machine — the U-boat variant (CC BY-SA)](../images/enigma-m4-naval.jpg)

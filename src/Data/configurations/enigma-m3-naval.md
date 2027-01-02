@@ -5,7 +5,7 @@
 | Who | Heimsoeth und Rinke (H&R) designer; Konski und Krüger (K&K) manufacturer |
 | What | German Kriegsmarine 3-rotor Enigma; standard for surface ships and shore stations; succeeded by M4 for U-boats in 1942 |
 | When | Introduced 1940; M1 from 1934, M2 from 1938; used throughout WWII |
-| Where | Manufactured in Berlin-Tempelhof, Germany (52.4700°N, 13.3900°E) |
+| Where | Manufactured in Berlin-Tempelhof, Germany (52.4633°N, 13.3864°E) [canonicalised 2027-01-01: raw 52.4700°N, 13.3900°E] |
 | Related | [Alan Turing](../profiles/alan-turing.md), [Enigma M4 Naval](enigma-m4-naval.md), [Enigma I Wehrmacht](enigma-i-Wehrmacht.md) |
 
 ## Overview

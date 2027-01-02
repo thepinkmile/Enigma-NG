@@ -5,7 +5,7 @@
 | Who | Frank Rowlett |
 | What | American mathematician and cryptographer; co-inventor of the **SIGGOO** stepping mechanism for the SIGABA (M-134-C / CSP-888) cipher machine — the most complex US rotor machine of the Second World War, never broken by any Axis power |
 | When | Born 20 April 1910; died 15 January 2006 |
-| Where | Born: Danville, Virginia, USA; worked: Signal Intelligence Service / NSA, Washington, D.C., USA (38.89°N, -77.03°W) |
+| Where | Born: Danville, Virginia, USA; worked: Signal Intelligence Service / NSA, Washington, D.C., USA (38.89°N, 77.03°W) [corrected 2027-01-01: raw 38.89°N, -77.03°W] |
 | Related | [William Friedman](william-friedman.md), [SIGABA](../configurations/sigaba.md) |
 
 ## Portrait

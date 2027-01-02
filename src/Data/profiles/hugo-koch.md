@@ -5,7 +5,7 @@
 | Who | Hugo Alexander Koch |
 | What | Dutch inventor who independently patented a rotor-based cipher machine in October 1919; sold his patent to Arthur Scherbius, enabling the commercial Enigma to reach the market; his contribution is often overshadowed by Scherbius |
 | When | c. 1870 – 1928 |
-| Where | Born: Netherlands; worked: Delft and The Hague, Netherlands (52.0705°N, 4.3007°E); patent filed: Netherlands Patent Office, The Hague |
+| Where | Born: Netherlands; worked: Delft and The Hague, Netherlands (The Hague: 52.0800°N, 4.3113°E; Delft: 52.0114°N, 4.3584°E) [split 2027-01-01: raw single point 52.0705°N, 4.3007°E was The Hague]; patent filed: Netherlands Patent Office, The Hague |
 | Related | [Arthur Scherbius](arthur-scherbius.md), [Willi Korn](willi-korn.md), [Enigma A and B](../configurations/enigma-a-and-b.md) |
 
 ## Portrait

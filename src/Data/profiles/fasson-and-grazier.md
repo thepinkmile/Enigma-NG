@@ -5,7 +5,7 @@
 | Who | Lieutenant Francis Anthony Blair Fasson, RN; Able Seaman Colin Grazier, RN |
 | What | Royal Navy officer and rating who boarded the sinking U-559 on 30 October 1942, retrieving Enigma codebooks that enabled Bletchley Park to break the 4-rotor Naval Enigma (Shark) — ending a 10-month Atlantic communications blackout; both drowned when the submarine sank; both awarded the George Cross posthumously |
 | When | Fasson: 29 March 1913 – 30 October 1942; Grazier: 22 January 1920 – 30 October 1942 |
-| Where | Born: Fasson — Jedburgh, Scotland (55.4775°N, 2.5537°W); Grazier — Tamworth, England (52.6343°N, 1.6960°W); died: Mediterranean Sea, north of Port Said, Egypt — approx. 32.5°N, 32.5°E |
+| Where | Born: Fasson — Jedburgh, Scotland (55.4775°N, 2.5537°W); Grazier — Tamworth, England (52.6343°N, 1.6960°W); died: Mediterranean Sea, north of Port Said, Egypt — approx. 32.5°N, 33.0°E [converged 2027-01-01: raw approx. 32.5°N, 32.5°E — uboat.net loss marker] |
 | Related | [Enigma M4 Naval](../configurations/enigma-m4-naval.md), [Alan Turing](alan-turing.md), [Hugh Alexander](hugh-alexander.md), [U-559 capture](../timeline/u559-capture-1942.md) |
 
 ![Memorial to Colin Grazier GC, Tamworth, England (CC BY-SA 2.0)](../images/colin-grazier-memorial.jpg)

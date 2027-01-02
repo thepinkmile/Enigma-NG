@@ -123,3 +123,55 @@ Until this is decided, the Timeline view keeps its curated milestone set.
   families stay descriptive until modelable wirings exist.
 - No library content was rewritten; the library is used read-only as the source of truth
   (new events follow its format and citation conventions).
+
+---
+
+## 6. Canonical location registry (2027-01-01 fix wave — Sam)
+
+**Problem (location research report 2027-01-01):** the seed loader extracted one
+`MachineLocation` row per DOCUMENT from free-text Where strings — ~80 near-duplicate rows
+(Bletchley alone had 3), multi-place Where strings produced one junk row, 10 coordinate pairs
+in the broken `-77.03°W` double-sign format were silently dropped, and the Map slice carried
+hardcoded pins that had drifted from the corpus (Midway −177.38 vs content −178.5).
+
+**Design (owner rulings 2027-01-01: reference-not-duplicate, parser-side fixes, verification
+status, hold configurations/topics entity seeding):**
+
+- **`src\Data\locations.json`** — the canonical registry: slug → Name + WGS84 lat/lon +
+  source URL + source + verification (`Verified` / `Approximate` / `Unverified`) + curator
+  note + resolution aliases. 100 entries: 89 verified, 8 approximate (area/sea markers),
+  3 unverified (Sponheim Abbey, Oleksandrivka, Naval Communications Annex — content values
+  kept, never guessed; UI chip wiring pending). Coordinates live here ONLY — content entities
+  reference location entities.
+- **`EnigmaNG.ContentApi\Seeding\LocationRegistry.cs`** — registry parsing + Where-text
+  resolution (segment split, bracketed curator annotations ignored, nearest-canonical-
+  coordinate wins when several places share a clause) and **`WhereGeoParser`** — accepts the
+  hemisphere convention AND the legacy double-sign form (normalised, raw text preserved,
+  rejections logged — never silently dropped). Schema-free pure logic, deliberately kept out
+  of the EF model so it survives the TPH/EAV storage rework (ContentApi ADR v2) unchanged;
+  no new columns or migrations — current schema only.
+- **Seed loader** — `UpsertLocationsAsync` upserts one row per registry entry (Id = slug),
+  attributes each entry to the first referencing profiles/timeline document (SourceFile +
+  description), and PRUNES rows the registry no longer lists (the Bletchley convergence).
+  Profiles/timelines keep their first-pair Latitude/Longitude, now populated for the former
+  double-sign documents too. Configurations/topics entity seeding stays on hold per owner.
+- **App convergence** — `EnigmaNG.App\Content\GeoRegistry.cs` reads the SAME file (embedded
+  as `avares://EnigmaNG.App/Content/locations.json`); `MapViewModel`'s 19 curated pins take
+  their coordinates exclusively from the registry (hardcoded constants removed — Cape Matapan
+  moved 34.90→36.3855, Midway −177.38→−177.3679). Unknown slugs throw; no fallback constants.
+- **Content corrections** — E1–E8 from the research report applied to `src\Data` markdown
+  (Pyry, Brescia, Midway, U-559 ×3, Delft/The Hague split, Berlin-Tempelhof ×5 canonicalised,
+  North Sea/Baltic relabelled) plus the 10 double-sign rows normalised; every change records
+  the original raw value inline (`[corrected 2027-01-01: raw …]`) and in the registry note.
+  E5 (Różycki loss point) is marked unverified in content, not seeded (owner decision).
+- **Tests** — `ContentApiGeoSeedTests` (parser variants incl. rejected/ambiguous forms,
+  resolution/dedup/convergence, prune, double-sign entity coordinates) and
+  `MapRegistryConvergenceTests` (B5: pins == registry, Midway/Matapan regressions,
+  verification status, throw-on-unknown-slug). `ContentApiSeedTests` fixture updated to the
+  registry shape.
+
+**Status:** wave complete in worktree `wt-sam-geo` (branch `squad/sam-geo-fix`); build
+0 warnings/0 errors; Models 70/70, UI 258/258, Integration 44/44. Remaining known gaps
+(documented, not guessed): Riverbank/"Abbey Potomac", Elmers School annexe, Gayhurst
+outstation, Boxmoor, Marylebone — mentioned without coordinates and not resolvable via
+Nominatim; no registry rows. Bletchley Park expert review pass planned before final v1.

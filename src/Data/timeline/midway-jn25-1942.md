@@ -5,7 +5,7 @@
 | Who | US Navy OP-20-G (Rochefort, Safford); Vice Admiral Nimitz's Fifth Fleet; Vice Admiral Spruance's carrier task force |
 | What | Broken JN-25 traffic (including the "AF" water-shortage ruse engineered by Rochefort) confirmed the target of the Japanese Midway operation, letting Nimitz ambush the Mobile Force with three carriers — the turning point of the Pacific War |
 | When | 4–7 June 1942 (battle); decrypts and the AF ruse May–June 1942 |
-| Where | Midway Atoll (28.2°N, -178.5°W); OP-20-G Washington DC (38.9°N, -77.0°W) |
+| Where | Midway Atoll (28.2337°N, 177.3679°W) [corrected 2027-01-01: raw 28.2°N, -178.5°W — ~100 km too far west]; OP-20-G Washington DC (38.9°N, 77.0°W) [corrected 2027-01-01: raw 38.9°N, -77.0°W] |
 | Related | [Japanese PURPLE Broken](purple-cipher-1940.md), SIGABA context ([SIGABA Enters Service](sigaba-enters-service-1941.md)) |
 
 ## The Code Problem

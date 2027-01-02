@@ -4,7 +4,7 @@
 | ------- | ------- |
 | What | Topic study: Poland's Biuro Szyfrów (Cipher Bureau) — the first organisation to break military Enigma (1932), the machine and methods it built to keep it broken (bomba, cyclometer, Zygalski sheets), the German key changes that ended the first window, and the Pyry handover of 1939 that seeded British and French codebreaking |
 | When | 1919–1945 (breakthrough 1932; handover July 1939) |
-| Where | Warsaw and Poznań, Poland (52.2297°N, 21.0122°E); handover at Pyry near Warsaw (50.0614°N, 19.8824°E) |
+| Where | Warsaw and Poznań, Poland (52.2297°N, 21.0122°E); handover at Pyry near Warsaw (52.1175°N, 21.0528°E) [corrected 2027-01-01: raw 50.0614°N, 19.8824°E — ~240 km SW of Warsaw] |
 | Related | [Polish break of Enigma](../timeline/polish-enigma-break-1932.md), [Pyry conference](../timeline/pyry-conference-1939.md), [Marian Rejewski](../profiles/marian-rejewski.md), [Jerzy Różycki](../profiles/jerzy-rozycki.md), [Henryk Zygalski](../profiles/henryk-zygalski.md), [Gustave Bertrand](../profiles/gustave-bertrand.md), [Zygalski sheets](../configurations/enigma-i-Wehrmacht.md) |
 
 ## The Bureau and Its Chance

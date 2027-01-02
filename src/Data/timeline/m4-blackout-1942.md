@@ -5,7 +5,7 @@
 | Who | German Navy (*Kriegsmarine*) U-boat arm; Bletchley Park Hut 8 (Alan Turing, Hugh Alexander); later Herbert Freeborn (US Naval codebreakers) |
 | What | Introduction of the four-rotor Enigma M4 for U-boat communications creates a 10-month intelligence blackout on Atlantic U-boat traffic — directly contributing to catastrophic Allied merchant shipping losses; finally broken in December 1942 using material captured from U-559 |
 | When | 1 February 1942 (blackout begins); c. December 1942 (Shark broken) |
-| Where | Battle of the Atlantic; Bletchley Park, Buckinghamshire (51.9975°N, 0.7406°W); Mediterranean (U-559 capture site: 31.6°N, 32.5°E) |
+| Where | Battle of the Atlantic; Bletchley Park, Buckinghamshire (51.9975°N, 0.7406°W); Mediterranean (U-559 capture site: 32.5°N, 33.0°E) [corrected 2027-01-01: raw 31.6°N, 32.5°E — uboat.net loss marker] |
 | Related | [Alan Turing](../profiles/alan-turing.md), [Enigma M4 Naval](../configurations/enigma-m4-naval.md), [U-559 capture](u559-capture-1942.md), [Fasson and Grazier](../profiles/fasson-and-grazier.md) |
 
 ## The M4 Introduction

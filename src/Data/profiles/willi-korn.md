@@ -5,7 +5,7 @@
 | Who | Wilhelm (Willi) Korn |
 | What | German engineer at Scherbius's Chiffriermaschinen-Aktiengesellschaft (ChiMaAG); inventor of the Umkehrwalze (reflector), the key component that made Enigma practical and self-reciprocal — and paradoxically the component that made it cryptanalytically vulnerable |
 | When | c. 1884 – c. 1960 (exact dates uncertain) |
-| Where | Berlin, Germany — ChiMaAG factory: Berlin-Tempelhof (52.4538°N, 13.4067°E) |
+| Where | Berlin, Germany — ChiMaAG factory: Berlin-Tempelhof (52.4633°N, 13.3864°E) [canonicalised 2027-01-01: raw 52.4538°N, 13.4067°E] |
 | Related | [Arthur Scherbius](arthur-scherbius.md), [Hugo Koch](hugo-koch.md), [Enigma A and B](../configurations/enigma-a-and-b.md) |
 
 ## Portrait

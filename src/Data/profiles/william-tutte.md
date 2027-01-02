@@ -5,7 +5,7 @@
 | Who | William Tutte OBE FRS |
 | What | British mathematician and Bletchley Park codebreaker; developer of the statistical cryptanalysis of the Lorenz "Tunny" cipher and the transposition theory underpinning Colossus; one of the principal architects of the machine-attack on Hitler's teleprinter traffic |
 | When | Born 1914; worked at Bletchley Park (Special List / Newman's section) 1941–1945 |
-| Where | Born:Newcastle upon Tyne, England (54.978°N, -1.618°W); work: Bletchley Park, Buckinghamshire (51.9975°N, 0.7406°W) |
+| Where | Born:Newcastle upon Tyne, England (54.978°N, 1.618°W) [corrected 2027-01-01: raw 54.978°N, -1.618°W]; work: Bletchley Park, Buckinghamshire (51.9975°N, 0.7406°W) |
 | Related | [Colossus and Tunny](../timeline/colossus-tunny-1943.md), [Alan Turing](alan-turing.md), [Tommy Flowers](tommy-flowers.md) |
 
 ## Portrait

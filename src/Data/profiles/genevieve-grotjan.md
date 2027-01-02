@@ -5,7 +5,7 @@
 | Who | Genevieve Morris Grotjan (later Fischer) |
 | What | American cryptologist and mathematician at the US Army Signal Intelligence Service; the analyst whose insight into the Japanese PURPLE machine's rotor stepping broke the "Fuji" diplomatic cipher and opened Tokyo's highest-level traffic to "Magic" |
 | When | Born 1919; worked at the Signal Intelligence Service from 1940; PURPLE broken September 1940 |
-| Where | Work: Signal Intelligence Service, Washington, D.C., USA (38.895°N, -77.026°W) |
+| Where | Work: Signal Intelligence Service, Washington, D.C., USA (38.895°N, 77.026°W) [corrected 2027-01-01: raw 38.895°N, -77.026°W] |
 | Related | [PURPLE and Magic](../timeline/purple-cipher-1940.md), [William Friedman](william-friedman.md) |
 
 ## Portrait

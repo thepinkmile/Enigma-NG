@@ -5,7 +5,7 @@
 | Who | H&R designer; Konski und Krüger manufacturer; German Reichsbahn (state railway) operator |
 | What | Modified Enigma K with unique rotor wiring used by German state railway on Eastern European, Russian, and Balkan networks; Bletchley codename "Rocket I" |
 | When | First intercepted 25 July 1940; used until at least 28 October 1944 |
-| Where | Manufactured in Berlin-Tempelhof, Germany (52.4700°N, 13.3900°E); used across Eastern Europe |
+| Where | Manufactured in Berlin-Tempelhof, Germany (52.4633°N, 13.3864°E) [canonicalised 2027-01-01: raw 52.4700°N, 13.3900°E]; used across Eastern Europe |
 | Related | [Enigma K Commercial](enigma-k-commercial.md), [Enigma D Commercial](enigma-d-commercial.md) |
 
 ## Overview
