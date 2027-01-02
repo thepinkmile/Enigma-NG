@@ -765,6 +765,33 @@ event pins become first-class (A8-class bug on the content side). Awaiting owner
 
 ## 6. Overnight agent results (collected post-checkpoint-231; merges HELD for stand-up review)
 
+### Typex research — COMPLETE (~23:30 UTC; report in `TASK_LOG/TYPEX_RESEARCH_2027-01-01.md`, 54.5 KB)
+- **Structure (VERIFIED, 5+ sources):** reflective 5-rotor Enigma derivative — 26-key keyboard
+  (Z=FIGS/V=LETTS/X=space protocol) → single-ended input plugboard → reversed entry disc →
+  **2 static stator rotors** (never step; plugboard role on early marks — validates the owner's
+  Stator concept) → 3 stepping rotors → reflector (fixed early; rewirable 13-pair plugboard from
+  ~Nov 1941/Mark 22) → 26 printer solenoids + tape. Ring settings; reversible wiring inserts
+  (14-insert A–N set); doubled contacts = redundancy only, NO multi-trace.
+- **Stepping (VERIFIED, declassified OP-20-G + CyberChef code tested against a real machine):**
+  fast rotor every keystroke; medium on fast-notch (double-step anomaly); slow on medium-notch;
+  4–9 notches per rim (published sets exist); step-before-encipher ordering.
+- **Wiring:** official wirings **CLASSIFIED** (GCHQ CyberChef 2019, Virtual Typex 2020, rd13/typex
+  confirm). Genuine partial wirings PUBLIC: OP-20-G 1945 rotor tables (SP-02390/02391, wheel-5
+  specs, CryptoCellar CC BY-NC-SA via Wayback), Comer-deduced standard reflector, Enigma-
+  emulation profile (attested at BP), CyberChef Apache-2.0 randomised set.
+- **Mapping:** structural fit excellent (1 mini-stack of 5, 1 reflector, all 26-char, 6-bit pins
+  suffice). **Gaps G1–G5:** ring-setting register, multi-notch stepping sets, arbitrary
+  (non-pair) plugboard permutation, two stators per stack, rotor orientation flag + step-
+  before-crypt verification. Five canned profiles proposed (Mark II, Mark 22, Enigma-emulation,
+  OP-20-G historical, Mark III).
+- **⚠ `src/Data/configurations/typex.md` contains errors** (flagged, NOT modified per SENARY):
+  "no reflector" (wrong), "2 notches per rotor" (wrong), "Mk III most widely used" (wrong —
+  Mark II), overstated "never broken". Content-fix wave needed — owner stand-up decision.
+- **Run gaps:** 3 CryptoCellar PDFs unreachable via Wayback (retry recommended); Cheetham
+  HistoCrypt 2025 + Bill's Cryptography Page unreachable; AIR 20/1531 text-less scans.
+- **Public-sources-only guardrail honoured** (owner legality directive); classified facts
+  recorded as such.
+
 ### Alex — SIGABA content correction wave COMPLETE (~23:00 UTC, `wt-alex-sigaba`, uncommitted, merge held)
 - **sigaba-design.md fully recreated** with provenance banner (verified vs US 6,175,625 +
   CSP 1100(C) + Pekelney/Lasry/SigabaMK2); invalid F1–F4/K3 scheme replaced in place with the
